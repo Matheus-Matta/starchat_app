@@ -160,8 +160,8 @@ RSpec.describe Api::V1::Accounts::Channels::EvolutionChannelController, type: :c
 
       context 'when the credentials are valid' do
         before do
-          stub_request(:get, 'https://graph.facebook.com/v14.0/222/message_templates?access_token=cloud_key')
-            .to_return(status: 200, body: { data: [] }.to_json)
+          stub_request(:get, %r{graph\.facebook\.com/.+/222/message_templates})
+            .to_return(status: 200, body: { data: [] }.to_json, headers: { 'Content-Type' => 'application/json' })
 
           # Validation also checks that phone_number_id belongs to the WABA.
           stub_request(:get, %r{graph\.facebook\.com/.+/222/phone_numbers})
@@ -189,7 +189,7 @@ RSpec.describe Api::V1::Accounts::Channels::EvolutionChannelController, type: :c
 
       context 'when the credentials are invalid' do
         before do
-          stub_request(:get, 'https://graph.facebook.com/v14.0/222/message_templates?access_token=cloud_key')
+          stub_request(:get, %r{graph\.facebook\.com/.+/222/message_templates})
             .to_return(status: 401)
         end
 

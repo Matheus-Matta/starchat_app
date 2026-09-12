@@ -2,28 +2,34 @@ require 'agents'
 require 'agents/instrumentation'
 
 class Cosmos::Assistant::AgentRunnerService
-  CONVERSATION_STATE_ATTRIBUTES = %i[
-    id display_id inbox_id contact_id status priority
-    label_list custom_attributes additional_attributes
-  ].freeze
-  include Integrations::LlmInstrumentationConstants
   include Cosmos::Assistant::RunnerCallbacksHelper
+  include Cosmos::Assistant::AgentRunResponse
+  include Cosmos::Assistant::RunnerInstrumentationHelper
   include Cosmos::Assistant::TracePayloadHelper
   include Cosmos::Assistant::RunnerStateHelper
 
   attr_reader :last_run_result
 
-  def initialize(assistant:, conversation: nil, callbacks: {}, source: nil)
+  REPLY_SUGGESTION_SOURCE = 'copilot_reply_suggestion'.freeze
+
+  def initialize(assistant:, conversation: nil, callbacks: {}, source: nil, responding_to_message_id: nil)
     @assistant = assistant
     @conversation = conversation
     @callbacks = callbacks
     @source = source
+    @responding_to_message_id = responding_to_message_id
+
     @handoff_tool_called = false
+    @handoff_tool_completed = false
   end
 
   def generate_response(message_history: [])
     message_to_process, context = run_payload(message_history)
     @last_run_result = runner.run(message_to_process, context: context, max_turns: 10)
+    record_turn_start(@last_run_result)
+    @last_run_result = rewrite_oversized_response(@last_run_result) if response_too_long?(@last_run_result)
+
+    raise "Cosmos response exceeds the channel limit of #{message_length_limit} characters" if response_too_long?(@last_run_result)
 
     process_agent_result(@last_run_result)
   rescue StandardError => e
@@ -32,8 +38,12 @@ class Cosmos::Assistant::AgentRunnerService
     Rails.logger.error "[Cosmos V2] AgentRunnerService error: #{e.message}"
     Rails.logger.error e.backtrace.join("\n")
 
-    error_response(e.message)
+    error_response(e)
   end
+
+  def response_discarded? = @response_discarded == true
+
+  def handoff_completed? = @handoff_tool_completed == true
 
   private
 
@@ -80,7 +90,10 @@ class Cosmos::Assistant::AgentRunnerService
 
   def extract_text_from_content(content)
     # Handle structured output from agents
-    return content[:response] || content['response'] || content.to_s if content.is_a?(Hash)
+    if content.is_a?(Hash)
+      response_text = Cosmos::Assistant::ResponseParts.from_response(content).plain_text
+      return response_text.presence || content.to_s
+    end
 
     return content unless content.is_a?(Array)
 
@@ -88,25 +101,9 @@ class Cosmos::Assistant::AgentRunnerService
     text_parts.join(' ')
   end
 
-  def process_agent_result(result)
-    Rails.logger.info "[Cosmos V2] Agent result: #{result.inspect}"
-    response = format_response(result.output)
-
-    # Extract agent name from context
-    response['agent_name'] = result.context&.dig(:current_agent)
-    response['handoff_tool_called'] = result.context&.dig(:cosmos_v2_handoff_tool_called) || false
-    response
-  end
-
-  def error_response(error_message)
-    {
-      'response' => 'conversation_handoff',
-      'reasoning' => "Error occurred: #{error_message}",
-      'handoff_tool_called' => @handoff_tool_called
-    }
-  end
-
   def build_and_wire_agents
+    return [reply_suggestion_agent] if reply_suggestion?
+
     assistant_agent = @assistant.agent
     scenario_agents = @assistant.scenarios.enabled.map(&:agent)
 
@@ -116,83 +113,36 @@ class Cosmos::Assistant::AgentRunnerService
     [assistant_agent] + scenario_agents
   end
 
-  def install_instrumentation(runner)
-    return unless StarchatsApp.otel_enabled?
-
-    Agents::Instrumentation.install(
-      runner,
-      tracer: OpentelemetryConfig.tracer,
-      trace_name: 'llm.cosmos_v2',
-      span_attributes: {
-        ATTR_LANGFUSE_TAGS => ['cosmos_v2'].to_json
-      },
-      attribute_provider: Cosmos::Assistant::InstrumentationAttributeProvider.new(self)
+  def reply_suggestion_agent
+    agent = @assistant.agent
+    agent.clone(
+      instructions: ->(context) { @assistant.agent_instructions(context, prompt_template: 'copilot_reply_suggestion') },
+      tools: agent.tools.select { |tool| available_in_reply_suggestion?(tool) }
     )
-    register_trace_input_callback(runner)
   end
 
-  def dynamic_trace_attributes(context_wrapper)
-    state = context_wrapper&.context&.dig(:state) || {}
-    conversation = state[:conversation] || {}
-    trace_input = context_wrapper&.context&.dig(:cosmos_v2_trace_input)
+  def available_in_reply_suggestion?(tool)
+    return true if tool.is_a?(Cosmos::Tools::FaqLookupTool)
 
-    {
-      ATTR_LANGFUSE_USER_ID => state[:account_id],
-      format(ATTR_LANGFUSE_METADATA, 'assistant_id') => state[:assistant_id],
-      format(ATTR_LANGFUSE_METADATA, 'conversation_display_id') => conversation[:display_id],
-      format(ATTR_LANGFUSE_METADATA, 'channel_type') => state[:channel_type],
-      format(ATTR_LANGFUSE_METADATA, 'source') => state[:source],
-      ATTR_LANGFUSE_TRACE_INPUT => trace_input,
-      ATTR_LANGFUSE_OBSERVATION_INPUT => trace_input
-    }.compact.transform_values(&:to_s)
+    tool.is_a?(Cosmos::Tools::HttpTool) && tool.available_in_reply_suggestion?
   end
 
-  def add_usage_metadata_callback(runner)
-    handoff_tool_name = Cosmos::Tools::HandoffTool.new(@assistant).name
+  def reply_suggestion? = @source == REPLY_SUGGESTION_SOURCE
 
-    # Tool tracking always runs — process_response in the job consumes the resulting
-    # handoff_tool_called flag regardless of whether OTEL is enabled.
-    runner.on_tool_complete do |tool_name, _tool_result, context_wrapper|
-      track_handoff_usage(tool_name, handoff_tool_name, context_wrapper)
-    end
-
-    if StarchatsApp.otel_enabled?
-      runner.on_run_complete do |_agent_name, _result, context_wrapper|
-        write_credits_used_metadata(context_wrapper)
-      end
-    end
-    runner
-  end
-
-  def add_agent_thinking_callback(runner)
-    runner.on_agent_thinking do |*args|
-      @callbacks[:on_agent_thinking].call(*args)
-    rescue StandardError => e
-      Rails.logger.warn "[Cosmos] Callback error for agent_thinking: #{e.message}"
+  def runner
+    @runner ||= begin
+      configured_runner = Agents::Runner.with_agents(*build_and_wire_agents)
+      configured_runner = add_usage_metadata_callback(configured_runner)
+      configured_runner = add_callbacks_to_runner(configured_runner) if @callbacks.any?
+      install_instrumentation(configured_runner)
+      configured_runner
     end
   end
 
-  def add_tool_start_callback(runner)
-    runner.on_tool_start do |*args|
-      @callbacks[:on_tool_start].call(*args)
-    rescue StandardError => e
-      Rails.logger.warn "[Cosmos] Callback error for tool_start: #{e.message}"
-    end
-  end
-
-  def add_tool_complete_callback(runner)
-    runner.on_tool_complete do |*args|
-      @callbacks[:on_tool_complete].call(*args)
-    rescue StandardError => e
-      Rails.logger.warn "[Cosmos] Callback error for tool_complete: #{e.message}"
-    end
-  end
-
-  def add_agent_handoff_callback(runner)
-    runner.on_agent_handoff do |*args|
-      @callbacks[:on_agent_handoff].call(*args)
-    rescue StandardError => e
-      Rails.logger.warn "[Cosmos] Callback error for agent_handoff: #{e.message}"
-    end
+  def run_payload(message_history)
+    message_to_process = extract_last_user_message(message_history)
+    context = build_context(message_history_without_last_user_message(message_history))
+    enrich_context_with_trace_payload!(context, message_history, message_to_process)
+    [message_to_process, context]
   end
 end

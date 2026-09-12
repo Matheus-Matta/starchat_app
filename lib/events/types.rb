@@ -22,8 +22,10 @@ module Events::Types
   # FIXME: deprecate the opened and resolved events in future in favor of status changed event.
   CONVERSATION_OPENED = 'conversation.opened'
   CONVERSATION_RESOLVED = 'conversation.resolved'
-  CONVERSATION_COSMOS_INFERENCE_RESOLVED = 'conversation.cosmos_inference_resolved'
-  CONVERSATION_COSMOS_INFERENCE_HANDOFF = 'conversation.cosmos_inference_handoff'
+  COSMOS_CONVERSATION_HANDED_OFF = 'cosmos.conversation.handed_off'
+  COSMOS_CONVERSATION_RESOLVED = 'cosmos.conversation.resolved'
+  COSMOS_RESPONSE_COMPLETED = 'cosmos.response.completed'
+  COSMOS_RESPONSE_FAILED = 'cosmos.response.failed'
 
   CONVERSATION_STATUS_CHANGED = 'conversation.status_changed'
   CONVERSATION_CONTACT_CHANGED = 'conversation.contact_changed'

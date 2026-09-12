@@ -7,6 +7,7 @@ module Starchat::Concerns::Conversation
     has_many :sla_events, dependent: :destroy_async
     has_many :cosmos_responses, class_name: 'Cosmos::AssistantResponse', dependent: :nullify, as: :documentable
     has_many :cosmos_faq_observations, class_name: 'Cosmos::FaqObservation', dependent: :delete_all
+    has_many :conversation_outcomes, dependent: :destroy_async
     scope :with_sla_applicable_contact, -> { left_joins(:contact).where(contacts: { blocked: [false, nil] }) }
 
     before_validation :validate_sla_policy, if: -> { sla_policy_id_changed? }

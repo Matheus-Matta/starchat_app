@@ -1,5 +1,5 @@
 <%=
-  CSV.generate_line([
+  CSVSafe.generate_line([
     I18n.t('reports.csat.headers.agent_name'),
     I18n.t('reports.csat.headers.rating'),
     I18n.t('reports.csat.headers.feedback'),
@@ -15,7 +15,7 @@
 <% contact = csat_response.contact %>
 <% conversation = csat_response.conversation %>
 <%=
-  CSV.generate_line([
+  CSVSafe.generate_line([
     assigned_agent ? "#{assigned_agent.name} (#{assigned_agent.email})" : nil,
     csat_response.rating,
     csat_response.feedback_message.present? ? csat_response.feedback_message : nil,
@@ -28,7 +28,7 @@
 -%>
 <% end %>
 <%=
-  CSV.generate_line([
+  CSVSafe.generate_line([
     I18n.t(
       'reports.period',
       since: Date.strptime(params[:since], '%s'),

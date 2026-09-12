@@ -71,7 +71,7 @@ RSpec.describe Cosmos::AgentSession, type: :model do
       copilot_thread = create(:cosmos_copilot_thread, account: account, user: user, assistant: assistant)
       copilot_message = create(:cosmos_copilot_message, account: account, copilot_thread: copilot_thread)
       session = create(:cosmos_agent_session, :copilot, account: account, assistant: assistant, user: user,
-                                                         subject: copilot_thread, result: copilot_message)
+                                                        subject: copilot_thread, result: copilot_message)
 
       expect(session.result).to eq(copilot_message)
     end
@@ -95,7 +95,7 @@ RSpec.describe Cosmos::AgentSession, type: :model do
       conversation = create(:conversation, account: account)
       foreign_message = create(:message, account: create(:account))
       session = build(:cosmos_agent_session, account: account, assistant: assistant, subject: conversation,
-                                              result_id: foreign_message.id, result_type: 'Message')
+                                             result_id: foreign_message.id, result_type: 'Message')
 
       expect(session).not_to be_valid
       expect(session.errors[:result]).to be_present
@@ -104,7 +104,7 @@ RSpec.describe Cosmos::AgentSession, type: :model do
     it 'is not valid when result_id/result_type are set directly for a stale id' do
       conversation = create(:conversation, account: account)
       session = build(:cosmos_agent_session, account: account, assistant: assistant, subject: conversation,
-                                              result_id: 0, result_type: 'Message')
+                                             result_id: 0, result_type: 'Message')
 
       expect(session).not_to be_valid
       expect(session.errors[:result]).to be_present
@@ -129,10 +129,12 @@ RSpec.describe Cosmos::AgentSession, type: :model do
   end
 
   describe 'defaults' do
-    it 'defaults faq_ids, document_ids, scenario_ids and run_context' do
+    it 'defaults source ids, scenario ids and run_context' do
       session = create(:cosmos_agent_session, account: account, assistant: assistant)
 
       expect(session.faq_ids).to eq([])
+      expect(session.used_faq_ids).to eq([])
+      expect(session.cited_document_ids).to eq([])
       expect(session.document_ids).to eq([])
       expect(session.scenario_ids).to eq([])
       expect(session.run_context).to eq({})

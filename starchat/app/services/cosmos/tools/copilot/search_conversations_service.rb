@@ -1,4 +1,6 @@
 class Cosmos::Tools::Copilot::SearchConversationsService < Cosmos::Tools::BaseService
+  include Cosmos::Copilot::ConversationAccess
+
   def name
     'search_conversations'
   end
@@ -52,11 +54,7 @@ class Cosmos::Tools::Copilot::SearchConversationsService < Cosmos::Tools::BaseSe
   end
 
   def permissible_conversations
-    Conversations::PermissionFilterService.new(
-      @assistant.account.conversations,
-      @user,
-      @assistant.account
-    ).perform
+    accessible_conversations(account: @assistant.account, user: @user)
   end
 
   def properties

@@ -2,6 +2,10 @@ class Cosmos::InboxPendingConversationsResolutionJob < ApplicationJob
   queue_as :low
 
   def perform(inbox)
+    # The scheduler only enqueues inboxes that have an assistant, but it can be deleted
+    # between the enqueue and this run.
+    return if inbox.cosmos_assistant.blank?
+
     Current.executed_by = inbox.cosmos_assistant
 
     resolvable_conversations = inbox.conversations.pending.where('last_activity_at < ? ',

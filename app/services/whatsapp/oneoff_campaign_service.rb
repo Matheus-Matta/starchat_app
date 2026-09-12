@@ -225,3 +225,5 @@ class Whatsapp::OneoffCampaignService
     channel.provider == 'ycloud'
   end
 end
+
+Whatsapp::OneoffCampaignService.prepend_mod_with('Whatsapp::OneoffCampaignService')

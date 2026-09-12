@@ -68,6 +68,23 @@ RSpec.describe 'Starchat Audit API', type: :request do
       end
     end
 
+    context 'with a user belonging to multiple accounts' do
+      before do
+        create_list(:account, 3).each { |extra_account| create(:account_user, account: extra_account, user: user) }
+      end
+
+      it 'creates one audit per account' do
+        expect do
+          post new_user_session_url, params: { email: user.email, password: 'Password1!' }, as: :json
+        end.to change(Starchat::AuditLog, :count).by(4)
+        expect(response).to have_http_status(:success)
+
+        audits = user.reload.audits.where(action: 'sign_in')
+        expect(audits.map(&:associated_id)).to match_array(user.accounts.ids)
+        expect(audits.map(&:associated_type).uniq).to eq(['Account'])
+      end
+    end
+
     context 'with blank email' do
       it 'skips SAML check and processes normally' do
         params = { email: '', password: 'Password1!' }

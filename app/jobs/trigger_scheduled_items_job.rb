@@ -25,6 +25,9 @@ class TriggerScheduledItemsJob < ApplicationJob
 
     # Job to clear notifications which are older than 1 month
     Notification::RemoveOldNotificationJob.perform_later
+
+    # Job to trigger pending executions
+    AutomationRules::TriggerPendingExecutionsJob.perform_later
   end
 end
 

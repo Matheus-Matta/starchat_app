@@ -46,6 +46,12 @@ RSpec.describe ConversationPolicy, type: :policy do
         conversation = create(:conversation, account: account, inbox: other_inbox, assignee: nil)
         expect(subject).not_to permit(context, conversation)
       end
+
+      it 'denies access to conversations assigned to an agent bot' do
+        conversation = create(:conversation, account: account, inbox: inbox, assignee_agent_bot: create(:agent_bot, account: account))
+
+        expect(subject).not_to permit(context, conversation)
+      end
     end
 
     # -------------------------------------------------------------------
@@ -66,7 +72,7 @@ RSpec.describe ConversationPolicy, type: :policy do
 
       it 'allows access to conversations in the agent\'s team' do
         conversation = create(:conversation, account: account, inbox: inbox, team: team,
-                                            assignee: create(:user, account: account))
+                                             assignee: create(:user, account: account))
         expect(subject).to permit(context, conversation)
       end
 
@@ -84,7 +90,7 @@ RSpec.describe ConversationPolicy, type: :policy do
       it 'denies access to conversations in a different team' do
         other_team = create(:team, account: account)
         conversation = create(:conversation, account: account, inbox: inbox, team: other_team,
-                                            assignee: create(:user, account: account))
+                                             assignee: create(:user, account: account))
         expect(subject).not_to permit(context, conversation)
       end
     end

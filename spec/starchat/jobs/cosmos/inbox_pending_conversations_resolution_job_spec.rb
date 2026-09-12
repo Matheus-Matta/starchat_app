@@ -19,7 +19,25 @@ RSpec.describe Cosmos::InboxPendingConversationsResolutionJob, type: :job do
       .to have_enqueued_job.on_queue('low')
   end
 
+  context 'when the assistant is deleted before the queued job runs' do
+    before do
+      cosmos_assistant.destroy!
+      inbox.reload
+    end
+
+    it 'leaves pending conversations unchanged' do
+      described_class.perform_now(inbox)
+
+      expect(resolvable_pending_conversation.reload.status).to eq('pending')
+    end
+  end
+
   context 'when cosmos_tasks is disabled' do
+    before do
+      allow(inbox.account).to receive(:feature_enabled?).and_call_original
+      allow(inbox.account).to receive(:feature_enabled?).with('cosmos_tasks').and_return(false)
+    end
+
     it 'resolves pending conversations inactive for over 1 hour' do
       described_class.perform_now(inbox)
 
@@ -36,6 +54,15 @@ RSpec.describe Cosmos::InboxPendingConversationsResolutionJob, type: :job do
       described_class.perform_now(inbox)
 
       expect(open_conversation.reload.status).to eq('open')
+    end
+
+    it 'does not create a cosmos inference reporting event' do
+      perform_enqueued_jobs do
+        described_class.perform_now(inbox)
+      end
+
+      expect(ReportingEvent.exists?(conversation_id: resolvable_pending_conversation.id,
+                                    name: 'conversation_cosmos_inference_resolved')).to be(false)
     end
 
     it 'does not call ConversationCompletionService' do

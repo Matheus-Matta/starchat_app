@@ -40,6 +40,15 @@ RSpec.describe AutoAssignment::AgentAssignmentService do
       expect(audit_log.audited_changes['assignment_source']).to eq('auto_assignment_legacy')
       expect(audit_log.audited_changes['queue_before']).to eq(%w[1 2 3])
     end
+
+    it 'keeps an existing AgentBot owner' do
+      agent_bot = create(:agent_bot, account: account)
+      conversation.update!(assignee_agent_bot: agent_bot)
+
+      described_class.new(conversation: conversation, allowed_agent_ids: inbox_members.map(&:user_id).map(&:to_s)).perform
+
+      expect(conversation.reload.assigned_entity).to eq(agent_bot)
+    end
   end
 
   describe '#find_assignee' do

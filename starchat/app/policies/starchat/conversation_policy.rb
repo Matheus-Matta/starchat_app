@@ -37,7 +37,7 @@ module Starchat::ConversationPolicy
   end
 
   def unassigned_conversation?
-    record.assignee_id.nil?
+    record.assignee_id.nil? && record.assignee_agent_bot_id.nil?
   end
 
   # Returns true if the conversation's team is one of the current user's teams.

@@ -1,7 +1,7 @@
 module Starchat::Account
-  # Transitional marker for the Cosmos V1 to V2 rollout. New cloud accounts get
-  # this marker so plan reconciliation can enable V2 for them without upgrading
-  # existing paid accounts. Remove once every account is migrated to V2.
+  # Transitional marker for the Cosmos V1 to V2 rollout. Set this to false only
+  # for accounts that must remain on V1 during paid plan reconciliation.
+  # Remove once every account is migrated to V2.
   COSMOS_V2_DEFAULT_ELIGIBLE = 'cosmos_v2_default_eligible'.freeze
 
   class << self
