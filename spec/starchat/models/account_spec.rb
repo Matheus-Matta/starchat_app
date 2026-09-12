@@ -69,6 +69,7 @@ RSpec.describe Account, type: :model do
     let(:assistant) { create(:cosmos_assistant, account: account) }
 
     before do
+      allow(StarchatsApp).to receive(:starchats_cloud?).and_return(true)
       create(:installation_config, name: 'ACCOUNT_AGENTS_LIMIT', value: 20)
     end
 

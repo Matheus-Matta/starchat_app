@@ -16,6 +16,7 @@ RSpec.describe Cosmos::Conversation::ResponseBuilderJob, type: :job do
     let(:v2_response_parts) { [{ 'text' => 'Hey, welcome to Cosmos V2', 'citation_indexes' => [] }] }
 
     before do
+      allow(StarchatsApp).to receive(:starchats_cloud?).and_return(true)
       allow(inbox).to receive(:cosmos_active?).and_return(true)
       allow(Cosmos::Llm::AssistantChatService).to receive(:new).and_return(mock_llm_chat_service)
       allow(mock_llm_chat_service).to receive(:generate_response).and_return({ 'response' => 'Hey, welcome to Cosmos Specs' })

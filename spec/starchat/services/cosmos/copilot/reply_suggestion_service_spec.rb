@@ -39,6 +39,7 @@ RSpec.describe Cosmos::Copilot::ReplySuggestionService do
 
   before do
     incoming_message
+    allow(StarchatsApp).to receive(:starchats_cloud?).and_return(true)
     allow(Cosmos::Assistant::AgentRunnerService).to receive(:new).with(
       hash_including(
         assistant: assistant,
