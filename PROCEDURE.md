@@ -100,6 +100,93 @@ development lazy-loads and hides them, production eager-loads and fails to boot.
       customer integrations listening for `chatwoot:ready` — they must be told first.
 - [ ] frontend/dashboard port, including removing the now-unreachable billing UI
 
+## v4.17.0 / v4.17.1 port
+
+Done on branch `port-v417`, merged into `release/v2.5.1-star`. `config/app.yml` and
+`VERSION_CW` are at 4.17.1.
+
+The `xlat` branch could not be reused: it stops at v4.16.2 and predates the blanket
+`chatwoot` -> `starchats` rename, so its delta would have re-introduced the old names in
+every touched hunk. A second chain, `xlat2`, was built with the rename folded into the
+translation, which keeps the cherry-picks readable:
+
+| upstream | here |
+|---|---|
+| `enterprise/` path segment | `starchat/` |
+| `captain` anywhere in a path or identifier | `cosmos` (case preserving) |
+| `chatwoot` anywhere | `starchats` (case preserving) |
+| `Enterprise::` | `Starchat::` |
+
+`@chatwoot/*` npm packages, `github.com/chatwoot/*` URLs and the `chatwoot_dev` /
+`chatwoot_test` / `chatwoot_production` database names are excluded from the rename.
+The script is `xlat.py`; it reproduces the existing `xlat` tip for v4.16.2 byte for byte
+when the chatwoot rule is switched off, which is how it was validated.
+
+The freeze list grew: v4.17 adds `vite.widget.analyze.config.mts`, `vite.sdk.analyze.config.mts`,
+`vitest.config.ts` and `vitest.i18n.js`. Check for new root-level `vite*` / `vitest*` files
+on every future tag — they arrive with no HEAD version to restore, so they slip past
+`git checkout HEAD --`.
+
+Measured: v4.17.0 was 833 conflicts, **72 after the freeze**; v4.17.1 was 7.
+
+Schema regeneration: `db:schema:load` marks every migration older than the schema version
+as already applied, and four of v4.17.0's migrations are dated before this fork's schema
+version. Delete those rows from `schema_migrations` before `db:migrate`, or they are
+silently skipped and the next migration fails on a missing table. Real databases are not
+affected — they run them out of order as usual.
+
+## v4.17 decisions that must not be undone
+
+- Rails stays at `~> 7.1`. Upstream pinned 7.2.3.1 and swapped `azure-storage-blob` for
+  `azure-blob`, bumped `administrate-field-belongs_to_search` and `sidekiq`; all of that is
+  a divergent change to existing dependencies, so the current pins were kept. Two pieces of
+  incoming code assumed 7.2 and were adapted: `Avatar::AvatarFromUrlJob` lost
+  `self.enqueue_after_transaction_commit = true` (no such setting before 7.2; the job keeps
+  7.1's enqueue timing), and `Llm::SpeechToTextService` was reparented from the
+  `Llm::LegacyBaseOpenAiService` this fork deleted onto `Llm::BaseOpenAiService`.
+- `speedshop-cloudwatch` was accepted, because `config/initializers/sidekiq.rb` merged
+  upstream's CloudWatch block. It is `require: false` and off unless
+  `ENABLE_SIDEKIQ_CLOUDWATCH` is set.
+- The SLA and custom-roles controllers did **not** take upstream's
+  `ensure_*_feature_enabled` gates. Both flags default to `enabled: false` and the service
+  that used to switch them on per plan was removed from this fork, so the gate would have
+  locked working accounts out.
+- `Conversations::PermissionFilterService` keeps this fork's inbox/team/assignee scope, so
+  upstream's `plan_hint_selective_filter` planner hint (and the `inbox_id + 0` query it
+  needs) was left out along with the two call sites that passed it.
+- `Cosmos::InboxPendingConversationsResolutionJob` keeps this fork's simple time-based
+  `perform`. Upstream's rewrite routes through `Cosmos::ConversationCompletionService`,
+  which this fork does not carry, and `cosmos_tasks` is enabled by default here, so the
+  rewrite would have raised on the default path. The scheduler job above it *did* take the
+  new `assistant.inactive_conversation_resolution_disabled?` check, so an assistant set to
+  `auto_resolve_mode: 'disabled'` is never enqueued.
+- Audio transcription keeps this fork's provider dispatcher (openai / whisper); upstream's
+  `Llm::SpeechToTextService` rewrite of it was not taken, though the service itself landed
+  for voice-call recordings.
+- `Starchat::MessageTemplates::HookExecutionService` keeps this fork's version: upstream's
+  depends on `message.cosmos_response_triggering?` from the `Starchat::Message` module this
+  fork does not have.
+- `AutoAssignment::AgentAssignmentService` took upstream's `assign_under_lock` design,
+  because `AutoAssignmentHandler` now calls it from the conversation's `before_save`. This
+  fork's audit log moved into `assign_under_lock`, so both paths still write it and a failed
+  save rolls the audit row back with it.
+- `Cosmos::Assistant::AgentRunnerService` took upstream's version wholesale. The fork's copy
+  called a `format_response` that exists nowhere, and the response builder job now depends on
+  `response_discarded?` / `handoff_completed?` / `responding_to_message_id:`.
+- `Starchat::Conversation` gained `attr_accessor :cosmos_activity_reason,
+  :cosmos_activity_reason_type`. `with_cosmos_activity_context` has been calling those
+  accessors without them being defined anywhere.
+- Session audit rows keep this fork's `logout_reason` shape rather than upstream's
+  `insert_all!` rewrite, and Cosmos response usage still counts off cloud.
+
+## Known, pre-existing, not touched by this port
+
+- `bundle exec rubocop` cannot start: `.rubocop.yml` configures `Starchats/AttachmentDownload`
+  and `Style/OneClassPerFile` but its `require:` block is commented out. Pass
+  `-r ./rubocop/attachment_download.rb -r ./rubocop/one_class_per_file.rb` to run it.
+- `.env.example` carries a stray `=======` line from an earlier merge.
+- `Whatsapp::Providers::WhatsappCloudService` defines `csat_template_service` twice.
+
 ## Conflict decisions that must not be undone
 
 - `Campaign#campaign_status`: upstream added `processing: 2`, but 2 already means `draft`
