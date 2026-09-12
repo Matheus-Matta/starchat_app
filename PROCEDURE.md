@@ -179,6 +179,29 @@ affected — they run them out of order as usual.
 - Session audit rows keep this fork's `logout_reason` shape rather than upstream's
   `insert_all!` rewrite, and Cosmos response usage still counts off cloud.
 
+## What only the suite caught
+
+Run the suites from a worktree and `public/vite-test` will be missing: `config/vite.json`
+points test at that directory with `autoBuild: false`, so every request that renders a
+layout 500s on "Vite Ruby can't find entrypoints/...". `spec/controllers/dashboard_controller_spec.rb`
+does not fail on that, it *hangs*: Rails 7.1 renders the error page through
+`ActionView::Template::Handlers::ERB#find_offset`, which spins on that template. Copy
+`public/vite-test` from a built checkout before running rspec (it is gitignored).
+
+- Rails 7.2 commits a transaction block that is exited with `return`; 7.1 with
+  `load_defaults 7.0` rolls it back. Upstream writes `return` inside `with_lock` freely, so
+  grep incoming code for it — `Cosmos::Copilot::ReplySuggestionService` was writing every
+  discarded and failed suggestion and then throwing it away. `next` is the fix.
+- `HTTParty::Response#dig` only works when the body actually parses as JSON; a stub with no
+  `Content-Type` silently yields a String. The v4.17.0 template sync reads its pagination
+  cursor with `dig`, which broke the Evolution migration specs that stubbed the old
+  `?access_token=` URL.
+- Upstream enterprise modules can depend on OSS methods this fork replaced.
+  `Starchat::Whatsapp::OneoffCampaignService` calls `extract_audience_labels`, which does
+  not exist here (this fork's audience is contact-based), and it raised on every WhatsApp
+  campaign. Prepended modules fail at call time, not at boot, so `zeitwerk:check` says
+  nothing — only the suite finds them.
+
 ## Known, pre-existing, not touched by this port
 
 - `bundle exec rubocop` cannot start: `.rubocop.yml` configures `Starchats/AttachmentDownload`
