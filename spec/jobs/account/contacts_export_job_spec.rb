@@ -88,7 +88,7 @@ RSpec.describe Account::ContactsExportJob do
     it 'neutralises formula-leading characters in exported values' do
       create(:contact, account: account, name: '=HYPERLINK("http://evil.example")', email: 'formula@text.example')
 
-      described_class.perform_now(account.id, user.id, %w[id name email], {})
+      described_class.perform_now(account.id, user.id, {}, 'csv')
 
       csv_content = account.contacts_export.download.force_encoding('UTF-8').delete_prefix("\xEF\xBB\xBF")
       csv_data = CSV.parse(csv_content, headers: true)

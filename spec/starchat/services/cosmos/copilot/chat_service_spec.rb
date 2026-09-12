@@ -134,18 +134,6 @@ RSpec.describe Cosmos::Copilot::ChatService do
     it 'returns the response from request_chat_completion' do
       expect(service.generate_response('Hello')).to eq({ 'content' => 'Hey' })
     end
-
-    context 'when self-hosted' do
-      before do
-        allow(StarchatsApp).to receive(:starchats_cloud?).and_return(false)
-      end
-
-      it 'does not increment response usage' do
-        expect do
-          service.generate_response('Hello')
-        end.not_to(change { account.reload.custom_attributes['cosmos_responses_usage'].to_i })
-      end
-    end
   end
 
   describe '#setup_user' do

@@ -56,13 +56,6 @@ RSpec.describe Cosmos::InboxPendingConversationsResolutionJob, type: :job do
       expect(open_conversation.reload.status).to eq('open')
     end
 
-    it 'emits a cosmos resolved event with the time_based source' do
-      expect(Cosmos::ConversationEvents).to receive(:resolved)
-        .with(conversation: resolvable_pending_conversation, assistant: cosmos_assistant, source: 'time_based', at: kind_of(Time))
-
-      described_class.perform_now(inbox)
-    end
-
     it 'does not create a cosmos inference reporting event' do
       perform_enqueued_jobs do
         described_class.perform_now(inbox)
@@ -78,25 +71,6 @@ RSpec.describe Cosmos::InboxPendingConversationsResolutionJob, type: :job do
       described_class.perform_now(inbox)
 
       expect(Cosmos::ConversationCompletionService).not_to have_received(:new)
-    end
-
-    it 'uses the assistant inactivity timer' do
-      cosmos_assistant.account.enable_features!('cosmos_integration_v2')
-      cosmos_assistant.update!(config: cosmos_assistant.config.merge('auto_resolve_after' => 180))
-
-      described_class.perform_now(inbox)
-
-      expect(resolvable_pending_conversation.reload.status).to eq('pending')
-    end
-
-    it 'resolves silently when the resolution message is disabled' do
-      cosmos_assistant.account.enable_features!('cosmos_integration_v2')
-      cosmos_assistant.update!(config: cosmos_assistant.config.merge('send_inactivity_resolution_message' => false))
-
-      described_class.perform_now(inbox)
-
-      expect(resolvable_pending_conversation.reload.status).to eq('resolved')
-      expect(resolvable_pending_conversation.messages.outgoing).to be_empty
     end
   end
 

@@ -169,14 +169,14 @@ RSpec.describe Cosmos::Tools::Copilot::GetConversationService do
       let(:conversation) { create(:conversation, account: account, inbox: other_inbox) }
 
       it 'returns not found message' do
-        expect(service.execute(conversation_id: conversation.display_id)).to eq('Conversation not found')
+        expect(service.execute({ 'conversation_id' => conversation.display_id })).to eq('Conversation not found')
       end
 
       context 'when user is an administrator' do
         let(:user) { create(:user, :administrator, account: account) }
 
         it 'returns the conversation in llm text format' do
-          expect(service.execute(conversation_id: conversation.display_id)).to eq(conversation.to_llm_text)
+          expect(service.execute({ 'conversation_id' => conversation.display_id })).to eq(conversation.to_llm_text)
         end
       end
     end
@@ -188,7 +188,7 @@ RSpec.describe Cosmos::Tools::Copilot::GetConversationService do
       before { create(:team_member, team: team, user: user) }
 
       it 'returns the conversation in llm text format' do
-        expect(service.execute(conversation_id: conversation.display_id)).to eq(conversation.to_llm_text)
+        expect(service.execute({ 'conversation_id' => conversation.display_id })).to eq(conversation.to_llm_text)
       end
     end
 
@@ -203,12 +203,12 @@ RSpec.describe Cosmos::Tools::Copilot::GetConversationService do
       end
 
       it 'returns not found message for a conversation they neither own nor participate in' do
-        expect(service.execute(conversation_id: conversation.display_id)).to eq('Conversation not found')
+        expect(service.execute({ 'conversation_id' => conversation.display_id })).to eq('Conversation not found')
       end
 
       it 'returns the conversation when it is assigned to them' do
         conversation.update(assignee: user)
-        expect(service.execute(conversation_id: conversation.display_id)).to eq(conversation.to_llm_text)
+        expect(service.execute({ 'conversation_id' => conversation.display_id })).to eq(conversation.to_llm_text)
       end
     end
 
@@ -225,7 +225,7 @@ RSpec.describe Cosmos::Tools::Copilot::GetConversationService do
       end
 
       it 'does not return a conversation assigned to an agent bot' do
-        expect(service.execute(conversation_id: conversation.display_id)).to eq('Conversation not found')
+        expect(service.execute({ 'conversation_id' => conversation.display_id })).to eq('Conversation not found')
       end
     end
 
@@ -242,13 +242,13 @@ RSpec.describe Cosmos::Tools::Copilot::GetConversationService do
       end
 
       it 'does not return an unrelated conversation or its private messages' do
-        expect(service.execute(conversation_id: conversation.display_id)).to eq('Conversation not found')
+        expect(service.execute({ 'conversation_id' => conversation.display_id })).to eq('Conversation not found')
       end
 
       it 'returns a conversation assigned to the user outside their inboxes' do
         assigned_conversation = create(:conversation, account: account, assignee: user)
 
-        expect(service.execute(conversation_id: assigned_conversation.display_id)).to eq(assigned_conversation.to_llm_text)
+        expect(service.execute({ 'conversation_id' => assigned_conversation.display_id })).to eq(assigned_conversation.to_llm_text)
       end
     end
 
@@ -260,7 +260,7 @@ RSpec.describe Cosmos::Tools::Copilot::GetConversationService do
       before { AccountUser.find_by(user: user, account: account).update!(custom_role: custom_role) }
 
       it 'returns a conversation outside their inboxes' do
-        expect(service.execute(conversation_id: conversation.display_id)).to eq(conversation.to_llm_text)
+        expect(service.execute({ 'conversation_id' => conversation.display_id })).to eq(conversation.to_llm_text)
       end
     end
   end

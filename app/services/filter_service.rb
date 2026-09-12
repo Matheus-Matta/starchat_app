@@ -37,8 +37,12 @@ class FilterService
       @filter_values["value_#{current_index}"] = parse_lt_gt_value(query_hash)
       "#{operator} :value_#{current_index}"
     when 'days_before'
-      date = Time.zone.today - query_hash['values'][0].to_i.days
-      @filter_values["value_#{current_index}"] = date
+      days = Integer(query_hash['values'][0].to_s, 10, exception: false)
+      # The UI offers 1..998 days; anything else silently coerces into an unintended
+      # cutoff (a negative value becomes a future date that matches everything).
+      raise CustomExceptions::CustomFilter::InvalidValue.new(attribute_name: query_hash['attribute_key']) unless days&.between?(1, 998)
+
+      @filter_values["value_#{current_index}"] = Time.zone.today - days.days
       "< :value_#{current_index}"
     else
       @filter_values["value_#{current_index}"] = filter_values(query_hash).to_s
@@ -93,7 +97,11 @@ class FilterService
     raw_value = query_hash['values'][0].to_s
 
     if attribute_data_type == 'numeric'
-      BigDecimal(raw_value)
+      decimal = BigDecimal(raw_value)
+      # BigDecimal accepts 'Infinity' and 'NaN'; neither is a usable comparison bound.
+      raise CustomExceptions::CustomFilter::InvalidValue.new(attribute_name: attribute_key.to_s) unless decimal.finite?
+
+      decimal
     else
       # date type or nil (standard date columns like last_activity_at, created_at)
       begin
@@ -160,6 +168,7 @@ class FilterService
   end
 
   def build_custom_attr_query(query_hash, current_index)
+    validate_custom_attr_value!(query_hash)
     filter_operator_value = filter_operation(query_hash, current_index)
     query_operator = query_hash[:query_operator]
     table_name = attribute_model == 'conversation_attribute' ? 'conversations' : 'contacts'
@@ -171,6 +180,20 @@ class FilterService
             end
 
     query + not_in_custom_attr_query(table_name, query_hash, attribute_data_type)
+  end
+
+  # A value Postgres cannot cast reaches the database as
+  # `(custom_attributes ->> 'key')::numeric = ''` and takes the whole query down with it,
+  # so reject it as a filter error instead of a 500.
+  def validate_custom_attr_value!(query_hash)
+    return unless attribute_data_type == 'numeric'
+
+    Array(query_hash['values']).each do |value|
+      decimal = BigDecimal(value.to_s, exception: false)
+      next if decimal&.finite?
+
+      raise CustomExceptions::CustomFilter::InvalidValue.new(attribute_name: @attribute_key.to_s)
+    end
   end
 
   def custom_attribute(attribute_key, account, custom_attribute_type)

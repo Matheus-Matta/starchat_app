@@ -39,9 +39,11 @@ class Cosmos::Copilot::ReplySuggestionService
   end
 
   def persist_failure_response
+    # `next`, not `return`: a non-local exit from a transaction block rolls it back on
+    # Rails 7.1, which would discard the row this method exists to write.
     @copilot_thread.with_lock do
       existing_message = @copilot_thread.copilot_messages.assistant.first
-      return response_from(existing_message) if existing_message
+      next response_from(existing_message) if existing_message
 
       create_failure_response
     end
@@ -81,9 +83,9 @@ class Cosmos::Copilot::ReplySuggestionService
 
     @copilot_thread.with_lock do
       existing_message = @copilot_thread.copilot_messages.assistant.first
-      return response_from(existing_message) if existing_message
-      return create_failure_response unless conversation_accessible?(conversation)
-      return create_discarded_response if latest_public_message(conversation)&.id != target_message.id
+      next response_from(existing_message) if existing_message
+      next create_failure_response unless conversation_accessible?(conversation)
+      next create_discarded_response if latest_public_message(conversation)&.id != target_message.id
 
       create_reply_suggestion(response, content)
     end
@@ -107,7 +109,7 @@ class Cosmos::Copilot::ReplySuggestionService
   def persist_discarded_response
     @copilot_thread.with_lock do
       existing_message = @copilot_thread.copilot_messages.assistant.first
-      return response_from(existing_message) if existing_message
+      next response_from(existing_message) if existing_message
 
       create_discarded_response
     end
