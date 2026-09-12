@@ -109,6 +109,35 @@ class Cosmos::Document < ApplicationRecord
   # Deprecated alias
   alias pdf_document? file_document?
 
+  def display_url
+    return external_link if external_link.present? && !external_link.start_with?('PDF:')
+
+    if pdf_file.attached?
+      Rails.application.routes.url_helpers.rails_blob_url(pdf_file, only_path: false)
+    else
+      external_link
+    end
+  end
+
+  def customer_visible_source_url
+    return unless customer_visible_source?
+
+    url = external_link.presence
+    return unless url
+
+    uri = URI.parse(url)
+    return unless customer_visible_uri?(uri)
+    return if File.extname(uri.path).casecmp('.pdf').zero?
+
+    uri.to_s
+  rescue URI::InvalidURIError
+    nil
+  end
+
+  def to_llm_metadata
+    { document_id: id, assistant_id: assistant_id, external_link: external_link }
+  end
+
   def syncable?
     !file_document?
   end
@@ -138,6 +167,26 @@ class Cosmos::Document < ApplicationRecord
 
   def normalize_external_link
     self.external_link = external_link&.chomp('/') if external_link.present?
+  end
+
+  def customer_visible_source?
+    !pdf_document? && !pdf_file.attached?
+  end
+
+  def customer_visible_uri?(uri)
+    return false unless uri.is_a?(URI::HTTP) && uri.host.present? && uri.userinfo.blank?
+
+    addresses = SsrfFilter::DEFAULT_RESOLVER.call(uri.host)
+    addresses.present? && addresses.all? { |ip| publicly_routable_address?(ip) }
+  rescue Resolv::ResolvError, Resolv::ResolvTimeout, IPAddr::InvalidAddressError
+    false
+  end
+
+  def publicly_routable_address?(ip)
+    return false if ip.ipv6? && SsrfFilter::NAT64_LOCAL_PREFIX.dup.include?(ip)
+
+    blocked_ranges = ip.ipv4? ? SsrfFilter::IPV4_BLACKLIST : SsrfFilter::IPV6_BLACKLIST
+    blocked_ranges.none? { |range| range.include?(ip) }
   end
 
   def enqueue_crawl_job

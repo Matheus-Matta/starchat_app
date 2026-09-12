@@ -20,14 +20,24 @@
 #
 # Indexes
 #
-#  associated_index              (associated_type,associated_id)
-#  auditable_index               (auditable_type,auditable_id,version)
-#  index_audits_on_created_at    (created_at)
-#  index_audits_on_request_uuid  (request_uuid)
-#  user_index                    (user_id,user_type)
+#  associated_index                           (associated_type,associated_id)
+#  auditable_index                            (auditable_type,auditable_id,version)
+#  index_audits_on_associated_and_created_at  (associated_type,associated_id,created_at)
+#  index_audits_on_created_at                 (created_at)
+#  index_audits_on_request_uuid               (request_uuid)
+#  user_index                                 (user_id,user_type)
 #
 class Starchat::AuditLog < Audited::Audit
   after_save :log_additional_information
+
+  scope :with_auditable_types, ->(types) { where(auditable_type: types) }
+  scope :created_after, ->(time) { where(created_at: time..) }
+  scope :created_before, ->(time) { where(created_at: ..time) }
+  scope :search_by_user, lambda { |query|
+    term = "%#{ActiveRecord::Base.sanitize_sql_like(query)}%"
+    joins("LEFT JOIN users ON users.id = audits.user_id AND audits.user_type = 'User'")
+      .where('audits.username ILIKE :term OR users.name ILIKE :term OR users.email ILIKE :term', term: term)
+  }
 
   private
 

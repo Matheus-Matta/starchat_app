@@ -88,7 +88,7 @@ class SearchService
     base_query = apply_message_filters(base_query)
     base_query = apply_term_matches(base_query) if search_query.present?
 
-    base_query.reorder('created_at DESC')
+    base_query.reorder('messages.created_at DESC, messages.id DESC')
               .page(params[:page])
               .per(15)
   end
@@ -111,7 +111,7 @@ class SearchService
     base_query = message_base_query
     base_query = apply_message_filters(base_query)
     base_query.where('messages.content ILIKE :search', search: "%#{search_query}%")
-              .reorder('created_at DESC')
+              .reorder('messages.created_at DESC, messages.id DESC')
               .page(params[:page])
               .per(15)
   end

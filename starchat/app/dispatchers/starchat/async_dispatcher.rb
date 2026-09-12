@@ -1,7 +1,8 @@
 module Starchat::AsyncDispatcher
   def listeners
     super + [
-      CosmosListener.instance
+      CosmosListener.instance,
+      Cosmos::ReportingEventListener.instance
     ]
   end
 end

@@ -1,4 +1,6 @@
 class Cosmos::Tools::Copilot::GetConversationService < Cosmos::Tools::BaseService
+  include Cosmos::Copilot::ConversationAccess
+
   def name
     'get_conversation'
   end
@@ -27,7 +29,7 @@ class Cosmos::Tools::Copilot::GetConversationService < Cosmos::Tools::BaseServic
 
     return 'Missing required parameters' if conversation_id.blank?
 
-    conversation = Conversation.find_by(display_id: conversation_id, account_id: @assistant.account_id)
+    conversation = accessible_conversation(account: @assistant.account, user: @user, display_id: conversation_id)
     return 'Conversation not found' if conversation.blank?
 
     conversation.to_llm_text(include_private_messages: true)

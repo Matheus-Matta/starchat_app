@@ -90,6 +90,18 @@ describe ActionService do
           action_service.assign_team([invalid_team_id])
         end.not_to change { conversation.reload.team }.from(original_team)
       end
+
+      it 'does not issue a redundant write when the team was concurrently changed to the target team' do
+        action_service # instantiate now, so @conversation stays stale relative to the write below
+        Conversation.find(conversation.id).update!(team_id: team.id)
+        # Read via a fresh query, not `conversation.reload`, which would mutate the same
+        # object @conversation points to and silently erase the staleness under test.
+        updated_at_before = Conversation.find(conversation.id).updated_at
+
+        action_service.assign_team([team.id])
+
+        expect(Conversation.find(conversation.id).updated_at).to eq(updated_at_before)
+      end
     end
   end
 end
