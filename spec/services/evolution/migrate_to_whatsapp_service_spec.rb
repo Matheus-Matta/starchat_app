@@ -29,8 +29,8 @@ RSpec.describe Evolution::MigrateToWhatsappService do
 
   context 'when the whatsapp credentials are valid and webhook setup succeeds' do
     before do
-      stub_request(:get, 'https://graph.facebook.com/v14.0/222/message_templates?access_token=test_key')
-        .to_return(status: 200, body: { data: [] }.to_json)
+      stub_request(:get, %r{graph\.facebook\.com/.+/222/message_templates})
+        .to_return(status: 200, body: { data: [] }.to_json, headers: { 'Content-Type' => 'application/json' })
 
       # Validation also checks that phone_number_id belongs to the WABA, so this has to
       # answer with the id under test rather than the generic support stub's.
@@ -120,7 +120,7 @@ RSpec.describe Evolution::MigrateToWhatsappService do
 
   context 'when the whatsapp credentials are invalid' do
     before do
-      stub_request(:get, 'https://graph.facebook.com/v14.0/222/message_templates?access_token=test_key')
+      stub_request(:get, %r{graph\.facebook\.com/.+/222/message_templates})
         .to_return(status: 401)
     end
 
@@ -135,8 +135,8 @@ RSpec.describe Evolution::MigrateToWhatsappService do
 
   context 'when the new whatsapp channel ends up needing reauthorization' do
     before do
-      stub_request(:get, 'https://graph.facebook.com/v14.0/222/message_templates?access_token=test_key')
-        .to_return(status: 200, body: { data: [] }.to_json)
+      stub_request(:get, %r{graph\.facebook\.com/.+/222/message_templates})
+        .to_return(status: 200, body: { data: [] }.to_json, headers: { 'Content-Type' => 'application/json' })
 
       # Validation also checks that phone_number_id belongs to the WABA, so this has to
       # answer with the id under test rather than the generic support stub's.
