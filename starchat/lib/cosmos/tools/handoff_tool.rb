@@ -91,9 +91,9 @@ class Cosmos::Tools::HandoffTool < Cosmos::Tools::BasePublicTool
 
   def emit_tool_handoff_event(conversation, reason_category)
     Cosmos::ConversationEvents.handed_off(conversation: conversation, assistant: @assistant,
-                                           source: Cosmos::ConversationEvents::Sources::TOOL,
-                                           reason_category: normalize_reason_category(reason_category),
-                                           at: Time.current)
+                                          source: Cosmos::ConversationEvents::Sources::TOOL,
+                                          reason_category: normalize_reason_category(reason_category),
+                                          at: Time.current)
   end
 
   # Tool execution does not enforce the schema enum, and an unknown category

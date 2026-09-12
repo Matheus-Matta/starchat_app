@@ -29,13 +29,13 @@ RSpec.describe 'Api::V1::Accounts::Cosmos::AssistantResponses', type: :request d
 
       before do
         create(:cosmos_agent_session, account: account, assistant: assistant,
-                                       subject: first_conversation, used_faq_ids: [manual_response.id], credits_consumed: 1.0)
+                                      subject: first_conversation, used_faq_ids: [manual_response.id], credits_consumed: 1.0)
         create(:cosmos_agent_session, account: account, assistant: assistant,
-                                       subject: first_conversation, used_faq_ids: [manual_response.id], credits_consumed: 1.0)
+                                      subject: first_conversation, used_faq_ids: [manual_response.id], credits_consumed: 1.0)
         create(:cosmos_agent_session, account: account, assistant: assistant,
-                                       subject: second_conversation, used_faq_ids: [manual_response.id], credits_consumed: 1.0)
+                                      subject: second_conversation, used_faq_ids: [manual_response.id], credits_consumed: 1.0)
         create(:cosmos_agent_session, account: account, assistant: another_assistant,
-                                       subject: second_conversation, used_faq_ids: [manual_response.id], credits_consumed: 1.0)
+                                      subject: second_conversation, used_faq_ids: [manual_response.id], credits_consumed: 1.0)
       end
 
       it 'returns distinct conversation usage only for user-created FAQs to an admin' do
@@ -55,7 +55,7 @@ RSpec.describe 'Api::V1::Accounts::Cosmos::AssistantResponses', type: :request d
         handoff_response = create(:cosmos_assistant_response, account: account, assistant: assistant, documentable: admin)
         handoff_conversation = create(:conversation, account: account)
         create(:cosmos_agent_session, account: account, assistant: assistant,
-                                       subject: handoff_conversation, used_faq_ids: [handoff_response.id], credits_consumed: 0.0)
+                                      subject: handoff_conversation, used_faq_ids: [handoff_response.id], credits_consumed: 0.0)
 
         get "/api/v1/accounts/#{account.id}/cosmos/assistant_responses",
             params: { assistant_id: assistant.id },
@@ -76,8 +76,8 @@ RSpec.describe 'Api::V1::Accounts::Cosmos::AssistantResponses', type: :request d
       it 'excludes deleted conversations from user-created FAQ usage counts' do
         deleted_conversation = create(:conversation, account: account)
         deleted_session = create(:cosmos_agent_session, account: account, assistant: assistant,
-                                                         subject: deleted_conversation,
-                                                         used_faq_ids: [manual_response.id], credits_consumed: 1.0)
+                                                        subject: deleted_conversation,
+                                                        used_faq_ids: [manual_response.id], credits_consumed: 1.0)
         deleted_conversation.destroy!
         expect(deleted_session.reload).to be_present
 
@@ -210,11 +210,11 @@ RSpec.describe 'Api::V1::Accounts::Cosmos::AssistantResponses', type: :request d
 
     before do
       create(:cosmos_agent_session, account: account, assistant: assistant,
-                                     subject: older_conversation, used_faq_ids: [manual_response.id], credits_consumed: 1.0)
+                                    subject: older_conversation, used_faq_ids: [manual_response.id], credits_consumed: 1.0)
       create(:cosmos_agent_session, account: account, assistant: assistant,
-                                     subject: newer_conversation, used_faq_ids: [manual_response.id], credits_consumed: 1.0)
+                                    subject: newer_conversation, used_faq_ids: [manual_response.id], credits_consumed: 1.0)
       create(:cosmos_agent_session, account: account, assistant: assistant,
-                                     subject: newer_conversation, used_faq_ids: [manual_response.id], credits_consumed: 1.0)
+                                    subject: newer_conversation, used_faq_ids: [manual_response.id], credits_consumed: 1.0)
     end
 
     it 'returns unauthorized for an agent' do

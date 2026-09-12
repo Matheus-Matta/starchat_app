@@ -29,11 +29,11 @@ RSpec.describe 'Api::V1::Accounts::Cosmos::AgentSessions', type: :request do
       let(:document) { create(:cosmos_document, account: account, assistant: assistant, name: 'Password reset guide') }
       let(:documented_faq) do
         create(:cosmos_assistant_response, account: account, assistant: assistant,
-                                            question: 'How do I reset my password?', documentable: document)
+                                           question: 'How do I reset my password?', documentable: document)
       end
       let(:used_faq) do
         create(:cosmos_assistant_response, account: account, assistant: assistant,
-                                            question: 'How long do refunds take?', documentable: agent, status: :approved)
+                                           question: 'How long do refunds take?', documentable: agent, status: :approved)
       end
       let(:scenario) { create(:cosmos_scenario, account: account, assistant: assistant, title: 'Refund flow') }
       let(:run_context) do
@@ -47,14 +47,14 @@ RSpec.describe 'Api::V1::Accounts::Cosmos::AgentSessions', type: :request do
       end
       let!(:agent_session) do
         create(:cosmos_agent_session, account: account, assistant: assistant,
-                                       subject: conversation, result: message,
-                                       llm_model: 'openai-gpt-5.2', credits_consumed: 1.0,
-                                       faq_ids: [documented_faq.id],
-                                       used_faq_ids: [used_faq.id],
-                                       document_ids: [document.id],
-                                       cited_document_ids: [document.id],
-                                       scenario_ids: [scenario.id],
-                                       run_context: run_context)
+                                      subject: conversation, result: message,
+                                      llm_model: 'openai-gpt-5.2', credits_consumed: 1.0,
+                                      faq_ids: [documented_faq.id],
+                                      used_faq_ids: [used_faq.id],
+                                      document_ids: [document.id],
+                                      cited_document_ids: [document.id],
+                                      scenario_ids: [scenario.id],
+                                      run_context: run_context)
       end
 
       it 'returns the session with hydrated citations and scenarios' do

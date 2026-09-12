@@ -752,7 +752,7 @@ RSpec.describe Conversation do
       campaign = create(:campaign, account: bot_inbox.inbox.account, inbox: bot_inbox.inbox, sender: sender)
       conversation = create(:conversation, inbox: bot_inbox.inbox, campaign: campaign)
       expect(conversation.status).to eq('open')
-end
+    end
 
     it 'sets connected agent bot as the conversation owner' do
       expect(conversation.assignee_agent_bot).to eq(bot_inbox.agent_bot)

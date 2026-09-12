@@ -141,15 +141,15 @@ RSpec.describe 'Api::V1::Accounts::Cosmos::Documents', type: :request do
         other_document = create(:cosmos_document, assistant: assistant, account: account)
 
         create(:cosmos_agent_session, account: account, assistant: assistant,
-                                       subject: first_conversation, document_ids: [document.id], credits_consumed: 1.0)
+                                      subject: first_conversation, document_ids: [document.id], credits_consumed: 1.0)
         create(:cosmos_agent_session, account: account, assistant: assistant,
-                                       subject: first_conversation, document_ids: [document.id], credits_consumed: 1.0)
+                                      subject: first_conversation, document_ids: [document.id], credits_consumed: 1.0)
         create(:cosmos_agent_session, account: account, assistant: assistant,
-                                       subject: second_conversation, document_ids: [document.id], credits_consumed: 1.0)
+                                      subject: second_conversation, document_ids: [document.id], credits_consumed: 1.0)
         create(:cosmos_agent_session, account: account, assistant: assistant,
-                                       subject: second_conversation, document_ids: [other_document.id], credits_consumed: 1.0)
+                                      subject: second_conversation, document_ids: [other_document.id], credits_consumed: 1.0)
         create(:cosmos_agent_session, account: account, assistant: assistant2,
-                                       subject: second_conversation, document_ids: [document.id], credits_consumed: 1.0)
+                                      subject: second_conversation, document_ids: [document.id], credits_consumed: 1.0)
 
         get "/api/v1/accounts/#{account.id}/cosmos/documents",
             headers: admin.create_new_auth_token, as: :json
@@ -163,9 +163,9 @@ RSpec.describe 'Api::V1::Accounts::Cosmos::Documents', type: :request do
         answered_conversation = create(:conversation, account: account)
         handoff_conversation = create(:conversation, account: account)
         create(:cosmos_agent_session, account: account, assistant: assistant,
-                                       subject: answered_conversation, document_ids: [answered_document.id], credits_consumed: 1.0)
+                                      subject: answered_conversation, document_ids: [answered_document.id], credits_consumed: 1.0)
         create(:cosmos_agent_session, account: account, assistant: assistant,
-                                       subject: handoff_conversation, document_ids: [document.id], credits_consumed: 0.0)
+                                      subject: handoff_conversation, document_ids: [document.id], credits_consumed: 0.0)
 
         get "/api/v1/accounts/#{account.id}/cosmos/documents",
             params: { assistant_id: assistant.id, sort: 'most_used' },
@@ -190,13 +190,13 @@ RSpec.describe 'Api::V1::Accounts::Cosmos::Documents', type: :request do
         second_conversation = create(:conversation, account: account)
 
         create(:cosmos_agent_session, account: account, assistant: assistant,
-                                       subject: first_conversation, document_ids: [most_used_document.id], credits_consumed: 1.0)
+                                      subject: first_conversation, document_ids: [most_used_document.id], credits_consumed: 1.0)
         create(:cosmos_agent_session, account: account, assistant: assistant,
-                                       subject: first_conversation, document_ids: [most_used_document.id], credits_consumed: 1.0)
+                                      subject: first_conversation, document_ids: [most_used_document.id], credits_consumed: 1.0)
         create(:cosmos_agent_session, account: account, assistant: assistant,
-                                       subject: second_conversation, document_ids: [most_used_document.id], credits_consumed: 1.0)
+                                      subject: second_conversation, document_ids: [most_used_document.id], credits_consumed: 1.0)
         create(:cosmos_agent_session, account: account, assistant: assistant,
-                                       subject: second_conversation, document_ids: [less_used_document.id], credits_consumed: 1.0)
+                                      subject: second_conversation, document_ids: [less_used_document.id], credits_consumed: 1.0)
 
         get "/api/v1/accounts/#{account.id}/cosmos/documents",
             params: { assistant_id: assistant.id, sort: 'most_used' },
@@ -224,11 +224,11 @@ RSpec.describe 'Api::V1::Accounts::Cosmos::Documents', type: :request do
         unused_document = create(:cosmos_document, assistant: assistant, account: account)
         deleted_conversation = create(:conversation, account: account)
         deleted_session = create(:cosmos_agent_session, account: account, assistant: assistant,
-                                                         subject: deleted_conversation,
-                                                         document_ids: [unused_document.id], credits_consumed: 1.0)
+                                                        subject: deleted_conversation,
+                                                        document_ids: [unused_document.id], credits_consumed: 1.0)
         live_conversation = create(:conversation, account: account)
         create(:cosmos_agent_session, account: account, assistant: assistant,
-                                       subject: live_conversation, document_ids: [used_document.id], credits_consumed: 1.0)
+                                      subject: live_conversation, document_ids: [used_document.id], credits_consumed: 1.0)
 
         deleted_conversation.destroy!
         expect(deleted_session.reload).to be_present
@@ -309,11 +309,11 @@ RSpec.describe 'Api::V1::Accounts::Cosmos::Documents', type: :request do
 
     before do
       create(:cosmos_agent_session, account: account, assistant: assistant,
-                                     subject: older_conversation, document_ids: [document.id], credits_consumed: 1.0)
+                                    subject: older_conversation, document_ids: [document.id], credits_consumed: 1.0)
       create(:cosmos_agent_session, account: account, assistant: assistant,
-                                     subject: newer_conversation, document_ids: [document.id], credits_consumed: 1.0)
+                                    subject: newer_conversation, document_ids: [document.id], credits_consumed: 1.0)
       create(:cosmos_agent_session, account: account, assistant: assistant,
-                                     subject: newer_conversation, document_ids: [document.id], credits_consumed: 1.0)
+                                    subject: newer_conversation, document_ids: [document.id], credits_consumed: 1.0)
     end
 
     it 'returns unauthorized for an agent' do
@@ -342,7 +342,7 @@ RSpec.describe 'Api::V1::Accounts::Cosmos::Documents', type: :request do
     it 'returns 25 conversations at a time by default' do
       create_list(:conversation, 24, account: account).each do |conversation|
         create(:cosmos_agent_session, account: account, assistant: assistant,
-                                       subject: conversation, document_ids: [document.id], credits_consumed: 1.0)
+                                      subject: conversation, document_ids: [document.id], credits_consumed: 1.0)
       end
 
       get "/api/v1/accounts/#{account.id}/cosmos/documents/#{document.id}/drilldown",

@@ -99,8 +99,8 @@ RSpec.describe AppliedSla, type: :model do
 
     it 'returns all records when blank' do
       expect(AppliedSla.filter_by_label_list(nil).to_a).to contain_exactly(billing_sla, urgent_sla, other_sla)
-end
-end
+    end
+  end
 
   describe '.with_sla_applicable_conversation' do
     it 'excludes blocked contacts and keeps conversations with missing contacts' do

@@ -68,14 +68,14 @@ class Cosmos::ConversationUsageBuilder
 
     def indexed_usage_sessions(resource, usage_column)
       Cosmos::AgentSession.session_assistant
-                           .with_delivered_answer
-                           .where(
-                             account_id: resource.account_id,
-                             assistant_id: resource.assistant_id,
-                             subject_type: 'Conversation'
-                           )
-                           .where(Cosmos::AgentSession.arel_table[usage_column].contains([resource.id]))
-                           .select(:subject_id, :assistant_id, :account_id)
+                          .with_delivered_answer
+                          .where(
+                            account_id: resource.account_id,
+                            assistant_id: resource.assistant_id,
+                            subject_type: 'Conversation'
+                          )
+                          .where(Cosmos::AgentSession.arel_table[usage_column].contains([resource.id]))
+                          .select(:subject_id, :assistant_id, :account_id)
     end
 
     def usage_count_query(resource, cte_name)
@@ -93,8 +93,8 @@ class Cosmos::ConversationUsageBuilder
       sessions_table = Cosmos::AgentSession.arel_table
       knowledge_usage = Arel::Table.new('knowledge_usage')
       sessions = Cosmos::AgentSession.session_assistant
-                                      .with_delivered_answer
-                                      .where(account_id: account_id, subject_type: 'Conversation')
+                                     .with_delivered_answer
+                                     .where(account_id: account_id, subject_type: 'Conversation')
       sessions = sessions.where(assistant_id: assistant_id) if assistant_id.present?
 
       sessions

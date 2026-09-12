@@ -12,7 +12,7 @@ class Api::V1::Accounts::Cosmos::AgentSessionsController < Api::V1::Accounts::Ba
       documentable_type: 'User'
     )
     @scenario_titles = Cosmos::Scenario.where(account_id: Current.account.id, id: @agent_session.scenario_ids)
-                                        .pluck(:id, :title).to_h
+                                       .pluck(:id, :title).to_h
   end
 
   private

@@ -177,7 +177,7 @@ class Cosmos::Conversation::ResponseBuilderJob < ApplicationJob
   # customer reply or trigger the top-level handle_error handoff on top of it.
   def capture_assistant_session(result_message:, credits_consumed:)
     Cosmos::Assistant::SessionCaptureService.new(assistant: @assistant, conversation: @conversation, run_result: @run_result,
-                                                  result_message: result_message, credits_consumed: credits_consumed).capture
+                                                 result_message: result_message, credits_consumed: credits_consumed).capture
   end
 
   def handle_error(error)
