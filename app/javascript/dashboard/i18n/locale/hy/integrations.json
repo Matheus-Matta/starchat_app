@@ -1,25 +1,27 @@
 {
   "INTEGRATION_SETTINGS": {
     "SHOPIFY": {
+      "HEADER": "Shopify",
       "DELETE": {
-        "TITLE": "Delete Shopify Integration",
-        "MESSAGE": "Are you sure you want to delete the Shopify integration?"
+        "TITLE": "Ջնջել Shopify ինտեգրումը",
+        "MESSAGE": "Համոզվա՞ծ եք, որ ցանկանում եք ջնջել Shopify ինտեգրումը։"
       },
       "STORE_URL": {
-        "TITLE": "Connect Shopify Store",
-        "LABEL": "Store URL",
+        "TITLE": "Միացնել Shopify խանութը",
+        "LABEL": "Խանութի URL",
         "PLACEHOLDER": "your-store.myshopify.com",
-        "HELP": "Enter your Shopify store's myshopify.com URL",
-        "CANCEL": "Cancel",
-        "SUBMIT": "Connect Store"
+        "HELP": "Մուտքագրեք ձեր Shopify խանութի myshopify.com URL-ը",
+        "CANCEL": "Չեղարկել",
+        "SUBMIT": "Միացնել խանութը"
       },
-      "ERROR": "There was an error connecting to Shopify. Please try again or contact support if the issue persists.",
-      "HEADER": "Shopify"
+      "ERROR": "Սխալ է տեղի ունեցել Shopify-ին միանալու ժամանակ։ Խնդրում ենք փորձել կրկին կամ կապվել աջակցման ծառայության հետ, եթե խնդիրը շարունակվի։"
     },
-    "HEADER": "Integrations",
-    "DESCRIPTION": "Starchats integrates with multiple tools and services to improve your team's efficiency. Explore the list below to configure your favorite apps.",
-    "LEARN_MORE": "Learn more about integrations",
-    "LOADING": "Fetching integrations",
+    "HEADER": "Ինտեգրացիաներ",
+    "DESCRIPTION": "Starchats ինտեգրվում է բազմաթիվ գործիքների և ծառայությունների հետ՝ բարելավելու ձեր թիմի արդյունավետությունը։ Ստորև դիտեք ցանկը՝ ձեր սիրելի հավելվածները կարգավորելու համար։",
+    "LEARN_MORE": "Իմացեք ավելին ինտեգրացիաների մասին",
+    "LOADING": "Ինտեգրացիաները բեռնվում են",
+    "SEARCH_PLACEHOLDER": "Որոնել ինտեգրացիաներ...",
+    "NO_RESULTS": "Ձեր որոնմանը համապատասխան ինտեգրացիաներ չեն գտնվել",
     "COSMOS": {
       "DISABLED": "Cosmos-ը ձեր հաշվում ակտիվացված չէ։",
       "CLICK_HERE_TO_CONFIGURE": "Սեղմեք այստեղ կարգավորելու համար",
@@ -27,81 +29,14 @@
       "FAILED_TO_LOAD_CONSOLE": "Չհաջողվեց բեռնել Cosmos կոնսոլը։ Խնդրում ենք թարմացնել և փորձել կրկին։"
     },
     "WEBHOOK": {
-      "SUBSCRIBED_EVENTS": "Subscribed Events",
-      "LEARN_MORE": "Learn more about webhooks",
-      "FORM": {
-        "CANCEL": "Cancel",
-        "DESC": "Webhook events provide you the realtime information about what's happening in your Starchats account. Please enter a valid URL to configure a callback.",
-        "SUBSCRIPTIONS": {
-          "LABEL": "Events",
-          "EVENTS": {
-            "CONVERSATION_CREATED": "Conversation Created",
-            "CONVERSATION_STATUS_CHANGED": "Conversation Status Changed",
-            "CONVERSATION_UPDATED": "Conversation Updated",
-            "MESSAGE_CREATED": "Message created",
-            "MESSAGE_UPDATED": "Message updated",
-            "WEBWIDGET_TRIGGERED": "Live chat widget opened by the user",
-            "CONTACT_CREATED": "Contact created",
-            "CONTACT_UPDATED": "Contact updated",
-            "CONVERSATION_TYPING_ON": "Conversation Typing On",
-            "CONVERSATION_TYPING_OFF": "Conversation Typing Off"
-          }
-        },
-        "END_POINT": {
-          "LABEL": "Webhook URL",
-          "PLACEHOLDER": "Example: {webhookExampleURL}",
-          "ERROR": "Please enter a valid URL"
-        },
-        "EDIT_SUBMIT": "Update webhook",
-        "ADD_SUBMIT": "Create webhook",
-        "NAME": {
-          "LABEL": "Webhook-ի անունը",
-          "PLACEHOLDER": "Մուտքագրեք webhook-ի անունը"
-        }
-      },
-      "TITLE": "Webhook",
-      "CONFIGURE": "Configure",
-      "HEADER": "Webhook settings",
-      "HEADER_BTN_TXT": "Add new webhook",
-      "LOADING": "Fetching attached webhooks",
-      "SEARCH_404": "There are no items matching this query",
-      "SIDEBAR_TXT": "<p><b>Webhooks</b> </p> <p>Webhooks are HTTP callbacks which can be defined for every account. They are triggered by events like message creation in Starchats. You can create more than one webhook for this account. <br /><br /> For creating a <b>webhook</b>, click on the <b>Add new webhook</b> button. You can also remove any existing webhook by clicking on the Delete button.</p>",
-      "LIST": {
-        "404": "There are no webhooks configured for this account.",
-        "TITLE": "Manage webhooks",
-        "TABLE_HEADER": {
-          "WEBHOOK_ENDPOINT": "Webhook endpoint",
-          "ACTIONS": "Actions"
-        }
-      },
-      "EDIT": {
-        "BUTTON_TEXT": "Edit",
-        "TITLE": "Edit webhook",
-        "API": {
-          "SUCCESS_MESSAGE": "Webhook configuration updated successfully",
-          "ERROR_MESSAGE": "Could not connect to Woot Server, Please try again later"
-        }
-      },
-      "ADD": {
-        "CANCEL": "Cancel",
-        "TITLE": "Add new webhook",
-        "API": {
-          "SUCCESS_MESSAGE": "Webhook configuration added successfully",
-          "ERROR_MESSAGE": "Could not connect to Woot Server, Please try again later"
-        }
-      },
-      "DELETE": {
-        "BUTTON_TEXT": "Delete",
-        "API": {
-          "SUCCESS_MESSAGE": "Webhook deleted successfully",
-          "ERROR_MESSAGE": "Could not connect to Woot Server, Please try again later"
-        },
-        "CONFIRM": {
-          "TITLE": "Confirm Deletion",
-          "MESSAGE": "Are you sure to delete the webhook? ({webhookURL})",
-          "YES": "Yes, Delete ",
-          "NO": "No, Keep it"
-        }
+      "SUBSCRIBED_EVENTS": "Բաժանորդագրված իրադարձություններ",
+      "LEARN_MORE": "Իմացեք ավելին webhook-ների մասին",
+      "PAYWALL": {
+        "TITLE": "Webhooks are available on paid plans",
+        "AVAILABLE_ON": "Use webhooks to receive real-time events from your Starchats account.",
+        "UPGRADE_PROMPT": "Upgrade to the Startups, Business, or Enterprise plan to use webhooks.",
+        "UPGRADE_NOW": "Upgrade now",
+        "CANCEL_ANYTIME": "Change or cancel your plan anytime."
       },
       "SECRET": {
         "LABEL": "Գաղտնաբառ",
@@ -113,95 +48,132 @@
       },
       "COUNT": "{n} webhook | {n} webhooks",
       "SEARCH_PLACEHOLDER": "Որոնել webhook-ներ...",
-      "NO_RESULTS": "Ձեր որոնմանը համապատասխան webhook-ներ չեն գտնվել"
+      "NO_RESULTS": "Ձեր որոնմանը համապատասխան webhook-ներ չեն գտնվել",
+      "FORM": {
+        "CANCEL": "Չեղարկել",
+        "DESC": "Webhook իրադարձությունները ձեզ տրամադրում են իրական ժամանակի տեղեկություններ այն մասին, թե ինչ է տեղի ունենում ձեր Starchats հաշվում։ Խնդրում ենք մուտքագրել վավեր URL՝ callback կարգավորելու համար։",
+        "SUBSCRIPTIONS": {
+          "LABEL": "Իրադարձություններ",
+          "EVENTS": {
+            "CONVERSATION_CREATED": "Հաղորդակցություն ստեղծվեց",
+            "CONVERSATION_STATUS_CHANGED": "Հաղորդակցության կարգավիճակը փոխվեց",
+            "CONVERSATION_UPDATED": "Հաղորդակցությունը թարմացվեց",
+            "MESSAGE_CREATED": "Հաղորդագրություն ստեղծվեց",
+            "MESSAGE_UPDATED": "Հաղորդագրությունը թարմացվեց",
+            "WEBWIDGET_TRIGGERED": "Օգտատիրոջ կողմից բացված կենդանի զրույցի վիջեթ",
+            "CONTACT_CREATED": "Կոնտակտ ստեղծվեց",
+            "CONTACT_UPDATED": "Կոնտակտը թարմացվեց",
+            "CONVERSATION_TYPING_ON": "Զրույցի տպագրություն ակտիվ է",
+            "CONVERSATION_TYPING_OFF": "Զրույցի տպագրություն անջատված է",
+            "INBOX_UPDATED": "Inbox updated"
+          }
+        },
+        "NAME": {
+          "LABEL": "Webhook-ի անունը",
+          "PLACEHOLDER": "Մուտքագրեք webhook-ի անունը"
+        },
+        "END_POINT": {
+          "LABEL": "URL Webhook",
+          "PLACEHOLDER": "Օրինակ՝ {webhookExampleURL}",
+          "ERROR": "Խնդրում ենք մուտքագրել վավեր URL"
+        },
+        "EDIT_SUBMIT": "Թարմացնել webhook-ը",
+        "ADD_SUBMIT": "Ստեղծել webhook"
+      },
+      "TITLE": "Վեբհուք",
+      "CONFIGURE": "Կարգավորել",
+      "HEADER": "Webhook կարգավորումներ",
+      "HEADER_BTN_TXT": "Ավելացնել նոր webhook",
+      "LOADING": "Բեռնվում են կցված webhook-ները",
+      "SEARCH_404": "Այս հարցմանը համապատասխանող տարրեր չկան",
+      "SIDEBAR_TXT": "<p><b>Webhook-ներ</b> </p> <p>Webhook-ները HTTP կանչեր են, որոնք կարող են սահմանվել յուրաքանչյուր հաշվի համար։ Դրանք ակտիվանում են Starchats-ում հաղորդագրության ստեղծման նման իրադարձություններով։ Դուք կարող եք ստեղծել մեկից ավելի webhook այս հաշվի համար։ <br /><br />Webhook ստեղծելու համար սեղմեք <b>Ավելացնել նոր webhook</b> կոճակը։ Դուք կարող եք նաև հեռացնել ցանկացած գոյություն ունեցող webhook՝ սեղմելով Delete կոճակը։</p>",
+      "LIST": {
+        "404": "Այս հաշվի համար webhook-ներ չեն կարգավորվել։",
+        "TITLE": "Կառավարել webhook-ները",
+        "TABLE_HEADER": {
+          "WEBHOOK_ENDPOINT": "Webhook վերջնակետ",
+          "ACTIONS": "Գործողություններ"
+        }
+      },
+      "EDIT": {
+        "BUTTON_TEXT": "Խմբագրել",
+        "TITLE": "Խմբագրել webhook-ը",
+        "API": {
+          "SUCCESS_MESSAGE": "Webhook կարգավորումը հաջողությամբ թարմացվեց",
+          "ERROR_MESSAGE": "Չհաջողվեց կապ հաստատել Woot սերվերի հետ, խնդրում ենք փորձել ավելի ուշ"
+        }
+      },
+      "ADD": {
+        "CANCEL": "Չեղարկել",
+        "TITLE": "Ավելացնել նոր webhook",
+        "API": {
+          "SUCCESS_MESSAGE": "Webhook կարգավորումը հաջողությամբ ավելացվեց",
+          "ERROR_MESSAGE": "Չհաջողվեց կապ հաստատել Woot սերվերի հետ, խնդրում ենք փորձել ավելի ուշ"
+        }
+      },
+      "DELETE": {
+        "BUTTON_TEXT": "Հեռացնել",
+        "API": {
+          "SUCCESS_MESSAGE": "Webhook-ը հաջողությամբ հեռացվեց",
+          "ERROR_MESSAGE": "Չհաջողվեց կապ հաստատել Woot սերվերի հետ, խնդրում ենք փորձել ավելի ուշ"
+        },
+        "CONFIRM": {
+          "TITLE": "Հաստատել հեռացումը",
+          "MESSAGE": "Համոզվա՞ծ եք, որ ցանկանում եք ջնջել webhook-ը։ ({webhookURL})",
+          "YES": "Այո, հեռացնել ",
+          "NO": "Ոչ, պահել"
+        }
+      }
     },
     "SLACK": {
-      "DELETE": "Delete",
+      "HEADER": "Slack",
+      "DELETE": "Ջնջել",
       "DELETE_CONFIRMATION": {
-        "TITLE": "Delete the integration",
-        "MESSAGE": "Are you sure you want to delete the integration? Doing so will result in the loss of access to conversations on your Slack workspace."
+        "TITLE": "Ջնջել ինտեգրումը",
+        "MESSAGE": "Համոզվա՞ծ եք, որ ցանկանում եք ջնջել ինտեգրումը։ Դա կբերի ձեր Slack աշխատանքային տարածքի զրույցների հասանելիության կորուստին։"
       },
       "HELP_TEXT": {
         "TITLE": "Using Slack Integration",
-        "BODY": "With this integration, all of your incoming conversations will be synced to the ***{selectedChannelName}*** channel in your Slack workspace. You can manage all your customer conversations right within the channel and never miss a message.\n\nHere are the main features of the integration:\n\n**Respond to conversations from within Slack:** To respond to a conversation in the ***{selectedChannelName}*** Slack channel, simply type out your message and send it as a thread. This will create a response back to the customer through Starchats. It's that simple!\n\n **Create private notes:** If you want to create private notes instead of replies, start your message with ***`note:`***. This ensures that your message is kept private and won't be visible to the customer.\n\n**Associate an agent profile:** If the person who replied on Slack has an agent profile in Starchats under the same email, the replies will be associated with that agent profile automatically. This means you can easily track who said what and when. On the other hand, when the replier doesn't have an associated agent profile, the replies will appear from the bot profile to the customer.",
-        "SELECTED": "selected"
+        "BODY": "Այս ինտեգրացիայի միջոցով ձեր բոլոր մուտք գործող զրույցները կհամաժամեցվեն ***{selectedChannelName}*** Slack ալիքում ձեր Slack workspace-ում։ Դուք կարող եք կառավարել ձեր հաճախորդների բոլոր զրույցները հենց այդ ալիքում և երբեք բաց չթողնել հաղորդագրություն։\n\nԱհա ինտեգրացիայի հիմնական հնարավորությունները.\n\n**Պատասխանեք զրույցներին Slack-ում:** Որպեսզի պատասխանեք ***{selectedChannelName}*** Slack ալիքում զրույցին, պարզապես գրեք ձեր հաղորդագրությունը և ուղարկեք այն որպես թել։ Սա կստեղծի պատասխան հաճախորդին Starchats-ի միջոցով։ Դա շատ պարզ է։\n\n **Ստեղծեք մասնավոր նշումներ:** Եթե ցանկանում եք ստեղծել մասնավոր նշումներ փոխարենը պատասխանների, ձեր հաղորդագրությունը սկսեք ***`note:`***-ով։ Սա կապահովի, որ ձեր հաղորդագրությունը կմնա մասնավոր և հաճախորդը չի տեսնի այն։\n\n**Կցեք գործակալի պրոֆիլ:** Եթե Slack-ում պատասխանող անձը ունի գործակալի պրոֆիլ Starchats-ում նույն էլ․ հասցեով, պատասխանները ինքնաբար կկցվեն այդ գործակալի պրոֆիլին։ Սա նշանակում է, որ հեշտությամբ կարող եք հետևել՝ ով, ինչ և երբ է ասել։ Մյուս կողմից, եթե պատասխանողը չունի կցված գործակալի պրոֆիլ, պատասխանները հաճախորդին կերևան բոտի պրոֆիլից։",
+        "SELECTED": "ընտրված"
       },
       "SELECT_CHANNEL": {
-        "OPTION_LABEL": "Select a channel",
-        "UPDATE": "Update",
-        "BUTTON_TEXT": "Connect channel",
-        "DESCRIPTION": "Your Slack workspace is now linked with Starchats. However, the integration is currently inactive. To activate the integration and connect a channel to Starchats, please click the button below.\n\n**Note:** If you are attempting to connect a private channel, add the Starchats app to the Slack channel before proceeding with this step.",
-        "ATTENTION_REQUIRED": "Attention required",
-        "EXPIRED": "Your Slack integration has expired. To continue receiving messages on Slack, please delete the integration and connect your workspace again."
+        "OPTION_LABEL": "Ընտրել ալիք",
+        "UPDATE": "Թարմացնել",
+        "BUTTON_TEXT": "Կապել ալիքը",
+        "DESCRIPTION": "Ձեր Slack աշխատանքային տարածքը այժմ կապված է Starchats-ի հետ։ Սակայն ինտեգրումը ներկայումս անգործուն է։ Ինտեգրումը ակտիվացնելու և ալիք կապելու համար Starchats-ի հետ, խնդրում ենք սեղմել ստորև գտնվող կոճակը։\n\n**Նշում:** Եթե փորձում եք կապել անձնական ալիք, նախ ավելացրեք Starchats հավելվածը Slack ալիքին այս քայլից առաջ։",
+        "ATTENTION_REQUIRED": "Պահանջվում է ուշադրություն",
+        "EXPIRED": "Ձեր Slack ինտեգրումը ժամկետանց է։ Շարունակելու համար ստանալ հաղորդագրություններ Slack-ում, խնդրում ենք ջնջել ինտեգրումը և կրկին կապել ձեր աշխատանքային տարածքը։"
       },
-      "UPDATE_ERROR": "There was an error updating the integration, please try again",
-      "UPDATE_SUCCESS": "The channel is connected successfully",
-      "FAILED_TO_FETCH_CHANNELS": "There was an error fetching the channels from Slack, please try again",
-      "HEADER": "Slack"
+      "UPDATE_ERROR": "Ինտեգրման թարմացման ժամանակ սխալ է տեղի ունեցել, խնդրում ենք փորձել կրկին",
+      "UPDATE_SUCCESS": "Ալիքը հաջողությամբ կապվել է",
+      "FAILED_TO_FETCH_CHANNELS": "Slack-ից ալիքները ստանալու ժամանակ սխալ է տեղի ունեցել, խնդրում ենք փորձել կրկին"
     },
     "DYTE": {
-      "CLICK_HERE_TO_JOIN": "Click here to join",
-      "LEAVE_THE_ROOM": "Leave the room",
-      "START_VIDEO_CALL_HELP_TEXT": "Start a new video call with the customer",
-      "JOIN_ERROR": "There was an error joining the call, please try again",
-      "CREATE_ERROR": "There was an error creating a meeting link, please try again"
+      "CLICK_HERE_TO_JOIN": "Սեղմեք այստեղ՝ միանալու համար",
+      "LEAVE_THE_ROOM": "Ելք սենյակից",
+      "START_VIDEO_CALL_HELP_TEXT": "Սկսել նոր վիդեո զանգ հաճախորդի հետ",
+      "JOIN_ERROR": "Զանգին միանալու ժամանակ սխալ է տեղի ունեցել, խնդրում ենք փորձել կրկին",
+      "CREATE_ERROR": "Հանդիպման հղում ստեղծելիս սխալ է տեղի ունեցել, խնդրում ենք փորձել կրկին"
     },
     "OPEN_AI": {
-      "AI_ASSIST": "AI Assist",
-      "WITH_AI": " {option} with AI ",
+      "AI_ASSIST": "AI Օգնություն",
+      "WITH_AI": " {option} արհեստական բանականությամբ ",
       "OPTIONS": {
-        "REPLY_SUGGESTION": "Reply Suggestion",
-        "SUMMARIZE": "Summarize",
-        "REPHRASE": "Improve Writing",
-        "FIX_SPELLING_GRAMMAR": "Fix Spelling and Grammar",
-        "SHORTEN": "Shorten",
-        "EXPAND": "Expand",
-        "MAKE_FRIENDLY": "Change message tone to friendly",
-        "MAKE_FORMAL": "Use formal tone",
-        "SIMPLIFY": "Simplify",
+        "REPLY_SUGGESTION": "Պատասխանման առաջարկ",
+        "SUMMARIZE": "Ամփոփել",
+        "REPHRASE": "Բարելավել գրությունը",
+        "FIX_SPELLING_GRAMMAR": "Ուղղել հոմանիշներն ու քերականությունը",
+        "SHORTEN": "Կրճատել",
+        "EXPAND": "Ընդլայնել",
+        "MAKE_FRIENDLY": "Փոխել հաղորդագրության տոնը ընկերական",
+        "MAKE_FORMAL": "Օգտվել պաշտոնական տոնից",
+        "SIMPLIFY": "Պարզեցնել",
         "CONFIDENT": "Օգտագործել վստահ տոն",
         "PROFESSIONAL": "Օգտագործել պրոֆեսիոնալ տոն",
         "CASUAL": "Օգտագործել առօրյա տոն",
         "STRAIGHTFORWARD": "Օգտագործել պարզ տոն"
       },
-      "ASSISTANCE_MODAL": {
-        "DRAFT_TITLE": "Draft content",
-        "GENERATED_TITLE": "Generated content",
-        "AI_WRITING": "AI is writing",
-        "BUTTONS": {
-          "APPLY": "Use this suggestion",
-          "CANCEL": "Cancel"
-        }
-      },
-      "CTA_MODAL": {
-        "TITLE": "Integrate with OpenAI",
-        "DESC": "Bring advanced AI features to your dashboard with OpenAI's GPT models. To begin, enter the API key from your OpenAI account.",
-        "KEY_PLACEHOLDER": "Enter your OpenAI API key",
-        "BUTTONS": {
-          "NEED_HELP": "Need help?",
-          "DISMISS": "Dismiss",
-          "FINISH": "Finish Setup"
-        },
-        "DISMISS_MESSAGE": "You can setup OpenAI integration later Whenever you want.",
-        "SUCCESS_MESSAGE": "OpenAI integration setup successfully"
-      },
-      "TITLE": "Improve With AI",
-      "SUMMARY_TITLE": "Summary with AI",
-      "REPLY_TITLE": "Reply suggestion with AI",
-      "SUBTITLE": "An improved reply will be generated using AI, based on your current draft.",
-      "TONE": {
-        "TITLE": "Tone",
-        "OPTIONS": {
-          "PROFESSIONAL": "Professional",
-          "FRIENDLY": "Friendly"
-        }
-      },
-      "BUTTONS": {
-        "GENERATE": "Generate",
-        "GENERATING": "Generating...",
-        "CANCEL": "Cancel"
-      },
-      "GENERATE_ERROR": "There was an error processing the content, please try again",
       "REPLY_OPTIONS": {
         "IMPROVE_REPLY": "Բարելավել պատասխանը",
         "IMPROVE_REPLY_SELECTION": "Բարելավել ընտրությունը",
@@ -219,178 +191,289 @@
         "SUGGESTION": "Առաջարկել պատասխան",
         "SUMMARIZE": "Ամփոփել զրույցը",
         "ASK_COPILOT": "Հարցնել Copilot-ին"
-      }
+      },
+      "ASSISTANCE_MODAL": {
+        "DRAFT_TITLE": "Սևրագիր",
+        "GENERATED_TITLE": "Ստեղծված բովանդակություն",
+        "AI_WRITING": "AI-ն գրում է",
+        "BUTTONS": {
+          "APPLY": "Օգտվել այս առաջարկից",
+          "CANCEL": "Չեղարկել"
+        }
+      },
+      "CTA_MODAL": {
+        "TITLE": "Ինտեգրվել OpenAI-ի հետ",
+        "DESC": "Ներդրեք առաջադեմ AI հնարավորություններ ձեր վահանակում OpenAI-ի GPT մոդելների միջոցով։ Սկսելու համար մուտքագրեք ձեր OpenAI հաշվի API բանալին։",
+        "KEY_PLACEHOLDER": "Մուտքագրեք ձեր OpenAI API բանալին",
+        "BUTTONS": {
+          "NEED_HELP": "Պահանջվում է օգնություն։",
+          "DISMISS": "Փակել",
+          "FINISH": "Ավարտել կարգավորումը"
+        },
+        "DISMISS_MESSAGE": "Դուք կարող եք OpenAI ինտեգրումը կարգավորել ավելի ուշ, երբ ցանկանաք։",
+        "SUCCESS_MESSAGE": "OpenAI ինտեգրումը հաջողությամբ կարգավորվեց"
+      },
+      "TITLE": "Բարելավել AI-ով",
+      "SUMMARY_TITLE": "Ամփոփում AI-ով",
+      "REPLY_TITLE": "Պատասխանման առաջարկ AI-ով",
+      "SUBTITLE": "AI-ի միջոցով կստեղծվի բարելավված պատասխան՝ հիմնված ձեր ընթացիկ նախագծի վրա։",
+      "TONE": {
+        "TITLE": "Տոն",
+        "OPTIONS": {
+          "PROFESSIONAL": "Մասնագիտական",
+          "FRIENDLY": "Ընկերական"
+        }
+      },
+      "BUTTONS": {
+        "GENERATE": "Ստեղծել",
+        "GENERATING": "Ստեղծվում է...",
+        "CANCEL": "Չեղարկել"
+      },
+      "GENERATE_ERROR": "There was an error processing the content, please try again"
     },
     "DELETE": {
-      "BUTTON_TEXT": "Delete",
+      "BUTTON_TEXT": "Հեռացնել",
       "API": {
-        "SUCCESS_MESSAGE": "Integration deleted successfully"
+        "SUCCESS_MESSAGE": "Ինտեգրացիան հաջողությամբ հեռացվեց"
       }
     },
     "CONNECT": {
-      "BUTTON_TEXT": "Connect"
+      "BUTTON_TEXT": "Կապվել"
     },
     "DASHBOARD_APPS": {
-      "TITLE": "Dashboard Apps",
-      "HEADER_BTN_TXT": "Add a new dashboard app",
-      "SIDEBAR_TXT": "<p><b>Dashboard Apps</b></p><p>Dashboard Apps allow organizations to embed an application inside the Starchats dashboard to provide the context for customer support agents. This feature allows you to create an application independently and embed that inside the dashboard to provide user information, their orders, or their previous payment history.</p><p>When you embed your application using the dashboard in Starchats, your application will get the context of the conversation and contact as a window event. Implement a listener for the message event on your page to receive the context.</p><p>To add a new dashboard app, click on the button 'Add a new dashboard app'.</p>",
-      "DESCRIPTION": "Dashboard Apps allow organizations to embed an application inside the dashboard to provide the context for customer support agents. This feature allows you to create an application independently and embed that to provide user information, their orders, or their previous payment history.",
-      "LEARN_MORE": "Learn more about Dashboard Apps",
-      "LIST": {
-        "404": "There are no dashboard apps configured on this account yet",
-        "LOADING": "Fetching dashboard apps...",
-        "TABLE_HEADER": {
-          "NAME": "Name",
-          "ENDPOINT": "Endpoint",
-          "ACTIONS": "Գործողություններ"
-        },
-        "EDIT_TOOLTIP": "Edit app",
-        "DELETE_TOOLTIP": "Delete app"
-      },
-      "FORM": {
-        "TITLE_LABEL": "Name",
-        "TITLE_PLACEHOLDER": "Enter a name for your dashboard app",
-        "TITLE_ERROR": "A name for the dashboard app is required",
-        "URL_LABEL": "Endpoint",
-        "URL_PLACEHOLDER": "Enter the endpoint URL where your app is hosted",
-        "URL_ERROR": "A valid URL is required"
-      },
-      "CREATE": {
-        "HEADER": "Add a new dashboard app",
-        "FORM_SUBMIT": "Submit",
-        "FORM_CANCEL": "Cancel",
-        "API_SUCCESS": "Dashboard app configured successfully",
-        "API_ERROR": "We couldn't create an app. Please try again later"
-      },
-      "UPDATE": {
-        "HEADER": "Edit dashboard app",
-        "FORM_SUBMIT": "Update",
-        "FORM_CANCEL": "Cancel",
-        "API_SUCCESS": "Dashboard app updated successfully",
-        "API_ERROR": "We couldn't update the app. Please try again later"
-      },
-      "DELETE": {
-        "CONFIRM_YES": "Yes, delete it",
-        "CONFIRM_NO": "No, keep it",
-        "TITLE": "Confirm deletion",
-        "MESSAGE": "Are you sure to delete the app - {appName}?",
-        "API_SUCCESS": "Dashboard app deleted successfully",
-        "API_ERROR": "We couldn't delete the app. Please try again later"
-      },
+      "TITLE": "Վահանակի հավելվածներ",
+      "HEADER_BTN_TXT": "Ավելացնել նոր վահանակի հավելված",
+      "SIDEBAR_TXT": "<p><b>Վահանակի հավելվածներ</b></p><p>Վահանակի հավելվածները թույլ են տալիս կազմակերպություններին տեղադրել հավելված Starchats վահանակի ներսում՝ հաճախորդների աջակցության գործակալների համար համատեքստ տրամադրելու նպատակով։ Այս ֆունկցիան թույլ է տալիս անկախ ստեղծել հավելված և տեղադրել այն վահանակի ներսում՝ օգտատիրոջ տեղեկություններ, նրանց պատվերներ կամ նախորդ վճարումների պատմություն տրամադրելու համար։</p><p>Երբ դուք տեղադրում եք ձեր հավելվածը Starchats վահանակի միջոցով, ձեր հավելվածը կստանա հաղորդակցության և կոնտակտի համատեքստը որպես պատուհանի իրադարձություն։ Կիրառեք հաղորդագրության իրադարձության լսող ձեր էջում՝ համատեքստը ստանալու համար։</p><p>Նոր վահանակի հավելված ավելացնելու համար սեղմեք «Ավելացնել նոր վահանակի հավելված» կոճակը։</p>",
+      "DESCRIPTION": "Վահանակի հավելվածները թույլ են տալիս կազմակերպություններին տեղադրել հավելված վահանակի ներսում՝ հաճախորդների աջակցության գործակալների համար համատեքստ տրամադրելու նպատակով։ Այս ֆունկցիան թույլ է տալիս անկախ ստեղծել հավելված և տեղադրել այն՝ օգտատիրոջ տեղեկություններ, նրանց պատվերներ կամ նախորդ վճարումների պատմություն տրամադրելու համար։",
+      "LEARN_MORE": "Իմացեք ավելին Dashboard հավելվածների մասին",
       "COUNT": "{n} dashboard app | {n} dashboard apps",
       "SEARCH_PLACEHOLDER": "Որոնել վահանակի հավելվածներ...",
-      "NO_RESULTS": "Ձեր որոնմանը համապատասխան վահանակի հավելվածներ չեն գտնվել"
+      "NO_RESULTS": "Ձեր որոնմանը համապատասխան վահանակի հավելվածներ չեն գտնվել",
+      "LIST": {
+        "404": "Այս հաշվի վրա դեռևս վահանակի հավելվածներ չեն կարգավորվել",
+        "LOADING": "Բեռնվում են վահանակի հավելվածները...",
+        "TABLE_HEADER": {
+          "NAME": "Անուն",
+          "ENDPOINT": "Վերջնակետ",
+          "ACTIONS": "Գործողություններ"
+        },
+        "EDIT_TOOLTIP": "Խմբագրել հավելվածը",
+        "DELETE_TOOLTIP": "Հեռացնել հավելվածը"
+      },
+      "FORM": {
+        "TITLE_LABEL": "Անուն",
+        "TITLE_PLACEHOLDER": "Մուտքագրեք ձեր վահանակի հավելվածի անունը",
+        "TITLE_ERROR": "Վահանակի հավելվածի համար անունը պարտադիր է",
+        "URL_LABEL": "Վերջնակետ",
+        "URL_PLACEHOLDER": "Մուտքագրեք այն endpoint URL-ը, որտեղ հյուրընկալվում է ձեր հավելվածը",
+        "URL_ERROR": "Պարտադիր է վավեր URL"
+      },
+      "CREATE": {
+        "HEADER": "Ավելացնել նոր վահանակի հավելված",
+        "FORM_SUBMIT": "Ուղարկել",
+        "FORM_CANCEL": "Չեղարկել",
+        "API_SUCCESS": "Վահանակի հավելվածը հաջողությամբ կարգավորվեց",
+        "API_ERROR": "Չհաջողվեց ստեղծել հավելված։ Խնդրում ենք փորձել ավելի ուշ"
+      },
+      "UPDATE": {
+        "HEADER": "Խմբագրել վահանակի հավելվածը",
+        "FORM_SUBMIT": "Թարմացնել",
+        "FORM_CANCEL": "Չեղարկել",
+        "API_SUCCESS": "Վահանակի հավելվածը հաջողությամբ թարմացվեց",
+        "API_ERROR": "Չհաջողվեց թարմացնել հավելվածը։ Խնդրում ենք փորձել ավելի ուշ"
+      },
+      "DELETE": {
+        "CONFIRM_YES": "Այո, հեռացնել",
+        "CONFIRM_NO": "Ոչ, պահել",
+        "TITLE": "Հաստատել հեռացումը",
+        "MESSAGE": "Համոզվա՞ծ եք, որ ցանկանում եք ջնջել հավելվածը՝ {appName}:",
+        "API_SUCCESS": "Վահանակի հավելվածը հաջողությամբ հեռացվեց",
+        "API_ERROR": "Չհաջողվեց հեռացնել հավելվածը։ Խնդրում ենք փորձել ավելի ուշ"
+      }
     },
     "LINEAR": {
-      "ADD_OR_LINK_BUTTON": "Create/Link Linear Issue",
-      "LOADING": "Fetching linear issues...",
-      "LOADING_ERROR": "There was an error fetching the linear issues, please try again",
-      "CREATE": "Create",
+      "HEADER": "Linear",
+      "ADD_OR_LINK_BUTTON": "Ստեղծել/կապել Linear խնդիր",
+      "LOADING": "Բեռնում են Linear խնդիրները...",
+      "LOADING_ERROR": "Linear խնդիրները բեռնելու ժամանակ սխալ է տեղի ունեցել, խնդրում ենք փորձել կրկին",
+      "CREATE": "Ստեղծել",
       "LINK": {
-        "SEARCH": "Search issues",
-        "SELECT": "Select issue",
-        "TITLE": "Link",
-        "EMPTY_LIST": "No linear issues found",
-        "LOADING": "Loading",
-        "ERROR": "There was an error fetching the linear issues, please try again",
-        "LINK_SUCCESS": "Issue linked successfully",
-        "LINK_ERROR": "There was an error linking the issue, please try again",
-        "LINK_TITLE": "Conversation (#{conversationId}) with {name}"
+        "SEARCH": "Որոնել խնդիրները",
+        "SELECT": "Ընտրել խնդիր",
+        "TITLE": "Կապել",
+        "EMPTY_LIST": "Linear խնդիրներ չեն գտնվել",
+        "LOADING": "Բեռնում",
+        "ERROR": "Linear խնդիրները բեռնելու ժամանակ սխալ է տեղի ունեցել, խնդրում ենք փորձել կրկին",
+        "LINK_SUCCESS": "Խնդիրը հաջողությամբ կապվեց",
+        "LINK_ERROR": "Խնդիրը կապելու ժամանակ սխալ է տեղի ունեցել, խնդրում ենք փորձել կրկին",
+        "LINK_TITLE": "Հաղորդում (#{conversationId}) {name}-ի հետ"
       },
       "ADD_OR_LINK": {
-        "TITLE": "Create/link linear issue",
-        "DESCRIPTION": "Create Linear issues from conversations, or link existing ones for seamless tracking.",
+        "TITLE": "Ստեղծել/կապել Linear խնդիր",
+        "DESCRIPTION": "Ստեղծեք Linear խնդիրներ զրույցներից կամ կապեք գոյություն ունեցողները հարթ հետևման համար։",
         "FORM": {
           "TITLE": {
-            "LABEL": "Title",
-            "PLACEHOLDER": "Enter title",
-            "REQUIRED_ERROR": "Title is required"
+            "LABEL": "Վերնագիր",
+            "PLACEHOLDER": "Մուտքագրեք վերնագիր",
+            "REQUIRED_ERROR": "Պահանջվում է վերնագիր"
           },
           "DESCRIPTION": {
-            "LABEL": "Description",
-            "PLACEHOLDER": "Enter description"
+            "LABEL": "Նկարագրություն",
+            "PLACEHOLDER": "Մուտքագրեք նկարագրություն"
           },
           "TEAM": {
-            "LABEL": "Team",
-            "PLACEHOLDER": "Select team",
-            "SEARCH": "Search team",
-            "REQUIRED_ERROR": "Team is required"
+            "LABEL": "Թիմ",
+            "PLACEHOLDER": "Ընտրեք թիմը",
+            "SEARCH": "Որոնել թիմը",
+            "REQUIRED_ERROR": "Պահանջվում է թիմ"
           },
           "ASSIGNEE": {
-            "LABEL": "Assignee",
-            "PLACEHOLDER": "Select assignee",
-            "SEARCH": "Search assignee"
+            "LABEL": "Նշանակված",
+            "PLACEHOLDER": "Ընտրեք պատասխանատուին",
+            "SEARCH": "Որոնել պատասխանատուին"
           },
           "PRIORITY": {
-            "LABEL": "Priority",
-            "PLACEHOLDER": "Select priority",
-            "SEARCH": "Search priority"
+            "LABEL": "Առաջնահերթություն",
+            "PLACEHOLDER": "Ընտրեք առաջնահերթությունը",
+            "SEARCH": "Որոնել առաջնահերթությունը"
           },
           "LABEL": {
-            "LABEL": "Label",
-            "PLACEHOLDER": "Select label",
-            "SEARCH": "Search label"
+            "LABEL": "Նշում",
+            "PLACEHOLDER": "Ընտրեք պիտակը",
+            "SEARCH": "Որոնել պիտակը"
           },
           "STATUS": {
-            "LABEL": "Status",
-            "PLACEHOLDER": "Select status",
-            "SEARCH": "Search status"
+            "LABEL": "Կարգավիճակ",
+            "PLACEHOLDER": "Ընտրեք կարգավիճակը",
+            "SEARCH": "Որոնել կարգավիճակը"
           },
           "PROJECT": {
-            "LABEL": "Project",
-            "PLACEHOLDER": "Select project",
-            "SEARCH": "Search project"
+            "LABEL": "Նախագիծ",
+            "PLACEHOLDER": "Ընտրեք նախագիծը",
+            "SEARCH": "Որոնել նախագիծը"
           }
         },
-        "CREATE": "Create",
-        "CANCEL": "Cancel",
-        "CREATE_SUCCESS": "Issue created successfully",
-        "CREATE_ERROR": "There was an error creating the issue, please try again",
-        "LOADING_TEAM_ERROR": "There was an error fetching the teams, please try again",
-        "LOADING_TEAM_ENTITIES_ERROR": "There was an error fetching the team entities, please try again"
+        "CREATE": "Ստեղծել",
+        "CANCEL": "Չեղարկել",
+        "CREATE_SUCCESS": "Խնդիրը հաջողությամբ ստեղծվեց",
+        "CREATE_ERROR": "Խնդիրը ստեղծելու ժամանակ սխալ է տեղի ունեցել, խնդրում ենք փորձել կրկին",
+        "LOADING_TEAM_ERROR": "Թիմերը բեռնելու ժամանակ սխալ է տեղի ունեցել, խնդրում ենք փորձել կրկին",
+        "LOADING_TEAM_ENTITIES_ERROR": "Թիմի միավորները բեռնելու ժամանակ սխալ է տեղի ունեցել, խնդրում ենք փորձել կրկին"
       },
       "ISSUE": {
-        "STATUS": "Status",
-        "PRIORITY": "Priority",
-        "ASSIGNEE": "Assignee",
-        "LABELS": "Labels",
-        "CREATED_AT": "Created at {createdAt}"
+        "STATUS": "Կարգավիճակ",
+        "PRIORITY": "Առաջնահերթություն",
+        "ASSIGNEE": "Նշանակված",
+        "LABELS": "Նշումներ",
+        "CREATED_AT": "Ստեղծվել է {createdAt}"
       },
       "UNLINK": {
-        "TITLE": "Unlink",
-        "SUCCESS": "Issue unlinked successfully",
-        "ERROR": "There was an error unlinking the issue, please try again"
+        "TITLE": "Հեռացնել կապը",
+        "SUCCESS": "Խնդիրը հաջողությամբ անկապվեց",
+        "ERROR": "Խնդրի անկապման ժամանակ սխալ է տեղի ունեցել, խնդրում ենք փորձել կրկին"
       },
-      "NO_LINKED_ISSUES": "No linked issues found",
+      "NO_LINKED_ISSUES": "Համակցված խնդիրներ չեն գտնվել",
       "DELETE": {
-        "TITLE": "Are you sure you want to delete the integration?",
-        "MESSAGE": "Are you sure you want to delete the integration?",
-        "CONFIRM": "Yes, delete",
-        "CANCEL": "Cancel"
+        "TITLE": "Համոզված եք, որ ցանկանում եք ջնջել ինտեգրումը։",
+        "MESSAGE": "Համոզված եք, որ ցանկանում եք ջնջել ինտեգրումը։",
+        "CONFIRM": "Այո, ջնջել",
+        "CANCEL": "Չեղարկել"
       },
       "CTA": {
-        "TITLE": "Connect to Linear",
-        "AGENT_DESCRIPTION": "Linear workspace is not connected. Request your administrator to connect a workspace to use this integration.",
-        "DESCRIPTION": "Linear workspace is not connected. Click the button below to connect your workspace to use this integration.",
-        "BUTTON_TEXT": "Connect Linear workspace"
-      },
-      "HEADER": "Linear"
+        "TITLE": "Միացնել Linear-ին",
+        "AGENT_DESCRIPTION": "Linear աշխատանքային տարածքը միացված չէ։ Խնդրում ենք խնդրել ձեր ադմինիստրատորին միացնել աշխատանքային տարածքը՝ այս ինտեգրումը օգտագործելու համար։",
+        "DESCRIPTION": "Linear աշխատանքային տարածքը միացված չէ։ Սեղմեք ստորև գտնվող կոճակը՝ ձեր աշխատանքային տարածքը միացնելու համար և օգտագործելու այս ինտեգրումը։",
+        "BUTTON_TEXT": "Միացնել Linear աշխատանքային տարածքը"
+      }
     },
     "NOTION": {
+      "HEADER": "Notion",
       "DELETE": {
-        "TITLE": "Are you sure you want to delete the Notion integration?",
-        "MESSAGE": "Deleting this integration will remove access to your Notion workspace and stop all related functionality.",
-        "CONFIRM": "Yes, delete",
-        "CANCEL": "Cancel"
-      },
-      "HEADER": "Notion"
-    },
-    "SEARCH_PLACEHOLDER": "Որոնել ինտեգրացիաներ...",
-    "NO_RESULTS": "Ձեր որոնմանը համապատասխան ինտեգրացիաներ չեն գտնվել"
+        "TITLE": "Համոզվա՞ծ եք, որ ցանկանում եք ջնջել Notion ինտեգրումը։",
+        "MESSAGE": "Այս ինտեգրման ջնջումը կվերացնի ձեր Notion աշխատանքային տարածքի հասանելիությունը և կդադարեցնի բոլոր համապատասխան ֆունկցիոնալությունները։",
+        "CONFIRM": "Այո, ջնջել",
+        "CANCEL": "Չեղարկել"
+      }
+    }
   },
   "COSMOS": {
     "NAME": "Cosmos",
     "HEADER_KNOW_MORE": "Իմանալ ավելին",
+    "OVERVIEW": {
+      "HEADER": "Ընդհանուր տեսք",
+      "WELCOME": {
+        "LABEL": "Cosmos summary",
+        "LOADING": "Generating summary…"
+      },
+      "INBOX_BANNER": {
+        "TEXT": "This assistant isn't connected to any inbox yet, so it won't respond to conversations.",
+        "ACTION": "Connect inbox",
+        "DISMISS": "Dismiss"
+      },
+      "COVERAGE_BANNER": {
+        "TEXT": "{count} FAQ suggestions are ready for review, keeping coverage at {coverage}%. Approve them so your assistant can resolve more on its own.",
+        "ACTION": "Review suggestions",
+        "DISMISS": "Dismiss"
+      },
+      "RANGES": {
+        "LAST_DAYS": "Last {count} days",
+        "THIS_MONTH": "Այս ամիս",
+        "LAST_MONTH": "Նախորդ ամիս"
+      },
+      "METRICS": {
+        "HANDLED": {
+          "LABEL": "Conversations handled",
+          "HINT": "Distinct conversations this assistant replied in."
+        },
+        "AUTO_RESOLUTION": {
+          "LABEL": "Auto-resolution rate",
+          "HINT": "Share of handled conversations closed without a human reply."
+        },
+        "HANDOFF": {
+          "LABEL": "Handoff rate",
+          "HINT": "Share of handled conversations escalated to a human agent."
+        },
+        "HOURS_SAVED": {
+          "LABEL": "Time saved",
+          "HINT": "Estimate: Cosmos replies times ~2 minutes of assumed agent effort per reply. Directional, not measured labor."
+        },
+        "REOPEN": {
+          "LABEL": "Reopen rate",
+          "HINT": "Auto-resolved conversations that were reopened afterwards."
+        },
+        "DEPTH": {
+          "LABEL": "Messages / conversation",
+          "HINT": "Average replies the assistant sends per conversation."
+        }
+      },
+      "DRILLDOWN": {
+        "EMPTY": "No records found for this metric.",
+        "ERROR": "Could not load records. Please try again.",
+        "LOAD_MORE": "Load more",
+        "RESULT_COUNT_CONVERSATION": "{count} conversation | {count} conversations"
+      },
+      "KNOWLEDGE": {
+        "TITLE": "Knowledge coverage",
+        "COVERAGE": "{pct}% approved",
+        "APPROVED": "Approved FAQs",
+        "SUGGESTIONS": "FAQ suggestions",
+        "DOCUMENTS": "Փաստաթղթեր"
+      },
+      "LINKS": {
+        "DOCS": {
+          "TITLE": "Cosmos docs",
+          "DESCRIPTION": "Guides and how-tos for Cosmos"
+        },
+        "PLAYGROUND": {
+          "TITLE": "Խաղադաշտ",
+          "DESCRIPTION": "Test this assistant's replies"
+        },
+        "BILLING": {
+          "TITLE": "Վճարում",
+          "DESCRIPTION": "Manage credits and plan"
+        }
+      }
+    },
     "ASSISTANT_SWITCHER": {
       "ASSISTANTS": "Օգնականներ",
       "SWITCH_ASSISTANT": "Փոխել օգնականը",
@@ -441,6 +524,18 @@
       "DESCRIPTION": "Օգտագործեք այս խաղադաշտը՝ հաղորդագրություններ ուղարկելու ձեր օգնականին և ստուգելու, թե արդյոք այն պատասխանում է ճշգրիտ, արագ և սպասվող տոնով։",
       "CREDIT_NOTE": "Այստեղ ուղարկված հաղորդագրությունները կհաշվվեն ձեր Cosmos կրեդիտների մեջ։"
     },
+    "PAYWALL": {
+      "TITLE": "Թարմացրեք՝ օգտագործելու համար Cosmos AI",
+      "AVAILABLE_ON": "Cosmos հասանելի չէ անվճար պլանում։",
+      "UPGRADE_PROMPT": "Թարմացրեք ձեր պլանը՝ ստանալու համար մեր օգնականներին, copilot-ին և ավելին։",
+      "UPGRADE_NOW": "Թարմացնել հիմա",
+      "CANCEL_ANYTIME": "Դուք կարող եք ցանկացած պահի փոխել կամ չեղարկել ձեր պլանը"
+    },
+    "ENTERPRISE_PAYWALL": {
+      "AVAILABLE_ON": "Cosmos AI-ը հասանելի է միայն Enterprise փաթեթներում։",
+      "UPGRADE_PROMPT": "Թարմացրեք ձեր պլանը՝ ստանալու համար մեր օգնականներին, copilot-ին և ավելին։",
+      "ASK_ADMIN": "Խնդրում ենք դիմել ձեր ադմինիստրատորին թարմացման համար։"
+    },
     "BANNER": {
       "RESPONSES": "Դուք օգտագործել եք ձեր պատասխանների սահմանաչափի ավելի քան 80%-ը։ Շարունակելու համար խնդրում ենք թարմացնել։",
       "DOCUMENTS": "Փաստաթղթերի սահմանաչափը լրացել է։ Շարունակելու համար թարմացրեք Cosmos AI։"
@@ -480,10 +575,6 @@
           "LABEL": "Անուն",
           "PLACEHOLDER": "Մուտքագրեք օգնականի անունը",
           "ERROR": "Անունը պարտադիր է"
-        },
-        "TEMPERATURE": {
-          "LABEL": "Պատասխանի ջերմաստիճան",
-          "DESCRIPTION": "Կարգավորեք, թե որքան ստեղծագործ կամ սահմանափակ պետք է լինեն օգնականի պատասխանները։ Նվազագույն արժեքները տալիս են ավելի կենտրոնացած և որոշակի պատասխաններ, իսկ բարձր արժեքները թույլ են տալիս ավելի ստեղծագործ և բազմազան արդյունքներ։"
         },
         "DESCRIPTION": {
           "LABEL": "Նկարագրություն",
@@ -726,6 +817,7 @@
     "DOCUMENTS": {
       "HEADER": "Փաստաթղթեր",
       "ADD_NEW": "Ստեղծել նոր փաստաթուղթ",
+      "FAQ_COUNT": "{n} FAQ | {n} FAQs",
       "SELECTED": "{count} ընտրված",
       "SELECT_ALL": "Ընտրել բոլորը ({count})",
       "UNSELECT_ALL": "Չընտրել բոլորը ({count})",
@@ -785,7 +877,27 @@
       },
       "RELATED_RESPONSES": {
         "TITLE": "Համապատասխան ՀՏՀ-ներ",
-        "DESCRIPTION": "Այս ՀՏՀ-ները ստեղծվել են ուղղակիորեն փաստաթղթից։"
+        "EMPTY": "No FAQs have been generated from this document yet."
+      },
+      "DETAILS": {
+        "DESCRIPTION": "Review the crawled content and the FAQs generated from this source.",
+        "SOURCE": "Source",
+        "GENERATED_FAQS": "Generated FAQs",
+        "LAST_UPDATED": "Last updated",
+        "NOT_AVAILABLE": "Not available",
+        "CONTENT_TAB": "Crawled content",
+        "PDF_TAB": "PDF details",
+        "CONTENT_TITLE": "Crawled content",
+        "PDF_TITLE": "PDF file",
+        "PDF_DESCRIPTION": "Review the original PDF source.",
+        "CHARACTER_COUNT": "{count} characters extracted",
+        "COPY_CONTENT": "Պատճենել",
+        "COPY_SUCCESS": "Crawled content copied to clipboard",
+        "COPY_ERROR": "Could not copy crawled content",
+        "VIEW_RAW": "View raw",
+        "VIEW_PREVIEW": "View preview",
+        "UNREADABLE_CONTENT": "Readable content could not be extracted from this document. You can view the raw extracted content.",
+        "EMPTY_CONTENT": "No crawled content is available for this document yet."
       },
       "FORM_DESCRIPTION": "Մուտքագրեք փաստաթղթի URL հասցեն՝ այն ավելացնելու համար որպես գիտելիքների աղբյուր և ընտրեք օգնականին, որի հետ կապել այն։",
       "CREATE": {
@@ -825,7 +937,7 @@
         "ERROR_MESSAGE": "Փաստաթղթի ջնջման ժամանակ սխալ է տեղի ունեցել, խնդրում ենք փորձել կրկին։"
       },
       "OPTIONS": {
-        "VIEW_RELATED_RESPONSES": "Դիտել կապված պատասխանները",
+        "VIEW_DETAILS": "Դիտել մանրամասները",
         "SYNC_NOW": "Refresh now",
         "RETRY_SYNC": "Retry refresh",
         "DELETE_DOCUMENT": "Ջնջել փաստաթուղթը"
@@ -874,6 +986,18 @@
         "CONFIRM": "Ya, padam",
         "SUCCESS_MESSAGE": "Alat tersuai berjaya dipadam",
         "ERROR_MESSAGE": "Gagal memadam alat tersuai"
+      },
+      "PAYWALL": {
+        "TITLE": "Upgrade to use tools with Cosmos",
+        "AVAILABLE_ON": "Cosmos Tools are only available in Business and Enterprise plans. Please upgrade to Business plan to use the feature.",
+        "UPGRADE_PROMPT": "",
+        "UPGRADE_NOW": "Open billing",
+        "CANCEL_ANYTIME": ""
+      },
+      "ENTERPRISE_PAYWALL": {
+        "AVAILABLE_ON": "Cosmos Tools are only available in the paid plans.",
+        "UPGRADE_PROMPT": "Please upgrade to a paid plan to use this feature.",
+        "ASK_ADMIN": "Please reach out to your administrator for the upgrade."
       },
       "TEST": {
         "BUTTON": "Test connection",
@@ -960,7 +1084,6 @@
     },
     "RESPONSES": {
       "HEADER": "ՀՏՀ-ներ",
-      "PENDING_FAQS": "Սպասող ՀՏՀ-ներ",
       "ADD_NEW": "Ստեղծել նոր FAQ",
       "DOCUMENTABLE": {
         "CONVERSATION": "Զրույց #{id}"
@@ -969,12 +1092,10 @@
       "SELECT_ALL": "Ընտրել բոլորը ({count})",
       "UNSELECT_ALL": "Չընտրել բոլորը ({count})",
       "SEARCH_PLACEHOLDER": "Cari Soalan Lazim...",
-      "BULK_APPROVE_BUTTON": "Հաստատել",
-      "BULK_DELETE_BUTTON": "Ջնջել",
-      "BULK_APPROVE": {
-        "SUCCESS_MESSAGE": "ՀՏՀ-ները հաջողությամբ հաստատվեցին",
-        "ERROR_MESSAGE": "ՀՏՀ-ները հաստատելիս սխալ է տեղի ունեցել, խնդրում ենք փորձել կրկին։"
+      "ERRORS": {
+        "LOAD": "There was an error loading FAQs. Please try again."
       },
+      "BULK_DELETE_BUTTON": "Ջնջել",
       "BULK_DELETE": {
         "TITLE": "Ջնջե՞լ ՀՏՀ-ները։",
         "DESCRIPTION": "Համոզված եք, որ ցանկանում եք ջնջել ընտրված ՀՏՀ-ները։ Այս գործողությունը չի կարող հետ վերադարձվել։",
@@ -989,20 +1110,9 @@
         "SUCCESS_MESSAGE": "ՀՏՀ-ն հաջողությամբ ջնջվեց",
         "ERROR_MESSAGE": "ՀՏՀ-ն ջնջելիս սխալ է տեղի ունեցել, խնդրում ենք փորձել կրկին։"
       },
-      "FILTER": {
-        "ASSISTANT": "Օգնական՝ {selected}",
-        "STATUS": "Կարգավիճակ՝ {selected}",
-        "ALL_ASSISTANTS": "Բոլորը"
-      },
-      "STATUS": {
-        "TITLE": "Կարգավիճակ",
-        "PENDING": "Սպասման մեջ",
-        "APPROVED": "Հաստատված",
-        "ALL": "Բոլորը"
-      },
-      "PENDING_BANNER": {
-        "TITLE": "Cosmos-ը գտել է հաճախորդների փնտրած ՀՏՀ-ները։",
-        "ACTION": "Սեղմեք այստեղ՝ դիտարկելու համար"
+      "SUGGESTIONS_BANNER": {
+        "TITLE": "Cosmos grouped recurring customer questions into FAQ suggestions.",
+        "ACTION": "Review suggestions"
       },
       "FORM_DESCRIPTION": "Ավելացրեք հարց և նրա համապատասխան պատասխան գիտելիքների բազայում և ընտրեք օգնականին, որի հետ այն պետք է կապվի։",
       "CREATE": {
@@ -1035,13 +1145,49 @@
       },
       "EMPTY_STATE": {
         "TITLE": "ՀՏՀ-ներ չեն գտնվել",
-        "NO_PENDING_TITLE": "Վերանայման սպասող ՀՏՀ-ներ չկան",
         "SUBTITLE": "ՀՏՀ-ները օգնում են ձեր օգնականին արագ և ճշգրիտ պատասխաններ տրամադրել ձեր հաճախորդների հարցերին։ Դրանք կարող են ավտոմատ կերպով ստեղծվել ձեր բովանդակությունից կամ ձեռքով ավելացվել։",
         "CLEAR_SEARCH": "Մաքրել ակտիվ ֆիլտրերը",
         "FEATURE_SPOTLIGHT": {
           "TITLE": "Կապտեն Հաճախ տրվող հարցեր",
           "NOTE": "Կապտեն Հաճախ տրվող հարցերը հայտնաբերում են հաճախորդների ընդհանուր հարցերը՝ անկախ նրանից, թե դրանք բացակայում են ձեր գիտելիքների բազայում, թե հաճախ են տրվում, և ստեղծում են համապատասխան ՀՏՀ-ներ՝ աջակցությունը բարելավելու համար։ Դուք կարող եք վերանայել յուրաքանչյուր առաջարկ և որոշել՝ հաստատել կամ մերժել այն։"
         }
+      }
+    },
+    "FAQ_SUGGESTIONS": {
+      "HEADER": "FAQ suggestions",
+      "SEARCH_PLACEHOLDER": "Search suggestions...",
+      "QUEUE_COUNT": "{count} suggestion to review | {count} suggestions to review",
+      "QUEUE_HINT": "Ranked by customer demand",
+      "SOURCE_COUNT": "{count} conversation | {count} conversations",
+      "REVIEW": "Review sources",
+      "APPROVE": "Հաստատել",
+      "APPROVE_FAQ": "Approve FAQ",
+      "DISMISS": "Dismiss",
+      "SAVE": "Պահպանել փոփոխությունները",
+      "DETAILS": {
+        "TITLE": "Review FAQ suggestion",
+        "DESCRIPTION": "Cosmos grouped {count} conversation into this suggestion. Review the evidence and refine the FAQ before approval. | Cosmos grouped {count} conversations into this suggestion. Review the evidence and refine the FAQ before approval.",
+        "SOURCES": "Source conversations",
+        "SOURCE_PROGRESS": "{visible} of {total}",
+        "NO_SOURCES": "No accessible source conversations were found.",
+        "RETRY": "Retry"
+      },
+      "EMPTY_STATE": {
+        "TITLE": "The review queue is clear",
+        "SUBTITLE": "New FAQ suggestions will appear here when they are ready to review.",
+        "CLEAR_SEARCH": "Clear search"
+      },
+      "SUCCESS": {
+        "APPROVED": "FAQ approved and added to Cosmos's knowledge.",
+        "DISMISSED": "Suggestion dismissed.",
+        "SAVED": "Suggestion updated."
+      },
+      "ERRORS": {
+        "LOAD": "There was an error loading FAQ suggestions. Please try again.",
+        "LOAD_DETAILS": "There was an error loading the source conversations.",
+        "APPROVE": "There was an error approving the FAQ. Please try again.",
+        "DISMISS": "There was an error dismissing the suggestion. Please try again.",
+        "SAVE": "There was an error saving the suggestion. Please try again."
       }
     },
     "INBOXES": {

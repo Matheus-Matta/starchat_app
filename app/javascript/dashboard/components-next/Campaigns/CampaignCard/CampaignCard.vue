@@ -51,15 +51,20 @@ const props = defineProps({
     type: String,
     default: null,
   },
+  showAnalytics: {
+    type: Boolean,
+    default: false,
+  },
 });
 
-const emit = defineEmits(['edit', 'delete']);
+const emit = defineEmits(['edit', 'delete', 'analytics']);
 
 const { t } = useI18n();
 const router = useRouter();
 
 const STATUS_COMPLETED = 'completed';
 const STATUS_DRAFT = 'draft';
+const STATUS_PROCESSING = 'processing';
 
 const { formatMessage } = useMessageFormatter();
 
@@ -92,21 +97,34 @@ const campaignStatus = computed(() => {
 
   if (isDraft.value) return t('CAMPAIGN.CARD.STATUS.DRAFT');
 
-  return props.status === STATUS_COMPLETED
-    ? t('CAMPAIGN.SMS.CARD.STATUS.COMPLETED')
-    : t('CAMPAIGN.SMS.CARD.STATUS.SCHEDULED');
+  if (props.status === STATUS_COMPLETED) {
+    return t('CAMPAIGN.SMS.CARD.STATUS.COMPLETED');
+  }
+
+  if (props.status === STATUS_PROCESSING) {
+    return t('CAMPAIGN.SMS.CARD.STATUS.PROCESSING');
+  }
+
+  return t('CAMPAIGN.SMS.CARD.STATUS.SCHEDULED');
 });
 
 const inboxName = computed(() => props.inbox?.name || '');
 
 const inboxIcon = computed(() => {
-  const { medium, channel_type: type } = props.inbox;
-  return getInboxIconByType(type, medium);
+  const {
+    medium,
+    channel_type: type,
+    voice_enabled: voiceEnabled,
+  } = props.inbox;
+  return getInboxIconByType(type, medium, 'fill', voiceEnabled);
 });
 
 const navigateToDetail = () => {
   if (!props.detailRouteName || !props.campaignId) return;
-  router.push({ name: props.detailRouteName, params: { id: props.campaignId } });
+  router.push({
+    name: props.detailRouteName,
+    params: { id: props.campaignId },
+  });
 };
 </script>
 
@@ -154,6 +172,16 @@ const navigateToDetail = () => {
         icon="i-lucide-eye"
         :label="t('CAMPAIGN.CARD.DETAILS_BUTTON')"
         @click="navigateToDetail"
+      />
+      <Button
+        v-if="showAnalytics"
+        v-tooltip.top="t('CAMPAIGN.WHATSAPP.CARD.ANALYTICS')"
+        variant="faded"
+        size="sm"
+        color="slate"
+        icon="i-lucide-chart-no-axes-column"
+        :title="t('CAMPAIGN.WHATSAPP.CARD.ANALYTICS')"
+        @click="emit('analytics')"
       />
       <Button
         v-if="isLiveChatType"

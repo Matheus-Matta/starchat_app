@@ -67,8 +67,10 @@ export const validateLoggedInRoutes = (to, user) => {
     return validateActiveAccountRoutes(to, user);
   }
 
-  // If the current account is not active, then redirect the user to the suspended screen
-  if (to.name !== 'account_suspended') {
+  // If the current account is not active, only the suspended screen is reachable
+  const accessibleRoutes = ['account_suspended'];
+
+  if (!accessibleRoutes.includes(to.name)) {
     return `accounts/${to.params.accountId}/suspended`;
   }
 
@@ -141,6 +143,3 @@ export const isAInboxViewRoute = (routeName, includeBase = false) => {
     : extendedRoutes;
   return routeNames.includes(routeName);
 };
-
-export const isNotificationRoute = routeName =>
-  routeName === 'notifications_index';

@@ -51,6 +51,7 @@ const routeToLastActiveAssistant = () => {
 
   const { navigationPath } = route.params;
   const isAValidRoute = [
+    'cosmos_assistants_overview_index', // Overview page
     'cosmos_assistants_responses_index', // Faq page
     'cosmos_assistants_documents_index', // Document page
     'cosmos_assistants_scenarios_index', // Scenario page
@@ -62,7 +63,7 @@ const routeToLastActiveAssistant = () => {
 
   const navigateTo = isAValidRoute
     ? navigationPath
-    : 'cosmos_assistants_responses_index';
+    : 'cosmos_assistants_overview_index';
 
   return routeToView(navigateTo, {
     accountId: route.params.accountId,

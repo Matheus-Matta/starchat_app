@@ -206,10 +206,17 @@ export function generateTranslationPayload(auditLogItem, agentList) {
   // Para availability_change, inclui from/to/reason no payload
   if (auditableType === 'user' && action === 'availability_change') {
     const changes = auditLogItem.audited_changes || {};
-    translationPayload.from = availabilityMapping[changes.availability_from] || changes.availability_from || 'unknown';
-    translationPayload.to = availabilityMapping[changes.availability_to] || changes.availability_to || 'unknown';
+    translationPayload.from =
+      availabilityMapping[changes.availability_from] ||
+      changes.availability_from ||
+      'unknown';
+    translationPayload.to =
+      availabilityMapping[changes.availability_to] ||
+      changes.availability_to ||
+      'unknown';
     const rawReason = changes.reason || 'manual';
-    translationPayload.reason = availabilityReasonMapping[rawReason] || rawReason;
+    translationPayload.reason =
+      availabilityReasonMapping[rawReason] || rawReason;
   }
 
   return translationPayload;
@@ -259,3 +266,59 @@ export const generateLogActionKey = auditLogItem => {
 
   return translationKeys[logActionKey] || '';
 };
+
+export const EVENT_TYPE_GROUPS = [
+  { key: 'ACCESS', types: [{ value: 'User', key: 'SIGN_IN_OUT' }] },
+  {
+    key: 'AGENTS_TEAMS',
+    types: [
+      { value: 'AccountUser', key: 'AGENTS' },
+      { value: 'Team', key: 'TEAMS' },
+      { value: 'TeamMember', key: 'TEAM_MEMBERS' },
+      { value: 'InboxMember', key: 'INBOX_MEMBERS' },
+    ],
+  },
+  {
+    key: 'CONFIGURATION',
+    types: [
+      { value: 'Account', key: 'ACCOUNT' },
+      { value: 'Inbox', key: 'INBOXES' },
+      { value: 'Webhook', key: 'WEBHOOKS' },
+      { value: 'AutomationRule', key: 'AUTOMATION_RULES' },
+      { value: 'Macro', key: 'MACROS' },
+    ],
+  },
+  {
+    key: 'CONVERSATIONS',
+    types: [{ value: 'Conversation', key: 'CONVERSATION_DELETIONS' }],
+  },
+];
+
+const SUPPORTED_TYPES = EVENT_TYPE_GROUPS.flatMap(({ types }) =>
+  types.map(({ value }) => value)
+);
+const SORT_ORDERS = ['asc', 'desc'];
+
+export const auditLogFiltersFromQuery = (query = {}) => {
+  const filters = { page: Number(query.page) || 1 };
+
+  if (query.q) filters.q = query.q;
+  if (SUPPORTED_TYPES.includes(query.type)) filters.types = [query.type];
+  if (SORT_ORDERS.includes(query.sort)) filters.sort = query.sort;
+
+  const since = Number(query.since);
+  const until = Number(query.until);
+  if (since > 0 && until > 0) {
+    filters.since = since;
+    filters.until = until;
+  }
+
+  return filters;
+};
+
+export const buildAuditLogRouteQuery = (query = {}) =>
+  Object.fromEntries(
+    Object.entries(query).filter(
+      ([, value]) => value !== undefined && value !== ''
+    )
+  );

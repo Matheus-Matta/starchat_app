@@ -73,13 +73,13 @@ describe('useBranding', () => {
       expect(result).toBe('Welcome to our platform');
     });
 
-    it('should be case-sensitive for "Starchats"', () => {
+    it('should replace "Starchats" regardless of casing', () => {
       const { replaceInstallationName } = useBranding();
       const result = replaceInstallationName(
-        'Welcome to starchats and STARCHATS'
+        'Welcome to starchats, Starchats and STARCHATS'
       );
 
-      expect(result).toBe('Welcome to starchats and STARCHATS');
+      expect(result).toBe('Welcome to MyCompany, MyCompany and MyCompany');
     });
 
     it('should handle special characters in installation name', () => {

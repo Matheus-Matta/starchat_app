@@ -124,7 +124,9 @@ const handleUpdateCompany = async () => {
     if (!isCurrentCompany(companyId)) return;
 
     syncForm(props.company);
-    useAlert(error?.message || t('COMPANIES.DETAIL.PROFILE.MESSAGES.UPDATE_ERROR'));
+    useAlert(
+      error?.message || t('COMPANIES.DETAIL.PROFILE.MESSAGES.UPDATE_ERROR')
+    );
   }
 };
 </script>
@@ -141,7 +143,6 @@ const handleUpdateCompany = async () => {
         :src="avatarSource"
         :size="72"
         :allow-upload="!isAvatarBusy"
-        rounded-full
         hide-offline-status
         @upload="handleAvatarUpload"
         @delete="handleAvatarDelete"

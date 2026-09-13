@@ -17,6 +17,8 @@ export const DEFAULT_FAIR_DISTRIBUTION_WINDOW = 3600;
 // Default values for equal distribution
 export const DEFAULT_EQUAL_DISTRIBUTION_WINDOW_HOURS = 24;
 export const DEFAULT_EQUAL_DISTRIBUTION_BALANCE_THRESHOLD = 20;
+// Default age threshold for excluding stale unassigned conversations (7 days)
+export const DEFAULT_EXCLUDE_OLDER_THAN_HOURS = 168;
 
 // Options groupings
 export const OPTIONS = {

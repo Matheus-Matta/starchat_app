@@ -363,11 +363,12 @@ describe('#actions', () => {
       });
       await actions.assignAgent(
         { dispatch },
-        { conversationId: 1, agentId: 1 }
+        { conversationId: 1, agentId: 1, assigneeType: 'AgentBot' }
       );
       expect(dispatch).toHaveBeenCalledWith('setCurrentChatAssignee', {
         conversationId: 1,
         assignee: { id: 1, name: 'User' },
+        assigneeType: 'AgentBot',
       });
     });
   });
@@ -377,6 +378,7 @@ describe('#actions', () => {
       const payload = {
         conversationId: 1,
         assignee: { id: 1, name: 'User' },
+        assigneeType: 'AgentBot',
       };
       await actions.setCurrentChatAssignee({ commit }, payload);
       expect(commit).toHaveBeenCalledTimes(1);
@@ -441,12 +443,19 @@ describe('#actions', () => {
       axios.post.mockResolvedValue({
         data: dataReceived,
       });
-      await actions.fetchFilteredConversations({ commit }, dataToSend);
-      expect(commit).toHaveBeenCalledTimes(3);
+      await actions.fetchFilteredConversations(
+        { commit, dispatch },
+        dataToSend
+      );
+      expect(commit).toHaveBeenCalledTimes(4);
       expect(commit.mock.calls).toEqual([
         ['SET_LIST_LOADING_STATUS'],
         ['SET_ALL_CONVERSATION', dataReceived.payload],
         ['CLEAR_LIST_LOADING_STATUS'],
+        [
+          `contacts/${types.SET_CONTACTS}`,
+          dataReceived.payload.map(chat => chat.meta.sender),
+        ],
       ]);
     });
   });
@@ -611,18 +620,12 @@ describe('#addParticipating', () => {
 
 describe('#removeParticipating', () => {
   it('always commits DELETE_CONVERSATION regardless of current view', () => {
-    actions.removeParticipating(
-      { commit },
-      { id: 42 }
-    );
+    actions.removeParticipating({ commit }, { id: 42 });
     expect(commit.mock.calls).toEqual([['DELETE_CONVERSATION', 42]]);
   });
 
   it('also deletes when not on the participating view', () => {
-    actions.removeParticipating(
-      { commit },
-      { id: 99 }
-    );
+    actions.removeParticipating({ commit }, { id: 99 });
     expect(commit.mock.calls).toEqual([['DELETE_CONVERSATION', 99]]);
   });
 });

@@ -1,25 +1,27 @@
 {
   "INTEGRATION_SETTINGS": {
     "SHOPIFY": {
+      "HEADER": "Shopify",
       "DELETE": {
-        "TITLE": "Delete Shopify Integration",
-        "MESSAGE": "Are you sure you want to delete the Shopify integration?"
+        "TITLE": "刪除 Shopify 整合",
+        "MESSAGE": "您確定要刪除 Shopify 整合嗎？"
       },
       "STORE_URL": {
-        "TITLE": "Connect Shopify Store",
-        "LABEL": "Store URL",
+        "TITLE": "連接 Shopify 商店",
+        "LABEL": "商店網址",
         "PLACEHOLDER": "your-store.myshopify.com",
-        "HELP": "Enter your Shopify store's myshopify.com URL",
+        "HELP": "請輸入您的 Shopify 商店的 myshopify.com 網址",
         "CANCEL": "取消",
-        "SUBMIT": "Connect Store"
+        "SUBMIT": "連接商店"
       },
-      "ERROR": "There was an error connecting to Shopify. Please try again or contact support if the issue persists.",
-      "HEADER": "Shopify"
+      "ERROR": "連接 Shopify 時發生錯誤。請重試，若問題持續存在，請聯繫支援團隊。"
     },
-    "HEADER": "整合方式",
-    "DESCRIPTION": "Starchats integrates with multiple tools and services to improve your team's efficiency. Explore the list below to configure your favorite apps.",
-    "LEARN_MORE": "Learn more about integrations",
-    "LOADING": "Fetching integrations",
+    "HEADER": "整合",
+    "DESCRIPTION": "Starchats 可與多種工具和服務整合，以提升團隊效率。請瀏覽以下列表來設定您常用的應用程式。",
+    "LEARN_MORE": "進一步瞭解整合功能",
+    "LOADING": "正在取得整合資訊",
+    "SEARCH_PLACEHOLDER": "搜尋整合...",
+    "NO_RESULTS": "找不到符合搜尋條件的整合",
     "COSMOS": {
       "DISABLED": "您的帳戶尚未啟用 Cosmos。",
       "CLICK_HERE_TO_CONFIGURE": "點此進行設定",
@@ -27,81 +29,14 @@
       "FAILED_TO_LOAD_CONSOLE": "無法載入 Cosmos 控制台。請重新整理頁面後再試一次。"
     },
     "WEBHOOK": {
-      "SUBSCRIBED_EVENTS": "Subscribed Events",
-      "LEARN_MORE": "Learn more about webhooks",
-      "FORM": {
-        "CANCEL": "取消",
-        "DESC": "Webhook 事件為您提供了有關 Starchats 帳戶中發生的事情的即時資訊。請輸入一個有效的URL來配置回呼。",
-        "SUBSCRIPTIONS": {
-          "LABEL": "Events",
-          "EVENTS": {
-            "CONVERSATION_CREATED": "Conversation Created",
-            "CONVERSATION_STATUS_CHANGED": "Conversation Status Changed",
-            "CONVERSATION_UPDATED": "Conversation Updated",
-            "MESSAGE_CREATED": "Message created",
-            "MESSAGE_UPDATED": "Message updated",
-            "WEBWIDGET_TRIGGERED": "Live chat widget opened by the user",
-            "CONTACT_CREATED": "Contact created",
-            "CONTACT_UPDATED": "Contact updated",
-            "CONVERSATION_TYPING_ON": "Conversation Typing On",
-            "CONVERSATION_TYPING_OFF": "Conversation Typing Off"
-          }
-        },
-        "END_POINT": {
-          "LABEL": "Webhook 網址",
-          "PLACEHOLDER": "Example: {webhookExampleURL}",
-          "ERROR": "請輸入一個有效的 URL"
-        },
-        "EDIT_SUBMIT": "Update webhook",
-        "ADD_SUBMIT": "建立 webhook",
-        "NAME": {
-          "LABEL": "Webhook 名稱",
-          "PLACEHOLDER": "請輸入 webhook 的名稱"
-        }
-      },
-      "TITLE": "回呼接口位址",
-      "CONFIGURE": "配置",
-      "HEADER": "Webhook 設定",
-      "HEADER_BTN_TXT": "建立新的 webhook",
-      "LOADING": "正在取得已建立的 webhooks",
-      "SEARCH_404": "没有任何項目符合此查詢",
-      "SIDEBAR_TXT": "<p><b>Webhooks</b> </p> <p>Webhooks 是 HTTP 回呼，可以為每個帳戶定義的。 他們是由諸如在 Starchats 中建立消息等事件所觸發的。您可以為此帳戶建立多個 webhook。 <br /><br /> 建立一個 <b>webhook</b>, 點擊 <b>建立新的 webhook</b> 按鈕。 您也可以通過點擊刪除按鈕刪除任何現有的 webhook。</p>",
-      "LIST": {
-        "404": "此帳戶没有配置 webhooks。",
-        "TITLE": "管理 webhooks",
-        "TABLE_HEADER": {
-          "WEBHOOK_ENDPOINT": "Webhook 端点",
-          "ACTIONS": "操作"
-        }
-      },
-      "EDIT": {
-        "BUTTON_TEXT": "編輯",
-        "TITLE": "編輯 Webhook",
-        "API": {
-          "SUCCESS_MESSAGE": "Webhook configuration updated successfully",
-          "ERROR_MESSAGE": "無法連接伺服器，請稍後再試"
-        }
-      },
-      "ADD": {
-        "CANCEL": "取消操作",
-        "TITLE": "建立新的 webhook",
-        "API": {
-          "SUCCESS_MESSAGE": "Webhook configuration added successfully",
-          "ERROR_MESSAGE": "無法連接伺服器，請稍後再試"
-        }
-      },
-      "DELETE": {
-        "BUTTON_TEXT": "刪除",
-        "API": {
-          "SUCCESS_MESSAGE": "Webhook 刪除成功",
-          "ERROR_MESSAGE": "無法連接伺服器，請稍後再試"
-        },
-        "CONFIRM": {
-          "TITLE": "確認刪除",
-          "MESSAGE": "Are you sure to delete the webhook? ({webhookURL})",
-          "YES": "是，刪除 ",
-          "NO": "否，保留它"
-        }
+      "SUBSCRIBED_EVENTS": "已訂閱的事件",
+      "LEARN_MORE": "進一步瞭解 webhook",
+      "PAYWALL": {
+        "TITLE": "Webhooks are available on paid plans",
+        "AVAILABLE_ON": "Use webhooks to receive real-time events from your Starchats account.",
+        "UPGRADE_PROMPT": "Upgrade to the Startups, Business, or Enterprise plan to use webhooks.",
+        "UPGRADE_NOW": "立即升級",
+        "CANCEL_ANYTIME": "Change or cancel your plan anytime."
       },
       "SECRET": {
         "LABEL": "密鑰",
@@ -113,95 +48,132 @@
       },
       "COUNT": "{n} 個 webhook",
       "SEARCH_PLACEHOLDER": "搜尋 webhook...",
-      "NO_RESULTS": "找不到符合搜尋條件的 webhook"
+      "NO_RESULTS": "找不到符合搜尋條件的 webhook",
+      "FORM": {
+        "CANCEL": "取消",
+        "DESC": "Webhook 事件為您提供 Starchats 帳戶中即時發生的事件資訊。請輸入有效的 URL 來設定回呼。",
+        "SUBSCRIPTIONS": {
+          "LABEL": "事件",
+          "EVENTS": {
+            "CONVERSATION_CREATED": "對話已建立",
+            "CONVERSATION_STATUS_CHANGED": "對話狀態已變更",
+            "CONVERSATION_UPDATED": "對話已更新",
+            "MESSAGE_CREATED": "訊息已建立",
+            "MESSAGE_UPDATED": "訊息已更新",
+            "WEBWIDGET_TRIGGERED": "使用者開啟了即時聊天小工具",
+            "CONTACT_CREATED": "聯絡人已建立",
+            "CONTACT_UPDATED": "聯絡人已更新",
+            "CONVERSATION_TYPING_ON": "對話正在輸入",
+            "CONVERSATION_TYPING_OFF": "對話停止輸入",
+            "INBOX_UPDATED": "Inbox updated"
+          }
+        },
+        "NAME": {
+          "LABEL": "Webhook 名稱",
+          "PLACEHOLDER": "請輸入 webhook 的名稱"
+        },
+        "END_POINT": {
+          "LABEL": "Webhook 網址",
+          "PLACEHOLDER": "範例：{webhookExampleURL}",
+          "ERROR": "請輸入有效的 URL"
+        },
+        "EDIT_SUBMIT": "更新 webhook",
+        "ADD_SUBMIT": "建立 webhook"
+      },
+      "TITLE": "Webhook",
+      "CONFIGURE": "設定",
+      "HEADER": "Webhook 設定",
+      "HEADER_BTN_TXT": "建立新的 webhook",
+      "LOADING": "正在取得已建立的 webhook",
+      "SEARCH_404": "沒有任何項目符合此查詢",
+      "SIDEBAR_TXT": "<p><b>Webhooks</b> </p> <p>Webhook 是可以為每個帳戶定義的 HTTP 回呼。它們會被 Starchats 中的事件（例如建立訊息）所觸發。您可以為此帳戶建立多個 webhook。 <br /><br /> 若要建立 <b>webhook</b>，請點擊 <b>建立新的 webhook</b> 按鈕。您也可以點擊刪除按鈕來移除現有的 webhook。</p>",
+      "LIST": {
+        "404": "此帳戶尚未設定任何 webhook。",
+        "TITLE": "管理 webhook",
+        "TABLE_HEADER": {
+          "WEBHOOK_ENDPOINT": "Webhook 端點",
+          "ACTIONS": "操作"
+        }
+      },
+      "EDIT": {
+        "BUTTON_TEXT": "編輯",
+        "TITLE": "編輯 webhook",
+        "API": {
+          "SUCCESS_MESSAGE": "Webhook 設定已成功更新",
+          "ERROR_MESSAGE": "無法連接伺服器，請稍後再試"
+        }
+      },
+      "ADD": {
+        "CANCEL": "取消",
+        "TITLE": "建立新的 webhook",
+        "API": {
+          "SUCCESS_MESSAGE": "Webhook 設定已成功新增",
+          "ERROR_MESSAGE": "無法連接伺服器，請稍後再試"
+        }
+      },
+      "DELETE": {
+        "BUTTON_TEXT": "刪除",
+        "API": {
+          "SUCCESS_MESSAGE": "Webhook 已成功刪除",
+          "ERROR_MESSAGE": "無法連接伺服器，請稍後再試"
+        },
+        "CONFIRM": {
+          "TITLE": "確認刪除",
+          "MESSAGE": "您確定要刪除此 webhook 嗎？（{webhookURL}）",
+          "YES": "是，刪除",
+          "NO": "否，保留"
+        }
+      }
     },
     "SLACK": {
+      "HEADER": "Slack",
       "DELETE": "刪除",
       "DELETE_CONFIRMATION": {
-        "TITLE": "Delete the integration",
-        "MESSAGE": "Are you sure you want to delete the integration? Doing so will result in the loss of access to conversations on your Slack workspace."
+        "TITLE": "刪除整合",
+        "MESSAGE": "您確定要刪除此整合嗎？刪除後將無法再從您的 Slack 工作區存取對話。"
       },
       "HELP_TEXT": {
-        "TITLE": "Using Slack Integration",
-        "BODY": "With this integration, all of your incoming conversations will be synced to the ***{selectedChannelName}*** channel in your Slack workspace. You can manage all your customer conversations right within the channel and never miss a message.\n\nHere are the main features of the integration:\n\n**Respond to conversations from within Slack:** To respond to a conversation in the ***{selectedChannelName}*** Slack channel, simply type out your message and send it as a thread. This will create a response back to the customer through Starchats. It's that simple!\n\n **Create private notes:** If you want to create private notes instead of replies, start your message with ***`note:`***. This ensures that your message is kept private and won't be visible to the customer.\n\n**Associate an agent profile:** If the person who replied on Slack has an agent profile in Starchats under the same email, the replies will be associated with that agent profile automatically. This means you can easily track who said what and when. On the other hand, when the replier doesn't have an associated agent profile, the replies will appear from the bot profile to the customer.",
-        "SELECTED": "selected"
+        "TITLE": "如何使用 Slack 整合？",
+        "BODY": "透過此整合，您所有的傳入對話都將同步至 Slack 工作區中的 ***{selectedChannelName}*** 頻道。您可以直接在該頻道中管理所有客戶對話，不再錯過任何訊息。\n\n以下是此整合的主要功能：\n\n**在 Slack 中回覆對話：**若要在 ***{selectedChannelName}*** Slack 頻道中回覆對話，只需輸入您的訊息並以討論串方式傳送。這將透過 Starchats 回覆給客戶。就是這麼簡單！\n\n**建立私人備註：**如果您想建立私人備註而非回覆，請在訊息開頭加上 ***`note:`***。這可確保您的訊息為私密內容，客戶無法看見。\n\n**關聯客服人員個人資料：**如果在 Slack 上回覆的人在 Starchats 中擁有相同電子郵件的客服人員個人資料，回覆將自動與該客服人員個人資料關聯。這表示您可以輕鬆追蹤誰在何時說了什麼。另一方面，當回覆者沒有關聯的客服人員個人資料時，回覆將以機器人個人資料的身分顯示給客戶。",
+        "SELECTED": "已選擇"
       },
       "SELECT_CHANNEL": {
-        "OPTION_LABEL": "Select a channel",
+        "OPTION_LABEL": "選擇頻道",
         "UPDATE": "更新",
-        "BUTTON_TEXT": "Connect channel",
-        "DESCRIPTION": "Your Slack workspace is now linked with Starchats. However, the integration is currently inactive. To activate the integration and connect a channel to Starchats, please click the button below.\n\n**Note:** If you are attempting to connect a private channel, add the Starchats app to the Slack channel before proceeding with this step.",
-        "ATTENTION_REQUIRED": "Attention required",
-        "EXPIRED": "Your Slack integration has expired. To continue receiving messages on Slack, please delete the integration and connect your workspace again."
+        "BUTTON_TEXT": "連接頻道",
+        "DESCRIPTION": "您的 Slack 工作區已與 Starchats 連結。但整合目前處於非啟用狀態。若要啟用整合並將頻道連接至 Starchats，請點擊下方按鈕。\n\n**注意：**如果您嘗試連接私人頻道，請先將 Starchats 應用程式加入該 Slack 頻道，再進行此步驟。",
+        "ATTENTION_REQUIRED": "需要注意",
+        "EXPIRED": "您的 Slack 整合已過期。若要繼續在 Slack 上接收訊息，請刪除此整合並重新連接您的工作區。"
       },
-      "UPDATE_ERROR": "There was an error updating the integration, please try again",
-      "UPDATE_SUCCESS": "The channel is connected successfully",
-      "FAILED_TO_FETCH_CHANNELS": "There was an error fetching the channels from Slack, please try again",
-      "HEADER": "Slack"
+      "UPDATE_ERROR": "更新整合時發生錯誤，請重試",
+      "UPDATE_SUCCESS": "頻道已成功連接",
+      "FAILED_TO_FETCH_CHANNELS": "從 Slack 取得頻道時發生錯誤，請重試"
     },
     "DYTE": {
-      "CLICK_HERE_TO_JOIN": "Click here to join",
-      "LEAVE_THE_ROOM": "Leave the room",
-      "START_VIDEO_CALL_HELP_TEXT": "Start a new video call with the customer",
-      "JOIN_ERROR": "There was an error joining the call, please try again",
-      "CREATE_ERROR": "There was an error creating a meeting link, please try again"
+      "CLICK_HERE_TO_JOIN": "點此加入",
+      "LEAVE_THE_ROOM": "離開房間",
+      "START_VIDEO_CALL_HELP_TEXT": "與客戶開始新的視訊通話",
+      "JOIN_ERROR": "加入通話時發生錯誤，請重試",
+      "CREATE_ERROR": "建立會議連結時發生錯誤，請重試"
     },
     "OPEN_AI": {
-      "AI_ASSIST": "AI Assist",
-      "WITH_AI": " {option} with AI ",
+      "AI_ASSIST": "AI 輔助",
+      "WITH_AI": " 使用 AI {option} ",
       "OPTIONS": {
-        "REPLY_SUGGESTION": "Reply Suggestion",
-        "SUMMARIZE": "Summarize",
-        "REPHRASE": "Improve Writing",
-        "FIX_SPELLING_GRAMMAR": "Fix Spelling and Grammar",
-        "SHORTEN": "Shorten",
-        "EXPAND": "Expand",
-        "MAKE_FRIENDLY": "Change message tone to friendly",
-        "MAKE_FORMAL": "Use formal tone",
-        "SIMPLIFY": "Simplify",
+        "REPLY_SUGGESTION": "回覆建議",
+        "SUMMARIZE": "摘要",
+        "REPHRASE": "改善文筆",
+        "FIX_SPELLING_GRAMMAR": "修正拼寫和文法",
+        "SHORTEN": "縮短",
+        "EXPAND": "展開",
+        "MAKE_FRIENDLY": "將訊息語氣改為親切",
+        "MAKE_FORMAL": "使用正式語氣",
+        "SIMPLIFY": "簡化",
         "CONFIDENT": "使用自信語氣",
         "PROFESSIONAL": "使用專業語氣",
         "CASUAL": "使用輕鬆語氣",
         "STRAIGHTFORWARD": "使用直白語氣"
       },
-      "ASSISTANCE_MODAL": {
-        "DRAFT_TITLE": "Draft content",
-        "GENERATED_TITLE": "Generated content",
-        "AI_WRITING": "AI is writing",
-        "BUTTONS": {
-          "APPLY": "Use this suggestion",
-          "CANCEL": "取消"
-        }
-      },
-      "CTA_MODAL": {
-        "TITLE": "Integrate with OpenAI",
-        "DESC": "Bring advanced AI features to your dashboard with OpenAI's GPT models. To begin, enter the API key from your OpenAI account.",
-        "KEY_PLACEHOLDER": "Enter your OpenAI API key",
-        "BUTTONS": {
-          "NEED_HELP": "Need help?",
-          "DISMISS": "Dismiss",
-          "FINISH": "Finish Setup"
-        },
-        "DISMISS_MESSAGE": "You can setup OpenAI integration later Whenever you want.",
-        "SUCCESS_MESSAGE": "OpenAI integration setup successfully"
-      },
-      "TITLE": "Improve With AI",
-      "SUMMARY_TITLE": "Summary with AI",
-      "REPLY_TITLE": "Reply suggestion with AI",
-      "SUBTITLE": "An improved reply will be generated using AI, based on your current draft.",
-      "TONE": {
-        "TITLE": "Tone",
-        "OPTIONS": {
-          "PROFESSIONAL": "Professional",
-          "FRIENDLY": "Friendly"
-        }
-      },
-      "BUTTONS": {
-        "GENERATE": "Generate",
-        "GENERATING": "Generating...",
-        "CANCEL": "取消"
-      },
-      "GENERATE_ERROR": "There was an error processing the content, please try again",
       "REPLY_OPTIONS": {
         "IMPROVE_REPLY": "改善回覆",
         "IMPROVE_REPLY_SELECTION": "改善選取內容",
@@ -219,178 +191,289 @@
         "SUGGESTION": "建議回覆",
         "SUMMARIZE": "摘要對話",
         "ASK_COPILOT": "詢問 Copilot"
-      }
+      },
+      "ASSISTANCE_MODAL": {
+        "DRAFT_TITLE": "草稿內容",
+        "GENERATED_TITLE": "生成內容",
+        "AI_WRITING": "AI 正在撰寫",
+        "BUTTONS": {
+          "APPLY": "使用此建議",
+          "CANCEL": "取消"
+        }
+      },
+      "CTA_MODAL": {
+        "TITLE": "與 OpenAI 整合",
+        "DESC": "透過 OpenAI 的 GPT 模型為您的儀表板帶來進階 AI 功能。請輸入您 OpenAI 帳戶的 API 金鑰以開始使用。",
+        "KEY_PLACEHOLDER": "請輸入您的 OpenAI API 金鑰",
+        "BUTTONS": {
+          "NEED_HELP": "需要幫助？",
+          "DISMISS": "關閉",
+          "FINISH": "完成設定"
+        },
+        "DISMISS_MESSAGE": "您可以在任何時候設定 OpenAI 整合。",
+        "SUCCESS_MESSAGE": "OpenAI 整合設定成功"
+      },
+      "TITLE": "使用 AI 改善",
+      "SUMMARY_TITLE": "AI 摘要",
+      "REPLY_TITLE": "AI 回覆建議",
+      "SUBTITLE": "系統將根據您目前的草稿，使用 AI 生成改善後的回覆。",
+      "TONE": {
+        "TITLE": "語氣",
+        "OPTIONS": {
+          "PROFESSIONAL": "專業",
+          "FRIENDLY": "親切"
+        }
+      },
+      "BUTTONS": {
+        "GENERATE": "生成",
+        "GENERATING": "生成中...",
+        "CANCEL": "取消"
+      },
+      "GENERATE_ERROR": "處理內容時發生錯誤，請確認您的 OpenAI API 金鑰後再試一次"
     },
     "DELETE": {
       "BUTTON_TEXT": "刪除",
       "API": {
-        "SUCCESS_MESSAGE": "已成功刪除"
+        "SUCCESS_MESSAGE": "整合已成功刪除"
       }
     },
     "CONNECT": {
       "BUTTON_TEXT": "連接"
     },
     "DASHBOARD_APPS": {
-      "TITLE": "Dashboard Apps",
-      "HEADER_BTN_TXT": "Add a new dashboard app",
-      "SIDEBAR_TXT": "<p><b>Dashboard Apps</b></p><p>Dashboard Apps allow organizations to embed an application inside the Starchats dashboard to provide the context for customer support agents. This feature allows you to create an application independently and embed that inside the dashboard to provide user information, their orders, or their previous payment history.</p><p>When you embed your application using the dashboard in Starchats, your application will get the context of the conversation and contact as a window event. Implement a listener for the message event on your page to receive the context.</p><p>To add a new dashboard app, click on the button 'Add a new dashboard app'.</p>",
-      "DESCRIPTION": "Dashboard Apps allow organizations to embed an application inside the dashboard to provide the context for customer support agents. This feature allows you to create an application independently and embed that to provide user information, their orders, or their previous payment history.",
-      "LEARN_MORE": "Learn more about Dashboard Apps",
+      "TITLE": "儀表板應用程式",
+      "HEADER_BTN_TXT": "新增儀表板應用程式",
+      "SIDEBAR_TXT": "<p><b>儀表板應用程式</b></p><p>儀表板應用程式允許組織在 Starchats 儀表板中嵌入應用程式，為客服人員提供相關資訊。此功能讓您可以獨立建立應用程式，並將其嵌入儀表板中，提供使用者資訊、訂單記錄或過往付款歷史。</p><p>當您透過 Starchats 儀表板嵌入應用程式時，您的應用程式將以 window event 的形式接收對話和聯絡人的上下文資訊。請在您的頁面上實作 message event 監聽器以接收上下文。</p><p>若要新增儀表板應用程式，請點擊「新增儀表板應用程式」按鈕。</p>",
+      "DESCRIPTION": "儀表板應用程式允許組織在儀表板中嵌入應用程式，為客服人員提供相關資訊。此功能讓您可以獨立建立應用程式，並將其嵌入以提供使用者資訊、訂單記錄或過往付款歷史。",
+      "LEARN_MORE": "進一步瞭解儀表板應用程式",
+      "COUNT": "{n} 個儀表板應用程式",
+      "SEARCH_PLACEHOLDER": "搜尋儀表板應用程式...",
+      "NO_RESULTS": "找不到符合搜尋條件的儀表板應用程式",
       "LIST": {
-        "404": "There are no dashboard apps configured on this account yet",
-        "LOADING": "Fetching dashboard apps...",
+        "404": "此帳戶尚未設定任何儀表板應用程式",
+        "LOADING": "正在取得儀表板應用程式...",
         "TABLE_HEADER": {
-          "NAME": "姓名",
-          "ENDPOINT": "Endpoint",
+          "NAME": "名稱",
+          "ENDPOINT": "端點",
           "ACTIONS": "操作"
         },
         "EDIT_TOOLTIP": "編輯應用程式",
         "DELETE_TOOLTIP": "刪除應用程式"
       },
       "FORM": {
-        "TITLE_LABEL": "姓名",
-        "TITLE_PLACEHOLDER": "Enter a name for your dashboard app",
-        "TITLE_ERROR": "A name for the dashboard app is required",
-        "URL_LABEL": "Endpoint",
-        "URL_PLACEHOLDER": "Enter the endpoint URL where your app is hosted",
-        "URL_ERROR": "A valid URL is required"
+        "TITLE_LABEL": "名稱",
+        "TITLE_PLACEHOLDER": "請輸入儀表板應用程式的名稱",
+        "TITLE_ERROR": "儀表板應用程式名稱為必填",
+        "URL_LABEL": "端點",
+        "URL_PLACEHOLDER": "請輸入應用程式託管的端點 URL",
+        "URL_ERROR": "請輸入有效的 URL"
       },
       "CREATE": {
-        "HEADER": "Add a new dashboard app",
+        "HEADER": "新增儀表板應用程式",
         "FORM_SUBMIT": "送出",
         "FORM_CANCEL": "取消",
-        "API_SUCCESS": "Dashboard app configured successfully",
-        "API_ERROR": "We couldn't create an app. Please try again later"
+        "API_SUCCESS": "儀表板應用程式已成功設定",
+        "API_ERROR": "無法建立應用程式，請稍後再試"
       },
       "UPDATE": {
-        "HEADER": "Edit dashboard app",
+        "HEADER": "編輯儀表板應用程式",
         "FORM_SUBMIT": "更新",
         "FORM_CANCEL": "取消",
-        "API_SUCCESS": "Dashboard app updated successfully",
-        "API_ERROR": "無法更新應用程式，請稍後再試。"
+        "API_SUCCESS": "儀表板應用程式已成功更新",
+        "API_ERROR": "無法更新應用程式，請稍後再試"
       },
       "DELETE": {
         "CONFIRM_YES": "是，刪除",
         "CONFIRM_NO": "否，保留",
-        "TITLE": "刪除確認",
-        "MESSAGE": "你確定要刪除應用程式 {appName} 嗎？",
-        "API_SUCCESS": "Dashboard app deleted successfully",
-        "API_ERROR": "We couldn't delete the app. Please try again later"
-      },
-      "COUNT": "{n} 個儀表板應用程式",
-      "SEARCH_PLACEHOLDER": "搜尋儀表板應用程式...",
-      "NO_RESULTS": "找不到符合搜尋條件的儀表板應用程式"
+        "TITLE": "確認刪除",
+        "MESSAGE": "您確定要刪除應用程式 {appName} 嗎？",
+        "API_SUCCESS": "儀表板應用程式已成功刪除",
+        "API_ERROR": "無法刪除應用程式，請稍後再試"
+      }
     },
     "LINEAR": {
-      "ADD_OR_LINK_BUTTON": "Create/Link Linear Issue",
-      "LOADING": "Fetching linear issues...",
-      "LOADING_ERROR": "There was an error fetching the linear issues, please try again",
+      "HEADER": "Linear",
+      "ADD_OR_LINK_BUTTON": "建立/連結 Linear 議題",
+      "LOADING": "正在取得 Linear 議題...",
+      "LOADING_ERROR": "取得 Linear 議題時發生錯誤，請重試",
       "CREATE": "建立",
       "LINK": {
-        "SEARCH": "Search issues",
-        "SELECT": "Select issue",
+        "SEARCH": "搜尋議題",
+        "SELECT": "選擇議題",
         "TITLE": "連結",
-        "EMPTY_LIST": "No linear issues found",
-        "LOADING": "Loading",
-        "ERROR": "There was an error fetching the linear issues, please try again",
-        "LINK_SUCCESS": "Issue linked successfully",
-        "LINK_ERROR": "There was an error linking the issue, please try again",
-        "LINK_TITLE": "Conversation (#{conversationId}) with {name}"
+        "EMPTY_LIST": "找不到 Linear 議題",
+        "LOADING": "載入中",
+        "ERROR": "取得 Linear 議題時發生錯誤，請重試",
+        "LINK_SUCCESS": "議題已成功連結",
+        "LINK_ERROR": "連結議題時發生錯誤，請重試",
+        "LINK_TITLE": "對話（#{conversationId}）與 {name}"
       },
       "ADD_OR_LINK": {
-        "TITLE": "Create/link linear issue",
-        "DESCRIPTION": "Create Linear issues from conversations, or link existing ones for seamless tracking.",
+        "TITLE": "建立/連結 Linear 議題",
+        "DESCRIPTION": "從對話中建立 Linear 議題，或連結現有議題以進行無縫追蹤。",
         "FORM": {
           "TITLE": {
             "LABEL": "標題",
-            "PLACEHOLDER": "Enter title",
+            "PLACEHOLDER": "請輸入標題",
             "REQUIRED_ERROR": "標題為必填"
           },
           "DESCRIPTION": {
-            "LABEL": "描述資訊",
-            "PLACEHOLDER": "Enter description"
+            "LABEL": "描述",
+            "PLACEHOLDER": "請輸入描述"
           },
           "TEAM": {
-            "LABEL": "Team",
+            "LABEL": "團隊",
             "PLACEHOLDER": "選擇團隊",
-            "SEARCH": "Search team",
-            "REQUIRED_ERROR": "Team is required"
+            "SEARCH": "搜尋團隊",
+            "REQUIRED_ERROR": "團隊為必填"
           },
           "ASSIGNEE": {
-            "LABEL": "Assignee",
-            "PLACEHOLDER": "Select assignee",
-            "SEARCH": "Search assignee"
+            "LABEL": "負責人",
+            "PLACEHOLDER": "選擇負責人",
+            "SEARCH": "搜尋負責人"
           },
           "PRIORITY": {
             "LABEL": "優先程度",
-            "PLACEHOLDER": "Select priority",
-            "SEARCH": "Search priority"
+            "PLACEHOLDER": "選擇優先程度",
+            "SEARCH": "搜尋優先程度"
           },
           "LABEL": {
-            "LABEL": "Label",
-            "PLACEHOLDER": "Select label",
-            "SEARCH": "Search label"
+            "LABEL": "標籤",
+            "PLACEHOLDER": "選擇標籤",
+            "SEARCH": "搜尋標籤"
           },
           "STATUS": {
             "LABEL": "狀態",
-            "PLACEHOLDER": "Select status",
-            "SEARCH": "Search status"
+            "PLACEHOLDER": "選擇狀態",
+            "SEARCH": "搜尋狀態"
           },
           "PROJECT": {
-            "LABEL": "Project",
-            "PLACEHOLDER": "Select project",
-            "SEARCH": "Search project"
+            "LABEL": "專案",
+            "PLACEHOLDER": "選擇專案",
+            "SEARCH": "搜尋專案"
           }
         },
         "CREATE": "建立",
         "CANCEL": "取消",
-        "CREATE_SUCCESS": "Issue created successfully",
-        "CREATE_ERROR": "There was an error creating the issue, please try again",
-        "LOADING_TEAM_ERROR": "There was an error fetching the teams, please try again",
-        "LOADING_TEAM_ENTITIES_ERROR": "There was an error fetching the team entities, please try again"
+        "CREATE_SUCCESS": "議題已成功建立",
+        "CREATE_ERROR": "建立議題時發生錯誤，請重試",
+        "LOADING_TEAM_ERROR": "取得團隊時發生錯誤，請重試",
+        "LOADING_TEAM_ENTITIES_ERROR": "取得團隊項目時發生錯誤，請重試"
       },
       "ISSUE": {
         "STATUS": "狀態",
         "PRIORITY": "優先程度",
-        "ASSIGNEE": "Assignee",
+        "ASSIGNEE": "負責人",
         "LABELS": "標籤",
-        "CREATED_AT": "Created at {createdAt}"
+        "CREATED_AT": "建立於 {createdAt}"
       },
       "UNLINK": {
-        "TITLE": "Unlink",
-        "SUCCESS": "Issue unlinked successfully",
-        "ERROR": "There was an error unlinking the issue, please try again"
+        "TITLE": "取消連結",
+        "SUCCESS": "議題已成功取消連結",
+        "ERROR": "取消連結議題時發生錯誤，請重試"
       },
-      "NO_LINKED_ISSUES": "No linked issues found",
+      "NO_LINKED_ISSUES": "找不到已連結的議題",
       "DELETE": {
-        "TITLE": "Are you sure you want to delete the integration?",
-        "MESSAGE": "Are you sure you want to delete the integration?",
-        "CONFIRM": "是的，刪除",
+        "TITLE": "您確定要刪除此整合嗎？",
+        "MESSAGE": "您確定要刪除此整合嗎？",
+        "CONFIRM": "是，刪除",
         "CANCEL": "取消"
       },
       "CTA": {
-        "TITLE": "Connect to Linear",
-        "AGENT_DESCRIPTION": "Linear workspace is not connected. Request your administrator to connect a workspace to use this integration.",
-        "DESCRIPTION": "Linear workspace is not connected. Click the button below to connect your workspace to use this integration.",
-        "BUTTON_TEXT": "Connect Linear workspace"
-      },
-      "HEADER": "Linear"
+        "TITLE": "連接至 Linear",
+        "AGENT_DESCRIPTION": "Linear 工作區尚未連接。請聯繫您的管理員連接工作區以使用此整合。",
+        "DESCRIPTION": "Linear 工作區尚未連接。點擊下方按鈕連接您的工作區以使用此整合。",
+        "BUTTON_TEXT": "連接 Linear 工作區"
+      }
     },
     "NOTION": {
+      "HEADER": "Notion",
       "DELETE": {
-        "TITLE": "Are you sure you want to delete the Notion integration?",
-        "MESSAGE": "Deleting this integration will remove access to your Notion workspace and stop all related functionality.",
-        "CONFIRM": "是的，刪除",
+        "TITLE": "您確定要刪除 Notion 整合嗎？",
+        "MESSAGE": "刪除此整合將會移除對您 Notion 工作區的存取權限，並停止所有相關功能。",
+        "CONFIRM": "是，刪除",
         "CANCEL": "取消"
-      },
-      "HEADER": "Notion"
-    },
-    "SEARCH_PLACEHOLDER": "搜尋整合...",
-    "NO_RESULTS": "找不到符合搜尋條件的整合"
+      }
+    }
   },
   "COSMOS": {
     "NAME": "Cosmos",
     "HEADER_KNOW_MORE": "瞭解更多",
+    "OVERVIEW": {
+      "HEADER": "總覽",
+      "WELCOME": {
+        "LABEL": "Cosmos summary",
+        "LOADING": "Generating summary…"
+      },
+      "INBOX_BANNER": {
+        "TEXT": "This assistant isn't connected to any inbox yet, so it won't respond to conversations.",
+        "ACTION": "Connect inbox",
+        "DISMISS": "關閉"
+      },
+      "COVERAGE_BANNER": {
+        "TEXT": "{count} FAQ suggestions are ready for review, keeping coverage at {coverage}%. Approve them so your assistant can resolve more on its own.",
+        "ACTION": "Review suggestions",
+        "DISMISS": "關閉"
+      },
+      "RANGES": {
+        "LAST_DAYS": "Last {count} days",
+        "THIS_MONTH": "本月",
+        "LAST_MONTH": "上個月"
+      },
+      "METRICS": {
+        "HANDLED": {
+          "LABEL": "Conversations handled",
+          "HINT": "Distinct conversations this assistant replied in."
+        },
+        "AUTO_RESOLUTION": {
+          "LABEL": "Auto-resolution rate",
+          "HINT": "Share of handled conversations closed without a human reply."
+        },
+        "HANDOFF": {
+          "LABEL": "Handoff rate",
+          "HINT": "Share of handled conversations escalated to a human agent."
+        },
+        "HOURS_SAVED": {
+          "LABEL": "Time saved",
+          "HINT": "Estimate: Cosmos replies times ~2 minutes of assumed agent effort per reply. Directional, not measured labor."
+        },
+        "REOPEN": {
+          "LABEL": "Reopen rate",
+          "HINT": "Auto-resolved conversations that were reopened afterwards."
+        },
+        "DEPTH": {
+          "LABEL": "Messages / conversation",
+          "HINT": "Average replies the assistant sends per conversation."
+        }
+      },
+      "DRILLDOWN": {
+        "EMPTY": "No records found for this metric.",
+        "ERROR": "Could not load records. Please try again.",
+        "LOAD_MORE": "載入更多",
+        "RESULT_COUNT_CONVERSATION": "{count} conversation | {count} conversations"
+      },
+      "KNOWLEDGE": {
+        "TITLE": "Knowledge coverage",
+        "COVERAGE": "{pct}% approved",
+        "APPROVED": "Approved FAQs",
+        "SUGGESTIONS": "FAQ suggestions",
+        "DOCUMENTS": "文件"
+      },
+      "LINKS": {
+        "DOCS": {
+          "TITLE": "Cosmos docs",
+          "DESCRIPTION": "Guides and how-tos for Cosmos"
+        },
+        "PLAYGROUND": {
+          "TITLE": "Playground",
+          "DESCRIPTION": "Test this assistant's replies"
+        },
+        "BILLING": {
+          "TITLE": "帳單",
+          "DESCRIPTION": "Manage credits and plan"
+        }
+      }
+    },
     "ASSISTANT_SWITCHER": {
       "ASSISTANTS": "助理",
       "SWITCH_ASSISTANT": "切換助理",
@@ -441,6 +524,18 @@
       "DESCRIPTION": "使用此 Playground 向您的助理傳送訊息，檢查其回應是否準確、快速且符合您期望的語氣。",
       "CREDIT_NOTE": "在此傳送的訊息將計入您的 Cosmos 額度。"
     },
+    "PAYWALL": {
+      "TITLE": "升級以使用 Cosmos AI",
+      "AVAILABLE_ON": "免費方案不提供 Cosmos。",
+      "UPGRADE_PROMPT": "升級您的方案以取得助理、Copilot 等功能的存取權限。",
+      "UPGRADE_NOW": "立即升級",
+      "CANCEL_ANYTIME": "您可以隨時更改或取消方案"
+    },
+    "ENTERPRISE_PAYWALL": {
+      "AVAILABLE_ON": "Cosmos AI 僅在企業方案中提供。",
+      "UPGRADE_PROMPT": "升級您的方案以取得助理、Copilot 等功能的存取權限。",
+      "ASK_ADMIN": "請聯繫您的管理員進行升級。"
+    },
     "BANNER": {
       "RESPONSES": "您已使用超過 80% 的回應額度。若要繼續使用 Cosmos AI，請升級方案。",
       "DOCUMENTS": "文件額度已用完。請升級以繼續使用 Cosmos AI。"
@@ -480,10 +575,6 @@
           "LABEL": "名稱",
           "PLACEHOLDER": "請輸入助理名稱",
           "ERROR": "名稱為必填"
-        },
-        "TEMPERATURE": {
-          "LABEL": "回應溫度",
-          "DESCRIPTION": "調整助理回應的創造性或限制性。較低的值會產生更聚焦且確定性的回應，而較高的值則允許更多創意和多樣化的輸出。"
         },
         "DESCRIPTION": {
           "LABEL": "描述",
@@ -726,6 +817,7 @@
     "DOCUMENTS": {
       "HEADER": "文件",
       "ADD_NEW": "建立新文件",
+      "FAQ_COUNT": "{n} FAQ | {n} FAQs",
       "SELECTED": "已選擇 {count} 個",
       "SELECT_ALL": "全選（{count}）",
       "UNSELECT_ALL": "取消全選（{count}）",
@@ -785,7 +877,27 @@
       },
       "RELATED_RESPONSES": {
         "TITLE": "相關常見問答",
-        "DESCRIPTION": "這些常見問答是直接從文件中生成的。"
+        "EMPTY": "No FAQs have been generated from this document yet."
+      },
+      "DETAILS": {
+        "DESCRIPTION": "Review the crawled content and the FAQs generated from this source.",
+        "SOURCE": "Source",
+        "GENERATED_FAQS": "Generated FAQs",
+        "LAST_UPDATED": "Last updated",
+        "NOT_AVAILABLE": "不可用",
+        "CONTENT_TAB": "Crawled content",
+        "PDF_TAB": "PDF details",
+        "CONTENT_TITLE": "Crawled content",
+        "PDF_TITLE": "PDF file",
+        "PDF_DESCRIPTION": "Review the original PDF source.",
+        "CHARACTER_COUNT": "{count} characters extracted",
+        "COPY_CONTENT": "複製",
+        "COPY_SUCCESS": "Crawled content copied to clipboard",
+        "COPY_ERROR": "Could not copy crawled content",
+        "VIEW_RAW": "View raw",
+        "VIEW_PREVIEW": "View preview",
+        "UNREADABLE_CONTENT": "Readable content could not be extracted from this document. You can view the raw extracted content.",
+        "EMPTY_CONTENT": "No crawled content is available for this document yet."
       },
       "FORM_DESCRIPTION": "請輸入文件的 URL 將其新增為知識來源，並選擇要關聯的助理。",
       "CREATE": {
@@ -825,7 +937,7 @@
         "ERROR_MESSAGE": "刪除文件時發生錯誤，請重試。"
       },
       "OPTIONS": {
-        "VIEW_RELATED_RESPONSES": "檢視相關回應",
+        "VIEW_DETAILS": "查看詳細資訊",
         "SYNC_NOW": "Refresh now",
         "RETRY_SYNC": "Retry refresh",
         "DELETE_DOCUMENT": "刪除文件"
@@ -874,6 +986,18 @@
         "CONFIRM": "是，刪除",
         "SUCCESS_MESSAGE": "自訂工具已成功刪除",
         "ERROR_MESSAGE": "刪除自訂工具失敗"
+      },
+      "PAYWALL": {
+        "TITLE": "升級以在 Cosmos 中使用工具",
+        "AVAILABLE_ON": "Cosmos 工具僅適用於 Business 與 Enterprise 方案。請升級至 Business 方案以使用此功能。",
+        "UPGRADE_PROMPT": "",
+        "UPGRADE_NOW": "開啟帳單",
+        "CANCEL_ANYTIME": ""
+      },
+      "ENTERPRISE_PAYWALL": {
+        "AVAILABLE_ON": "Cosmos 工具僅適用於付費方案。",
+        "UPGRADE_PROMPT": "請升級至付費方案以使用此功能。",
+        "ASK_ADMIN": "請聯繫您的管理員進行升級。"
       },
       "TEST": {
         "BUTTON": "測試連接",
@@ -960,7 +1084,6 @@
     },
     "RESPONSES": {
       "HEADER": "常見問答",
-      "PENDING_FAQS": "待審核的常見問答",
       "ADD_NEW": "建立新的常見問答",
       "DOCUMENTABLE": {
         "CONVERSATION": "對話 #{id}"
@@ -969,12 +1092,10 @@
       "SELECT_ALL": "全選（{count}）",
       "UNSELECT_ALL": "取消全選（{count}）",
       "SEARCH_PLACEHOLDER": "搜尋常見問答...",
-      "BULK_APPROVE_BUTTON": "核准",
-      "BULK_DELETE_BUTTON": "刪除",
-      "BULK_APPROVE": {
-        "SUCCESS_MESSAGE": "常見問答已成功核准",
-        "ERROR_MESSAGE": "核准常見問答時發生錯誤，請重試。"
+      "ERRORS": {
+        "LOAD": "There was an error loading FAQs. Please try again."
       },
+      "BULK_DELETE_BUTTON": "刪除",
       "BULK_DELETE": {
         "TITLE": "刪除常見問答？",
         "DESCRIPTION": "您確定要刪除所選的常見問答嗎？此操作無法復原。",
@@ -989,20 +1110,9 @@
         "SUCCESS_MESSAGE": "常見問答已成功刪除",
         "ERROR_MESSAGE": "刪除常見問答時發生錯誤，請重試。"
       },
-      "FILTER": {
-        "ASSISTANT": "助理：{selected}",
-        "STATUS": "狀態：{selected}",
-        "ALL_ASSISTANTS": "全部"
-      },
-      "STATUS": {
-        "TITLE": "狀態",
-        "PENDING": "待審核",
-        "APPROVED": "已核准",
-        "ALL": "全部"
-      },
-      "PENDING_BANNER": {
-        "TITLE": "Cosmos 發現了一些客戶正在尋找的常見問答。",
-        "ACTION": "點此檢視"
+      "SUGGESTIONS_BANNER": {
+        "TITLE": "Cosmos grouped recurring customer questions into FAQ suggestions.",
+        "ACTION": "Review suggestions"
       },
       "FORM_DESCRIPTION": "新增問題及其對應的答案至知識庫，並選擇要關聯的助理。",
       "CREATE": {
@@ -1035,13 +1145,49 @@
       },
       "EMPTY_STATE": {
         "TITLE": "找不到常見問答",
-        "NO_PENDING_TITLE": "沒有更多待審核的常見問答",
         "SUBTITLE": "常見問答可幫助助理為客戶的問題提供快速且準確的回答。它們可以從您的內容自動生成，也可以手動新增。",
         "CLEAR_SEARCH": "清除篩選條件",
         "FEATURE_SPOTLIGHT": {
           "TITLE": "Cosmos 常見問答",
           "NOTE": "Cosmos 常見問答會偵測常見的客戶問題——無論是知識庫中缺少的還是經常被問到的——並生成相關的常見問答以改善支援服務。您可以檢視每個建議並決定是否核准或拒絕。"
         }
+      }
+    },
+    "FAQ_SUGGESTIONS": {
+      "HEADER": "FAQ suggestions",
+      "SEARCH_PLACEHOLDER": "Search suggestions...",
+      "QUEUE_COUNT": "{count} suggestion to review | {count} suggestions to review",
+      "QUEUE_HINT": "Ranked by customer demand",
+      "SOURCE_COUNT": "{count} conversation | {count} conversations",
+      "REVIEW": "Review sources",
+      "APPROVE": "核准",
+      "APPROVE_FAQ": "Approve FAQ",
+      "DISMISS": "關閉",
+      "SAVE": "儲存變更",
+      "DETAILS": {
+        "TITLE": "Review FAQ suggestion",
+        "DESCRIPTION": "Cosmos grouped {count} conversation into this suggestion. Review the evidence and refine the FAQ before approval. | Cosmos grouped {count} conversations into this suggestion. Review the evidence and refine the FAQ before approval.",
+        "SOURCES": "Source conversations",
+        "SOURCE_PROGRESS": "{visible} of {total}",
+        "NO_SOURCES": "No accessible source conversations were found.",
+        "RETRY": "Retry"
+      },
+      "EMPTY_STATE": {
+        "TITLE": "The review queue is clear",
+        "SUBTITLE": "New FAQ suggestions will appear here when they are ready to review.",
+        "CLEAR_SEARCH": "Clear search"
+      },
+      "SUCCESS": {
+        "APPROVED": "FAQ approved and added to Cosmos's knowledge.",
+        "DISMISSED": "Suggestion dismissed.",
+        "SAVED": "Suggestion updated."
+      },
+      "ERRORS": {
+        "LOAD": "There was an error loading FAQ suggestions. Please try again.",
+        "LOAD_DETAILS": "There was an error loading the source conversations.",
+        "APPROVE": "There was an error approving the FAQ. Please try again.",
+        "DISMISS": "There was an error dismissing the suggestion. Please try again.",
+        "SAVE": "There was an error saving the suggestion. Please try again."
       }
     },
     "INBOXES": {

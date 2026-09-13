@@ -2,7 +2,6 @@
   "CONTACT_PANEL": {
     "NOT_AVAILABLE": "Indisponível",
     "EMAIL_ADDRESS": "Endereço de e-mail",
-    "PROTOCOL": "Protocolo",
     "PHONE_NUMBER": "Número de telefone",
     "IDENTIFIER": "Identificador",
     "COPY_SUCCESSFUL": "Copiado para área de transferência com sucesso",
@@ -18,6 +17,15 @@
     "IP_ADDRESS": "Endereço IP",
     "CREATED_AT_LABEL": "Criado",
     "NEW_MESSAGE": "Nova Mensagem",
+    "CALL": "Chamada",
+    "CALL_INITIATED": "Efetuando chamada…",
+    "CALL_FAILED": "Não foi possível iniciar a chamada. Tente novamente.",
+    "WHATSAPP_CALL_PERMISSION_REQUESTED": "Solicitação de permissão de chamada enviada ao contato. Tente novamente após a aceitação.",
+    "WHATSAPP_CALL_PERMISSION_PENDING": "Uma solicitação de permissão de chamada já foi enviada recentemente. Tente novamente após o contato aceitar.",
+    "CLICK_TO_EDIT": "Click to edit",
+    "VOICE_INBOX_PICKER": {
+      "TITLE": "Escolha uma caixa de entrada de voz"
+    },
     "CONVERSATIONS": {
       "NO_RECORDS_FOUND": "Não há conversas anteriores associadas a este contato.",
       "TITLE": "Conversas anteriores"
@@ -51,15 +59,7 @@
       "CONTACT_LABELS": "Etiquetas de contato",
       "PREVIOUS_CONVERSATIONS": "Conversas anteriores",
       "NO_RECORDS_FOUND": "Nenhum atributo encontrado"
-    },
-    "CALL": "Chamada",
-    "CALL_UNDER_DEVELOPMENT": "Calling is under development",
-    "VOICE_INBOX_PICKER": {
-      "TITLE": "Choose a voice inbox"
-    },
-    "CALL_INITIATED": "Efetuando chamada…",
-    "CALL_FAILED": "Não foi possível iniciar a chamada. Tente novamente.",
-    "CLICK_TO_EDIT": "Click to edit"
+    }
   },
   "EDIT_CONTACT": {
     "BUTTON_LABEL": "Editar Contato",
@@ -195,7 +195,7 @@
   "CONTACTS_PAGE": {
     "LIST": {
       "TABLE_HEADER": {
-        "SOCIAL_PROFILES": "Social Profiles"
+        "SOCIAL_PROFILES": "Perfis Sociais"
       }
     }
   },
@@ -320,9 +320,9 @@
         "UNBLOCK_ERROR_MESSAGE": "Não foi possível desbloquear o contato. Tente novamente mais tarde.",
         "IMPORT_CONTACT": {
           "TITLE": "Importar contatos",
-          "DESCRIPTION": "Importar contatos através de um arquivo CSV ou Excel (XLS/XLSX).",
-          "DOWNLOAD_LABEL": "Baixar um exemplo de CSV.",
-          "LABEL": "Arquivo (CSV ou Excel):",
+          "DESCRIPTION": "Importar contatos através de um arquivo CSV.",
+          "DOWNLOAD_LABEL": "Baixar um exemplo de csv.",
+          "LABEL": "Arquivo CSV:",
           "CHOOSE_FILE": "Escolher arquivo",
           "CHANGE": "Trocar",
           "CANCEL": "Cancelar",
@@ -332,21 +332,16 @@
         },
         "EXPORT_CONTACT": {
           "TITLE": "Exportar contatos",
-          "FORMAT_CSV_LABEL": "CSV",
-          "FORMAT_CSV_DESC": "Compatível com Excel, Google Sheets e outros programas",
-          "FORMAT_XLSX_LABEL": "XLSX (Excel)",
-          "FORMAT_XLSX_DESC": "Arquivo Excel nativo com formatação",
-          "DOWNLOAD": "Baixar",
-          "SEND_EMAIL": "Enviar por e-mail",
+          "DESCRIPTION": "Exporte rapidamente um arquivo CSV com detalhes completos dos seus contatos",
+          "CONFIRM": "Exportar",
           "SUCCESS_MESSAGE": "Exportando. Você será notificado por e-mail quando o arquivo estiver pronto para ser baixado.",
-          "DOWNLOAD_SUCCESS_MESSAGE": "Download iniciado com sucesso.",
           "ERROR_MESSAGE": "Ocorreu um erro, por favor tente novamente"
         },
         "SORT_BY": {
           "LABEL": "Classificar por",
           "OPTIONS": {
             "NAME": "Nome",
-            "EMAIL": "e-mail",
+            "EMAIL": "E-mail",
             "PHONE_NUMBER": "Número de telefone",
             "COMPANY": "Empresa",
             "COUNTRY": "País/região",
@@ -388,12 +383,12 @@
     },
     "FILTER": {
       "NAME": "Nome",
-      "EMAIL": "e-mail",
+      "EMAIL": "E-mail",
       "PHONE_NUMBER": "Número de telefone",
       "IDENTIFIER": "Identificador",
       "COUNTRY": "País/região",
       "CITY": "Cidade",
-      "INBOX": "Caixa de Entrada",
+      "COMPANY": "Empresa",
       "CREATED_AT": "Criado em",
       "LAST_ACTIVITY": "Última atividade",
       "REFERER_LINK": "Link de origem",
@@ -415,8 +410,7 @@
       "ACTIVE_FILTERS": {
         "MORE_FILTERS": "+ {count} mais filtros",
         "CLEAR_FILTERS": "Limpar filtros"
-      },
-      "COMPANY": "Empresa"
+      }
     },
     "CARD": {
       "OF": "de",
@@ -449,13 +443,6 @@
           },
           "COMPANY_NAME": {
             "PLACEHOLDER": "Digite o nome da empresa"
-          },
-          "INBOX": {
-            "PLACEHOLDER": "Selecione a caixa de entrada"
-          },
-          "RESPONSIBLE_AGENT": {
-            "PLACEHOLDER": "Selecione o agente responsável",
-            "CLEAR_OPTION": "Sem agente responsável"
           }
         },
         "UPDATE_BUTTON": "Atualizar contato",
@@ -474,17 +461,17 @@
           "INSTAGRAM": {
             "PLACEHOLDER": "Adicionar Instagram"
           },
-          "LINKEDIN": {
-            "PLACEHOLDER": "Adicionar LinkedIn"
-          },
-          "TWITTER": {
-            "PLACEHOLDER": "Adicionar Twitter"
-          },
           "TELEGRAM": {
             "PLACEHOLDER": "Adicionar Telegram"
           },
           "TIKTOK": {
             "PLACEHOLDER": "Adicionar TikTok"
+          },
+          "LINKEDIN": {
+            "PLACEHOLDER": "Adicionar LinkedIn"
+          },
+          "TWITTER": {
+            "PLACEHOLDER": "Adicionar Twitter"
           }
         }
       },
@@ -496,7 +483,6 @@
     "DETAILS": {
       "CREATED_AT": "Criado {date}",
       "LAST_ACTIVITY": "Última atividade {date}",
-      "RESPONSIBLE_AGENT": "Agente responsável",
       "DELETE_CONTACT_DESCRIPTION": "Excluir permanentemente este contato. Esta ação é irreversível",
       "DELETE_CONTACT": "Excluir contato",
       "DELETE_DIALOG": {
@@ -524,24 +510,11 @@
         "ATTRIBUTES": "Atributos",
         "HISTORY": "Histórico",
         "NOTES": "Notas",
+        "MEDIA": "Mídia",
         "MERGE": "Mesclar"
       },
       "HISTORY": {
-        "EMPTY_STATE": "Não há conversas anteriores associadas a este contato",
-        "BULK_TRANSCRIPT": {
-          "BUTTON": "Exportar todas",
-          "TITLE": "Exportar todas as conversas",
-          "DESC": "Exporte a transcrição de todas as {count} conversa(s) deste contato em um único arquivo.",
-          "SEND_TO_CONTACT": "Enviar para o contato",
-          "SEND_TO_OTHER": "Enviar para outro e-mail",
-          "EMAIL_PLACEHOLDER": "Digite o endereço de e-mail",
-          "EMAIL_ERROR": "Por favor, informe um e-mail válido",
-          "DOWNLOAD": "Baixar (.txt)",
-          "CANCEL": "Cancelar",
-          "SEND": "Enviar",
-          "SEND_SUCCESS": "Transcrição enviada com sucesso",
-          "SEND_ERROR": "Não foi possível enviar a transcrição. Tente novamente."
-        }
+        "EMPTY_STATE": "Não há conversas anteriores associadas a este contato"
       },
       "ATTRIBUTES": {
         "SEARCH_PLACEHOLDER": "Pesquisar atributos",
@@ -593,12 +566,12 @@
         "WROTE": "escreveu",
         "YOU": "Você",
         "SAVE": "Salvar nota",
+        "ADD_NOTE": "Adicionar nota de contato",
         "EXPAND": "Expandir",
         "COLLAPSE": "Recolher",
         "NO_NOTES": "Sem notas, você pode adicionar notas a partir da página de detalhes do contato.",
         "EMPTY_STATE": "Não existem notas associadas a este contato. Você pode adicionar uma nota digitando na caixa acima.",
-        "ADD_NOTE": "Adicionar nota",
-        "CONVERSATION_EMPTY_STATE": "Nenhuma conversa encontrada"
+        "CONVERSATION_EMPTY_STATE": "Ainda não há notas. Use o botão Adicionar nota para criar uma."
       }
     },
     "EMPTY_STATE": {
@@ -611,9 +584,36 @@
     },
     "LOAD_MORE": "Carregar mais"
   },
+  "CONTACTS_BULK_ACTIONS": {
+    "ASSIGN_LABELS": "Atribuir rótulo",
+    "REMOVE_LABELS": "Remover Etiquetas",
+    "ASSIGN_LABELS_SUCCESS": "Rótulos atribuídos com sucesso.",
+    "ASSIGN_LABELS_FAILED": "Falha ao atribuir etiquetas",
+    "REMOVE_LABELS_SUCCESS": "Etiquetas removidas com sucesso.",
+    "REMOVE_LABELS_FAILED": "Falha ao remover etiquetas",
+    "DESCRIPTION": "Selecione as etiquetas que deseja adicionar aos contatos selecionados.",
+    "NO_LABELS_FOUND": "Nenhuma etiqueta disponível ainda.",
+    "SELECTED_COUNT": "{count} selecionado",
+    "CLEAR_SELECTION": "Limpar seleção",
+    "SELECT_ALL": "Selecionar todos ({count})",
+    "DELETE_CONTACTS": "Excluir",
+    "DELETE_SUCCESS": "Contatos excluídos com sucesso.",
+    "DELETE_FAILED": "Falha ao excluir os contatos.",
+    "DELETE_DIALOG": {
+      "TITLE": "Excluir os contatos selecionados",
+      "SINGULAR_TITLE": "Excluir o contato selecionado",
+      "DESCRIPTION": "Isso excluirá permanentemente {count} contatos selecionados. Esta ação não pode ser desfeita.",
+      "SINGULAR_DESCRIPTION": "Isso excluirá permanentemente o contato selecionado. Esta ação não pode ser desfeita.",
+      "CONFIRM_MULTIPLE": "Excluir contatos",
+      "CONFIRM_SINGLE": "Excluir contato"
+    }
+  },
   "COMPOSE_NEW_CONVERSATION": {
     "CONTACT_SEARCH": {
       "ERROR_MESSAGE": "Não foi possível completar a pesquisa. Por favor, tente novamente."
+    },
+    "CONTACT_CREATE": {
+      "ERROR_MESSAGE": "Não foi possível criar o contato. Por favor, tente novamente."
     },
     "FORM": {
       "GO_TO_CONVERSATION": "Visualizar",
@@ -622,7 +622,7 @@
       "NO_INBOX_ALERT": "Não há caixas de entrada disponíveis para iniciar uma conversa com este contato.",
       "CONTACT_SELECTOR": {
         "LABEL": "Para:",
-        "TAG_INPUT_PLACEHOLDER": "Pesquisar um contato com o nome, e-mail ou número de telefone",
+        "TAG_INPUT_PLACEHOLDER": "Digite pelo menos 2 caracteres para pesquisar por nome, e-mail ou número de telefone",
         "CONTACT_CREATING": "Criando contato..."
       },
       "INBOX_SELECTOR": {
@@ -633,9 +633,9 @@
         "SUBJECT_LABEL": "Assunto:",
         "SUBJECT_PLACEHOLDER": "Digite o assunto do seu e-mail aqui",
         "CC_LABEL": "Cc:",
-        "CC_PLACEHOLDER": "Pesquisar por um contato com seu endereço de e-mail",
+        "CC_PLACEHOLDER": "Digite pelo menos 2 caracteres para pesquisar por e-mail",
         "BCC_LABEL": "CCO:",
-        "BCC_PLACEHOLDER": "Pesquisar por um contato com seu endereço de e-mail",
+        "BCC_PLACEHOLDER": "Digite pelo menos 2 caracteres para pesquisar por e-mail",
         "BCC_BUTTON": "CCO"
       },
       "MESSAGE_EDITOR": {
@@ -652,40 +652,19 @@
           "SEND_MESSAGE": "Enviar mensagem"
         }
       },
-      "ACTION_BUTTONS": {
-        "DISCARD": "Descartar",
-        "SEND": "Enviar ({keyCode})"
-      },
       "TWILIO_OPTIONS": {
         "LABEL": "Selecione o modelo",
         "SEARCH_PLACEHOLDER": "Pesquisar modelos",
         "EMPTY_STATE": "Nenhum modelo encontrado",
         "TEMPLATE_PARSER": {
-          "BACK": "Voltar atrás",
+          "BACK": "Voltar",
           "SEND_MESSAGE": "Enviar mensagem"
         }
+      },
+      "ACTION_BUTTONS": {
+        "DISCARD": "Descartar",
+        "SEND": "Enviar ({keyCode})"
       }
     }
-  },
-  "CONTACTS_BULK_ACTIONS": {
-    "ASSIGN_LABELS": "Atribuir etiquetas",
-    "ASSIGN_LABELS_FAILED": "Falha ao atribuir etiquetas",
-    "ASSIGN_LABELS_SUCCESS": "Etiquetas atribuídas com sucesso",
-    "CLEAR_SELECTION": "Limpar seleção",
-    "DELETE_CONTACTS": "Excluir contatos",
-    "DELETE_DIALOG": {
-      "CONFIRM_MULTIPLE": "Excluir {count} contatos selecionados",
-      "CONFIRM_SINGLE": "Excluir 1 contato selecionado",
-      "DESCRIPTION": "Esta ação não pode ser desfeita.",
-      "SINGULAR_DESCRIPTION": "Este contato será excluído permanentemente.",
-      "SINGULAR_TITLE": "Excluir contato",
-      "TITLE": "Excluir contatos selecionados"
-    },
-    "DELETE_FAILED": "Falha ao excluir contatos",
-    "DELETE_SUCCESS": "Contatos excluídos com sucesso",
-    "DESCRIPTION": "{count} contato(s) selecionado(s)",
-    "NO_LABELS_FOUND": "Nenhuma etiqueta encontrada",
-    "SELECTED_COUNT": "{count} selecionado(s)",
-    "SELECT_ALL": "Selecionar todos"
   }
 }

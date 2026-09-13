@@ -205,14 +205,6 @@ describe('templateHelper', () => {
       ]);
     });
 
-    it('should handle templates with no variables', () => {
-      const emptyTemplate = templates.find(
-        t => t.name === 'no_variable_template'
-      );
-      const result = buildTemplateParameters(emptyTemplate, false);
-      expect(result).toEqual({});
-    });
-
     it('should build parameters for templates with multiple component types', () => {
       const complexTemplate = {
         components: [

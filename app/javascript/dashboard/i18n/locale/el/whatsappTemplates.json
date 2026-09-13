@@ -3,11 +3,18 @@
     "MODAL": {
       "TITLE": "Πρότυπα Whatsapp",
       "SUBTITLE": "Επιλέξτε το πρότυπο Whatsapp που θέλετε να στείλετε",
-      "TEMPLATE_SELECTED_SUBTITLE": "Επεξεργασία {templateName}"
+      "TEMPLATE_SELECTED_SUBTITLE": "Configure template: {templateName}"
     },
     "PICKER": {
       "SEARCH_PLACEHOLDER": "Αναζήτηση Προτύπων",
       "NO_TEMPLATES_FOUND": "Δεν βρέθηκαν πρότυπα για",
+      "HEADER": "Header",
+      "BODY": "Body",
+      "FOOTER": "Footer",
+      "BUTTONS": "Buttons",
+      "CATEGORY": "Κατηγορία",
+      "MEDIA_CONTENT": "Media Content",
+      "MEDIA_CONTENT_FALLBACK": "media content",
       "NO_TEMPLATES_AVAILABLE": "No WhatsApp templates available. Click refresh to sync templates from WhatsApp.",
       "REFRESH_BUTTON": "Refresh templates",
       "REFRESH_SUCCESS": "Templates refresh initiated. It may take a couple of minutes to update.",
@@ -16,23 +23,17 @@
         "LANGUAGE": "Γλώσσα",
         "TEMPLATE_BODY": "Σώμα Προτύπου",
         "CATEGORY": "Κατηγορία"
-      },
-      "HEADER": "Header",
-      "BODY": "Body",
-      "FOOTER": "Footer",
-      "BUTTONS": "Buttons",
-      "CATEGORY": "Κατηγορία",
-      "MEDIA_CONTENT": "Media Content",
-      "MEDIA_CONTENT_FALLBACK": "media content"
+      }
     },
     "PARSER": {
       "VARIABLES_LABEL": "Μεταβλητές",
+      "HEADER_VARIABLES_LABEL": "Header variables",
+      "LANGUAGE": "Γλώσσα",
+      "CATEGORY": "Κατηγορία",
       "VARIABLE_PLACEHOLDER": "Εισάγετε τιμή για {variable}",
       "GO_BACK_LABEL": "Πίσω",
       "SEND_MESSAGE_LABEL": "Αποστολή μηνύματος",
       "FORM_ERROR_MESSAGE": "Παρακαλώ συμπληρώστε όλες τις μεταβλητές πριν την αποστολή",
-      "LANGUAGE": "Γλώσσα",
-      "CATEGORY": "Κατηγορία",
       "MEDIA_HEADER_LABEL": "{type} Header",
       "OTP_CODE": "Enter 4-8 digit OTP",
       "EXPIRY_MINUTES": "Enter expiry minutes",

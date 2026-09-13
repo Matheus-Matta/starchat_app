@@ -4,6 +4,7 @@ import { useI18n } from 'vue-i18n';
 import PreviewCard from 'dashboard/components/ui/PreviewCard.vue';
 import Thumbnail from 'dashboard/components/widgets/Thumbnail.vue';
 import RadioCard from 'dashboard/components-next/radioCard/RadioCard.vue';
+import { useBranding } from 'shared/composables/useBranding';
 
 const props = defineProps({
   senderNameType: {
@@ -20,11 +21,12 @@ const props = defineProps({
   },
 });
 
-const { senderNameType, businessName, isWebsiteChannel } = toRefs(props);
-
 const emit = defineEmits(['update']);
 
+const { senderNameType, businessName, isWebsiteChannel } = toRefs(props);
+
 const { t } = useI18n();
+const { replaceInstallationName } = useBranding();
 
 const senderNameKeyOptions = computed(() => [
   {
@@ -33,7 +35,7 @@ const senderNameKeyOptions = computed(() => [
     content: t('INBOX_MGMT.EDIT.SENDER_NAME_SECTION.FRIENDLY.SUBTITLE'),
     preview: {
       senderName: 'Smith',
-      businessName: 'Starchats',
+      businessName: replaceInstallationName('Starchats'),
       email: '<support@yourbusiness.com>',
     },
   },
@@ -43,7 +45,7 @@ const senderNameKeyOptions = computed(() => [
     content: t('INBOX_MGMT.EDIT.SENDER_NAME_SECTION.PROFESSIONAL.SUBTITLE'),
     preview: {
       senderName: '',
-      businessName: 'Starchats',
+      businessName: replaceInstallationName('Starchats'),
       email: '<support@yourbusiness.com>',
     },
   },
@@ -54,7 +56,7 @@ const isKeyOptionFriendly = key => key === 'friendly';
 const userName = keyOption =>
   isKeyOptionFriendly(keyOption.key)
     ? keyOption.preview.senderName
-    : keyOption.preview.businessName;
+    : props.businessName || keyOption.preview.businessName;
 
 const toggleSenderNameType = key => {
   emit('update', key);

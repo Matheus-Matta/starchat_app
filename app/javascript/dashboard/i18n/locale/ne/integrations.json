@@ -1,25 +1,27 @@
 {
   "INTEGRATION_SETTINGS": {
     "SHOPIFY": {
+      "HEADER": "Shopify",
       "DELETE": {
-        "TITLE": "Delete Shopify Integration",
-        "MESSAGE": "Are you sure you want to delete the Shopify integration?"
+        "TITLE": "Shopify एकीकरण मेटाउनु",
+        "MESSAGE": "के तपाईं साँच्चै Shopify एकीकरण मेटाउन चाहनुहुन्छ?"
       },
       "STORE_URL": {
-        "TITLE": "Connect Shopify Store",
-        "LABEL": "Store URL",
+        "TITLE": "Shopify स्टोर जडान गर्नु",
+        "LABEL": "स्टोर URL",
         "PLACEHOLDER": "your-store.myshopify.com",
-        "HELP": "Enter your Shopify store's myshopify.com URL",
-        "CANCEL": "Cancel",
-        "SUBMIT": "Connect Store"
+        "HELP": "तपाईंको Shopify स्टोरको myshopify.com URL प्रविष्ट गर्नुहोस्",
+        "CANCEL": "रद्द गर्नु",
+        "SUBMIT": "स्टोर जडान गर्नु"
       },
-      "ERROR": "There was an error connecting to Shopify. Please try again or contact support if the issue persists.",
-      "HEADER": "Shopify"
+      "ERROR": "Shopify सँग जडान गर्दा त्रुटि भयो। कृपया पुन: प्रयास गर्नुहोस् वा समस्या जारी रहेमा समर्थनलाई सम्पर्क गर्नुहोस्।"
     },
-    "HEADER": "Integrations",
-    "DESCRIPTION": "Starchats integrates with multiple tools and services to improve your team's efficiency. Explore the list below to configure your favorite apps.",
-    "LEARN_MORE": "Learn more about integrations",
-    "LOADING": "Fetching integrations",
+    "HEADER": "एकीकरणहरू",
+    "DESCRIPTION": "Starchats ले तपाईंको टोलीको कार्यक्षमता सुधार गर्न विभिन्न उपकरण र सेवाहरूसँग एकीकृत गर्दछ। तपाईंको मनपर्ने एपहरू कन्फिगर गर्न तलको सूची अन्वेषण गर्नुहोस्।",
+    "LEARN_MORE": "एकीकरणहरू बारे थप जान्नुहोस्",
+    "LOADING": "एकीकरणहरू ल्याउँदैछ",
+    "SEARCH_PLACEHOLDER": "Search integrations...",
+    "NO_RESULTS": "No integrations found matching your search",
     "COSMOS": {
       "DISABLED": "तपाईंको खातामा Cosmos सक्षम गरिएको छैन।",
       "CLICK_HERE_TO_CONFIGURE": "कन्फिगर गर्न यहाँ क्लिक गर्नुहोस्",
@@ -27,81 +29,14 @@
       "FAILED_TO_LOAD_CONSOLE": "Cosmos कन्सोल लोड गर्न असफल भयो। कृपया रिफ्रेश गरेर पुन: प्रयास गर्नुहोस्।"
     },
     "WEBHOOK": {
-      "SUBSCRIBED_EVENTS": "Subscribed Events",
-      "LEARN_MORE": "Learn more about webhooks",
-      "FORM": {
-        "CANCEL": "Cancel",
-        "DESC": "Webhook events provide you the realtime information about what's happening in your Starchats account. Please enter a valid URL to configure a callback.",
-        "SUBSCRIPTIONS": {
-          "LABEL": "Events",
-          "EVENTS": {
-            "CONVERSATION_CREATED": "Conversation Created",
-            "CONVERSATION_STATUS_CHANGED": "Conversation Status Changed",
-            "CONVERSATION_UPDATED": "Conversation Updated",
-            "MESSAGE_CREATED": "Message created",
-            "MESSAGE_UPDATED": "Message updated",
-            "WEBWIDGET_TRIGGERED": "Live chat widget opened by the user",
-            "CONTACT_CREATED": "Contact created",
-            "CONTACT_UPDATED": "Contact updated",
-            "CONVERSATION_TYPING_ON": "Conversation Typing On",
-            "CONVERSATION_TYPING_OFF": "Conversation Typing Off"
-          }
-        },
-        "END_POINT": {
-          "LABEL": "Webhook URL",
-          "PLACEHOLDER": "Example: {webhookExampleURL}",
-          "ERROR": "Please enter a valid URL"
-        },
-        "EDIT_SUBMIT": "Update webhook",
-        "ADD_SUBMIT": "Create webhook",
-        "NAME": {
-          "LABEL": "Webhook Name",
-          "PLACEHOLDER": "Enter the name of the webhook"
-        }
-      },
-      "TITLE": "Webhook",
-      "CONFIGURE": "Configure",
-      "HEADER": "Webhook settings",
-      "HEADER_BTN_TXT": "Add new webhook",
-      "LOADING": "Fetching attached webhooks",
-      "SEARCH_404": "There are no items matching this query",
-      "SIDEBAR_TXT": "<p><b>Webhooks</b> </p> <p>Webhooks are HTTP callbacks which can be defined for every account. They are triggered by events like message creation in Starchats. You can create more than one webhook for this account. <br /><br /> For creating a <b>webhook</b>, click on the <b>Add new webhook</b> button. You can also remove any existing webhook by clicking on the Delete button.</p>",
-      "LIST": {
-        "404": "There are no webhooks configured for this account.",
-        "TITLE": "Manage webhooks",
-        "TABLE_HEADER": {
-          "WEBHOOK_ENDPOINT": "Webhook endpoint",
-          "ACTIONS": "Actions"
-        }
-      },
-      "EDIT": {
-        "BUTTON_TEXT": "Edit",
-        "TITLE": "Edit webhook",
-        "API": {
-          "SUCCESS_MESSAGE": "Webhook configuration updated successfully",
-          "ERROR_MESSAGE": "Could not connect to Woot Server, Please try again later"
-        }
-      },
-      "ADD": {
-        "CANCEL": "Cancel",
-        "TITLE": "Add new webhook",
-        "API": {
-          "SUCCESS_MESSAGE": "Webhook configuration added successfully",
-          "ERROR_MESSAGE": "Could not connect to Woot Server, Please try again later"
-        }
-      },
-      "DELETE": {
-        "BUTTON_TEXT": "Delete",
-        "API": {
-          "SUCCESS_MESSAGE": "Webhook deleted successfully",
-          "ERROR_MESSAGE": "Could not connect to Woot Server, Please try again later"
-        },
-        "CONFIRM": {
-          "TITLE": "Confirm Deletion",
-          "MESSAGE": "Are you sure to delete the webhook? ({webhookURL})",
-          "YES": "Yes, Delete ",
-          "NO": "No, Keep it"
-        }
+      "SUBSCRIBED_EVENTS": "सदस्यता लिएका घटनाहरू",
+      "LEARN_MORE": "वेबहुकहरू बारे थप जान्नुहोस्",
+      "PAYWALL": {
+        "TITLE": "Webhooks are available on paid plans",
+        "AVAILABLE_ON": "Use webhooks to receive real-time events from your Starchats account.",
+        "UPGRADE_PROMPT": "Upgrade to the Startups, Business, or Enterprise plan to use webhooks.",
+        "UPGRADE_NOW": "Upgrade now",
+        "CANCEL_ANYTIME": "Change or cancel your plan anytime."
       },
       "SECRET": {
         "LABEL": "Secret",
@@ -113,95 +48,132 @@
       },
       "COUNT": "{n} webhook | {n} webhooks",
       "SEARCH_PLACEHOLDER": "Search webhooks...",
-      "NO_RESULTS": "No webhooks found matching your search"
+      "NO_RESULTS": "No webhooks found matching your search",
+      "FORM": {
+        "CANCEL": "रद्द गर्नुहोस्",
+        "DESC": "वेबहुक घटनाहरूले तपाईंलाई तपाईंको Starchats खातामा के भइरहेको छ भन्ने बारे वास्तविक-समय जानकारी प्रदान गर्छ। कृपया कलब्याक कन्फिगर गर्न मान्य URL प्रविष्ट गर्नुहोस्।",
+        "SUBSCRIPTIONS": {
+          "LABEL": "घटनाहरू",
+          "EVENTS": {
+            "CONVERSATION_CREATED": "संवाद सिर्जना भयो",
+            "CONVERSATION_STATUS_CHANGED": "संवाद स्थिति परिवर्तन भयो",
+            "CONVERSATION_UPDATED": "संवाद अपडेट भयो",
+            "MESSAGE_CREATED": "सन्देश सिर्जना भयो",
+            "MESSAGE_UPDATED": "सन्देश अपडेट भयो",
+            "WEBWIDGET_TRIGGERED": "प्रयोगकर्ताद्वारा लाइभ च्याट विजेट खोलियो",
+            "CONTACT_CREATED": "सम्पर्क सिर्जना भयो",
+            "CONTACT_UPDATED": "सम्पर्क अपडेट गरियो",
+            "CONVERSATION_TYPING_ON": "कुराकानी टाइप गर्दै छ",
+            "CONVERSATION_TYPING_OFF": "कुराकानी टाइप गर्दै छैन",
+            "INBOX_UPDATED": "Inbox updated"
+          }
+        },
+        "NAME": {
+          "LABEL": "Webhook Name",
+          "PLACEHOLDER": "Enter the name of the webhook"
+        },
+        "END_POINT": {
+          "LABEL": "वेबहुक URL",
+          "PLACEHOLDER": "उदाहरण: {webhookExampleURL}",
+          "ERROR": "कृपया मान्य URL प्रविष्ट गर्नुहोस्"
+        },
+        "EDIT_SUBMIT": "वेबहुक अपडेट गर्नुहोस्",
+        "ADD_SUBMIT": "वेबहुक सिर्जना गर्नुहोस्"
+      },
+      "TITLE": "वेबहुक",
+      "CONFIGURE": "कन्फिगर गर्नुहोस्",
+      "HEADER": "वेबहुक सेटिङहरू",
+      "HEADER_BTN_TXT": "नयाँ वेबहुक थप्नुहोस्",
+      "LOADING": "जोडिएका वेबहुकहरू ल्याउँदैछ",
+      "SEARCH_404": "यस सोधपुछसँग मेल खाने कुनै वस्तुहरू छैनन्",
+      "SIDEBAR_TXT": "<p><b>वेबहुकहरू</b> </p> <p>वेबहुकहरू HTTP कलब्याकहरू हुन् जुन प्रत्येक खाताका लागि परिभाषित गर्न सकिन्छ। तिनीहरू Starchats मा सन्देश सिर्जना जस्ता घटनाहरूले ट्रिगर हुन्छन्। तपाईं यस खाताका लागि एक भन्दा बढी वेबहुकहरू सिर्जना गर्न सक्नुहुन्छ। <br /><br /> वेबहुक सिर्जना गर्न, <b>नयाँ वेबहुक थप्नुहोस्</b> बटनमा क्लिक गर्नुहोस्। तपाईं कुनै पनि अवस्थित वेबहुकलाई मेटाउन Delete बटनमा क्लिक गर्न सक्नुहुन्छ।</p>",
+      "LIST": {
+        "404": "यस खाताका लागि कुनै वेबहुकहरू कन्फिगर गरिएको छैन।",
+        "TITLE": "वेबहुकहरू व्यवस्थापन गर्नुहोस्",
+        "TABLE_HEADER": {
+          "WEBHOOK_ENDPOINT": "वेबहुक अन्त्यबिन्दु",
+          "ACTIONS": "कार्यहरू"
+        }
+      },
+      "EDIT": {
+        "BUTTON_TEXT": "सम्पादन गर्नुहोस्",
+        "TITLE": "वेबहुक सम्पादन गर्नुहोस्",
+        "API": {
+          "SUCCESS_MESSAGE": "वेबहुक कन्फिगरेसन सफलतापूर्वक अपडेट गरियो",
+          "ERROR_MESSAGE": "Woot सर्भरसँग जडान गर्न सकिएन, कृपया पछि फेरि प्रयास गर्नुहोस्"
+        }
+      },
+      "ADD": {
+        "CANCEL": "रद्द गर्नुहोस्",
+        "TITLE": "नयाँ वेबहुक थप्नुहोस्",
+        "API": {
+          "SUCCESS_MESSAGE": "वेबहुक कन्फिगरेसन सफलतापूर्वक थपियो",
+          "ERROR_MESSAGE": "Woot सर्भरसँग जडान गर्न सकिएन, कृपया पछि फेरि प्रयास गर्नुहोस्"
+        }
+      },
+      "DELETE": {
+        "BUTTON_TEXT": "मेटाउनुहोस्",
+        "API": {
+          "SUCCESS_MESSAGE": "वेबहुक सफलतापूर्वक मेटाइयो",
+          "ERROR_MESSAGE": "Woot सर्भरसँग जडान गर्न सकिएन, कृपया पछि फेरि प्रयास गर्नुहोस्"
+        },
+        "CONFIRM": {
+          "TITLE": "मेटाउने पुष्टि गर्नुहोस्",
+          "MESSAGE": "के तपाईं वेबहुक मेटाउन निश्चित हुनुहुन्छ? ({webhookURL})",
+          "YES": "हो, मेटाउनुहोस् ",
+          "NO": "होइन, राख्नुहोस्"
+        }
+      }
     },
     "SLACK": {
-      "DELETE": "Delete",
+      "HEADER": "Slack",
+      "DELETE": "मेटाउनुहोस्",
       "DELETE_CONFIRMATION": {
-        "TITLE": "Delete the integration",
-        "MESSAGE": "Are you sure you want to delete the integration? Doing so will result in the loss of access to conversations on your Slack workspace."
+        "TITLE": "एकीकरण मेटाउनुहोस्",
+        "MESSAGE": "के तपाईं निश्चित रूपमा एकीकरण मेटाउन चाहनुहुन्छ? यसो गर्दा तपाईंको Slack कार्यक्षेत्रमा कुराकानीहरू पहुँच गुम्नेछ।"
       },
       "HELP_TEXT": {
         "TITLE": "Using Slack Integration",
-        "BODY": "With this integration, all of your incoming conversations will be synced to the ***{selectedChannelName}*** channel in your Slack workspace. You can manage all your customer conversations right within the channel and never miss a message.\n\nHere are the main features of the integration:\n\n**Respond to conversations from within Slack:** To respond to a conversation in the ***{selectedChannelName}*** Slack channel, simply type out your message and send it as a thread. This will create a response back to the customer through Starchats. It's that simple!\n\n **Create private notes:** If you want to create private notes instead of replies, start your message with ***`note:`***. This ensures that your message is kept private and won't be visible to the customer.\n\n**Associate an agent profile:** If the person who replied on Slack has an agent profile in Starchats under the same email, the replies will be associated with that agent profile automatically. This means you can easily track who said what and when. On the other hand, when the replier doesn't have an associated agent profile, the replies will appear from the bot profile to the customer.",
-        "SELECTED": "selected"
+        "BODY": "यस एकीकरणसँग, तपाईंका सबै आउने कुराकानीहरू तपाईंको Slack workspace भित्रको ***{selectedChannelName}*** च्यानलमा sync हुनेछन्। तपाईं च्यानलमै बसेर आफ्ना सबै ग्राहक कुराकानीहरू व्यवस्थापन गर्न सक्नुहुन्छ र कहिल्यै कुनै सन्देश छुटाउनु पर्दैन।\n\nयस एकीकरणका मुख्य सुविधाहरू यस्ता छन्:\n\n**Slack भित्रैबाट कुराकानीहरूलाई जवाफ दिनुहोस्:** ***{selectedChannelName}*** Slack च्यानलमा रहेको कुनै कुराकानीलाई जवाफ दिन, आफ्नो सन्देश टाइप गर्नुहोस् र यसलाई thread को रूपमा पठाउनुहोस्। यसले Starchats मार्फत ग्राहकलाई जवाफ सिर्जना गर्नेछ। यति नै सजिलो!\n\n **निजी नोटहरू सिर्जना गर्नुहोस्:** यदि तपाईं reply को सट्टा निजी नोटहरू सिर्जना गर्न चाहनुहुन्छ भने, आफ्नो सन्देशको सुरुमा ***`note:`*** लेख्नुहोस्। यसले तपाईंको सन्देश निजी नै रहन्छ र ग्राहकलाई देखिँदैन भन्ने सुनिश्चित गर्छ।\n\n**एजेन्ट प्रोफाइललाई associate गर्नुहोस्:** यदि Slack मा reply गर्ने व्यक्तिको Starchats मा उही email अन्तर्गत एजेन्ट प्रोफाइल छ भने, reply हरू स्वतः त्यही एजेन्ट प्रोफाइलसँग associate हुनेछन्। यसको अर्थ तपाईंले कसले के भन्यो र कहिले भन्यो भनेर सजिलै ट्र्याक गर्न सक्नुहुन्छ। अर्कोतर्फ, reply गर्ने व्यक्तिसँग कुनै associated एजेन्ट प्रोफाइल छैन भने, ग्राहकलाई reply हरू bot profile बाट आएको रूपमा देखिनेछन्.",
+        "SELECTED": "छानिएको"
       },
       "SELECT_CHANNEL": {
-        "OPTION_LABEL": "Select a channel",
-        "UPDATE": "Update",
-        "BUTTON_TEXT": "Connect channel",
-        "DESCRIPTION": "Your Slack workspace is now linked with Starchats. However, the integration is currently inactive. To activate the integration and connect a channel to Starchats, please click the button below.\n\n**Note:** If you are attempting to connect a private channel, add the Starchats app to the Slack channel before proceeding with this step.",
-        "ATTENTION_REQUIRED": "Attention required",
-        "EXPIRED": "Your Slack integration has expired. To continue receiving messages on Slack, please delete the integration and connect your workspace again."
+        "OPTION_LABEL": "च्यानल छान्नुहोस्",
+        "UPDATE": "अद्यावधिक गर्नुहोस्",
+        "BUTTON_TEXT": "च्यानल जडान गर्नुहोस्",
+        "DESCRIPTION": "तपाईंको Slack कार्यक्षेत्र अहिले Starchats सँग जडान गरिएको छ। तर, एकीकरण हाल निष्क्रिय छ। एकीकरण सक्रिय गर्न र Starchats सँग च्यानल जडान गर्न तलको बटनमा क्लिक गर्नुहोस्।\n\n**सूचना:** यदि तपाईं निजी च्यानल जडान गर्न खोज्दै हुनुहुन्छ भने, यस चरण अघि Starchats एपलाई Slack च्यानलमा थप्नुहोस्।",
+        "ATTENTION_REQUIRED": "ध्यान आवश्यक छ",
+        "EXPIRED": "तपाईंको Slack एकीकरणको म्याद सकियो। Slack मा सन्देशहरू प्राप्त गर्न जारी राख्न, कृपया एकीकरण मेटाउनुहोस् र पुनः कार्यक्षेत्र जडान गर्नुहोस्।"
       },
-      "UPDATE_ERROR": "There was an error updating the integration, please try again",
-      "UPDATE_SUCCESS": "The channel is connected successfully",
-      "FAILED_TO_FETCH_CHANNELS": "There was an error fetching the channels from Slack, please try again",
-      "HEADER": "Slack"
+      "UPDATE_ERROR": "एकीकरण अद्यावधिक गर्दा त्रुटि भयो, कृपया पुन: प्रयास गर्नुहोस्",
+      "UPDATE_SUCCESS": "च्यानल सफलतापूर्वक जडान गरियो",
+      "FAILED_TO_FETCH_CHANNELS": "Slack बाट च्यानलहरू ल्याउन त्रुटि भयो, कृपया फेरि प्रयास गर्नुहोस्"
     },
     "DYTE": {
-      "CLICK_HERE_TO_JOIN": "Click here to join",
-      "LEAVE_THE_ROOM": "Leave the room",
-      "START_VIDEO_CALL_HELP_TEXT": "Start a new video call with the customer",
-      "JOIN_ERROR": "There was an error joining the call, please try again",
-      "CREATE_ERROR": "There was an error creating a meeting link, please try again"
+      "CLICK_HERE_TO_JOIN": "सामेल हुन यहाँ क्लिक गर्नुहोस्",
+      "LEAVE_THE_ROOM": "कोठा छोड्नुहोस्",
+      "START_VIDEO_CALL_HELP_TEXT": "ग्राहकसँग नयाँ भिडियो कल सुरु गर्नुहोस्",
+      "JOIN_ERROR": "कलमा सामेल हुन त्रुटि भयो, कृपया फेरि प्रयास गर्नुहोस्",
+      "CREATE_ERROR": "बैठक लिंक सिर्जना गर्न त्रुटि भयो, कृपया फेरि प्रयास गर्नुहोस्"
     },
     "OPEN_AI": {
-      "AI_ASSIST": "AI Assist",
-      "WITH_AI": " {option} with AI ",
+      "AI_ASSIST": "AI सहायता",
+      "WITH_AI": " {option} AI सँग ",
       "OPTIONS": {
-        "REPLY_SUGGESTION": "Reply Suggestion",
-        "SUMMARIZE": "Summarize",
-        "REPHRASE": "Improve Writing",
-        "FIX_SPELLING_GRAMMAR": "Fix Spelling and Grammar",
-        "SHORTEN": "Shorten",
-        "EXPAND": "Expand",
-        "MAKE_FRIENDLY": "Change message tone to friendly",
-        "MAKE_FORMAL": "Use formal tone",
-        "SIMPLIFY": "Simplify",
+        "REPLY_SUGGESTION": "जवाफ सुझाव",
+        "SUMMARIZE": "सारांश गर्नुहोस्",
+        "REPHRASE": "लेखन सुधार्नुहोस्",
+        "FIX_SPELLING_GRAMMAR": "वर्तनी र व्याकरण सुधार्नुहोस्",
+        "SHORTEN": "छोटो गर्नुहोस्",
+        "EXPAND": "विस्तार गर्नुहोस्",
+        "MAKE_FRIENDLY": "सन्देशको स्वर मैत्रीपूर्ण बनाउनुहोस्",
+        "MAKE_FORMAL": "औपचारिक स्वर प्रयोग गर्नुहोस्",
+        "SIMPLIFY": "सरलीकृत गर्नुहोस्",
         "CONFIDENT": "Use confident tone",
         "PROFESSIONAL": "Use professional tone",
         "CASUAL": "Use casual tone",
         "STRAIGHTFORWARD": "Use straightforward tone"
       },
-      "ASSISTANCE_MODAL": {
-        "DRAFT_TITLE": "Draft content",
-        "GENERATED_TITLE": "Generated content",
-        "AI_WRITING": "AI is writing",
-        "BUTTONS": {
-          "APPLY": "Use this suggestion",
-          "CANCEL": "Cancel"
-        }
-      },
-      "CTA_MODAL": {
-        "TITLE": "Integrate with OpenAI",
-        "DESC": "Bring advanced AI features to your dashboard with OpenAI's GPT models. To begin, enter the API key from your OpenAI account.",
-        "KEY_PLACEHOLDER": "Enter your OpenAI API key",
-        "BUTTONS": {
-          "NEED_HELP": "Need help?",
-          "DISMISS": "Dismiss",
-          "FINISH": "Finish Setup"
-        },
-        "DISMISS_MESSAGE": "You can setup OpenAI integration later Whenever you want.",
-        "SUCCESS_MESSAGE": "OpenAI integration setup successfully"
-      },
-      "TITLE": "Improve With AI",
-      "SUMMARY_TITLE": "Summary with AI",
-      "REPLY_TITLE": "Reply suggestion with AI",
-      "SUBTITLE": "An improved reply will be generated using AI, based on your current draft.",
-      "TONE": {
-        "TITLE": "Tone",
-        "OPTIONS": {
-          "PROFESSIONAL": "Professional",
-          "FRIENDLY": "Friendly"
-        }
-      },
-      "BUTTONS": {
-        "GENERATE": "Generate",
-        "GENERATING": "Generating...",
-        "CANCEL": "Cancel"
-      },
-      "GENERATE_ERROR": "There was an error processing the content, please try again",
       "REPLY_OPTIONS": {
         "IMPROVE_REPLY": "Improve reply",
         "IMPROVE_REPLY_SELECTION": "Improve the selection",
@@ -219,178 +191,289 @@
         "SUGGESTION": "Suggest a reply",
         "SUMMARIZE": "Summarize the conversation",
         "ASK_COPILOT": "Ask Copilot"
-      }
+      },
+      "ASSISTANCE_MODAL": {
+        "DRAFT_TITLE": "मसौदा सामग्री",
+        "GENERATED_TITLE": "उत्पन्न सामग्री",
+        "AI_WRITING": "AI लेख्दैछ",
+        "BUTTONS": {
+          "APPLY": "यो सुझाव प्रयोग गर्नुहोस्",
+          "CANCEL": "रद्द गर्नुहोस्"
+        }
+      },
+      "CTA_MODAL": {
+        "TITLE": "OpenAI सँग एकीकरण गर्नुहोस्",
+        "DESC": "OpenAI का GPT मोडेलहरूसँग तपाईंको ड्यासबोर्डमा उन्नत AI सुविधाहरू ल्याउनुहोस्। सुरु गर्न, तपाईंको OpenAI खाताबाट API कुञ्जी प्रविष्ट गर्नुहोस्।",
+        "KEY_PLACEHOLDER": "तपाईंको OpenAI API कुञ्जी प्रविष्ट गर्नुहोस्",
+        "BUTTONS": {
+          "NEED_HELP": "मद्दत चाहिन्छ?",
+          "DISMISS": "अस्वीकार गर्नुहोस्",
+          "FINISH": "सेटअप पूरा गर्नुहोस्"
+        },
+        "DISMISS_MESSAGE": "तपाईं पछि कहिले पनि OpenAI एकीकरण सेटअप गर्न सक्नुहुन्छ।",
+        "SUCCESS_MESSAGE": "OpenAI एकीकरण सफलतापूर्वक सेटअप भयो"
+      },
+      "TITLE": "AI सँग सुधार गर्नुहोस्",
+      "SUMMARY_TITLE": "AI सँग सारांश",
+      "REPLY_TITLE": "AI सँग जवाफ सुझाव",
+      "SUBTITLE": "तपाईंको हालको ड्राफ्टको आधारमा AI प्रयोग गरी सुधारिएको जवाफ तयार गरिनेछ।",
+      "TONE": {
+        "TITLE": "स्वर",
+        "OPTIONS": {
+          "PROFESSIONAL": "व्यावसायिक",
+          "FRIENDLY": "मैत्रीपूर्ण"
+        }
+      },
+      "BUTTONS": {
+        "GENERATE": "उत्पन्न गर्नुहोस्",
+        "GENERATING": "उत्पन्न हुँदैछ...",
+        "CANCEL": "रद्द गर्नुहोस्"
+      },
+      "GENERATE_ERROR": "There was an error processing the content, please try again"
     },
     "DELETE": {
-      "BUTTON_TEXT": "Delete",
+      "BUTTON_TEXT": "मेटाउनुहोस्",
       "API": {
-        "SUCCESS_MESSAGE": "Integration deleted successfully"
+        "SUCCESS_MESSAGE": "एकीकरण सफलतापूर्वक मेटाइयो"
       }
     },
     "CONNECT": {
-      "BUTTON_TEXT": "Connect"
+      "BUTTON_TEXT": "जोड्नुहोस्"
     },
     "DASHBOARD_APPS": {
-      "TITLE": "Dashboard Apps",
-      "HEADER_BTN_TXT": "Add a new dashboard app",
-      "SIDEBAR_TXT": "<p><b>Dashboard Apps</b></p><p>Dashboard Apps allow organizations to embed an application inside the Starchats dashboard to provide the context for customer support agents. This feature allows you to create an application independently and embed that inside the dashboard to provide user information, their orders, or their previous payment history.</p><p>When you embed your application using the dashboard in Starchats, your application will get the context of the conversation and contact as a window event. Implement a listener for the message event on your page to receive the context.</p><p>To add a new dashboard app, click on the button 'Add a new dashboard app'.</p>",
-      "DESCRIPTION": "Dashboard Apps allow organizations to embed an application inside the dashboard to provide the context for customer support agents. This feature allows you to create an application independently and embed that to provide user information, their orders, or their previous payment history.",
-      "LEARN_MORE": "Learn more about Dashboard Apps",
-      "LIST": {
-        "404": "There are no dashboard apps configured on this account yet",
-        "LOADING": "Fetching dashboard apps...",
-        "TABLE_HEADER": {
-          "NAME": "Name",
-          "ENDPOINT": "Endpoint",
-          "ACTIONS": "Actions"
-        },
-        "EDIT_TOOLTIP": "Edit app",
-        "DELETE_TOOLTIP": "Delete app"
-      },
-      "FORM": {
-        "TITLE_LABEL": "Name",
-        "TITLE_PLACEHOLDER": "Enter a name for your dashboard app",
-        "TITLE_ERROR": "A name for the dashboard app is required",
-        "URL_LABEL": "Endpoint",
-        "URL_PLACEHOLDER": "Enter the endpoint URL where your app is hosted",
-        "URL_ERROR": "A valid URL is required"
-      },
-      "CREATE": {
-        "HEADER": "Add a new dashboard app",
-        "FORM_SUBMIT": "बुझाउनुहोस्",
-        "FORM_CANCEL": "Cancel",
-        "API_SUCCESS": "Dashboard app configured successfully",
-        "API_ERROR": "We couldn't create an app. Please try again later"
-      },
-      "UPDATE": {
-        "HEADER": "Edit dashboard app",
-        "FORM_SUBMIT": "Update",
-        "FORM_CANCEL": "Cancel",
-        "API_SUCCESS": "Dashboard app updated successfully",
-        "API_ERROR": "We couldn't update the app. Please try again later"
-      },
-      "DELETE": {
-        "CONFIRM_YES": "Yes, delete it",
-        "CONFIRM_NO": "No, keep it",
-        "TITLE": "Confirm deletion",
-        "MESSAGE": "Are you sure to delete the app - {appName}?",
-        "API_SUCCESS": "Dashboard app deleted successfully",
-        "API_ERROR": "We couldn't delete the app. Please try again later"
-      },
+      "TITLE": "ड्यासबोर्ड एपहरू",
+      "HEADER_BTN_TXT": "नयाँ ड्यासबोर्ड एप थप्नुहोस्",
+      "SIDEBAR_TXT": "<p><b>ड्यासबोर्ड एपहरू</b></p><p>ड्यासबोर्ड एपहरूले संस्थाहरूलाई ग्राहक सहायता एजेन्टहरूको सन्दर्भ प्रदान गर्न Starchats ड्यासबोर्ड भित्र एप्लिकेशन एम्बेड गर्न अनुमति दिन्छ। यस सुविधाले तपाईंलाई स्वतन्त्र रूपमा एप्लिकेशन सिर्जना गर्न र त्यसलाई ड्यासबोर्ड भित्र एम्बेड गरेर प्रयोगकर्ता जानकारी, तिनीहरूको अर्डरहरू, वा तिनीहरूको अघिल्लो भुक्तानी इतिहास प्रदान गर्न अनुमति दिन्छ।</p><p>जब तपाईंले Starchats मा ड्यासबोर्ड प्रयोग गरेर आफ्नो एप्लिकेशन एम्बेड गर्नुहुन्छ, तपाईंको एप्लिकेशनले संवाद र सम्पर्कको सन्दर्भ विन्डो इभेन्टको रूपमा प्राप्त गर्नेछ। सन्देश इभेन्टको लागि आफ्नो पृष्ठमा लिस्नर कार्यान्वयन गर्नुहोस् ताकि सन्दर्भ प्राप्त गर्न सकियोस्।</p><p>नयाँ ड्यासबोर्ड एप थप्न, 'नयाँ ड्यासबोर्ड एप थप्नुहोस्' बटनमा क्लिक गर्नुहोस्।</p>",
+      "DESCRIPTION": "ड्यासबोर्ड एपहरूले संस्थाहरूलाई ग्राहक सहायता एजेन्टहरूको सन्दर्भ प्रदान गर्न ड्यासबोर्ड भित्र एप्लिकेशन एम्बेड गर्न अनुमति दिन्छ। यस सुविधाले तपाईंलाई स्वतन्त्र रूपमा एप्लिकेशन सिर्जना गर्न र त्यसलाई प्रयोगकर्ता जानकारी, तिनीहरूको अर्डरहरू, वा तिनीहरूको अघिल्लो भुक्तानी इतिहास प्रदान गर्न एम्बेड गर्न अनुमति दिन्छ।",
+      "LEARN_MORE": "ड्यासबोर्ड एपहरू बारे थप जान्नुहोस्",
       "COUNT": "{n} dashboard app | {n} dashboard apps",
       "SEARCH_PLACEHOLDER": "Search dashboard apps...",
-      "NO_RESULTS": "No dashboard apps found matching your search"
+      "NO_RESULTS": "No dashboard apps found matching your search",
+      "LIST": {
+        "404": "यस खातामा अहिलेसम्म कुनै ड्यासबोर्ड एपहरू कन्फिगर गरिएको छैन",
+        "LOADING": "ड्यासबोर्ड एपहरू ल्याउँदैछ...",
+        "TABLE_HEADER": {
+          "NAME": "नाम",
+          "ENDPOINT": "अन्त्यबिन्दु",
+          "ACTIONS": "Actions"
+        },
+        "EDIT_TOOLTIP": "एप सम्पादन गर्नुहोस्",
+        "DELETE_TOOLTIP": "एप्लिकेसन मेटाउनुहोस्"
+      },
+      "FORM": {
+        "TITLE_LABEL": "नाम",
+        "TITLE_PLACEHOLDER": "तपाईंको ड्यासबोर्ड एप्लिकेसनको लागि नाम प्रविष्ट गर्नुहोस्",
+        "TITLE_ERROR": "ड्यासबोर्ड एप्लिकेसनको लागि नाम आवश्यक छ",
+        "URL_LABEL": "एन्डपोइन्ट",
+        "URL_PLACEHOLDER": "तपाईंको एप्लिकेसन होस्ट गरिएको एन्डपोइन्ट URL प्रविष्ट गर्नुहोस्",
+        "URL_ERROR": "मान्य URL आवश्यक छ"
+      },
+      "CREATE": {
+        "HEADER": "नयाँ ड्यासबोर्ड एप्लिकेसन थप्नुहोस्",
+        "FORM_SUBMIT": "बुझाउनुहोस्",
+        "FORM_CANCEL": "रद्द गर्नुहोस्",
+        "API_SUCCESS": "ड्यासबोर्ड एप्लिकेसन सफलतापूर्वक कन्फिगर गरियो",
+        "API_ERROR": "हामी एप्लिकेसन सिर्जना गर्न सकेनौं। कृपया पछि फेरि प्रयास गर्नुहोस्"
+      },
+      "UPDATE": {
+        "HEADER": "ड्यासबोर्ड एप्लिकेसन सम्पादन गर्नुहोस्",
+        "FORM_SUBMIT": "अपडेट गर्नुहोस्",
+        "FORM_CANCEL": "रद्द गर्नुहोस्",
+        "API_SUCCESS": "ड्यासबोर्ड एप्लिकेसन सफलतापूर्वक अपडेट गरियो",
+        "API_ERROR": "हामी एप्लिकेसन अपडेट गर्न सकेनौं। कृपया पछि फेरि प्रयास गर्नुहोस्"
+      },
+      "DELETE": {
+        "CONFIRM_YES": "हो, मेटाउनुहोस्",
+        "CONFIRM_NO": "होइन, राख्नुहोस्",
+        "TITLE": "मेटाउने पुष्टि गर्नुहोस्",
+        "MESSAGE": "के तपाईं {appName} एप मेटाउन निश्चित हुनुहुन्छ?",
+        "API_SUCCESS": "ड्यासबोर्ड एप्लिकेसन सफलतापूर्वक मेटाइयो",
+        "API_ERROR": "हामी एप्लिकेसन मेटाउन सकेनौं। कृपया पछि फेरि प्रयास गर्नुहोस्"
+      }
     },
     "LINEAR": {
-      "ADD_OR_LINK_BUTTON": "Create/Link Linear Issue",
-      "LOADING": "Fetching linear issues...",
-      "LOADING_ERROR": "There was an error fetching the linear issues, please try again",
-      "CREATE": "Create",
+      "HEADER": "Linear",
+      "ADD_OR_LINK_BUTTON": "Linear मुद्दा सिर्जना/जोड्नुहोस्",
+      "LOADING": "Linear मुद्दाहरू ल्याउँदैछ...",
+      "LOADING_ERROR": "Linear मुद्दाहरू ल्याउन त्रुटि भयो, कृपया फेरि प्रयास गर्नुहोस्",
+      "CREATE": "सिर्जना गर्नुहोस्",
       "LINK": {
-        "SEARCH": "Search issues",
-        "SELECT": "Select issue",
-        "TITLE": "Link",
-        "EMPTY_LIST": "No linear issues found",
-        "LOADING": "Loading",
-        "ERROR": "There was an error fetching the linear issues, please try again",
-        "LINK_SUCCESS": "Issue linked successfully",
-        "LINK_ERROR": "There was an error linking the issue, please try again",
-        "LINK_TITLE": "Conversation (#{conversationId}) with {name}"
+        "SEARCH": "मुद्दा खोज्नुहोस्",
+        "SELECT": "मुद्दा छान्नुहोस्",
+        "TITLE": "जोड्नुहोस्",
+        "EMPTY_LIST": "कुनै Linear मुद्दा फेला परेन",
+        "LOADING": "लोड हुँदैछ",
+        "ERROR": "Linear मुद्दाहरू ल्याउन त्रुटि भयो, कृपया फेरि प्रयास गर्नुहोस्",
+        "LINK_SUCCESS": "मुद्दा सफलतापूर्वक जोडियो",
+        "LINK_ERROR": "मुद्दा जोड्दा त्रुटि भयो, कृपया फेरि प्रयास गर्नुहोस्",
+        "LINK_TITLE": "संवाद (#{conversationId}) {name} सँग"
       },
       "ADD_OR_LINK": {
-        "TITLE": "Create/link linear issue",
-        "DESCRIPTION": "Create Linear issues from conversations, or link existing ones for seamless tracking.",
+        "TITLE": "Linear मुद्दा सिर्जना/जोड्नुहोस्",
+        "DESCRIPTION": "कुराकानीबाट Linear मुद्दाहरू सिर्जना गर्नुहोस्, वा अवस्थितलाई जोडेर सहज ट्र्याकिङ गर्नुहोस्।",
         "FORM": {
           "TITLE": {
-            "LABEL": "Title",
-            "PLACEHOLDER": "Enter title",
-            "REQUIRED_ERROR": "Title is required"
+            "LABEL": "शीर्षक",
+            "PLACEHOLDER": "शीर्षक प्रविष्ट गर्नुहोस्",
+            "REQUIRED_ERROR": "शीर्षक आवश्यक छ"
           },
           "DESCRIPTION": {
-            "LABEL": "Description",
-            "PLACEHOLDER": "Enter description"
+            "LABEL": "विवरण",
+            "PLACEHOLDER": "विवरण प्रविष्ट गर्नुहोस्"
           },
           "TEAM": {
-            "LABEL": "Team",
-            "PLACEHOLDER": "Select team",
-            "SEARCH": "Search team",
-            "REQUIRED_ERROR": "Team is required"
+            "LABEL": "टोली",
+            "PLACEHOLDER": "टोली चयन गर्नुहोस्",
+            "SEARCH": "टोली खोज्नुहोस्",
+            "REQUIRED_ERROR": "टोली आवश्यक छ"
           },
           "ASSIGNEE": {
-            "LABEL": "Assignee",
-            "PLACEHOLDER": "Select assignee",
-            "SEARCH": "Search assignee"
+            "LABEL": "जिम्मेवार व्यक्ति",
+            "PLACEHOLDER": "जिम्मेवार चयन गर्नुहोस्",
+            "SEARCH": "जिम्मेवार खोज्नुहोस्"
           },
           "PRIORITY": {
-            "LABEL": "Priority",
-            "PLACEHOLDER": "Select priority",
-            "SEARCH": "Search priority"
+            "LABEL": "प्राथमिकता",
+            "PLACEHOLDER": "प्राथमिकता चयन गर्नुहोस्",
+            "SEARCH": "प्राथमिकता खोज्नुहोस्"
           },
           "LABEL": {
-            "LABEL": "Label",
-            "PLACEHOLDER": "Select label",
-            "SEARCH": "Search label"
+            "LABEL": "लेबल",
+            "PLACEHOLDER": "लेबल चयन गर्नुहोस्",
+            "SEARCH": "लेबल खोज्नुहोस्"
           },
           "STATUS": {
-            "LABEL": "Status",
-            "PLACEHOLDER": "Select status",
-            "SEARCH": "Search status"
+            "LABEL": "स्थिति",
+            "PLACEHOLDER": "स्थिति चयन गर्नुहोस्",
+            "SEARCH": "स्थिति खोज्नुहोस्"
           },
           "PROJECT": {
-            "LABEL": "Project",
-            "PLACEHOLDER": "Select project",
-            "SEARCH": "Search project"
+            "LABEL": "परियोजना",
+            "PLACEHOLDER": "परियोजना चयन गर्नुहोस्",
+            "SEARCH": "परियोजना खोज्नुहोस्"
           }
         },
-        "CREATE": "Create",
-        "CANCEL": "Cancel",
-        "CREATE_SUCCESS": "Issue created successfully",
-        "CREATE_ERROR": "There was an error creating the issue, please try again",
-        "LOADING_TEAM_ERROR": "There was an error fetching the teams, please try again",
-        "LOADING_TEAM_ENTITIES_ERROR": "There was an error fetching the team entities, please try again"
+        "CREATE": "सिर्जना गर्नुहोस्",
+        "CANCEL": "रद्द गर्नुहोस्",
+        "CREATE_SUCCESS": "मुद्दा सफलतापूर्वक सिर्जना भयो",
+        "CREATE_ERROR": "मुद्दा सिर्जना गर्दा त्रुटि भयो, कृपया फेरि प्रयास गर्नुहोस्",
+        "LOADING_TEAM_ERROR": "टोलीहरू ल्याउन समस्या भयो, कृपया पुन: प्रयास गर्नुहोस्",
+        "LOADING_TEAM_ENTITIES_ERROR": "टोली संस्थाहरू ल्याउन समस्या भयो, कृपया पुन: प्रयास गर्नुहोस्"
       },
       "ISSUE": {
-        "STATUS": "Status",
-        "PRIORITY": "Priority",
-        "ASSIGNEE": "Assignee",
-        "LABELS": "Labels",
-        "CREATED_AT": "Created at {createdAt}"
+        "STATUS": "स्थिति",
+        "PRIORITY": "प्राथमिकता",
+        "ASSIGNEE": "जिम्मेवार व्यक्ति",
+        "LABELS": "लेबलहरू",
+        "CREATED_AT": "{createdAt} मा सिर्जना गरिएको"
       },
       "UNLINK": {
-        "TITLE": "Unlink",
-        "SUCCESS": "Issue unlinked successfully",
-        "ERROR": "There was an error unlinking the issue, please try again"
+        "TITLE": "जोड हटाउनुहोस्",
+        "SUCCESS": "मुद्दा सफलतापूर्वक जोड हटाइयो",
+        "ERROR": "मुद्दा अनलिंक गर्दा समस्या भयो, कृपया फेरि प्रयास गर्नुहोस्"
       },
-      "NO_LINKED_ISSUES": "No linked issues found",
+      "NO_LINKED_ISSUES": "कुनै लिंक गरिएको समस्या फेला परेन",
       "DELETE": {
-        "TITLE": "Are you sure you want to delete the integration?",
-        "MESSAGE": "Are you sure you want to delete the integration?",
-        "CONFIRM": "Yes, delete",
-        "CANCEL": "Cancel"
+        "TITLE": "के तपाईं निश्चित हुनुहुन्छ कि एकीकरण मेटाउन चाहनुहुन्छ?",
+        "MESSAGE": "के तपाईं निश्चित हुनुहुन्छ कि एकीकरण मेटाउन चाहनुहुन्छ?",
+        "CONFIRM": "हो, मेटाउनु",
+        "CANCEL": "रद्द गर्नु"
       },
       "CTA": {
-        "TITLE": "Connect to Linear",
-        "AGENT_DESCRIPTION": "Linear workspace is not connected. Request your administrator to connect a workspace to use this integration.",
-        "DESCRIPTION": "Linear workspace is not connected. Click the button below to connect your workspace to use this integration.",
-        "BUTTON_TEXT": "Connect Linear workspace"
-      },
-      "HEADER": "Linear"
+        "TITLE": "Linear सँग जडान गर्नुहोस्",
+        "AGENT_DESCRIPTION": "Linear कार्यक्षेत्र जडान गरिएको छैन। यो एकीकरण प्रयोग गर्न तपाईंको प्रशासकलाई कार्यक्षेत्र जडान गर्न अनुरोध गर्नुहोस्।",
+        "DESCRIPTION": "Linear कार्यक्षेत्र जडान गरिएको छैन। यो एकीकरण प्रयोग गर्न तलको बटनमा क्लिक गरेर तपाईंको कार्यक्षेत्र जडान गर्नुहोस्।",
+        "BUTTON_TEXT": "Linear कार्यक्षेत्र जडान गर्नुहोस्"
+      }
     },
     "NOTION": {
+      "HEADER": "Notion",
       "DELETE": {
-        "TITLE": "Are you sure you want to delete the Notion integration?",
-        "MESSAGE": "Deleting this integration will remove access to your Notion workspace and stop all related functionality.",
-        "CONFIRM": "Yes, delete",
-        "CANCEL": "Cancel"
-      },
-      "HEADER": "Notion"
-    },
-    "SEARCH_PLACEHOLDER": "Search integrations...",
-    "NO_RESULTS": "No integrations found matching your search"
+        "TITLE": "के तपाईं साँच्चै Notion एकीकरण मेटाउन चाहनुहुन्छ?",
+        "MESSAGE": "यो एकीकरण मेटाउँदा तपाईंको Notion कार्यक्षेत्र पहुँच हटाइनेछ र सबै सम्बन्धित कार्यक्षमता रोकिनेछ।",
+        "CONFIRM": "हो, मेटाउनुहोस्",
+        "CANCEL": "रद्द गर्नुहोस्"
+      }
+    }
   },
   "COSMOS": {
     "NAME": "कप्तान",
     "HEADER_KNOW_MORE": "थप जान्नु",
+    "OVERVIEW": {
+      "HEADER": "सारांश",
+      "WELCOME": {
+        "LABEL": "Cosmos summary",
+        "LOADING": "Generating summary…"
+      },
+      "INBOX_BANNER": {
+        "TEXT": "This assistant isn't connected to any inbox yet, so it won't respond to conversations.",
+        "ACTION": "Connect inbox",
+        "DISMISS": "Dismiss"
+      },
+      "COVERAGE_BANNER": {
+        "TEXT": "{count} FAQ suggestions are ready for review, keeping coverage at {coverage}%. Approve them so your assistant can resolve more on its own.",
+        "ACTION": "Review suggestions",
+        "DISMISS": "Dismiss"
+      },
+      "RANGES": {
+        "LAST_DAYS": "Last {count} days",
+        "THIS_MONTH": "यो महिना",
+        "LAST_MONTH": "अघिल्लो महिना"
+      },
+      "METRICS": {
+        "HANDLED": {
+          "LABEL": "Conversations handled",
+          "HINT": "Distinct conversations this assistant replied in."
+        },
+        "AUTO_RESOLUTION": {
+          "LABEL": "Auto-resolution rate",
+          "HINT": "Share of handled conversations closed without a human reply."
+        },
+        "HANDOFF": {
+          "LABEL": "Handoff rate",
+          "HINT": "Share of handled conversations escalated to a human agent."
+        },
+        "HOURS_SAVED": {
+          "LABEL": "Time saved",
+          "HINT": "Estimate: Cosmos replies times ~2 minutes of assumed agent effort per reply. Directional, not measured labor."
+        },
+        "REOPEN": {
+          "LABEL": "Reopen rate",
+          "HINT": "Auto-resolved conversations that were reopened afterwards."
+        },
+        "DEPTH": {
+          "LABEL": "Messages / conversation",
+          "HINT": "Average replies the assistant sends per conversation."
+        }
+      },
+      "DRILLDOWN": {
+        "EMPTY": "No records found for this metric.",
+        "ERROR": "Could not load records. Please try again.",
+        "LOAD_MORE": "Load more",
+        "RESULT_COUNT_CONVERSATION": "{count} conversation | {count} conversations"
+      },
+      "KNOWLEDGE": {
+        "TITLE": "Knowledge coverage",
+        "COVERAGE": "{pct}% approved",
+        "APPROVED": "Approved FAQs",
+        "SUGGESTIONS": "FAQ suggestions",
+        "DOCUMENTS": "कागजातहरू"
+      },
+      "LINKS": {
+        "DOCS": {
+          "TITLE": "Cosmos docs",
+          "DESCRIPTION": "Guides and how-tos for Cosmos"
+        },
+        "PLAYGROUND": {
+          "TITLE": "प्लेलगाउँड",
+          "DESCRIPTION": "Test this assistant's replies"
+        },
+        "BILLING": {
+          "TITLE": "बिलिङ",
+          "DESCRIPTION": "Manage credits and plan"
+        }
+      }
+    },
     "ASSISTANT_SWITCHER": {
       "ASSISTANTS": "सहायकहरू",
       "SWITCH_ASSISTANT": "सहायकहरू बीच साट्नुस्",
@@ -441,6 +524,18 @@
       "DESCRIPTION": "यस प्लेलगाउँडलाई तपाईंको सहायकलाई सन्देश पठाउन र यसले कत्तिको सही, छिटो र अपेक्षित स्वरमा प्रतिक्रिया दिन्छ जाँच गर्न प्रयोग गर्नुहोस्।",
       "CREDIT_NOTE": "यहाँ पठाइएका सन्देशहरू तपाईंको Cosmos क्रेडिटहरूमा गणना गरिनेछ।"
     },
+    "PAYWALL": {
+      "TITLE": "Cosmos AI प्रयोग गर्न अपग्रेड गर्नुहोस्",
+      "AVAILABLE_ON": "Cosmos निःशुल्क योजनामा उपलब्ध छैन।",
+      "UPGRADE_PROMPT": "हाम्रो सहायकहरू, कोपाइलट र थप सुविधाहरू पहुँच गर्न आफ्नो योजना अपग्रेड गर्नुहोस्।",
+      "UPGRADE_NOW": "अहिले अपग्रेड गर्नुहोस्",
+      "CANCEL_ANYTIME": "तपाईं आफ्नो योजना कुनै पनि समयमा परिवर्तन वा रद्द गर्न सक्नुहुन्छ"
+    },
+    "ENTERPRISE_PAYWALL": {
+      "AVAILABLE_ON": "Cosmos AI केवल Enterprise योजनाहरूमा उपलब्ध छ।",
+      "UPGRADE_PROMPT": "हाम्रो सहायकहरू, कोपाइलट र थप सुविधाहरू पहुँच गर्न आफ्नो योजना अपग्रेड गर्नुहोस्।",
+      "ASK_ADMIN": "कृपया अपग्रेडका लागि आफ्नो प्रशासकलाई सम्पर्क गर्नुहोस्।"
+    },
     "BANNER": {
       "RESPONSES": "तपाईंले आफ्नो प्रतिक्रिया सीमा <b>80</b>% भन्दा बढी प्रयोग गर्नुभएको छ। Cosmos AI प्रयोग जारी राख्न कृपया अपग्रेड गर्नुहोस्।",
       "DOCUMENTS": "कागजात सीमा पुगेको छ। Cosmos AI प्रयोग जारी राख्न अपग्रेड गर्नुहोस्।"
@@ -480,10 +575,6 @@
           "LABEL": "नाम",
           "PLACEHOLDER": "सहायकको नाम प्रविष्ट गर्नुहोस्",
           "ERROR": "नाम आवश्यक छ"
-        },
-        "TEMPERATURE": {
-          "LABEL": "प्रतिक्रिया तापक्रम",
-          "DESCRIPTION": "सहायकको प्रतिक्रियाहरू कति सिर्जनात्मक वा प्रतिबन्धित हुनुपर्छ समायोजन गर्नुहोस्। कम मानहरूले बढी केन्द्रित र निश्चित प्रतिक्रियाहरू उत्पादन गर्छन्, जबकि उच्च मानहरूले बढी सिर्जनात्मक र विविध आउटपुटहरू अनुमति दिन्छ।"
         },
         "DESCRIPTION": {
           "LABEL": "विवरण",
@@ -726,6 +817,7 @@
     "DOCUMENTS": {
       "HEADER": "कागजातहरू",
       "ADD_NEW": "नयाँ कागजात सिर्जना गर्नुहोस्",
+      "FAQ_COUNT": "{n} FAQ | {n} FAQs",
       "SELECTED": "{count} चयन गरियो",
       "SELECT_ALL": "सबै चयन गर्नुहोस् ({count})",
       "UNSELECT_ALL": "सबै चयन हटाउनुहोस् ({count})",
@@ -785,7 +877,27 @@
       },
       "RELATED_RESPONSES": {
         "TITLE": "सम्बन्धित FAQ",
-        "DESCRIPTION": "यी FAQ सिधा कागजातबाट उत्पन्न भएका हुन्।"
+        "EMPTY": "No FAQs have been generated from this document yet."
+      },
+      "DETAILS": {
+        "DESCRIPTION": "Review the crawled content and the FAQs generated from this source.",
+        "SOURCE": "Source",
+        "GENERATED_FAQS": "Generated FAQs",
+        "LAST_UPDATED": "Last updated",
+        "NOT_AVAILABLE": "Not available",
+        "CONTENT_TAB": "Crawled content",
+        "PDF_TAB": "PDF details",
+        "CONTENT_TITLE": "Crawled content",
+        "PDF_TITLE": "PDF file",
+        "PDF_DESCRIPTION": "Review the original PDF source.",
+        "CHARACTER_COUNT": "{count} characters extracted",
+        "COPY_CONTENT": "प्रतिलिपि गर्नुहोस्",
+        "COPY_SUCCESS": "Crawled content copied to clipboard",
+        "COPY_ERROR": "Could not copy crawled content",
+        "VIEW_RAW": "View raw",
+        "VIEW_PREVIEW": "View preview",
+        "UNREADABLE_CONTENT": "Readable content could not be extracted from this document. You can view the raw extracted content.",
+        "EMPTY_CONTENT": "No crawled content is available for this document yet."
       },
       "FORM_DESCRIPTION": "कागजातको URL प्रविष्ट गर्नुहोस् र यसलाई ज्ञान स्रोतको रूपमा थप्न र सम्बन्धित सहायक चयन गर्नुस्।",
       "CREATE": {
@@ -825,7 +937,7 @@
         "ERROR_MESSAGE": "कागजात मेटाउँदा त्रुटि भयो, कृपया फेरि प्रयास गर्नुहोस्।"
       },
       "OPTIONS": {
-        "VIEW_RELATED_RESPONSES": "सम्बन्धित प्रतिक्रियाहरू हेर्नुहोस्",
+        "VIEW_DETAILS": "विवरण हेर्नुहोस्",
         "SYNC_NOW": "Refresh now",
         "RETRY_SYNC": "Retry refresh",
         "DELETE_DOCUMENT": "कागजात मेटाउनुहोस्"
@@ -874,6 +986,18 @@
         "CONFIRM": "हो, मेटाउनुहोस्",
         "SUCCESS_MESSAGE": "कस्टम टुल सफलतापूर्वक मेटाइयो",
         "ERROR_MESSAGE": "कस्टम टुल मेटाउन असफल भयो"
+      },
+      "PAYWALL": {
+        "TITLE": "Upgrade to use tools with Cosmos",
+        "AVAILABLE_ON": "Cosmos Tools are only available in Business and Enterprise plans. Please upgrade to Business plan to use the feature.",
+        "UPGRADE_PROMPT": "",
+        "UPGRADE_NOW": "Open billing",
+        "CANCEL_ANYTIME": ""
+      },
+      "ENTERPRISE_PAYWALL": {
+        "AVAILABLE_ON": "Cosmos Tools are only available in the paid plans.",
+        "UPGRADE_PROMPT": "Please upgrade to a paid plan to use this feature.",
+        "ASK_ADMIN": "Please reach out to your administrator for the upgrade."
       },
       "TEST": {
         "BUTTON": "Test connection",
@@ -960,7 +1084,6 @@
     },
     "RESPONSES": {
       "HEADER": "FAQ",
-      "PENDING_FAQS": "Pending FAQs",
       "ADD_NEW": "नयाँ FAQ सिर्जना गर्नुहोस्",
       "DOCUMENTABLE": {
         "CONVERSATION": "कुराकानी #{id}"
@@ -969,12 +1092,10 @@
       "SELECT_ALL": "सबै चयन गर्नुहोस् ({count})",
       "UNSELECT_ALL": "सबै चयन हटाउनुहोस् ({count})",
       "SEARCH_PLACEHOLDER": "FAQs खोज्नुहोस्...",
-      "BULK_APPROVE_BUTTON": "स्वीकृत गर्नु",
-      "BULK_DELETE_BUTTON": "मेटाउनु",
-      "BULK_APPROVE": {
-        "SUCCESS_MESSAGE": "FAQ सफलतापूर्वक स्वीकृत भयो",
-        "ERROR_MESSAGE": "FAQ स्वीकृत गर्दा त्रुटि भयो, कृपया फेरि प्रयास गर्नुहोस्।"
+      "ERRORS": {
+        "LOAD": "There was an error loading FAQs. Please try again."
       },
+      "BULK_DELETE_BUTTON": "मेटाउनु",
       "BULK_DELETE": {
         "TITLE": "FAQ मेटाउने?",
         "DESCRIPTION": "के तपाईं चयनित FAQ मेटाउन निश्चित हुनुहुन्छ? यो कार्य पूर्ववत गर्न सकिँदैन।",
@@ -989,20 +1110,9 @@
         "SUCCESS_MESSAGE": "FAQ सफलतापूर्वक मेटाइयो",
         "ERROR_MESSAGE": "FAQ मेटाउँदा त्रुटि भयो, कृपया फेरि प्रयास गर्नुहोस्।"
       },
-      "FILTER": {
-        "ASSISTANT": "सहायक: {selected}",
-        "STATUS": "स्थिति: {selected}",
-        "ALL_ASSISTANTS": "सबै"
-      },
-      "STATUS": {
-        "TITLE": "स्थिति",
-        "PENDING": "प्रतीक्षा अवस्थामा",
-        "APPROVED": "स्वीकृत",
-        "ALL": "सबै"
-      },
-      "PENDING_BANNER": {
-        "TITLE": "Cosmos has found some FAQs your customers were looking for.",
-        "ACTION": "Click here to review"
+      "SUGGESTIONS_BANNER": {
+        "TITLE": "Cosmos grouped recurring customer questions into FAQ suggestions.",
+        "ACTION": "Review suggestions"
       },
       "FORM_DESCRIPTION": "ज्ञान आधारमा प्रश्न र यसको सम्बन्धित उत्तर थप्नुहोस् र सम्बन्धित सहायक चयन गर्नुहोस्।",
       "CREATE": {
@@ -1035,13 +1145,49 @@
       },
       "EMPTY_STATE": {
         "TITLE": "कुनै FAQ फेला परेन",
-        "NO_PENDING_TITLE": "There are no more pending FAQs to review",
         "SUBTITLE": "FAQ ले तपाईंको सहायकलाई ग्राहकका प्रश्नहरूमा छिटो र सही उत्तर दिन मद्दत गर्छ। यी स्वचालित रूपमा वा म्यानुअली थप्न सकिन्छ।",
         "CLEAR_SEARCH": "Clear active filters",
         "FEATURE_SPOTLIGHT": {
           "TITLE": "क्याप्टेन FAQ",
           "NOTE": "Cosmos FAQs ले सामान्य ग्राहक प्रश्नहरू पत्ता लगाउँछ—तपाईंको ज्ञान आधारमा नभएका वा बारम्बार सोधिने—र समर्थन सुधार गर्न सम्बन्धित FAQs सिर्जना गर्छ। तपाईं प्रत्येक सुझाव समीक्षा गर्न सक्नुहुन्छ र स्वीकृत वा अस्वीकृत गर्ने निर्णय लिन सक्नुहुन्छ।"
         }
+      }
+    },
+    "FAQ_SUGGESTIONS": {
+      "HEADER": "FAQ suggestions",
+      "SEARCH_PLACEHOLDER": "Search suggestions...",
+      "QUEUE_COUNT": "{count} suggestion to review | {count} suggestions to review",
+      "QUEUE_HINT": "Ranked by customer demand",
+      "SOURCE_COUNT": "{count} conversation | {count} conversations",
+      "REVIEW": "Review sources",
+      "APPROVE": "स्वीकृत गर्नु",
+      "APPROVE_FAQ": "Approve FAQ",
+      "DISMISS": "Dismiss",
+      "SAVE": "परिवर्तनहरू बचत गर्नुहोस्",
+      "DETAILS": {
+        "TITLE": "Review FAQ suggestion",
+        "DESCRIPTION": "Cosmos grouped {count} conversation into this suggestion. Review the evidence and refine the FAQ before approval. | Cosmos grouped {count} conversations into this suggestion. Review the evidence and refine the FAQ before approval.",
+        "SOURCES": "Source conversations",
+        "SOURCE_PROGRESS": "{visible} of {total}",
+        "NO_SOURCES": "No accessible source conversations were found.",
+        "RETRY": "Retry"
+      },
+      "EMPTY_STATE": {
+        "TITLE": "The review queue is clear",
+        "SUBTITLE": "New FAQ suggestions will appear here when they are ready to review.",
+        "CLEAR_SEARCH": "Clear search"
+      },
+      "SUCCESS": {
+        "APPROVED": "FAQ approved and added to Cosmos's knowledge.",
+        "DISMISSED": "Suggestion dismissed.",
+        "SAVED": "Suggestion updated."
+      },
+      "ERRORS": {
+        "LOAD": "There was an error loading FAQ suggestions. Please try again.",
+        "LOAD_DETAILS": "There was an error loading the source conversations.",
+        "APPROVE": "There was an error approving the FAQ. Please try again.",
+        "DISMISS": "There was an error dismissing the suggestion. Please try again.",
+        "SAVE": "There was an error saving the suggestion. Please try again."
       }
     },
     "INBOXES": {

@@ -3,6 +3,15 @@ import { nextTick } from 'vue';
 import { createStore } from 'vuex';
 import ContactsForm from './ContactsForm.vue';
 
+// The form reads the current account (company selector); the spec mounts it
+// without a router, so stub the composable rather than a whole route tree.
+vi.mock('dashboard/composables/useAccount', () => ({
+  useAccount: () => ({
+    currentAccount: { value: { id: 1 } },
+    isCloudFeatureEnabled: () => false,
+  }),
+}));
+
 describe('ContactsForm', () => {
   const ComboBoxStub = {
     name: 'ComboBox',
@@ -106,9 +115,10 @@ describe('ContactsForm', () => {
 
     const comboBoxes = wrapper.findAllComponents(ComboBoxStub);
     // No combo with agent options should exist
-    const agentCombo = comboBoxes.find(combo =>
-      Array.isArray(combo.props('options')) &&
-      combo.props('options').length === 0
+    const agentCombo = comboBoxes.find(
+      combo =>
+        Array.isArray(combo.props('options')) &&
+        combo.props('options').length === 0
     );
 
     expect(agentCombo).toBeTruthy();

@@ -1,24 +1,24 @@
 {
   "PROFILE_SETTINGS": {
-    "LINK": "Profile Settings",
-    "TITLE": "Profile Settings",
-    "BTN_TEXT": "Update Profile",
-    "DELETE_AVATAR": "Delete Avatar",
-    "AVATAR_DELETE_SUCCESS": "Avatar has been deleted successfully",
-    "AVATAR_DELETE_FAILED": "There is an error while deleting avatar, please try again",
-    "UPDATE_SUCCESS": "Your profile has been updated successfully",
-    "PASSWORD_UPDATE_SUCCESS": "Your password has been changed successfully",
-    "AFTER_EMAIL_CHANGED": "Your profile has been updated successfully, please login again as your login credentials are changed",
+    "LINK": "პროფილის პარამეტრები",
+    "TITLE": "პროფილის პარამეტრები",
+    "BTN_TEXT": "პროფილის განახლება",
+    "DELETE_AVATAR": "ავატარის წაშლა",
+    "AVATAR_DELETE_SUCCESS": "ავატარი წარმატებით წაიშალა",
+    "AVATAR_DELETE_FAILED": "ავატარის წაშლისას მოხდა შეცდომა, გთხოვთ, სცადეთ თავიდან",
+    "UPDATE_SUCCESS": "თქვენი პროფილი წარმატებით განახლდა",
+    "PASSWORD_UPDATE_SUCCESS": "თქვენი პაროლი წარმატებით შეიცვალა",
+    "AFTER_EMAIL_CHANGED": "თქვენი პროფილი წარმატებით განახლდა, გთხოვთ, ხელახლა შეხვიდეთ სისტემაში, რადგან თქვენი შესვლის მონაცემები შეიცვალა",
     "FORM": {
       "PICTURE": "Profile Picture",
-      "AVATAR": "Profile Image",
-      "ERROR": "Please fix form errors",
-      "REMOVE_IMAGE": "Remove",
-      "UPLOAD_IMAGE": "Upload image",
-      "UPDATE_IMAGE": "Update image",
+      "AVATAR": "პროფილის სურათი",
+      "ERROR": "გთხოვთ, გამოასწორეთ ფორმის შეცდომები",
+      "REMOVE_IMAGE": "წაშლა",
+      "UPLOAD_IMAGE": "სურათის ატვირთვა",
+      "UPDATE_IMAGE": "სურათის განახლება",
       "PROFILE_SECTION": {
-        "TITLE": "Profile",
-        "NOTE": "Your email address is your identity and is used to log in."
+        "TITLE": "პროფილი",
+        "NOTE": "თქვენი ელფოსტა თქვენი იდენტიფიკატორია და გამოიყენება შესასვლელად."
       },
       "SEND_MESSAGE": {
         "TITLE": "Hotkey to send messages",
@@ -53,43 +53,60 @@
           }
         },
         "LANGUAGE": {
-          "TITLE": "Preferred Language",
-          "NOTE": "Choose the language you want to use.",
-          "UPDATE_SUCCESS": "Your Language settings have been updated successfully",
-          "UPDATE_ERROR": "There is an error while updating the language settings, please try again",
-          "USE_ACCOUNT_DEFAULT": "Use account default"
+          "TITLE": "სასურველი ენა",
+          "NOTE": "აირჩიეთ ენა, რომლის გამოყენებაც გსურთ.",
+          "UPDATE_SUCCESS": "თქვენი ენის პარამეტრები წარმატებით განახლდა",
+          "UPDATE_ERROR": "ენის პარამეტრების განახლებისას მოხდა შეცდომა, გთხოვთ, სცადეთ თავიდან",
+          "USE_ACCOUNT_DEFAULT": "გამოიყენეთ ანგარიშის ნაგულისხმევი"
         }
       },
       "MESSAGE_SIGNATURE_SECTION": {
-        "TITLE": "Personal message signature",
+        "TITLE": "პირადი შეტყობინების ხელმოწერა",
         "NOTE": "Create a unique message signature to appear at the end of every message you send from any inbox. You can also include an inline image, which is supported in live-chat, email, and API inboxes.",
-        "BTN_TEXT": "Save message signature",
-        "API_ERROR": "Couldn't save signature! Try again",
-        "API_SUCCESS": "Signature saved successfully",
+        "BTN_TEXT": "შეტყობინების ხელმოწერის შენახვა",
+        "API_ERROR": "ხელმოწერა ვერ შენახა! სცადეთ თავიდან",
+        "API_SUCCESS": "ხელმოწერა წარმატებით შენახულია",
         "IMAGE_UPLOAD_ERROR": "Couldn't upload image! Try again",
         "IMAGE_UPLOAD_SUCCESS": "Image added successfully. Please click on save to save the signature",
         "IMAGE_UPLOAD_SIZE_ERROR": "Image size should be less than {size}MB",
         "INLINE_IMAGE_WARNING": "Pasted inline images were removed. Please use the image upload button to add images to your signature."
       },
       "MESSAGE_SIGNATURE": {
-        "LABEL": "Message Signature",
-        "ERROR": "Message Signature cannot be empty",
-        "PLACEHOLDER": "Insert your personal message signature here."
+        "LABEL": "მესიჯის ხელმოწერა",
+        "ERROR": "მესიჯის ხელმოწერა არ შეიძლება იყოს ცარიელი",
+        "PLACEHOLDER": "ჩაწერეთ თქვენი პირადი მესიჯის ხელმოწერა აქ."
       },
       "PASSWORD_SECTION": {
-        "TITLE": "Password",
-        "NOTE": "Updating your password would reset your logins in multiple devices.",
-        "BTN_TEXT": "Change password"
+        "TITLE": "პაროლი",
+        "NOTE": "პაროლის განახლება ყველა მოწყობილობაზე გამოგასვლევინებთ სისტემიდან.",
+        "BTN_TEXT": "პაროლის შეცვლა"
+      },
+      "SECURITY_SECTION": {
+        "TITLE": "უსაფრთხოება",
+        "NOTE": "მართეთ თქვენი ანგარიშის დამატებითი უსაფრთხოების ფუნქციები.",
+        "MFA_BUTTON": "ორფაქტორიანი ავთენტიფიკაციის მართვა"
+      },
+      "SESSIONS_SECTION": {
+        "TITLE": "Active Sessions",
+        "NOTE": "These are the devices currently logged in to your account.",
+        "CURRENT": "Current session",
+        "REVOKE": "Revoke",
+        "REVOKE_SUCCESS": "Session revoked successfully",
+        "REVOKE_ERROR": "Unable to revoke session. Please try again.",
+        "FETCH_ERROR": "Unable to fetch sessions. Please try again.",
+        "LAST_ACTIVE": "Last active",
+        "UNKNOWN_DEVICE": "Unknown device"
       },
       "ACCESS_TOKEN": {
-        "TITLE": "Access Token",
-        "NOTE": "This token can be used if you are building an API based integration",
+        "TITLE": "წვდომის ტოკენი",
+        "NOTE": "ეს ტოკენი გამოიყენება, თუ API ინტეგრაციას ქმნით",
+        "PAID_PLAN_NOTE": "API access tokens are available on paid plans.",
         "COPY": "Copy",
         "RESET": "Reset",
-        "CONFIRM_RESET": "Are you sure?",
-        "CONFIRM_HINT": "Click again to confirm",
-        "RESET_SUCCESS": "Access token regenerated successfully",
-        "RESET_ERROR": "Unable to regenerate access token. Please try again"
+        "CONFIRM_RESET": "დარწმუნებული ხართ?",
+        "CONFIRM_HINT": "დააჭირეთ კიდევ ერთხელ დასადასტურებლად",
+        "RESET_SUCCESS": "წვდომის ტოკენის ხელახალი გენერაცია წარმატებით დასრულდა",
+        "RESET_ERROR": "ვერ მოხერხდა წვდომის ტოკენის ხელახალი გენერაცია. გთხოვთ, სცადეთ თავიდან"
       },
       "AUDIO_NOTIFICATIONS_SECTION": {
         "TITLE": "Audio Alerts",
@@ -131,12 +148,12 @@
         "READ_MORE": "Read more"
       },
       "EMAIL_NOTIFICATIONS_SECTION": {
-        "TITLE": "Email Notifications",
-        "NOTE": "Update your email notification preferences here",
-        "CONVERSATION_ASSIGNMENT": "Send email notifications when a conversation is assigned to me",
-        "CONVERSATION_CREATION": "Send email notifications when a new conversation is created",
-        "CONVERSATION_MENTION": "Send email notifications when you are mentioned in a conversation",
-        "ASSIGNED_CONVERSATION_NEW_MESSAGE": "Send email notifications when a new message is created in an assigned conversation",
+        "TITLE": "ელფოსტის შეტყობინებები",
+        "NOTE": "აქ შეგიძლიათ შეცვალოთ ელფოსტის შეტყობინებების პარამეტრები",
+        "CONVERSATION_ASSIGNMENT": "გამოგიგზავნოთ ელფოსტის შეტყობინება, როცა საუბარი ჩემზე გადანაწილდება",
+        "CONVERSATION_CREATION": "გამოგიგზავნოთ ელფოსტის შეტყობინება, როცა ახალი საუბარი შეიქმნება",
+        "CONVERSATION_MENTION": "გაგზავნეთ ელ. ფოსტის შეტყობინებები, როდესაც საუბარში მოხსენიებთ",
+        "ASSIGNED_CONVERSATION_NEW_MESSAGE": "გაგზავნეთ ელ. ფოსტის შეტყობინებები, როდესაც ახალი შეტყობინება იქმნება დანიშნულ საუბარში",
         "PARTICIPATING_CONVERSATION_NEW_MESSAGE": "Send email notifications when a new message is created in a participating conversation",
         "SLA_MISSED_FIRST_RESPONSE": "Send email notifications when a conversation misses first response SLA",
         "SLA_MISSED_NEXT_RESPONSE": "Send email notifications when a conversation misses next response SLA",
@@ -160,38 +177,38 @@
         "BROWSER_PERMISSION": "Enable push notifications for your browser so you’re able to receive them"
       },
       "API": {
-        "UPDATE_SUCCESS": "Your notification preferences are updated successfully",
-        "UPDATE_ERROR": "There is an error while updating the preferences, please try again"
+        "UPDATE_SUCCESS": "შეტყობინებების პარამეტრები წარმატებით განახლდა",
+        "UPDATE_ERROR": "პარამეტრების განახლებისას მოხდა შეცდომა, სცადეთ თავიდან"
       },
       "PUSH_NOTIFICATIONS_SECTION": {
-        "TITLE": "Push Notifications",
-        "NOTE": "Update your push notification preferences here",
-        "CONVERSATION_ASSIGNMENT": "Send push notifications when a conversation is assigned to me",
-        "CONVERSATION_CREATION": "Send push notifications when a new conversation is created",
-        "CONVERSATION_MENTION": "Send push notifications when you are mentioned in a conversation",
-        "ASSIGNED_CONVERSATION_NEW_MESSAGE": "Send push notifications when a new message is created in an assigned conversation",
+        "TITLE": "Push შეტყობინებები",
+        "NOTE": "აქ შეცვალეთ push-შეტყობინებების პარამეტრები",
+        "CONVERSATION_ASSIGNMENT": "გამოგიგზავნოთ push-შეტყობინება, როცა საუბარი ჩემზე გადანაწილდება",
+        "CONVERSATION_CREATION": "გამოგიგზავნოთ push-შეტყობინება, როცა ახალი საუბარი შეიქმნება",
+        "CONVERSATION_MENTION": "გაგზავნეთ push შეტყობინებები, როდესაც საუბარში მოხსენიებთ",
+        "ASSIGNED_CONVERSATION_NEW_MESSAGE": "გაგზავნეთ push შეტყობინებები, როდესაც ახალი შეტყობინება იქმნება დანიშნულ საუბარში",
         "PARTICIPATING_CONVERSATION_NEW_MESSAGE": "Send push notifications when a new message is created in a participating conversation",
-        "HAS_ENABLED_PUSH": "You have enabled push for this browser.",
-        "REQUEST_PUSH": "Enable push notifications",
+        "HAS_ENABLED_PUSH": "ამ ბრაუზერში push-შეტყობინებები ჩართული გაქვთ.",
+        "REQUEST_PUSH": "ჩართეთ push-შეტყობინებები",
         "SLA_MISSED_FIRST_RESPONSE": "Send push notifications when a conversation misses first response SLA",
         "SLA_MISSED_NEXT_RESPONSE": "Send push notifications when a conversation misses next response SLA",
         "SLA_MISSED_RESOLUTION": "Send push notifications when a conversation misses resolution SLA"
       },
       "PROFILE_IMAGE": {
-        "LABEL": "Profile Image"
+        "LABEL": "პროფილის სურათი"
       },
       "NAME": {
-        "LABEL": "Your full name",
-        "ERROR": "Please enter a valid full name",
-        "PLACEHOLDER": "Please enter your full name"
+        "LABEL": "თქვენი სრული სახელი",
+        "ERROR": "გთხოვთ, შეიყვანეთ ვალიდური სრული სახელი",
+        "PLACEHOLDER": "გთხოვთ, შეიყვანეთ თქვენი სრული სახელი"
       },
       "DISPLAY_NAME": {
-        "LABEL": "Display name",
-        "ERROR": "Please enter a valid display name",
-        "PLACEHOLDER": "Please enter a display name, this would be displayed in conversations"
+        "LABEL": "გამოსახულების სახელი",
+        "ERROR": "გთხოვთ, შეიყვანეთ ვალიდური გამოსახულების სახელი",
+        "PLACEHOLDER": "გთხოვთ, შეიყვანეთ გამოსახულების სახელი, რომელიც გამოჩნდება საუბრებში"
       },
       "AVAILABILITY": {
-        "LABEL": "Availability",
+        "LABEL": "ხელმისაწვდომობა",
         "STATUS": {
           "ONLINE": "Online",
           "BUSY": "Busy",
@@ -199,60 +216,56 @@
         },
         "SET_AVAILABILITY_SUCCESS": "Availability has been set successfully",
         "SET_AVAILABILITY_ERROR": "Couldn't set availability, please try again",
-        "IMPERSONATING_ERROR": "Cannot change availability while impersonating a user"
+        "IMPERSONATING_ERROR": "მომხმარებლის სახელით მოქმედებისას ხელმისაწვდომობის შეცვლა შეუძლებელია"
       },
       "EMAIL": {
-        "LABEL": "Your email address",
-        "ERROR": "Please enter a valid email address",
-        "PLACEHOLDER": "Please enter your email address, this would be displayed in conversations"
+        "LABEL": "თქვენი ელფოსტის მისამართი",
+        "ERROR": "გთხოვთ, შეიყვანეთ სწორი ელფოსტის მისამართი",
+        "PLACEHOLDER": "შეიყვანეთ თქვენი ელფოსტის მისამართი, ის გამოჩნდება საუბარში"
       },
       "CURRENT_PASSWORD": {
-        "LABEL": "Current password",
-        "ERROR": "Please enter the current password",
-        "PLACEHOLDER": "Please enter the current password"
+        "LABEL": "მიმდინარე პაროლი",
+        "ERROR": "გთხოვთ, შეიყვანეთ მიმდინარე პაროლი",
+        "PLACEHOLDER": "გთხოვთ, შეიყვანეთ მიმდინარე პაროლი"
       },
       "PASSWORD": {
-        "LABEL": "New password",
-        "ERROR": "Please enter a password of length 6 or more",
-        "PLACEHOLDER": "Please enter a new password"
+        "LABEL": "ახალი პაროლი",
+        "ERROR": "შეიყვანეთ პაროლი მინიმუმ 6 სიმბოლოთი",
+        "PLACEHOLDER": "შეიყვანეთ ახალი პაროლი"
       },
       "PASSWORD_CONFIRMATION": {
-        "LABEL": "Confirm new password",
-        "ERROR": "Confirm password should match the password",
-        "PLACEHOLDER": "Please re-enter your new password"
-      },
-      "SECURITY_SECTION": {
-        "TITLE": "უსაფრთხოება",
-        "NOTE": "მართეთ თქვენი ანგარიშის დამატებითი უსაფრთხოების ფუნქციები.",
-        "MFA_BUTTON": "ორფაქტორიანი ავთენტიფიკაციის მართვა"
+        "LABEL": "დაადასტურეთ ახალი პაროლი",
+        "ERROR": "პაროლის დადასტურება უნდა ემთხვეოდეს პაროლს",
+        "PLACEHOLDER": "გთხოვთ, ხელახლა შეიყვანეთ ახალი პაროლი"
       }
     }
   },
   "SIDEBAR_ITEMS": {
-    "CHANGE_AVAILABILITY_STATUS": "Change",
+    "CHANGE_AVAILABILITY_STATUS": "შეცვლა",
     "CHANGE_ACCOUNTS": "Switch account",
     "SWITCH_ACCOUNT": "Switch account",
     "CONTACT_SUPPORT": "Contact support",
-    "SELECTOR_SUBTITLE": "Select an account from the following list",
+    "SELECTOR_SUBTITLE": "აირჩიეთ ანგარიში სიიდან",
     "PROFILE_SETTINGS": "Profile settings",
+    "YEAR_IN_REVIEW": "Year in Review",
     "KEYBOARD_SHORTCUTS": "Keyboard shortcuts",
     "APPEARANCE": "Change appearance",
     "SUPER_ADMIN_CONSOLE": "SuperAdmin console",
     "DOCS": "Read documentation",
-    "LOGOUT": "Log out",
-    "CHANGELOG": "Changelog",
-    "YEAR_IN_REVIEW": "Year in Review"
+    "CHANGELOG": "ცვლილებების ჟურნალი",
+    "LOGOUT": "Log out"
   },
   "APP_GLOBAL": {
-    "TRIAL_MESSAGE": "days trial remaining.",
-    "TRAIL_BUTTON": "Buy Now",
-    "DELETED_USER": "Deleted User",
+    "TRIAL_MESSAGE": "დღე დარჩა საცდელი ვერსიიდან.",
+    "TRAIL_BUTTON": "შეიძინეთ",
+    "DELETED_USER": "წაშლილი მომხმარებელი",
     "EMAIL_VERIFICATION_PENDING": "It seems that you haven't verified your email address yet. Please check your inbox for the verification email.",
     "RESEND_VERIFICATION_MAIL": "Resend verification email",
     "EMAIL_VERIFICATION_SENT": "Verification email has been sent. Please check your inbox.",
     "ACCOUNT_SUSPENDED": {
       "TITLE": "Account Suspended",
-      "MESSAGE": "Your account is suspended. Please reach out to the support team for more information."
+      "MESSAGE": "Your account is suspended. Please reach out to the support team for more information.",
+      "MANAGE_BILLING": "Manage billing"
     },
     "NO_ACCOUNTS": {
       "TITLE": "No account found",
@@ -263,17 +276,17 @@
   },
   "COMPONENTS": {
     "CODE": {
-      "BUTTON_TEXT": "Copy",
+      "BUTTON_TEXT": "კოპირება",
       "CODEPEN": "Open in CodePen",
       "COPY_SUCCESSFUL": "Code copied to clipboard successfully"
     },
     "SHOW_MORE_BLOCK": {
-      "SHOW_MORE": "Show More",
-      "SHOW_LESS": "Show Less"
+      "SHOW_MORE": "მეტი ნახვა",
+      "SHOW_LESS": "ნაკლები ნახვა"
     },
     "FILE_BUBBLE": {
-      "DOWNLOAD": "Download",
-      "UPLOADING": "Uploading...",
+      "DOWNLOAD": "გადმოწერა",
+      "UPLOADING": "იტვირთება...",
       "INSTAGRAM_STORY_UNAVAILABLE": "This story is no longer available.",
       "INSTAGRAM_STORY_REPLY": "Replied to your story:"
     },
@@ -281,82 +294,94 @@
       "SEE_ON_MAP": "See on map"
     },
     "FORM_BUBBLE": {
-      "SUBMIT": "Submit"
+      "SUBMIT": "გაგზავნა"
     },
     "MEDIA": {
       "IMAGE_UNAVAILABLE": "This image is no longer available.",
       "LOADING_FAILED": "Loading failed"
     }
   },
-  "CONFIRM_EMAIL": "Verifying...",
+  "CONFIRM_EMAIL": "დადასტურება...",
   "SETTINGS": {
     "INBOXES": {
-      "NEW_INBOX": "Add Inbox"
+      "NEW_INBOX": "ინბოქსის დამატება"
     }
   },
   "SIDEBAR": {
     "NO_ITEMS": "No items",
-    "CURRENTLY_VIEWING_ACCOUNT": "Currently viewing:",
-    "SWITCH": "Switch",
+    "CURRENTLY_VIEWING_ACCOUNT": "ამჟამად ნახვა:",
+    "SWITCH": "გადართვა",
     "INBOX_VIEW": "Inbox View",
-    "CONVERSATIONS": "Conversations",
+    "CONVERSATIONS": "საუბრები",
     "INBOX": "My Inbox",
-    "ALL_CONVERSATIONS": "All Conversations",
-    "MENTIONED_CONVERSATIONS": "Mentions",
+    "ALL_CONVERSATIONS": "ყველა საუბარი",
+    "MENTIONED_CONVERSATIONS": "შეხსენებები",
     "PARTICIPATING_CONVERSATIONS": "Participating",
     "UNATTENDED_CONVERSATIONS": "Unattended",
-    "REPORTS": "Reports",
-    "SETTINGS": "Settings",
-    "CONTACTS": "Contacts",
+    "REPORTS": "ანგარიშები",
+    "SETTINGS": "პარამეტრები",
+    "CONTACTS": "კონტაქტები",
     "ACTIVE": "Active",
+    "COMPANIES": "Companies",
+    "ALL_COMPANIES": "All Companies",
     "COSMOS": "Cosmos",
+    "CALLS": "Calls",
     "COSMOS_ASSISTANTS": "Assistants",
+    "COSMOS_OVERVIEW": "მიმოხილვა",
     "COSMOS_DOCUMENTS": "Documents",
     "COSMOS_RESPONSES": "FAQs",
-    "HOME": "Home",
-    "AGENTS": "Agents",
+    "COSMOS_TOOLS": "ინსტრუმენტები",
+    "COSMOS_SCENARIOS": "Scenarios",
+    "COSMOS_PLAYGROUND": "Playground",
+    "COSMOS_INBOXES": "Inboxes",
+    "COSMOS_SETTINGS": "Settings",
+    "HOME": "მთავარი",
+    "AGENTS": "აგენტები",
     "AGENT_BOTS": "Bots",
     "AUDIT_LOGS": "Audit Logs",
-    "INBOXES": "Inboxes",
-    "NOTIFICATIONS": "Notifications",
-    "CANNED_RESPONSES": "Canned Responses",
-    "INTEGRATIONS": "Integrations",
-    "PROFILE_SETTINGS": "Profile Settings",
-    "ACCOUNT_SETTINGS": "Account Settings",
-    "APPLICATIONS": "Applications",
-    "LABELS": "Labels",
-    "CUSTOM_ATTRIBUTES": "Custom Attributes",
-    "AUTOMATION": "Automation",
+    "INBOXES": "ინბოქსები",
+    "WHATSAPP_TEMPLATES": "Templates",
+    "NOTIFICATIONS": "შეტყობინებები",
+    "CANNED_RESPONSES": "შენახული პასუხები",
+    "INTEGRATIONS": "ინტეგრაციები",
+    "DATA": "Data",
+    "PROFILE_SETTINGS": "პროფილის პარამეტრები",
+    "ACCOUNT_SETTINGS": "ანგარიშის პარამეტრები",
+    "APPLICATIONS": "აპლიკაციები",
+    "LABELS": "ჭდეები",
+    "CUSTOM_ATTRIBUTES": "მორგებული ატრიბუტები",
+    "AUTOMATION": "ავტომატიზაცია",
     "MACROS": "Macros",
-    "TEAMS": "Teams",
-    "BILLING": "Billing",
-    "CUSTOM_VIEWS_FOLDER": "Folders",
-    "CUSTOM_VIEWS_SEGMENTS": "Segments",
-    "ALL_CONTACTS": "All Contacts",
-    "TAGGED_WITH": "Tagged with",
-    "NEW_LABEL": "New label",
-    "NEW_TEAM": "New team",
-    "NEW_INBOX": "New inbox",
-    "REPORTS_CONVERSATION": "Conversations",
+    "TEAMS": "გუნდები",
+    "BILLING": "გადახდები",
+    "CUSTOM_VIEWS_FOLDER": "ფოლდერები",
+    "CUSTOM_VIEWS_SEGMENTS": "სეგმენტები",
+    "ALL_CONTACTS": "ყველა კონტაქტი",
+    "TAGGED_WITH": "ნიშნულია შემდეგით",
+    "NEW_LABEL": "ახალი ლეიბლი",
+    "NEW_TEAM": "ახალი გუნდი",
+    "NEW_INBOX": "ახალი ინბოქსი",
+    "REPORTS_CONVERSATION": "საუბრები",
     "CSAT": "CSAT",
     "LIVE_CHAT": "Live Chat",
     "SMS": "SMS",
     "WHATSAPP": "WhatsApp",
-    "CAMPAIGNS": "Campaigns",
-    "ONGOING": "Ongoing",
-    "ONE_OFF": "One off",
+    "CAMPAIGNS": "კამპანიები",
+    "ONGOING": "მიმდინარე",
+    "ONE_OFF": "ერთჯერადი",
     "REPORTS_SLA": "SLA",
     "REPORTS_BOT": "Bot",
-    "REPORTS_AGENT": "Agents",
-    "REPORTS_LABEL": "Labels",
-    "REPORTS_INBOX": "Inbox",
-    "REPORTS_TEAM": "Team",
-    "SET_AVAILABILITY_TITLE": "Set yourself as",
+    "REPORTS_AGENT": "მომხმარებლები",
+    "REPORTS_LABEL": "ლეიბლები",
+    "REPORTS_INBOX": "ინბოქსი",
+    "REPORTS_TEAM": "გუნდია",
+    "AGENT_ASSIGNMENT": "აგენტების მინიჭება",
+    "SET_AVAILABILITY_TITLE": "დააყენეთ თავი როგორც",
     "SET_YOUR_AVAILABILITY": "Set your availability",
     "SLA": "SLA",
     "CUSTOM_ROLES": "Custom Roles",
-    "BETA": "Beta",
-    "REPORTS_OVERVIEW": "Overview",
+    "BETA": "ბეტა",
+    "REPORTS_OVERVIEW": "მიმოხილვა",
     "REAUTHORIZE": "Your inbox connection has expired, please reconnect\n to continue receiving and sending messages",
     "HELP_CENTER": {
       "TITLE": "Help Center",
@@ -371,18 +396,186 @@
       "INFO_TEXT": "Let the system automatically mark you offline when you aren't using the app or dashboard.",
       "INFO_SHORT": "Automatically mark offline when you aren't using the app."
     },
+    "SORT_TOOLTIP": "Sort",
+    "SORT_BY": "სორტირება",
+    "SORT_GROUPS": {
+      "CREATED": "Sort by date of creation",
+      "ALPHABETICAL": "Sort in alphabetical order",
+      "UNREAD_COUNT": "Sort by unread count"
+    },
+    "SORT_OPTIONS": {
+      "CREATED_DESC": "Newest first",
+      "CREATED_ASC": "Oldest first",
+      "ALPHABETICAL_ASC": "Ascending (A - Z)",
+      "ALPHABETICAL_DESC": "Descending (Z - A)",
+      "UNREAD_COUNT_DESC": "Highest first",
+      "UNREAD_COUNT_ASC": "Lowest first"
+    },
     "DOCS": "Read docs",
-    "AGENT_ASSIGNMENT": "Agent Assignment",
-    "COMPANIES": "Companies",
-    "ALL_COMPANIES": "All Companies",
-    "COSMOS_TOOLS": "ინსტრუმენტები",
-    "COSMOS_SCENARIOS": "Scenarios",
-    "COSMOS_PLAYGROUND": "Playground",
-    "COSMOS_INBOXES": "Inboxes",
-    "COSMOS_SETTINGS": "Settings",
     "SECURITY": "უსაფრთხოება",
     "COSMOS_AI": "Cosmos",
     "CONVERSATION_WORKFLOW": "Conversation Workflow"
+  },
+  "DATA_IMPORTS": {
+    "HEADER": "Data",
+    "DESCRIPTION": "Bring your existing contacts and past conversations into this account from another support tool. Each import runs in the background, so you can keep working while it finishes, track its progress, and review anything that was skipped along the way.",
+    "LOADING": "Fetching imports",
+    "DEFAULT_IMPORT_NAME": "Intercom import",
+    "DEFAULT_IMPORT_NAMES": {
+      "INTERCOM": "Intercom import",
+      "FRESHDESK": "Freshdesk import"
+    },
+    "TABS": {
+      "IMPORT": "Import",
+      "EXPORT": "Export"
+    },
+    "TYPES": {
+      "CONTACTS": "კონტაქტები",
+      "CONVERSATIONS": "Conversations",
+      "MESSAGES": "Messages"
+    },
+    "DRAWER": {
+      "TITLE": "New import",
+      "SOURCE": "Source",
+      "NAME": "Import name",
+      "NAME_PLACEHOLDER": "July support migration",
+      "ACCESS_KEY": "Intercom access key",
+      "ACCESS_KEY_PLACEHOLDER": "Paste your Intercom access key",
+      "INTERCOM_ACCESS_KEY": "Intercom access key",
+      "INTERCOM_ACCESS_KEY_PLACEHOLDER": "Paste your Intercom access key",
+      "FRESHDESK_API_KEY": "Freshdesk API key",
+      "FRESHDESK_API_KEY_PLACEHOLDER": "Paste your Freshdesk API key",
+      "FRESHDESK_DOMAIN": "Freshdesk domain",
+      "FRESHDESK_DOMAIN_PLACEHOLDER": "acme.freshdesk.com",
+      "DATA_TYPES": "Data to import",
+      "VALIDATING": "Validating access key...",
+      "VALID_KEY": "Access key validated.",
+      "INVALID_KEY": "Could not validate this access key.",
+      "ACTIVE_IMPORT": "Wait for the active import to finish before starting another one.",
+      "CANCEL": "Cancel",
+      "IMPORT": "Import"
+    },
+    "EXPORT": {
+      "TITLE": "Exports are on the way",
+      "DESCRIPTION": "Export your contacts and conversations out of this account. This workflow is coming soon.",
+      "COMING_SOON": "Coming soon"
+    },
+    "TABLE": {
+      "TITLE": "Recent imports",
+      "EMPTY": "No imports yet",
+      "EMPTY_DESCRIPTION": "Start an import to bring your existing customer history into this account.",
+      "NEW_IMPORT": "Import",
+      "COUNT": "{count} imports",
+      "UNNAMED": "Untitled import",
+      "IMPORTED_COUNT": "{count} imported",
+      "VIEW": "View import",
+      "NAME": "Name",
+      "TYPE": "Type",
+      "STATUS": "Status",
+      "IMPORTED": "Imported",
+      "CREATED": "Created",
+      "RETRY": "Retry",
+      "ABANDON": "Abandon"
+    },
+    "DETAIL": {
+      "BACK": "Back to imports",
+      "ERRORS": "Errors",
+      "SKIP_LOGS": "Skip logs",
+      "SOURCE": "Source",
+      "IMPORT_TYPES": "Import types",
+      "CREATED": "Created",
+      "DURATION": "Duration",
+      "INITIATED_BY": "Started by",
+      "PROGRESS": "Import progress",
+      "PROGRESS_WITH_TOTAL": "{imported} of {total} imported",
+      "PROGRESS_WITHOUT_TOTAL": "{imported} imported",
+      "PROGRESS_OF_TOTAL": "of {total} imported",
+      "PROGRESS_IMPORTED": "imported",
+      "LAST_UPDATED_TOOLTIP": "Last updated {time}",
+      "NO_SKIP_LOGS": "No skipped or failed records recorded.",
+      "DOWNLOAD_SKIP_LOGS": "Download CSV",
+      "DOWNLOAD_ERROR_LOGS": "Download CSV",
+      "ALL_SKIP_LOGS": "All",
+      "KIND": "Kind",
+      "NO_ERRORS": "No errors recorded.",
+      "ERROR_CODE": "Code",
+      "SOURCE_OBJECT": "Source object",
+      "MESSAGE": "Message"
+    },
+    "MONITOR": {
+      "LIVE": "Live updates every {seconds}s",
+      "LAST_UPDATED": "Last updated {time}",
+      "REFRESH": "Refresh",
+      "REFRESHING": "Refreshing",
+      "STAGES": {
+        "unknown": "Waiting for update",
+        "queued": "Queued",
+        "contacts": "Importing contacts",
+        "conversations": "Importing conversations",
+        "finalizing": "Finalizing import",
+        "completed": "Completed",
+        "completed_with_errors": "Completed with errors",
+        "failed": "შეცდომა",
+        "abandoned": "Abandoned"
+      }
+    },
+    "ALERTS": {
+      "IMPORT_STARTED": "Import has started.",
+      "IMPORT_RETRIED": "Import has been queued to resume.",
+      "IMPORT_RETRY_FAILED": "Could not retry the import.",
+      "IMPORT_ABANDONED": "Import has been abandoned.",
+      "IMPORT_FAILED": "Could not start the import."
+    }
+  },
+  "COSMOS_SETTINGS": {
+    "TITLE": "Cosmos Settings",
+    "DESCRIPTION": "Configure your AI models and features for Cosmos. Cosmos follows a credit based billing, you will be charged credits for every action Cosmos takes based on the model selected.",
+    "LOADING": "Loading Cosmos configuration...",
+    "LINK_TEXT": "Learn more about Cosmos Credits",
+    "NOT_ENABLED": "Cosmos is not enabled for your account. Please upgrade your plan to access Cosmos features.",
+    "MODEL_CONFIG": {
+      "TITLE": "Model Configuration",
+      "DESCRIPTION": "Select AI models for different features.",
+      "SELECT_MODEL": "Select model",
+      "CREDITS_PER_MESSAGE": "{credits} credit/message",
+      "COMING_SOON": "Coming soon",
+      "EDITOR": {
+        "TITLE": "Editor Features",
+        "DESCRIPTION": "Powers smart compose, grammar corrections, tone adjustments, and content enhancement in your message editor."
+      },
+      "ASSISTANT": {
+        "TITLE": "Assistant",
+        "DESCRIPTION": "Handles automated responses, conversation summaries, and intelligent reply suggestions for customer interactions."
+      },
+      "COPILOT": {
+        "TITLE": "Co-pilot",
+        "DESCRIPTION": "Provides real-time contextual suggestions, knowledge base recommendations, and proactive insights during conversations."
+      }
+    },
+    "FEATURES": {
+      "TITLE": "Features",
+      "DESCRIPTION": "Enable or disable AI-powered features.",
+      "AUDIO_TRANSCRIPTION": {
+        "TITLE": "Audio Transcription",
+        "DESCRIPTION": "Automatically convert voice messages and call recordings into searchable text transcripts.",
+        "MODEL_TITLE": "Audio Transcription Model",
+        "MODEL_DESCRIPTION": "Select the AI model to use for converting audio messages into text transcripts"
+      },
+      "HELP_CENTER_SEARCH": {
+        "TITLE": "Help Center Search Indexing",
+        "DESCRIPTION": "Use AI for context aware search inside your help center articles."
+      },
+      "LABEL_SUGGESTION": {
+        "TITLE": "Label Suggestion",
+        "DESCRIPTION": "Automatically suggest relevant labels and tags for conversations based on content analysis and context.",
+        "MODEL_TITLE": "Label Suggestion Model",
+        "MODEL_DESCRIPTION": "Select the AI model to use for analyzing conversations and suggesting appropriate labels"
+      }
+    },
+    "API": {
+      "SUCCESS": "Cosmos settings updated successfully.",
+      "ERROR": "Failed to update Cosmos settings. Please try again."
+    }
   },
   "BILLING_SETTINGS": {
     "TITLE": "Billing",
@@ -391,7 +584,18 @@
       "TITLE": "Current Plan",
       "PLAN_NOTE": "You are currently subscribed to the **{plan}** plan with **{quantity}** licenses",
       "SEAT_COUNT": "Number of seats",
-      "RENEWS_ON": "Renews on"
+      "RENEWS_ON": "Renews on",
+      "CURRENCY": "Currency"
+    },
+    "CURRENCY": {
+      "SELECT": {
+        "TITLE": "Choose your billing currency",
+        "DESCRIPTION": "Select the currency you'd like to be billed in. This can't be changed once your subscription is created."
+      },
+      "OPTIONS": {
+        "USD": "US Dollar (USD)",
+        "BRL": "Brazilian Real (BRL)"
+      }
     },
     "VIEW_PRICING": "View Pricing",
     "MANAGE_SUBSCRIPTION": {
@@ -427,6 +631,7 @@
       "PURCHASE": "Purchase Credits",
       "LOADING": "Loading options...",
       "FETCH_ERROR": "Failed to load credit options. Please try again.",
+      "RETRY": "Retry",
       "PURCHASE_ERROR": "Failed to process purchase. Please try again.",
       "PURCHASE_SUCCESS": "Successfully added {credits} credits to your account",
       "CONFIRM": {
@@ -436,364 +641,6 @@
         "GO_BACK": "Go Back",
         "CONFIRM_PURCHASE": "Confirm Purchase"
       }
-    }
-  },
-  "CREATE_ACCOUNT": {
-    "NO_ACCOUNT_WARNING": "Uh oh! We could not find any Starchats accounts. Please create a new account to continue.",
-    "NEW_ACCOUNT": "New Account",
-    "SELECTOR_SUBTITLE": "Create a new account",
-    "API": {
-      "SUCCESS_MESSAGE": "Account created successfully",
-      "EXIST_MESSAGE": "Account already exists",
-      "ERROR_MESSAGE": "Could not connect to Woot Server, Please try again later"
-    },
-    "FORM": {
-      "NAME": {
-        "LABEL": "Company Name",
-        "PLACEHOLDER": "Wayne Enterprises"
-      },
-      "SUBMIT": "Submit",
-      "CANCEL": "Cancel"
-    }
-  },
-  "KEYBOARD_SHORTCUTS": {
-    "TOGGLE_MODAL": "View all shortcuts",
-    "TITLE": {
-      "OPEN_CONVERSATION": "Open conversation",
-      "RESOLVE_AND_NEXT": "Resolve and move to next",
-      "NAVIGATE_DROPDOWN": "Navigate dropdown items",
-      "RESOLVE_CONVERSATION": "Resolve Conversation",
-      "GO_TO_CONVERSATION_DASHBOARD": "Go to Conversation Dashboard",
-      "ADD_ATTACHMENT": "Add Attachment",
-      "GO_TO_CONTACTS_DASHBOARD": "Go to Contacts Dashboard",
-      "TOGGLE_SIDEBAR": "Toggle Sidebar",
-      "GO_TO_REPORTS_SIDEBAR": "Go to Reports sidebar",
-      "MOVE_TO_NEXT_TAB": "Move to next tab in conversation list",
-      "GO_TO_SETTINGS": "Go to Settings",
-      "SWITCH_TO_PRIVATE_NOTE": "Switch to Private Note",
-      "SWITCH_TO_REPLY": "Switch to Reply",
-      "TOGGLE_SNOOZE_DROPDOWN": "Toggle snooze dropdown"
-    }
-  },
-  "ASSIGNMENT_POLICY": {
-    "INDEX": {
-      "HEADER": {
-        "TITLE": "Agent assignment",
-        "DESCRIPTION": "Define policies to effectively manage workload and route conversations based on the needs of inboxes and agents. Learn more here"
-      },
-      "ASSIGNMENT_POLICY": {
-        "TITLE": "Assignment policy",
-        "DESCRIPTION": "Manage how conversations get assigned in inboxes.",
-        "FEATURES": [
-          "Assign by conversations evenly or by available capacity",
-          "Add fair distribution rules to avoid overloading any agent",
-          "Add inboxes to a policy - one policy per inbox"
-        ]
-      },
-      "AGENT_CAPACITY_POLICY": {
-        "TITLE": "Agent capacity policy",
-        "DESCRIPTION": "Manage workload for agents.",
-        "FEATURES": [
-          "Define maximum conversations per inbox",
-          "Create exceptions based on labels and time",
-          "Add agents to a policy - one policy per agent"
-        ]
-      }
-    },
-    "AGENT_ASSIGNMENT_POLICY": {
-      "INDEX": {
-        "HEADER": {
-          "TITLE": "Assignment policy",
-          "CREATE_POLICY": "New policy"
-        },
-        "CARD": {
-          "ORDER": "Order",
-          "PRIORITY": "Priority",
-          "ACTIVE": "Active",
-          "INACTIVE": "Inactive",
-          "POPOVER": "Added inboxes",
-          "EDIT": "Edit"
-        },
-        "NO_RECORDS_FOUND": "No assignment policies found"
-      },
-      "CREATE": {
-        "HEADER": {
-          "TITLE": "Create assignment policy"
-        },
-        "CREATE_BUTTON": "Create policy",
-        "API": {
-          "SUCCESS_MESSAGE": "Assignment policy created successfully",
-          "ERROR_MESSAGE": "Failed to create assignment policy",
-          "INBOX_LINKED": "Inbox has been linked to the policy"
-        }
-      },
-      "EDIT": {
-        "HEADER": {
-          "TITLE": "Edit assignment policy"
-        },
-        "EDIT_BUTTON": "Update policy",
-        "CONFIRM_ADD_INBOX_DIALOG": {
-          "TITLE": "Add inbox",
-          "DESCRIPTION": "{inboxName} inbox is already linked to another policy. Are you sure you want to link it to this policy? It will be unlinked from the other policy.",
-          "CONFIRM_BUTTON_LABEL": "Continue",
-          "CANCEL_BUTTON_LABEL": "Cancel"
-        },
-        "API": {
-          "SUCCESS_MESSAGE": "Assignment policy updated successfully",
-          "ERROR_MESSAGE": "Failed to update assignment policy"
-        },
-        "INBOX_API": {
-          "ADD": {
-            "SUCCESS_MESSAGE": "Inbox added to policy successfully",
-            "ERROR_MESSAGE": "Failed to add inbox to policy"
-          },
-          "REMOVE": {
-            "SUCCESS_MESSAGE": "Inbox removed from policy successfully",
-            "ERROR_MESSAGE": "Failed to remove inbox from policy"
-          }
-        },
-        "INBOX_LINK_PROMPT": {
-          "TITLE": "Link inbox to policy",
-          "DESCRIPTION": "Would you like to link this inbox to the assignment policy?",
-          "LINK_BUTTON": "Link inbox",
-          "CANCEL_BUTTON": "Skip"
-        }
-      },
-      "FORM": {
-        "NAME": {
-          "LABEL": "Policy name:",
-          "PLACEHOLDER": "Enter policy name"
-        },
-        "DESCRIPTION": {
-          "LABEL": "Description:",
-          "PLACEHOLDER": "Enter description"
-        },
-        "STATUS": {
-          "LABEL": "Status:",
-          "PLACEHOLDER": "Select status",
-          "ACTIVE": "Policy is active",
-          "INACTIVE": "Policy is inactive"
-        },
-        "ASSIGNMENT_ORDER": {
-          "LABEL": "Assignment order",
-          "ROUND_ROBIN": {
-            "LABEL": "Round robin",
-            "DESCRIPTION": "Assign conversations evenly among agents."
-          },
-          "BALANCED": {
-            "LABEL": "Balanced",
-            "DESCRIPTION": "Assign conversations based on available capacity.",
-            "PREMIUM_MESSAGE": "Upgrade to access balanced assignment and agent capacity management.",
-            "PREMIUM_BADGE": "Premium"
-          }
-        },
-        "ASSIGNMENT_PRIORITY": {
-          "LABEL": "Assignment priority",
-          "EARLIEST_CREATED": {
-            "LABEL": "Earliest created",
-            "DESCRIPTION": "The conversation that was created first gets assigned first."
-          },
-          "LONGEST_WAITING": {
-            "LABEL": "Longest waiting",
-            "DESCRIPTION": "The conversation waiting the longest gets assigned first."
-          }
-        },
-        "FAIR_DISTRIBUTION": {
-          "LABEL": "Fair distribution policy",
-          "DESCRIPTION": "Set the maximum number of conversations that can be assigned per agent within a time window to avoid overloading any one agent. This required field defaults to 100 conversations per hour.",
-          "INPUT_MAX": "Assign max",
-          "DURATION": "Conversations per agent in every"
-        },
-        "INBOXES": {
-          "LABEL": "Added inboxes",
-          "DESCRIPTION": "Add inboxes for which this policy will be applicable.",
-          "ADD_BUTTON": "Add inbox",
-          "DROPDOWN": {
-            "SEARCH_PLACEHOLDER": "Search and select inboxes to add",
-            "ADD_BUTTON": "Add"
-          },
-          "EMPTY_STATE": "No inboxes added to this policy, add an inbox to get started",
-          "API": {
-            "SUCCESS_MESSAGE": "Inbox successfully added to policy",
-            "ERROR_MESSAGE": "Failed to add inbox to policy"
-          }
-        }
-      },
-      "DELETE_POLICY": {
-        "SUCCESS_MESSAGE": "Assignment policy deleted successfully",
-        "ERROR_MESSAGE": "Failed to delete assignment policy"
-      }
-    },
-    "AGENT_CAPACITY_POLICY": {
-      "INDEX": {
-        "HEADER": {
-          "TITLE": "Agent capacity",
-          "CREATE_POLICY": "New policy"
-        },
-        "CARD": {
-          "POPOVER": "Added agents",
-          "EDIT": "Edit"
-        },
-        "NO_RECORDS_FOUND": "No agent capacity policies found"
-      },
-      "CREATE": {
-        "HEADER": {
-          "TITLE": "Create agent capacity policy"
-        },
-        "CREATE_BUTTON": "Create policy",
-        "API": {
-          "SUCCESS_MESSAGE": "Agent capacity policy created successfully",
-          "ERROR_MESSAGE": "Failed to create agent capacity policy"
-        }
-      },
-      "EDIT": {
-        "HEADER": {
-          "TITLE": "Edit agent capacity policy"
-        },
-        "EDIT_BUTTON": "Update policy",
-        "CONFIRM_ADD_AGENT_DIALOG": {
-          "TITLE": "Add agent",
-          "DESCRIPTION": "{agentName} is already linked to another policy. Are you sure you want to link it to this policy? It will be unlinked from the other policy.",
-          "CONFIRM_BUTTON_LABEL": "Continue",
-          "CANCEL_BUTTON_LABEL": "Cancel"
-        },
-        "API": {
-          "SUCCESS_MESSAGE": "Agent capacity policy updated successfully",
-          "ERROR_MESSAGE": "Failed to update agent capacity policy"
-        },
-        "AGENT_API": {
-          "ADD": {
-            "SUCCESS_MESSAGE": "Agent added to policy successfully",
-            "ERROR_MESSAGE": "Failed to add agent to policy"
-          },
-          "REMOVE": {
-            "SUCCESS_MESSAGE": "Agent removed from policy successfully",
-            "ERROR_MESSAGE": "Failed to remove agent from policy"
-          }
-        },
-        "INBOX_LIMIT_API": {
-          "ADD": {
-            "SUCCESS_MESSAGE": "Inbox limit added successfully",
-            "ERROR_MESSAGE": "Failed to add inbox limit"
-          },
-          "UPDATE": {
-            "SUCCESS_MESSAGE": "Inbox limit updated successfully",
-            "ERROR_MESSAGE": "Failed to update inbox limit"
-          },
-          "DELETE": {
-            "SUCCESS_MESSAGE": "Inbox limit deleted successfully",
-            "ERROR_MESSAGE": "Failed to delete inbox limit"
-          }
-        }
-      },
-      "FORM": {
-        "NAME": {
-          "LABEL": "Policy name:",
-          "PLACEHOLDER": "Enter policy name"
-        },
-        "DESCRIPTION": {
-          "LABEL": "Description:",
-          "PLACEHOLDER": "Enter description"
-        },
-        "INBOX_CAPACITY_LIMIT": {
-          "LABEL": "Inbox capacity limits",
-          "ADD_BUTTON": "Add inbox",
-          "FIELD": {
-            "SELECT_INBOX": "Select inbox",
-            "MAX_CONVERSATIONS": "Max conversations",
-            "SET_LIMIT": "Set limit"
-          },
-          "EMPTY_STATE": "No inbox limit set"
-        },
-        "EXCLUSION_RULES": {
-          "LABEL": "Exclusion rules",
-          "DESCRIPTION": "Conversations that satisfy the following conditions would not count towards agent capacity",
-          "TAGS": {
-            "LABEL": "Exclude conversations tagged with specific labels",
-            "ADD_TAG": "add tag",
-            "DROPDOWN": {
-              "SEARCH_PLACEHOLDER": "Search and select tags to add"
-            },
-            "EMPTY_STATE": "No tags added to this policy."
-          },
-          "DURATION": {
-            "LABEL": "Exclude conversations older than a specified duration",
-            "PLACEHOLDER": "Set time"
-          }
-        },
-        "USERS": {
-          "LABEL": "Assigned agents",
-          "DESCRIPTION": "Add agents for which this policy will be applicable.",
-          "ADD_BUTTON": "Add agent",
-          "DROPDOWN": {
-            "SEARCH_PLACEHOLDER": "Search and select agents to add",
-            "ADD_BUTTON": "Add"
-          },
-          "EMPTY_STATE": "No agents added",
-          "API": {
-            "SUCCESS_MESSAGE": "Agent successfully added to policy",
-            "ERROR_MESSAGE": "Failed to add agent to policy"
-          }
-        }
-      },
-      "DELETE_POLICY": {
-        "SUCCESS_MESSAGE": "Agent capacity policy deleted successfully",
-        "ERROR_MESSAGE": "Failed to delete agent capacity policy"
-      }
-    },
-    "DELETE_POLICY": {
-      "TITLE": "Delete policy",
-      "DESCRIPTION": "Are you sure you want to delete this policy? This action cannot be undone.",
-      "CONFIRM_BUTTON_LABEL": "Delete",
-      "CANCEL_BUTTON_LABEL": "Cancel"
-    }
-  },
-  "COSMOS_SETTINGS": {
-    "TITLE": "Cosmos Settings",
-    "DESCRIPTION": "Configure your AI models and features for Cosmos. Cosmos follows a credit based billing, you will be charged credits for every action Cosmos takes based on the model selected.",
-    "LOADING": "Loading Cosmos configuration...",
-    "LINK_TEXT": "Learn more about Cosmos Credits",
-    "NOT_ENABLED": "Cosmos is not enabled for your account. Please upgrade your plan to access Cosmos features.",
-    "MODEL_CONFIG": {
-      "TITLE": "Model Configuration",
-      "DESCRIPTION": "Select AI models for different features.",
-      "SELECT_MODEL": "Select model",
-      "CREDITS_PER_MESSAGE": "{credits} credit/message",
-      "COMING_SOON": "Coming soon",
-      "EDITOR": {
-        "TITLE": "Editor Features",
-        "DESCRIPTION": "Powers smart compose, grammar corrections, tone adjustments, and content enhancement in your message editor."
-      },
-      "ASSISTANT": {
-        "TITLE": "Assistant",
-        "DESCRIPTION": "Handles automated responses, conversation summaries, and intelligent reply suggestions for customer interactions."
-      },
-      "COPILOT": {
-        "TITLE": "Co-pilot",
-        "DESCRIPTION": "Provides real-time contextual suggestions, knowledge base recommendations, and proactive insights during conversations."
-      }
-    },
-    "FEATURES": {
-      "TITLE": "Features",
-      "DESCRIPTION": "Enable or disable AI-powered features.",
-      "AUDIO_TRANSCRIPTION": {
-        "TITLE": "Audio Transcription",
-        "DESCRIPTION": "Automatically convert voice messages and call recordings into searchable text transcripts."
-      },
-      "HELP_CENTER_SEARCH": {
-        "TITLE": "Help Center Search Indexing",
-        "DESCRIPTION": "Use AI for context aware search inside your help center articles."
-      },
-      "LABEL_SUGGESTION": {
-        "TITLE": "Label Suggestion",
-        "DESCRIPTION": "Automatically suggest relevant labels and tags for conversations based on content analysis and context.",
-        "MODEL_TITLE": "Label Suggestion Model",
-        "MODEL_DESCRIPTION": "Select the AI model to use for analyzing conversations and suggesting appropriate labels"
-      }
-    },
-    "API": {
-      "SUCCESS": "Cosmos settings updated successfully.",
-      "ERROR": "Failed to update Cosmos settings. Please try again."
     }
   },
   "SECURITY_SETTINGS": {
@@ -846,6 +693,18 @@
         "CERTIFICATE_ERROR": "სერტიფიკატი სავალდებულოა",
         "IDP_ENTITY_ID_ERROR": "Identity Provider Entity ID სავალდებულოა"
       },
+      "ENTERPRISE_PAYWALL": {
+        "AVAILABLE_ON": "SAML SSO ფუნქცია ხელმისაწვდომია მხოლოდ Enterprise გეგმებში.",
+        "UPGRADE_PROMPT": "გადადით Enterprise გეგმაზე, რათა მიიღოთ წვდომა SAML-ის ერთჯერად შესვლასა და სხვა გაფართოებულ უსაფრთხოების ფუნქციებზე.",
+        "ASK_ADMIN": "Please reach out to your administrator for the upgrade."
+      },
+      "PAYWALL": {
+        "TITLE": "განაახლეთ გეგმა SAML SSO-ს ჩასართავად",
+        "AVAILABLE_ON": "SAML SSO ფუნქცია ხელმისაწვდომია მხოლოდ Enterprise გეგმებში.",
+        "UPGRADE_PROMPT": "განაახლეთ თქვენი გეგმა, რათა მიიღოთ წვდომა SAML-ის ერთჯერად შესვლასა და სხვა გაფართოებულ ფუნქციებზე.",
+        "UPGRADE_NOW": "Upgrade now",
+        "CANCEL_ANYTIME": "You can change or cancel your plan anytime"
+      },
       "ATTRIBUTE_MAPPING": {
         "TITLE": "SAML-ის ატრიბუტების კონფიგურაცია",
         "DESCRIPTION": "ქვემოთ ჩამოთვლილი ატრიბუტების ასახვა უნდა დააკონფიგურიროთ თქვენს იდენტობის პროვაიდერში"
@@ -893,7 +752,333 @@
           "YES": "Yes",
           "NO": "No"
         }
+      },
+      "PAYWALL": {
+        "TITLE": "Upgrade to use required attributes",
+        "AVAILABLE_ON": "The required conversation attributes feature is available on the Business and Enterprise plans.",
+        "UPGRADE_PROMPT": "Upgrade your plan to prompt agents to fill required attributes before conversation resolution.",
+        "UPGRADE_NOW": "Upgrade now",
+        "CANCEL_ANYTIME": "You can change or cancel your plan anytime"
+      },
+      "ENTERPRISE_PAYWALL": {
+        "AVAILABLE_ON": "The required conversation attributes feature is available on the paid plans.",
+        "UPGRADE_PROMPT": "Upgrade to a paid plan to enforce required attributes before conversation resolution.",
+        "ASK_ADMIN": "Please reach out to your administrator for the upgrade."
       }
+    }
+  },
+  "CREATE_ACCOUNT": {
+    "NO_ACCOUNT_WARNING": "უი! ვერ ვიპოვეთ არცერთი Starchats ანგარიში. გთხოვთ, შექმნათ ახალი ანგარიში გაგრძელებისთვის.",
+    "NEW_ACCOUNT": "ახალი ანგარიში",
+    "SELECTOR_SUBTITLE": "ახალი ანგარიშის შექმნა",
+    "API": {
+      "SUCCESS_MESSAGE": "ანგარიში წარმატებით შეიქმნა",
+      "EXIST_MESSAGE": "ანგარიში უკვე არსებობს",
+      "ERROR_MESSAGE": "ვერ მოხერხდა Woot Server-თან დაკავშირება, სცადეთ მოგვიანებით"
+    },
+    "FORM": {
+      "NAME": {
+        "LABEL": "Company Name",
+        "PLACEHOLDER": "უეინის საწარმოები"
+      },
+      "SUBMIT": "გაგზავნა",
+      "CANCEL": "Cancel"
+    }
+  },
+  "KEYBOARD_SHORTCUTS": {
+    "TOGGLE_MODAL": "View all shortcuts",
+    "TITLE": {
+      "OPEN_CONVERSATION": "გაახილეთ საუბარი",
+      "RESOLVE_AND_NEXT": "გადაჭრა და გადასვლა შემდეგზე",
+      "NAVIGATE_DROPDOWN": "გადაიარეთ ჩამოსაშლელი ელემენტები",
+      "RESOLVE_CONVERSATION": "შეასრულეთ საუბრის დასრულება",
+      "GO_TO_CONVERSATION_DASHBOARD": "გადადი საუბრის დაფაზე",
+      "ADD_ATTACHMENT": "დამატება დანართი",
+      "GO_TO_CONTACTS_DASHBOARD": "გადადი კონტაქტების დაფაზე",
+      "TOGGLE_SIDEBAR": "გვერდითი პანელის გადართვა",
+      "GO_TO_REPORTS_SIDEBAR": "გადადი ანგარიშების გვერდით პანელზე",
+      "MOVE_TO_NEXT_TAB": "გადადი შემდეგ ჩანართზე საუბრის სიაში",
+      "GO_TO_SETTINGS": "გადადი პარამეტრებზე",
+      "SWITCH_TO_PRIVATE_NOTE": "გადართე პირად ჩანაწერზე",
+      "SWITCH_TO_REPLY": "პასუხზე გადართვა",
+      "TOGGLE_SNOOZE_DROPDOWN": "დროებით შეჩერების ჩამოსაშლელი მენიუს გადართვა"
+    }
+  },
+  "ASSIGNMENT_POLICY": {
+    "INDEX": {
+      "HEADER": {
+        "TITLE": "აგენტების მინიჭება",
+        "DESCRIPTION": "დაადგინეთ პოლიტიკები, რათა ეფექტურად მართოთ დატვირთვა და გადაამისამართოთ საუბრები ინბოქსებისა და აგენტების საჭიროებების მიხედვით. გაიგეთ მეტი აქ"
+      },
+      "ASSIGNMENT_POLICY": {
+        "TITLE": "მინიჭების პოლიტიკა",
+        "DESCRIPTION": "მართეთ, როგორ ენიჭება საუბრები ინბოქსებში.",
+        "FEATURES": [
+          "მინიჭება საუბრების თანაბრად ან ხელმისაწვდომი ტევადობის მიხედვით",
+          "დაამატეთ სამართლიანი განაწილების წესები, რათა არცერთი აგენტი არ გადატვირთდეს",
+          "დაამატეთ ინბოქსები პოლიტიკაში - თითო ინბოქსზე ერთი პოლიტიკა"
+        ]
+      },
+      "AGENT_CAPACITY_POLICY": {
+        "TITLE": "აგენტების ტევადობის პოლიტიკა",
+        "DESCRIPTION": "მართეთ აგენტების სამუშაო დატვირთვა.",
+        "FEATURES": [
+          "დაადგინეთ მაქსიმალური საუბრების რაოდენობა თითო ინბოქსზე",
+          "შექმენით გამონაკლისები იარლიყებისა და დროის მიხედვით",
+          "დაამატეთ აგენტები პოლიტიკაში - თითო აგენტზე ერთი პოლიტიკა"
+        ]
+      }
+    },
+    "AGENT_ASSIGNMENT_POLICY": {
+      "INDEX": {
+        "HEADER": {
+          "TITLE": "მინიჭების პოლიტიკა",
+          "CREATE_POLICY": "ახალი პოლიტიკა"
+        },
+        "CARD": {
+          "ORDER": "რიგი",
+          "PRIORITY": "Priority",
+          "ACTIVE": "Active",
+          "INACTIVE": "არააქტიური",
+          "POPOVER": "დამატებული ინბოქსები",
+          "EDIT": "Edit"
+        },
+        "NO_RECORDS_FOUND": "მინიჭების პოლიტიკები ვერ მოიძებნა"
+      },
+      "CREATE": {
+        "HEADER": {
+          "TITLE": "მინიჭების პოლიტიკის შექმნა"
+        },
+        "CREATE_BUTTON": "პოლიტიკის შექმნა",
+        "API": {
+          "SUCCESS_MESSAGE": "მინიჭების პოლიტიკა წარმატებით შეიქმნა",
+          "ERROR_MESSAGE": "მინიჭების პოლიტიკის შექმნა ვერ მოხერხდა",
+          "INBOX_LINKED": "Inbox has been linked to the policy"
+        }
+      },
+      "EDIT": {
+        "HEADER": {
+          "TITLE": "მინიჭების პოლიტიკის რედაქტირება"
+        },
+        "EDIT_BUTTON": "პოლიტიკის განახლება",
+        "CONFIRM_ADD_INBOX_DIALOG": {
+          "TITLE": "ინბოქსის დამატება",
+          "DESCRIPTION": "{inboxName} ინბოქსი უკვე დაკავშირებულია სხვა პოლიტიკასთან. დარწმუნებული ხართ, რომ გსურთ მისი მიბმა ამ პოლიტიკაზე? ის სხვა პოლიტიკიდან მოეხსნება.",
+          "CONFIRM_BUTTON_LABEL": "გაგრძელება",
+          "CANCEL_BUTTON_LABEL": "Cancel"
+        },
+        "INBOX_LINK_PROMPT": {
+          "TITLE": "Link inbox to policy",
+          "DESCRIPTION": "Would you like to link this inbox to the assignment policy?",
+          "LINK_BUTTON": "Link inbox",
+          "CANCEL_BUTTON": "Skip"
+        },
+        "API": {
+          "SUCCESS_MESSAGE": "მინიჭების პოლიტიკა წარმატებით განახლდა",
+          "ERROR_MESSAGE": "მინიჭების პოლიტიკის განახლება ვერ მოხერხდა"
+        },
+        "INBOX_API": {
+          "ADD": {
+            "SUCCESS_MESSAGE": "ინბოქსი წარმატებით დაემატა პოლიტიკას",
+            "ERROR_MESSAGE": "ინბოქსის პოლიტიკაში დამატება ვერ მოხერხდა"
+          },
+          "REMOVE": {
+            "SUCCESS_MESSAGE": "ინბოქსი წარმატებით მოიხსნა პოლიტიკიდან",
+            "ERROR_MESSAGE": "ინბოქსის პოლიტიკიდან მოხსნა ვერ მოხერხდა"
+          }
+        }
+      },
+      "FORM": {
+        "NAME": {
+          "LABEL": "პოლიტიკის სახელი:",
+          "PLACEHOLDER": "შეიყვანეთ პოლიტიკის სახელი"
+        },
+        "DESCRIPTION": {
+          "LABEL": "Description:",
+          "PLACEHOLDER": "Enter description"
+        },
+        "STATUS": {
+          "LABEL": "Status:",
+          "PLACEHOLDER": "Select status",
+          "ACTIVE": "პოლიტიკა აქტიურია",
+          "INACTIVE": "პოლიტიკა არააქტიურია"
+        },
+        "ASSIGNMENT_ORDER": {
+          "LABEL": "მინიჭების რიგი",
+          "ROUND_ROBIN": {
+            "LABEL": "რაუნდ-რობინი",
+            "DESCRIPTION": "საუბრები აგენტებზე თანაბრად ნაწილდება."
+          },
+          "BALANCED": {
+            "LABEL": "დაბალანსებული",
+            "DESCRIPTION": "საუბრები მიენიჭება ხელმისაწვდომი ტევადობის მიხედვით.",
+            "PREMIUM_MESSAGE": "Upgrade to access balanced assignment and agent capacity management.",
+            "PREMIUM_BADGE": "Premium"
+          }
+        },
+        "ASSIGNMENT_PRIORITY": {
+          "LABEL": "მინიჭების პრიორიტეტი",
+          "EARLIEST_CREATED": {
+            "LABEL": "ყველაზე ადრე შექმნილი",
+            "DESCRIPTION": "ყველაზე ადრე შექმნილი საუბარი პირველად მიენიჭება."
+          },
+          "LONGEST_WAITING": {
+            "LABEL": "ყველაზე დიდხანს მოლოდინში",
+            "DESCRIPTION": "საუბარი, რომელიც ყველაზე დიდხანს ელოდა, პირველად ნაწილდება."
+          }
+        },
+        "FAIR_DISTRIBUTION": {
+          "LABEL": "სამართლიანი განაწილების პოლიტიკა",
+          "DESCRIPTION": "დააყენეთ საუბრების მაქსიმალური რაოდენობა, რომელიც შეიძლება დაენიშნოს ერთ აგენტს დროის ფანჯრის ფარგლებში, რათა თავიდან აიცილოთ რომელიმე აგენტის გადატვირთვა. ეს სავალდებულო ველი ნაგულისხმევად არის 100 საუბარი საათში.",
+          "INPUT_MAX": "მაქსიმალური მინიჭება",
+          "DURATION": "თითო აგენტზე საუბრები ყოველ"
+        },
+        "EXCLUDE_OLDER_THAN": {
+          "LABEL": "Skip stale conversations",
+          "DESCRIPTION": "Skip unassigned conversations older than this. Defaults to 7 days; clear to disable."
+        },
+        "INBOXES": {
+          "LABEL": "დამატებული ინბოქსები",
+          "DESCRIPTION": "დაამატეთ ინბოქსები, რომლებზეც იმოქმედებს ეს პოლიტიკა.",
+          "ADD_BUTTON": "ინბოქსის დამატება",
+          "DROPDOWN": {
+            "SEARCH_PLACEHOLDER": "მოძებნეთ და აირჩიეთ დასამატებელი ინბოქსები",
+            "ADD_BUTTON": "Add"
+          },
+          "EMPTY_STATE": "ამ პოლიტიკაში ინბოქსები დამატებული არ არის, დასაწყებად დაამატეთ ინბოქსი",
+          "API": {
+            "SUCCESS_MESSAGE": "ინბოქსი პოლიტიკაში წარმატებით დაემატა",
+            "ERROR_MESSAGE": "ინბოქსის პოლიტიკაში დამატება ვერ მოხერხდა"
+          }
+        }
+      },
+      "DELETE_POLICY": {
+        "SUCCESS_MESSAGE": "მინიჭების პოლიტიკა წარმატებით წაიშალა",
+        "ERROR_MESSAGE": "მინიჭების პოლიტიკის წაშლა ვერ მოხერხდა"
+      }
+    },
+    "AGENT_CAPACITY_POLICY": {
+      "INDEX": {
+        "HEADER": {
+          "TITLE": "აგენტის ტევადობა",
+          "CREATE_POLICY": "ახალი პოლიტიკა"
+        },
+        "CARD": {
+          "POPOVER": "დამატებული აგენტები",
+          "EDIT": "Edit"
+        },
+        "NO_RECORDS_FOUND": "აგენტის ტევადობის პოლიტიკები ვერ მოიძებნა"
+      },
+      "CREATE": {
+        "HEADER": {
+          "TITLE": "აგენტის ტევადობის პოლიტიკის შექმნა"
+        },
+        "CREATE_BUTTON": "პოლიტიკის შექმნა",
+        "API": {
+          "SUCCESS_MESSAGE": "აგენტის ტევადობის პოლიტიკა წარმატებით შეიქმნა",
+          "ERROR_MESSAGE": "აგენტის ტევადობის პოლიტიკის შექმნა ვერ მოხერხდა"
+        }
+      },
+      "EDIT": {
+        "HEADER": {
+          "TITLE": "აგენტის ტევადობის პოლიტიკის რედაქტირება"
+        },
+        "EDIT_BUTTON": "პოლიტიკის განახლება",
+        "CONFIRM_ADD_AGENT_DIALOG": {
+          "TITLE": "აგენტის დამატება",
+          "DESCRIPTION": "{agentName} უკვე დაკავშირებულია სხვა პოლიტიკასთან. ნამდვილად გსურთ მისი ამ პოლიტიკასთან დაკავშირება? ის სხვა პოლიტიკიდან მოიხსნება.",
+          "CONFIRM_BUTTON_LABEL": "გაგრძელება",
+          "CANCEL_BUTTON_LABEL": "Cancel"
+        },
+        "API": {
+          "SUCCESS_MESSAGE": "აგენტის ტევადობის პოლიტიკა წარმატებით განახლდა",
+          "ERROR_MESSAGE": "აგენტის ტევადობის პოლიტიკის განახლება ვერ მოხერხდა"
+        },
+        "AGENT_API": {
+          "ADD": {
+            "SUCCESS_MESSAGE": "აგენტის პოლიტიკაში დამატება წარმატებით შესრულდა",
+            "ERROR_MESSAGE": "აგენტის პოლიტიკაში დამატება ვერ მოხერხდა"
+          },
+          "REMOVE": {
+            "SUCCESS_MESSAGE": "აგენტის პოლიტიკიდან წაშლა წარმატებით შესრულდა",
+            "ERROR_MESSAGE": "აგენტის პოლიტიკიდან წაშლა ვერ მოხერხდა"
+          }
+        },
+        "INBOX_LIMIT_API": {
+          "ADD": {
+            "SUCCESS_MESSAGE": "Inbox limit added successfully",
+            "ERROR_MESSAGE": "Failed to add inbox limit"
+          },
+          "UPDATE": {
+            "SUCCESS_MESSAGE": "Inbox limit updated successfully",
+            "ERROR_MESSAGE": "Failed to update inbox limit"
+          },
+          "DELETE": {
+            "SUCCESS_MESSAGE": "Inbox limit deleted successfully",
+            "ERROR_MESSAGE": "Failed to delete inbox limit"
+          }
+        }
+      },
+      "FORM": {
+        "NAME": {
+          "LABEL": "პოლიტიკის სახელი:",
+          "PLACEHOLDER": "შეიყვანეთ პოლიტიკის სახელი"
+        },
+        "DESCRIPTION": {
+          "LABEL": "Description:",
+          "PLACEHOLDER": "Enter description"
+        },
+        "INBOX_CAPACITY_LIMIT": {
+          "LABEL": "ინბოქსის ტევადობის ლიმიტები",
+          "ADD_BUTTON": "ინბოქსის დამატება",
+          "FIELD": {
+            "SELECT_INBOX": "აირჩიეთ ინბოქსი",
+            "MAX_CONVERSATIONS": "საუბრების მაქსიმუმი",
+            "SET_LIMIT": "დააყენეთ ლიმიტი"
+          },
+          "EMPTY_STATE": "ინბოქსისთვის ლიმიტი არ არის დაყენებული"
+        },
+        "EXCLUSION_RULES": {
+          "LABEL": "გამორიცხვის წესები",
+          "DESCRIPTION": "საუბრები, რომლებიც აკმაყოფილებენ ქვემოთ მოცემულ პირობებს, აგენტის ტევადობაში არ ჩაითვლება",
+          "TAGS": {
+            "LABEL": "გამორიცხეთ კონკრეტული ჭდეებით მონიშნული საუბრები",
+            "ADD_TAG": "ჭდის დამატება",
+            "DROPDOWN": {
+              "SEARCH_PLACEHOLDER": "მოძებნეთ და აირჩიეთ დასამატებელი ჭდეები"
+            },
+            "EMPTY_STATE": "ამ პოლიტიკაში ჭდეები დამატებული არ არის."
+          },
+          "DURATION": {
+            "LABEL": "გამორიცხეთ მითითებულ ხანგრძლივობაზე ძველი საუბრები",
+            "PLACEHOLDER": "დაყენეთ დრო"
+          }
+        },
+        "USERS": {
+          "LABEL": "მინიჭებული აგენტები",
+          "DESCRIPTION": "დაამატეთ ის აგენტები, რომლებზეც ეს პოლიტიკა გავრცელდება.",
+          "ADD_BUTTON": "აგენტის დამატება",
+          "DROPDOWN": {
+            "SEARCH_PLACEHOLDER": "მოძებნეთ და აირჩიეთ აგენტები დასამატებლად",
+            "ADD_BUTTON": "Add"
+          },
+          "EMPTY_STATE": "აგენტები დამატებული არ არის",
+          "API": {
+            "SUCCESS_MESSAGE": "აგენტი პოლიტიკაში წარმატებით დაემატა",
+            "ERROR_MESSAGE": "აგენტის პოლიტიკაში დამატება ვერ მოხერხდა"
+          }
+        }
+      },
+      "DELETE_POLICY": {
+        "SUCCESS_MESSAGE": "აგენტის ტევადობის პოლიტიკა წარმატებით წაიშალა",
+        "ERROR_MESSAGE": "აგენტის ტევადობის პოლიტიკის წაშლა ვერ მოხერხდა"
+      }
+    },
+    "DELETE_POLICY": {
+      "TITLE": "პოლიტიკის წაშლა",
+      "DESCRIPTION": "დარწმუნებული ხართ, რომ გსურთ ამ პოლიტიკის წაშლა? ეს ქმედება შეუქცევადია.",
+      "CONFIRM_BUTTON_LABEL": "Delete",
+      "CANCEL_BUTTON_LABEL": "Cancel"
     }
   }
 }

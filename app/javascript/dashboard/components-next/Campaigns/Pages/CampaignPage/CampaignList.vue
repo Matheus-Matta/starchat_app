@@ -2,6 +2,8 @@
 import { computed, ref, watch } from 'vue';
 import CampaignCard from 'dashboard/components-next/Campaigns/CampaignCard/CampaignCard.vue';
 import TableFooter from 'dashboard/components/widgets/TableFooter.vue';
+import { INBOX_TYPES } from 'dashboard/helper/inbox';
+import { useConfig } from 'dashboard/composables/useConfig';
 
 const props = defineProps({
   campaigns: {
@@ -18,7 +20,9 @@ const props = defineProps({
   },
 });
 
-const emit = defineEmits(['edit', 'delete']);
+const emit = defineEmits(['edit', 'delete', 'analytics']);
+const ANALYTICS_CAMPAIGN_STATUSES = ['processing', 'completed'];
+const { isEnterprise } = useConfig();
 
 const PAGE_SIZE = 25;
 
@@ -44,6 +48,7 @@ const handlePageChange = page => {
 
 const handleEdit = campaign => emit('edit', campaign);
 const handleDelete = campaign => emit('delete', campaign);
+const handleAnalytics = campaign => emit('analytics', campaign);
 </script>
 
 <template>
@@ -61,8 +66,14 @@ const handleDelete = campaign => emit('delete', campaign);
       :scheduled-at="campaign.scheduled_at"
       :is-live-chat-type="isLiveChatType"
       :detail-route-name="detailRouteName"
+      :show-analytics="
+        isEnterprise &&
+        campaign.inbox?.channel_type === INBOX_TYPES.WHATSAPP &&
+        ANALYTICS_CAMPAIGN_STATUSES.includes(campaign.campaign_status)
+      "
       @edit="handleEdit(campaign)"
       @delete="handleDelete(campaign)"
+      @analytics="handleAnalytics(campaign)"
     />
     <TableFooter
       :current-page="currentPage"

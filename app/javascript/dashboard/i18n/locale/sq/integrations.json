@@ -1,25 +1,27 @@
 {
   "INTEGRATION_SETTINGS": {
     "SHOPIFY": {
+      "HEADER": "Shopify",
       "DELETE": {
-        "TITLE": "Delete Shopify Integration",
-        "MESSAGE": "Are you sure you want to delete the Shopify integration?"
+        "TITLE": "Fshi Integrimin Shopify",
+        "MESSAGE": "A jeni i sigurt që dëshironi të fshini integrimin e Shopify?"
       },
       "STORE_URL": {
-        "TITLE": "Connect Shopify Store",
-        "LABEL": "Store URL",
-        "PLACEHOLDER": "your-store.myshopify.com",
-        "HELP": "Enter your Shopify store's myshopify.com URL",
-        "CANCEL": "Cancel",
-        "SUBMIT": "Connect Store"
+        "TITLE": "Lidhu me dyqanin Shopify",
+        "LABEL": "URL e dyqanit",
+        "PLACEHOLDER": "dyqani-juaj.myshopify.com",
+        "HELP": "Shkruani URL-në myshopify.com të dyqanit tuaj Shopify",
+        "CANCEL": "Anulo",
+        "SUBMIT": "Lidhu me Dyqan"
       },
-      "ERROR": "There was an error connecting to Shopify. Please try again or contact support if the issue persists.",
-      "HEADER": "Shopify"
+      "ERROR": "Ndodhi një gabim gjatë lidhjes me Shopify. Ju lutemi provoni përsëri ose kontaktoni mbështetjen nëse problemi vazhdon."
     },
-    "HEADER": "Integrations",
-    "DESCRIPTION": "Starchats integrates with multiple tools and services to improve your team's efficiency. Explore the list below to configure your favorite apps.",
-    "LEARN_MORE": "Learn more about integrations",
-    "LOADING": "Fetching integrations",
+    "HEADER": "Integrimet",
+    "DESCRIPTION": "Starchats integrohet me shumë mjete dhe shërbime për të përmirësuar efikasitetin e ekipit tuaj. Eksploroni listën më poshtë për të konfiguruar aplikacionet tuaja të preferuara.",
+    "LEARN_MORE": "Mësoni më shumë rreth integrimeve",
+    "LOADING": "Duke marrë integrimet",
+    "SEARCH_PLACEHOLDER": "Kërko integrime...",
+    "NO_RESULTS": "Nuk u gjet asnjë integrim që përputhet me kërkimin tuaj",
     "COSMOS": {
       "DISABLED": "Cosmos nuk është aktivizuar në llogarinë tuaj.",
       "CLICK_HERE_TO_CONFIGURE": "Klikoni këtu për të konfiguruar",
@@ -27,81 +29,14 @@
       "FAILED_TO_LOAD_CONSOLE": "Ngarkimi i Konsolës Cosmos dështoi. Ju lutemi rifreskoni dhe provoni përsëri."
     },
     "WEBHOOK": {
-      "SUBSCRIBED_EVENTS": "Subscribed Events",
-      "LEARN_MORE": "Learn more about webhooks",
-      "FORM": {
-        "CANCEL": "Cancel",
-        "DESC": "Webhook events provide you the realtime information about what's happening in your Starchats account. Please enter a valid URL to configure a callback.",
-        "SUBSCRIPTIONS": {
-          "LABEL": "Events",
-          "EVENTS": {
-            "CONVERSATION_CREATED": "Conversation Created",
-            "CONVERSATION_STATUS_CHANGED": "Conversation Status Changed",
-            "CONVERSATION_UPDATED": "Conversation Updated",
-            "MESSAGE_CREATED": "Message created",
-            "MESSAGE_UPDATED": "Message updated",
-            "WEBWIDGET_TRIGGERED": "Live chat widget opened by the user",
-            "CONTACT_CREATED": "Contact created",
-            "CONTACT_UPDATED": "Contact updated",
-            "CONVERSATION_TYPING_ON": "Conversation Typing On",
-            "CONVERSATION_TYPING_OFF": "Conversation Typing Off"
-          }
-        },
-        "END_POINT": {
-          "LABEL": "Webhook URL",
-          "PLACEHOLDER": "Example: {webhookExampleURL}",
-          "ERROR": "Please enter a valid URL"
-        },
-        "EDIT_SUBMIT": "Update webhook",
-        "ADD_SUBMIT": "Create webhook",
-        "NAME": {
-          "LABEL": "Webhook Name",
-          "PLACEHOLDER": "Shkruani emrin e webhook-ut"
-        }
-      },
-      "TITLE": "Webhook",
-      "CONFIGURE": "Configure",
-      "HEADER": "Webhook settings",
-      "HEADER_BTN_TXT": "Add new webhook",
-      "LOADING": "Fetching attached webhooks",
-      "SEARCH_404": "There are no items matching this query",
-      "SIDEBAR_TXT": "<p><b>Webhooks</b> </p> <p>Webhooks are HTTP callbacks which can be defined for every account. They are triggered by events like message creation in Starchats. You can create more than one webhook for this account. <br /><br /> For creating a <b>webhook</b>, click on the <b>Add new webhook</b> button. You can also remove any existing webhook by clicking on the Delete button.</p>",
-      "LIST": {
-        "404": "There are no webhooks configured for this account.",
-        "TITLE": "Manage webhooks",
-        "TABLE_HEADER": {
-          "WEBHOOK_ENDPOINT": "Webhook endpoint",
-          "ACTIONS": "Actions"
-        }
-      },
-      "EDIT": {
-        "BUTTON_TEXT": "Edit",
-        "TITLE": "Edit webhook",
-        "API": {
-          "SUCCESS_MESSAGE": "Webhook configuration updated successfully",
-          "ERROR_MESSAGE": "Could not connect to Woot Server, Please try again later"
-        }
-      },
-      "ADD": {
-        "CANCEL": "Cancel",
-        "TITLE": "Add new webhook",
-        "API": {
-          "SUCCESS_MESSAGE": "Webhook configuration added successfully",
-          "ERROR_MESSAGE": "Could not connect to Woot Server, Please try again later"
-        }
-      },
-      "DELETE": {
-        "BUTTON_TEXT": "Delete",
-        "API": {
-          "SUCCESS_MESSAGE": "Webhook deleted successfully",
-          "ERROR_MESSAGE": "Could not connect to Woot Server, Please try again later"
-        },
-        "CONFIRM": {
-          "TITLE": "Confirm Deletion",
-          "MESSAGE": "Are you sure to delete the webhook? ({webhookURL})",
-          "YES": "Yes, Delete ",
-          "NO": "No, Keep it"
-        }
+      "SUBSCRIBED_EVENTS": "Ngjarjet e abonuar",
+      "LEARN_MORE": "Mëso më shumë rreth webhook-eve",
+      "PAYWALL": {
+        "TITLE": "Webhooks are available on paid plans",
+        "AVAILABLE_ON": "Use webhooks to receive real-time events from your Starchats account.",
+        "UPGRADE_PROMPT": "Upgrade to the Startups, Business, or Enterprise plan to use webhooks.",
+        "UPGRADE_NOW": "Upgrade now",
+        "CANCEL_ANYTIME": "Change or cancel your plan anytime."
       },
       "SECRET": {
         "LABEL": "Sekret",
@@ -113,95 +48,132 @@
       },
       "COUNT": "{n} webhook | {n} webhooks",
       "SEARCH_PLACEHOLDER": "Search webhooks...",
-      "NO_RESULTS": "No webhooks found matching your search"
+      "NO_RESULTS": "No webhooks found matching your search",
+      "FORM": {
+        "CANCEL": "Anulo",
+        "DESC": "Ngjarjet e webhook ju ofrojnë informacion në kohë reale për atë që po ndodh në llogarinë tuaj Starchats. Ju lutemi shkruani një URL të vlefshme për të konfiguruar një callback.",
+        "SUBSCRIPTIONS": {
+          "LABEL": "Ngjarjet",
+          "EVENTS": {
+            "CONVERSATION_CREATED": "Biseda e krijuar",
+            "CONVERSATION_STATUS_CHANGED": "Statusi i bisedës u ndryshua",
+            "CONVERSATION_UPDATED": "Biseda u përditësua",
+            "MESSAGE_CREATED": "Mesazhi u krijua",
+            "MESSAGE_UPDATED": "Mesazhi u përditësua",
+            "WEBWIDGET_TRIGGERED": "Widget-i i bisedës live u hap nga përdoruesi",
+            "CONTACT_CREATED": "Kontakti u krijua",
+            "CONTACT_UPDATED": "Kontakti u përditësua",
+            "CONVERSATION_TYPING_ON": "Shkrimi në bisedë aktiv",
+            "CONVERSATION_TYPING_OFF": "Shkrimi në bisedë i çaktivizuar",
+            "INBOX_UPDATED": "Inbox updated"
+          }
+        },
+        "NAME": {
+          "LABEL": "Webhook Name",
+          "PLACEHOLDER": "Shkruani emrin e webhook-ut"
+        },
+        "END_POINT": {
+          "LABEL": "URL e webhook",
+          "PLACEHOLDER": "Shembull: {webhookExampleURL}",
+          "ERROR": "Ju lutemi shkruani një URL të vlefshme"
+        },
+        "EDIT_SUBMIT": "Përditëso webhook",
+        "ADD_SUBMIT": "Krijo webhook"
+      },
+      "TITLE": "Webhook",
+      "CONFIGURE": "Konfiguro",
+      "HEADER": "Cilësimet e webhook",
+      "HEADER_BTN_TXT": "Shto webhook të ri",
+      "LOADING": "Duke marrë webhook-et e bashkangjitura",
+      "SEARCH_404": "Nuk ka asnjë artikull që përputhet me këtë kërkim",
+      "SIDEBAR_TXT": "<p><b>Webhook-et</b> </p> <p>Webhook-et janë thirrje HTTP të cilat mund të përcaktohen për çdo llogari. Ato aktivizohen nga ngjarje si krijimi i mesazhit në Starchats. Mund të krijoni më shumë se një webhook për këtë llogari. <br /><br /> Për të krijuar një <b>webhook</b>, klikoni në butonin <b>Shto webhook të ri</b>. Gjithashtu mund të hiqni çdo webhook ekzistues duke klikuar butonin Fshi.</p>",
+      "LIST": {
+        "404": "Nuk ka webhook të konfiguruara për këtë llogari.",
+        "TITLE": "Menaxho webhook-et",
+        "TABLE_HEADER": {
+          "WEBHOOK_ENDPOINT": "Pika përfundimtare e webhook-ut",
+          "ACTIONS": "Veprime"
+        }
+      },
+      "EDIT": {
+        "BUTTON_TEXT": "Ndrysho",
+        "TITLE": "Ndrysho webhook",
+        "API": {
+          "SUCCESS_MESSAGE": "Konfigurimi i webhook u përditësua me sukses",
+          "ERROR_MESSAGE": "Nuk u mundua të lidhet me Serverin Woot, Ju lutemi provoni përsëri më vonë"
+        }
+      },
+      "ADD": {
+        "CANCEL": "Anulo",
+        "TITLE": "Shto webhook të ri",
+        "API": {
+          "SUCCESS_MESSAGE": "Konfigurimi i Webhook u shtua me sukses",
+          "ERROR_MESSAGE": "Nuk u mund të lidhet me Serverin Woot, Ju lutemi provoni përsëri më vonë"
+        }
+      },
+      "DELETE": {
+        "BUTTON_TEXT": "Fshi",
+        "API": {
+          "SUCCESS_MESSAGE": "Webhook u fshi me sukses",
+          "ERROR_MESSAGE": "Nuk u mund të lidhet me Serverin Woot, Ju lutemi provoni përsëri më vonë"
+        },
+        "CONFIRM": {
+          "TITLE": "Konfirmo Fshirjen",
+          "MESSAGE": "A jeni i sigurt që dëshironi të fshini webhook-un? ({webhookURL})",
+          "YES": "Po, Fshi ",
+          "NO": "Jo, Ruaje"
+        }
+      }
     },
     "SLACK": {
-      "DELETE": "Delete",
+      "HEADER": "Slack",
+      "DELETE": "Fshi",
       "DELETE_CONFIRMATION": {
-        "TITLE": "Delete the integration",
-        "MESSAGE": "Are you sure you want to delete the integration? Doing so will result in the loss of access to conversations on your Slack workspace."
+        "TITLE": "Fshi integrimin",
+        "MESSAGE": "A jeni i sigurt që dëshironi të fshini integrimin? Kjo do të rezultojë në humbjen e aksesit në bisedat në hapësirën tuaj të punës në Slack."
       },
       "HELP_TEXT": {
-        "TITLE": "How to use the Slack Integration?",
-        "BODY": "With this integration, all of your incoming conversations will be synced to the ***{selectedChannelName}*** channel in your Slack workspace. You can manage all your customer conversations right within the channel and never miss a message.\n\nHere are the main features of the integration:\n\n**Respond to conversations from within Slack:** To respond to a conversation in the ***{selectedChannelName}*** Slack channel, simply type out your message and send it as a thread. This will create a response back to the customer through Starchats. It's that simple!\n\n **Create private notes:** If you want to create private notes instead of replies, start your message with ***`note:`***. This ensures that your message is kept private and won't be visible to the customer.\n\n**Associate an agent profile:** If the person who replied on Slack has an agent profile in Starchats under the same email, the replies will be associated with that agent profile automatically. This means you can easily track who said what and when. On the other hand, when the replier doesn't have an associated agent profile, the replies will appear from the bot profile to the customer.",
-        "SELECTED": "selected"
+        "TITLE": "Si të përdorni Integrimin e Slack?",
+        "BODY": "Me këtë integrim, të gjitha bisedat hyrëse do të sinkronizohen në kanalin ***{selectedChannelName}*** në hapësirën tuaj të punës në Slack. Ju mund të menaxhoni të gjitha bisedat me klientët direkt brenda kanalit dhe të mos humbisni asnjë mesazh.\n\nKëtu janë veçoritë kryesore të integrimit:\n\n**Përgjigjuni bisedave nga brenda Slack:** Për t’u përgjigjur në një bisedë në kanalin ***{selectedChannelName}*** në Slack, thjesht shkruani mesazhin tuaj dhe dërgojeni si një thread. Kjo do të krijojë një përgjigje për klientin përmes Starchats. Është kaq e thjeshtë!\n\n**Krijoni shënime private:** Nëse dëshironi të krijoni shënime private në vend të përgjigjeve, filloni mesazhin tuaj me ***`note:`***. Kjo siguron që mesazhi juaj të mbetet privat dhe nuk do të jetë i dukshëm për klientin.\n\n**Lidheni një profil agjenti:** Nëse personi që u përgjigj në Slack ka një profil agjenti në Starchats me të njëjtën email, përgjigjet do të lidhen automatikisht me atë profil agjenti. Kjo do të thotë që mund të ndiqni lehtësisht se kush tha çfarë dhe kur. Nga ana tjetër, kur personi që përgjigjet nuk ka një profil agjenti të lidhur, përgjigjet do të shfaqen nga profili i bot për klientin.",
+        "SELECTED": "i përzgjedhur"
       },
       "SELECT_CHANNEL": {
-        "OPTION_LABEL": "Select a channel",
-        "UPDATE": "Update",
-        "BUTTON_TEXT": "Connect channel",
-        "DESCRIPTION": "Your Slack workspace is now linked with Starchats. However, the integration is currently inactive. To activate the integration and connect a channel to Starchats, please click the button below.\n\n**Note:** If you are attempting to connect a private channel, add the Starchats app to the Slack channel before proceeding with this step.",
-        "ATTENTION_REQUIRED": "Attention required",
-        "EXPIRED": "Your Slack integration has expired. To continue receiving messages on Slack, please delete the integration and connect your workspace again."
+        "OPTION_LABEL": "Zgjidh një kanal",
+        "UPDATE": "Përditëso",
+        "BUTTON_TEXT": "Lidhu me kanalin",
+        "DESCRIPTION": "Hapësira juaj e punës në Slack tani është lidhur me Starchats. Megjithatë, integrimi është aktualisht i paaktivizuar. Për të aktivizuar integrimin dhe për të lidhur një kanal me Starchats, ju lutemi klikoni butonin më poshtë.\n\n**Shënim:** Nëse po përpiqeni të lidhni një kanal privat, shtoni aplikacionin Starchats në kanalin Slack para se të vazhdoni me këtë hap.",
+        "ATTENTION_REQUIRED": "Kërkohet vëmendje",
+        "EXPIRED": "Integrimi juaj me Slack ka skaduar. Për të vazhduar marrjen e mesazheve në Slack, ju lutemi fshini integrimin dhe lidhni përsëri hapësirën tuaj të punës."
       },
-      "UPDATE_ERROR": "There was an error updating the integration, please try again",
-      "UPDATE_SUCCESS": "The channel is connected successfully",
-      "FAILED_TO_FETCH_CHANNELS": "There was an error fetching the channels from Slack, please try again",
-      "HEADER": "Slack"
+      "UPDATE_ERROR": "Ndodhi një gabim gjatë përditësimit të integrimit, ju lutemi provoni përsëri",
+      "UPDATE_SUCCESS": "Kanali u lidh me sukses",
+      "FAILED_TO_FETCH_CHANNELS": "Ndodhi një gabim gjatë marrjes së kanaleve nga Slack, ju lutemi provoni përsëri"
     },
     "DYTE": {
-      "CLICK_HERE_TO_JOIN": "Click here to join",
-      "LEAVE_THE_ROOM": "Leave the room",
-      "START_VIDEO_CALL_HELP_TEXT": "Start a new video call with the customer",
-      "JOIN_ERROR": "There was an error joining the call, please try again",
-      "CREATE_ERROR": "There was an error creating a meeting link, please try again"
+      "CLICK_HERE_TO_JOIN": "Klikoni këtu për t'u bashkuar",
+      "LEAVE_THE_ROOM": "Largohu nga dhoma",
+      "START_VIDEO_CALL_HELP_TEXT": "Nisni një thirrje të re video me klientin",
+      "JOIN_ERROR": "Ndodhi një gabim gjatë bashkimit në thirrje, ju lutemi provoni përsëri",
+      "CREATE_ERROR": "Ndodhi një gabim gjatë krijimit të lidhjes së takimit, ju lutemi provoni përsëri"
     },
     "OPEN_AI": {
-      "AI_ASSIST": "AI Assist",
-      "WITH_AI": " {option} with AI ",
+      "AI_ASSIST": "Asistencë AI",
+      "WITH_AI": " {option} me AI ",
       "OPTIONS": {
-        "REPLY_SUGGESTION": "Reply Suggestion",
-        "SUMMARIZE": "Summarize",
-        "REPHRASE": "Improve Writing",
-        "FIX_SPELLING_GRAMMAR": "Fix Spelling and Grammar",
-        "SHORTEN": "Shorten",
-        "EXPAND": "Expand",
-        "MAKE_FRIENDLY": "Change message tone to friendly",
-        "MAKE_FORMAL": "Use formal tone",
-        "SIMPLIFY": "Simplify",
+        "REPLY_SUGGESTION": "Sugjerim Përgjigjeje",
+        "SUMMARIZE": "Përmbledhje",
+        "REPHRASE": "Përmirëso Shkrimin",
+        "FIX_SPELLING_GRAMMAR": "Rregullo drejtshkrimin dhe gramatikën",
+        "SHORTEN": "Shkurto",
+        "EXPAND": "Zgjero",
+        "MAKE_FRIENDLY": "Ndrysho tonin e mesazhit në miqësor",
+        "MAKE_FORMAL": "Përdor ton formal",
+        "SIMPLIFY": "Thjeshtëzo",
         "CONFIDENT": "Përdor ton të sigurt",
         "PROFESSIONAL": "Përdor ton profesional",
         "CASUAL": "Përdor ton të përditshëm",
         "STRAIGHTFORWARD": "Përdor ton të drejtpërdrejtë"
       },
-      "ASSISTANCE_MODAL": {
-        "DRAFT_TITLE": "Draft content",
-        "GENERATED_TITLE": "Generated content",
-        "AI_WRITING": "AI is writing",
-        "BUTTONS": {
-          "APPLY": "Use this suggestion",
-          "CANCEL": "Cancel"
-        }
-      },
-      "CTA_MODAL": {
-        "TITLE": "Integrate with OpenAI",
-        "DESC": "Bring advanced AI features to your dashboard with OpenAI's GPT models. To begin, enter the API key from your OpenAI account.",
-        "KEY_PLACEHOLDER": "Enter your OpenAI API key",
-        "BUTTONS": {
-          "NEED_HELP": "Need help?",
-          "DISMISS": "Dismiss",
-          "FINISH": "Finish Setup"
-        },
-        "DISMISS_MESSAGE": "You can setup OpenAI integration later Whenever you want.",
-        "SUCCESS_MESSAGE": "OpenAI integration setup successfully"
-      },
-      "TITLE": "Improve With AI",
-      "SUMMARY_TITLE": "Summary with AI",
-      "REPLY_TITLE": "Reply suggestion with AI",
-      "SUBTITLE": "An improved reply will be generated using AI, based on your current draft.",
-      "TONE": {
-        "TITLE": "Tone",
-        "OPTIONS": {
-          "PROFESSIONAL": "Professional",
-          "FRIENDLY": "Friendly"
-        }
-      },
-      "BUTTONS": {
-        "GENERATE": "Generate",
-        "GENERATING": "Generating...",
-        "CANCEL": "Cancel"
-      },
-      "GENERATE_ERROR": "There was an error processing the content, please verify your OpenAI API key and try again",
       "REPLY_OPTIONS": {
         "IMPROVE_REPLY": "Përmirëso përgjigjen",
         "IMPROVE_REPLY_SELECTION": "Përmirëso përzgjedhjen",
@@ -219,178 +191,289 @@
         "SUGGESTION": "Sugjero një përgjigje",
         "SUMMARIZE": "Përmbledh bisedën",
         "ASK_COPILOT": "Ask Copilot"
-      }
+      },
+      "ASSISTANCE_MODAL": {
+        "DRAFT_TITLE": "Përmbajtje drafti",
+        "GENERATED_TITLE": "Përmbajtje e gjeneruar",
+        "AI_WRITING": "AI po shkruan",
+        "BUTTONS": {
+          "APPLY": "Përdor këtë sugjerim",
+          "CANCEL": "Anulo"
+        }
+      },
+      "CTA_MODAL": {
+        "TITLE": "Integroni me OpenAI",
+        "DESC": "Shtoni veçori të avancuara të AI në panelin tuaj me modelet GPT të OpenAI. Për të filluar, shkruani çelësin API nga llogaria juaj OpenAI.",
+        "KEY_PLACEHOLDER": "Shkruani çelësin tuaj API të OpenAI",
+        "BUTTONS": {
+          "NEED_HELP": "Keni nevojë për ndihmë?",
+          "DISMISS": "Mbyll",
+          "FINISH": "Përfundo konfigurimin"
+        },
+        "DISMISS_MESSAGE": "Mund të konfiguroni integrimin me OpenAI më vonë, kur të dëshironi.",
+        "SUCCESS_MESSAGE": "Integrimi me OpenAI u konfigurua me sukses"
+      },
+      "TITLE": "Përmirëso me AI",
+      "SUMMARY_TITLE": "Përmbledhje me AI",
+      "REPLY_TITLE": "Sugjerim përgjigjeje me AI",
+      "SUBTITLE": "Një përgjigje e përmirësuar do të gjenerohet duke përdorur AI, bazuar në draftin tuaj aktual.",
+      "TONE": {
+        "TITLE": "Toni",
+        "OPTIONS": {
+          "PROFESSIONAL": "Profesional",
+          "FRIENDLY": "Miqësor"
+        }
+      },
+      "BUTTONS": {
+        "GENERATE": "Gjenero",
+        "GENERATING": "Duke gjeneruar...",
+        "CANCEL": "Anulo"
+      },
+      "GENERATE_ERROR": "Ndodhi një gabim gjatë përpunimit të përmbajtjes, ju lutemi verifikoni çelësin tuaj API të OpenAI dhe provoni përsëri"
     },
     "DELETE": {
-      "BUTTON_TEXT": "Delete",
+      "BUTTON_TEXT": "Fshi",
       "API": {
-        "SUCCESS_MESSAGE": "Integration deleted successfully"
+        "SUCCESS_MESSAGE": "Integrimi u fshi me sukses"
       }
     },
     "CONNECT": {
-      "BUTTON_TEXT": "Connect"
+      "BUTTON_TEXT": "Lidhu"
     },
     "DASHBOARD_APPS": {
-      "TITLE": "Dashboard Apps",
-      "HEADER_BTN_TXT": "Add a new dashboard app",
-      "SIDEBAR_TXT": "<p><b>Dashboard Apps</b></p><p>Dashboard Apps allow organizations to embed an application inside the Starchats dashboard to provide the context for customer support agents. This feature allows you to create an application independently and embed that inside the dashboard to provide user information, their orders, or their previous payment history.</p><p>When you embed your application using the dashboard in Starchats, your application will get the context of the conversation and contact as a window event. Implement a listener for the message event on your page to receive the context.</p><p>To add a new dashboard app, click on the button 'Add a new dashboard app'.</p>",
-      "DESCRIPTION": "Dashboard Apps allow organizations to embed an application inside the dashboard to provide the context for customer support agents. This feature allows you to create an application independently and embed that to provide user information, their orders, or their previous payment history.",
-      "LEARN_MORE": "Learn more about Dashboard Apps",
-      "LIST": {
-        "404": "There are no dashboard apps configured on this account yet",
-        "LOADING": "Fetching dashboard apps...",
-        "TABLE_HEADER": {
-          "NAME": "Name",
-          "ENDPOINT": "Endpoint",
-          "ACTIONS": "Veprime"
-        },
-        "EDIT_TOOLTIP": "Edit app",
-        "DELETE_TOOLTIP": "Delete app"
-      },
-      "FORM": {
-        "TITLE_LABEL": "Name",
-        "TITLE_PLACEHOLDER": "Enter a name for your dashboard app",
-        "TITLE_ERROR": "A name for the dashboard app is required",
-        "URL_LABEL": "Endpoint",
-        "URL_PLACEHOLDER": "Enter the endpoint URL where your app is hosted",
-        "URL_ERROR": "A valid URL is required"
-      },
-      "CREATE": {
-        "HEADER": "Add a new dashboard app",
-        "FORM_SUBMIT": "Submit",
-        "FORM_CANCEL": "Cancel",
-        "API_SUCCESS": "Dashboard app configured successfully",
-        "API_ERROR": "We couldn't create an app. Please try again later"
-      },
-      "UPDATE": {
-        "HEADER": "Edit dashboard app",
-        "FORM_SUBMIT": "Update",
-        "FORM_CANCEL": "Cancel",
-        "API_SUCCESS": "Dashboard app updated successfully",
-        "API_ERROR": "We couldn't update the app. Please try again later"
-      },
-      "DELETE": {
-        "CONFIRM_YES": "Yes, delete it",
-        "CONFIRM_NO": "No, keep it",
-        "TITLE": "Confirm deletion",
-        "MESSAGE": "Are you sure to delete the app - {appName}?",
-        "API_SUCCESS": "Dashboard app deleted successfully",
-        "API_ERROR": "We couldn't delete the app. Please try again later"
-      },
+      "TITLE": "Aplikacionet e Panelit",
+      "HEADER_BTN_TXT": "Shto një aplikacion të ri paneli",
+      "SIDEBAR_TXT": "<p><b>Aplikacionet e Dashboard</b></p><p>Aplikacionet e Dashboard lejojnë organizatat të integrojnë një aplikacion brenda dashboard-it të Starchats për të ofruar kontekst për agjentët e mbështetjes së klientit. Kjo veçori ju lejon të krijoni një aplikacion në mënyrë të pavarur dhe ta integroni atë brenda dashboard-it për të ofruar informacion për përdoruesin, porositë e tyre, ose historikun e mëparshëm të pagesave.</p><p>Kur integroni aplikacionin tuaj duke përdorur dashboard-in në Starchats, aplikacioni juaj do të marrë kontekstin e bisedës dhe kontaktit si një ngjarje dritare. Zbatoni një dëgjues për ngjarjen e mesazhit në faqen tuaj për të marrë kontekstin.</p><p>Për të shtuar një aplikacion të ri dashboard, klikoni në butonin 'Shto një aplikacion të ri dashboard'.</p>",
+      "DESCRIPTION": "Aplikacionet e panelit lejojnë organizatat të fusin një aplikacion brenda panelit për të siguruar kontekst për agjentët e mbështetjes së klientit. Kjo veçori ju lejon të krijoni një aplikacion në mënyrë të pavarur dhe ta fusni atë për të dhënë informacion mbi përdoruesin, porositë e tyre ose historikun e mëparshëm të pagesave.",
+      "LEARN_MORE": "Mësoni më shumë rreth Aplikacioneve të Panelit",
       "COUNT": "{n} aplikacion paneli | {n} aplikacione paneli",
       "SEARCH_PLACEHOLDER": "Kërko aplikacione në panelin e kontrollit...",
-      "NO_RESULTS": "Nuk u gjetën aplikacione në panelin e kontrollit që përputhen me kërkimin tuaj"
+      "NO_RESULTS": "Nuk u gjetën aplikacione në panelin e kontrollit që përputhen me kërkimin tuaj",
+      "LIST": {
+        "404": "Nuk ka asnjë aplikacion paneli të konfiguruar ende në këtë llogari",
+        "LOADING": "Duke marrë aplikacionet e panelit...",
+        "TABLE_HEADER": {
+          "NAME": "Emri",
+          "ENDPOINT": "Pika përfundimtare",
+          "ACTIONS": "Veprime"
+        },
+        "EDIT_TOOLTIP": "Ndrysho aplikacionin",
+        "DELETE_TOOLTIP": "Fshi aplikacionin"
+      },
+      "FORM": {
+        "TITLE_LABEL": "Emri",
+        "TITLE_PLACEHOLDER": "Shkruani një emër për aplikacionin tuaj të panelit",
+        "TITLE_ERROR": "Kërkohet një emër për aplikacionin e panelit",
+        "URL_LABEL": "Pika përfundimtare",
+        "URL_PLACEHOLDER": "Shkruani URL-n e endpoint-it ku është hostuar aplikacioni juaj",
+        "URL_ERROR": "Kërkohet një URL e vlefshme"
+      },
+      "CREATE": {
+        "HEADER": "Shto një aplikacion të ri në panelin e kontrollit",
+        "FORM_SUBMIT": "Dërgo",
+        "FORM_CANCEL": "Anulo",
+        "API_SUCCESS": "Aplikacioni i dashboard u konfigurua me sukses",
+        "API_ERROR": "Nuk mundëm të krijojmë një aplikacion. Ju lutemi provoni përsëri më vonë"
+      },
+      "UPDATE": {
+        "HEADER": "Ndrysho aplikacionin e panelit",
+        "FORM_SUBMIT": "Përditëso",
+        "FORM_CANCEL": "Anulo",
+        "API_SUCCESS": "Aplikacioni i dashboard u përditësua me sukses",
+        "API_ERROR": "Nuk mundëm ta përditësojmë aplikacionin. Ju lutemi provoni përsëri më vonë"
+      },
+      "DELETE": {
+        "CONFIRM_YES": "Po, fshije atë",
+        "CONFIRM_NO": "Jo, ruaje atë",
+        "TITLE": "Konfirmo fshirjen",
+        "MESSAGE": "A jeni i sigurt që dëshironi të fshini aplikacionin - {appName}?",
+        "API_SUCCESS": "Aplikacioni i panelit u fshi me sukses",
+        "API_ERROR": "Nuk mundëm ta fshijmë aplikacionin. Ju lutemi provoni përsëri më vonë"
+      }
     },
     "LINEAR": {
-      "ADD_OR_LINK_BUTTON": "Create/Link Linear Issue",
-      "LOADING": "Fetching linear issues...",
-      "LOADING_ERROR": "There was an error fetching the linear issues, please try again",
-      "CREATE": "Create",
+      "HEADER": "Linear",
+      "ADD_OR_LINK_BUTTON": "Krijo/Lidhe Çështjen në Linear",
+      "LOADING": "Duke marrë çështjet në Linear...",
+      "LOADING_ERROR": "Ndodhi një gabim gjatë marrjes së çështjeve në Linear, ju lutemi provoni përsëri",
+      "CREATE": "Krijo",
       "LINK": {
-        "SEARCH": "Search issues",
-        "SELECT": "Select issue",
-        "TITLE": "Link",
-        "EMPTY_LIST": "No linear issues found",
-        "LOADING": "Loading",
-        "ERROR": "There was an error fetching the linear issues, please try again",
-        "LINK_SUCCESS": "Issue linked successfully",
-        "LINK_ERROR": "There was an error linking the issue, please try again",
-        "LINK_TITLE": "Conversation (#{conversationId}) with {name}"
+        "SEARCH": "Kërko çështjet",
+        "SELECT": "Zgjidh çështjen",
+        "TITLE": "Lidhje",
+        "EMPTY_LIST": "Nuk u gjetën çështje lineare",
+        "LOADING": "Duke u ngarkuar",
+        "ERROR": "Ndodhi një gabim gjatë marrjes së çështjeve linear, ju lutemi provoni përsëri",
+        "LINK_SUCCESS": "Çështja u lidh me sukses",
+        "LINK_ERROR": "Ndodhi një gabim gjatë lidhjes së çështjes, ju lutemi provoni përsëri",
+        "LINK_TITLE": "Bisedë (#{conversationId}) me {name}"
       },
       "ADD_OR_LINK": {
-        "TITLE": "Create/link linear issue",
-        "DESCRIPTION": "Create Linear issues from conversations, or link existing ones for seamless tracking.",
+        "TITLE": "Krijo/lidhe çështje linear",
+        "DESCRIPTION": "Krijo çështje Linear nga bisedat, ose lidhe ato ekzistuese për ndjekje pa ndërprerje.",
         "FORM": {
           "TITLE": {
-            "LABEL": "Title",
-            "PLACEHOLDER": "Enter title",
-            "REQUIRED_ERROR": "Title is required"
+            "LABEL": "Titulli",
+            "PLACEHOLDER": "Shkruani titullin",
+            "REQUIRED_ERROR": "Titulli është i nevojshëm"
           },
           "DESCRIPTION": {
-            "LABEL": "Description",
-            "PLACEHOLDER": "Enter description"
+            "LABEL": "Përshkrimi",
+            "PLACEHOLDER": "Shkruani përshkrimin"
           },
           "TEAM": {
-            "LABEL": "Team",
-            "PLACEHOLDER": "Select team",
-            "SEARCH": "Search team",
-            "REQUIRED_ERROR": "Team is required"
+            "LABEL": "Ekipi",
+            "PLACEHOLDER": "Zgjidh ekipin",
+            "SEARCH": "Kërko ekipin",
+            "REQUIRED_ERROR": "Ekipi është i nevojshëm"
           },
           "ASSIGNEE": {
-            "LABEL": "Assignee",
-            "PLACEHOLDER": "Select assignee",
-            "SEARCH": "Search assignee"
+            "LABEL": "I caktuar",
+            "PLACEHOLDER": "Zgjidh personin përgjegjës",
+            "SEARCH": "Kërko personin përgjegjës"
           },
           "PRIORITY": {
-            "LABEL": "Priority",
-            "PLACEHOLDER": "Select priority",
-            "SEARCH": "Search priority"
+            "LABEL": "Prioriteti",
+            "PLACEHOLDER": "Zgjidh prioritetin",
+            "SEARCH": "Kërko prioritetin"
           },
           "LABEL": {
-            "LABEL": "Label",
-            "PLACEHOLDER": "Select label",
-            "SEARCH": "Search label"
+            "LABEL": "Etiketë",
+            "PLACEHOLDER": "Zgjidh etiketën",
+            "SEARCH": "Kërko etiketën"
           },
           "STATUS": {
-            "LABEL": "Status",
-            "PLACEHOLDER": "Select status",
-            "SEARCH": "Search status"
+            "LABEL": "Statusi",
+            "PLACEHOLDER": "Zgjidh statusin",
+            "SEARCH": "Kërko statusin"
           },
           "PROJECT": {
-            "LABEL": "Project",
-            "PLACEHOLDER": "Select project",
-            "SEARCH": "Search project"
+            "LABEL": "Projekti",
+            "PLACEHOLDER": "Zgjidhni projektin",
+            "SEARCH": "Kërko projektin"
           }
         },
-        "CREATE": "Create",
-        "CANCEL": "Cancel",
-        "CREATE_SUCCESS": "Issue created successfully",
-        "CREATE_ERROR": "There was an error creating the issue, please try again",
-        "LOADING_TEAM_ERROR": "There was an error fetching the teams, please try again",
-        "LOADING_TEAM_ENTITIES_ERROR": "There was an error fetching the team entities, please try again"
+        "CREATE": "Krijo",
+        "CANCEL": "Anulo",
+        "CREATE_SUCCESS": "Çështja u krijua me sukses",
+        "CREATE_ERROR": "Ndodhi një gabim gjatë krijimit të çështjes, ju lutemi provoni përsëri",
+        "LOADING_TEAM_ERROR": "Ndodhi një gabim gjatë marrjes së ekipeve, ju lutemi provoni përsëri",
+        "LOADING_TEAM_ENTITIES_ERROR": "Ndodhi një gabim gjatë marrjes së entiteteve të ekipit, ju lutemi provoni përsëri"
       },
       "ISSUE": {
-        "STATUS": "Status",
-        "PRIORITY": "Priority",
-        "ASSIGNEE": "Assignee",
-        "LABELS": "Labels",
-        "CREATED_AT": "Created at {createdAt}"
+        "STATUS": "Statusi",
+        "PRIORITY": "Prioriteti",
+        "ASSIGNEE": "I caktohet",
+        "LABELS": "Etiketat",
+        "CREATED_AT": "Krijuar më {createdAt}"
       },
       "UNLINK": {
-        "TITLE": "Unlink",
-        "SUCCESS": "Issue unlinked successfully",
-        "ERROR": "There was an error unlinking the issue, please try again"
+        "TITLE": "Çliro lidhjen",
+        "SUCCESS": "Çlirimi i lidhjes së çështjes u krye me sukses",
+        "ERROR": "Ndodhi një gabim gjatë çlirimit të lidhjes së çështjes, ju lutemi provoni përsëri"
       },
-      "NO_LINKED_ISSUES": "No linked issues found",
+      "NO_LINKED_ISSUES": "Nuk u gjetën çështje të lidhura",
       "DELETE": {
-        "TITLE": "Are you sure you want to delete the integration?",
-        "MESSAGE": "Are you sure you want to delete the integration?",
-        "CONFIRM": "Yes, delete",
-        "CANCEL": "Cancel"
+        "TITLE": "A jeni i sigurt që dëshironi të fshini integrimin?",
+        "MESSAGE": "A jeni i sigurt që dëshironi të fshini integrimin?",
+        "CONFIRM": "Po, fshije",
+        "CANCEL": "Anulo"
       },
       "CTA": {
-        "TITLE": "Connect to Linear",
-        "AGENT_DESCRIPTION": "Linear workspace is not connected. Request your administrator to connect a workspace to use this integration.",
-        "DESCRIPTION": "Linear workspace is not connected. Click the button below to connect your workspace to use this integration.",
-        "BUTTON_TEXT": "Connect Linear workspace"
-      },
-      "HEADER": "Linear"
+        "TITLE": "Lidhu me Linear",
+        "AGENT_DESCRIPTION": "Hapësira e punës Linear nuk është lidhur. Kërkoni nga administratori juaj të lidhë një hapësirë pune për të përdorur këtë integrim.",
+        "DESCRIPTION": "Hapësira e punës Linear nuk është lidhur. Klikoni butonin më poshtë për të lidhur hapësirën tuaj të punës dhe për të përdorur këtë integrim.",
+        "BUTTON_TEXT": "Lidhu me hapësirën e punës Linear"
+      }
     },
     "NOTION": {
+      "HEADER": "Notion",
       "DELETE": {
-        "TITLE": "Are you sure you want to delete the Notion integration?",
-        "MESSAGE": "Deleting this integration will remove access to your Notion workspace and stop all related functionality.",
-        "CONFIRM": "Yes, delete",
-        "CANCEL": "Cancel"
-      },
-      "HEADER": "Notion"
-    },
-    "SEARCH_PLACEHOLDER": "Kërko integrime...",
-    "NO_RESULTS": "Nuk u gjet asnjë integrim që përputhet me kërkimin tuaj"
+        "TITLE": "A jeni i sigurt që dëshironi të fshini integrimin e Notion?",
+        "MESSAGE": "Fshirja e këtij integrimi do të heqë aksesin në hapësirën tuaj të punës në Notion dhe do të ndalojë të gjitha funksionalitetet e lidhura.",
+        "CONFIRM": "Po, fshije",
+        "CANCEL": "Anulo"
+      }
+    }
   },
   "COSMOS": {
     "NAME": "Kapiten",
     "HEADER_KNOW_MORE": "Mëso më shumë",
+    "OVERVIEW": {
+      "HEADER": "Përmbledhje",
+      "WELCOME": {
+        "LABEL": "Cosmos summary",
+        "LOADING": "Generating summary…"
+      },
+      "INBOX_BANNER": {
+        "TEXT": "This assistant isn't connected to any inbox yet, so it won't respond to conversations.",
+        "ACTION": "Connect inbox",
+        "DISMISS": "Dismiss"
+      },
+      "COVERAGE_BANNER": {
+        "TEXT": "{count} FAQ suggestions are ready for review, keeping coverage at {coverage}%. Approve them so your assistant can resolve more on its own.",
+        "ACTION": "Review suggestions",
+        "DISMISS": "Dismiss"
+      },
+      "RANGES": {
+        "LAST_DAYS": "Last {count} days",
+        "THIS_MONTH": "This month",
+        "LAST_MONTH": "Last month"
+      },
+      "METRICS": {
+        "HANDLED": {
+          "LABEL": "Conversations handled",
+          "HINT": "Distinct conversations this assistant replied in."
+        },
+        "AUTO_RESOLUTION": {
+          "LABEL": "Auto-resolution rate",
+          "HINT": "Share of handled conversations closed without a human reply."
+        },
+        "HANDOFF": {
+          "LABEL": "Handoff rate",
+          "HINT": "Share of handled conversations escalated to a human agent."
+        },
+        "HOURS_SAVED": {
+          "LABEL": "Time saved",
+          "HINT": "Estimate: Cosmos replies times ~2 minutes of assumed agent effort per reply. Directional, not measured labor."
+        },
+        "REOPEN": {
+          "LABEL": "Reopen rate",
+          "HINT": "Auto-resolved conversations that were reopened afterwards."
+        },
+        "DEPTH": {
+          "LABEL": "Messages / conversation",
+          "HINT": "Average replies the assistant sends per conversation."
+        }
+      },
+      "DRILLDOWN": {
+        "EMPTY": "No records found for this metric.",
+        "ERROR": "Could not load records. Please try again.",
+        "LOAD_MORE": "Load more",
+        "RESULT_COUNT_CONVERSATION": "{count} conversation | {count} conversations"
+      },
+      "KNOWLEDGE": {
+        "TITLE": "Knowledge coverage",
+        "COVERAGE": "{pct}% approved",
+        "APPROVED": "Approved FAQs",
+        "SUGGESTIONS": "FAQ suggestions",
+        "DOCUMENTS": "Dokumentet"
+      },
+      "LINKS": {
+        "DOCS": {
+          "TITLE": "Cosmos docs",
+          "DESCRIPTION": "Guides and how-tos for Cosmos"
+        },
+        "PLAYGROUND": {
+          "TITLE": "Fushë loje",
+          "DESCRIPTION": "Test this assistant's replies"
+        },
+        "BILLING": {
+          "TITLE": "Faturimi",
+          "DESCRIPTION": "Manage credits and plan"
+        }
+      }
+    },
     "ASSISTANT_SWITCHER": {
       "ASSISTANTS": "Asistentë",
       "SWITCH_ASSISTANT": "Ndrysho midis asistentëve",
@@ -441,6 +524,18 @@
       "DESCRIPTION": "Përdorni këtë fushë loje për të dërguar mesazhe asistentit tuaj dhe për të kontrolluar nëse përgjigjet saktë, shpejt dhe me tonin që prisni.",
       "CREDIT_NOTE": "Mesazhet e dërguara këtu do të llogariten në kreditë tuaja të Cosmos."
     },
+    "PAYWALL": {
+      "TITLE": "Përmirëso për të përdorur Cosmos AI",
+      "AVAILABLE_ON": "Cosmos nuk është i disponueshëm në planin falas.",
+      "UPGRADE_PROMPT": "Përmirëso planin tënd për të pasur akses në asistentët tanë, copilot dhe më shumë.",
+      "UPGRADE_NOW": "Përmirëso tani",
+      "CANCEL_ANYTIME": "Mund të ndryshosh ose anullosh planin tënd në çdo kohë"
+    },
+    "ENTERPRISE_PAYWALL": {
+      "AVAILABLE_ON": "Cosmos AI është në dispozicion vetëm në planet Enterprise.",
+      "UPGRADE_PROMPT": "Përmirëso planin tënd për të pasur akses në asistentët tanë, copilot dhe më shumë.",
+      "ASK_ADMIN": "Ju lutemi kontaktoni administratorin tuaj për përmirësimin."
+    },
     "BANNER": {
       "RESPONSES": "Keni përdorur mbi 80% të kufirit të përgjigjeve tuaja. Për të vazhduar përdorimin e Cosmos AI, ju lutemi përmirësoni.",
       "DOCUMENTS": "Kufiri i dokumenteve është arritur. Përmirësoni për të vazhduar përdorimin e Cosmos AI."
@@ -480,10 +575,6 @@
           "LABEL": "Emri",
           "PLACEHOLDER": "Shkruani emrin e asistentit",
           "ERROR": "Emri është i nevojshëm"
-        },
-        "TEMPERATURE": {
-          "LABEL": "Temperatura e përgjigjes",
-          "DESCRIPTION": "Rregullo sa krijuese ose kufizuese duhet të jenë përgjigjet e asistentit. Vlerat më të ulëta prodhojnë përgjigje më të përqendruara dhe deterministe, ndërsa vlerat më të larta lejojnë rezultate më krijuese dhe të ndryshme."
         },
         "DESCRIPTION": {
           "LABEL": "Përshkrimi",
@@ -726,6 +817,7 @@
     "DOCUMENTS": {
       "HEADER": "Dokumentet",
       "ADD_NEW": "Krijo një dokument të ri",
+      "FAQ_COUNT": "{n} FAQ | {n} FAQs",
       "SELECTED": "{count} i/e zgjedhur",
       "SELECT_ALL": "Zgjidh të gjitha ({count})",
       "UNSELECT_ALL": "Hiq zgjedhjen nga të gjitha ({count})",
@@ -785,7 +877,27 @@
       },
       "RELATED_RESPONSES": {
         "TITLE": "Pyetje të Shpeshta të lidhura",
-        "DESCRIPTION": "Këto Pyetje të Shpeshta janë gjeneruar direkt nga dokumenti."
+        "EMPTY": "No FAQs have been generated from this document yet."
+      },
+      "DETAILS": {
+        "DESCRIPTION": "Review the crawled content and the FAQs generated from this source.",
+        "SOURCE": "Source",
+        "GENERATED_FAQS": "Generated FAQs",
+        "LAST_UPDATED": "Last updated",
+        "NOT_AVAILABLE": "Nuk është i disponueshëm",
+        "CONTENT_TAB": "Crawled content",
+        "PDF_TAB": "PDF details",
+        "CONTENT_TITLE": "Crawled content",
+        "PDF_TITLE": "PDF file",
+        "PDF_DESCRIPTION": "Review the original PDF source.",
+        "CHARACTER_COUNT": "{count} characters extracted",
+        "COPY_CONTENT": "Kopjo",
+        "COPY_SUCCESS": "Crawled content copied to clipboard",
+        "COPY_ERROR": "Could not copy crawled content",
+        "VIEW_RAW": "View raw",
+        "VIEW_PREVIEW": "View preview",
+        "UNREADABLE_CONTENT": "Readable content could not be extracted from this document. You can view the raw extracted content.",
+        "EMPTY_CONTENT": "No crawled content is available for this document yet."
       },
       "FORM_DESCRIPTION": "Futni URL-në e dokumentit për ta shtuar si burim njohurish dhe zgjidhni asistentin me të cilin do të lidhet.",
       "CREATE": {
@@ -825,7 +937,7 @@
         "ERROR_MESSAGE": "Ndodhi një gabim gjatë fshirjes së dokumentit, ju lutemi provoni përsëri."
       },
       "OPTIONS": {
-        "VIEW_RELATED_RESPONSES": "Shiko Përgjigjet e Lidhura",
+        "VIEW_DETAILS": "Shiko detajet",
         "SYNC_NOW": "Refresh now",
         "RETRY_SYNC": "Retry refresh",
         "DELETE_DOCUMENT": "Fshi Dokumentin"
@@ -874,6 +986,18 @@
         "CONFIRM": "Po, fshij",
         "SUCCESS_MESSAGE": "Mjeti i personalizuar u fshi me sukses",
         "ERROR_MESSAGE": "Dështoi fshirja e mjetit të personalizuar"
+      },
+      "PAYWALL": {
+        "TITLE": "Upgrade to use tools with Cosmos",
+        "AVAILABLE_ON": "Cosmos Tools are only available in Business and Enterprise plans. Please upgrade to Business plan to use the feature.",
+        "UPGRADE_PROMPT": "",
+        "UPGRADE_NOW": "Open billing",
+        "CANCEL_ANYTIME": ""
+      },
+      "ENTERPRISE_PAYWALL": {
+        "AVAILABLE_ON": "Cosmos Tools are only available in the paid plans.",
+        "UPGRADE_PROMPT": "Please upgrade to a paid plan to use this feature.",
+        "ASK_ADMIN": "Please reach out to your administrator for the upgrade."
       },
       "TEST": {
         "BUTTON": "Test connection",
@@ -960,7 +1084,6 @@
     },
     "RESPONSES": {
       "HEADER": "Pyetjet e Bëra Më Shpesh",
-      "PENDING_FAQS": "Pyetjet e shpeshta në pritje",
       "ADD_NEW": "Krijo FAQ të re",
       "DOCUMENTABLE": {
         "CONVERSATION": "Biseda #{id}"
@@ -969,12 +1092,10 @@
       "SELECT_ALL": "Zgjidh të gjitha ({count})",
       "UNSELECT_ALL": "Hiq zgjedhjen nga të gjitha ({count})",
       "SEARCH_PLACEHOLDER": "Kërko në Pyetjet e Shpeshta...",
-      "BULK_APPROVE_BUTTON": "Miratoj",
-      "BULK_DELETE_BUTTON": "Fshij",
-      "BULK_APPROVE": {
-        "SUCCESS_MESSAGE": "Pyetjet e shpeshta u miratuan me sukses",
-        "ERROR_MESSAGE": "Ndodhi një gabim gjatë miratimit të FAQ-ve, ju lutemi provoni përsëri."
+      "ERRORS": {
+        "LOAD": "There was an error loading FAQs. Please try again."
       },
+      "BULK_DELETE_BUTTON": "Fshij",
       "BULK_DELETE": {
         "TITLE": "Fshini FAQ-të?",
         "DESCRIPTION": "Jeni i sigurt që dëshironi të fshini FAQ-të e përzgjedhura? Kjo veprim nuk mund të zhbëhet.",
@@ -989,20 +1110,9 @@
         "SUCCESS_MESSAGE": "FAQ u fshi me sukses",
         "ERROR_MESSAGE": "Ndodhi një gabim gjatë fshirjes së FAQ-së, ju lutemi provoni përsëri."
       },
-      "FILTER": {
-        "ASSISTANT": "Asistenti: {selected}",
-        "STATUS": "Statusi: {selected}",
-        "ALL_ASSISTANTS": "Të gjitha"
-      },
-      "STATUS": {
-        "TITLE": "Statusi",
-        "PENDING": "Në pritje",
-        "APPROVED": "Miratuar",
-        "ALL": "Të gjitha"
-      },
-      "PENDING_BANNER": {
-        "TITLE": "Cosmos ka gjetur disa pyetje të shpeshta që klientët tuaj po kërkonin.",
-        "ACTION": "Klikoni këtu për të rishikuar"
+      "SUGGESTIONS_BANNER": {
+        "TITLE": "Cosmos grouped recurring customer questions into FAQ suggestions.",
+        "ACTION": "Review suggestions"
       },
       "FORM_DESCRIPTION": "Shtoni një pyetje dhe përgjigjen përkatëse në bazën e njohurive dhe zgjidhni asistentin me të cilin duhet të lidhet.",
       "CREATE": {
@@ -1035,13 +1145,49 @@
       },
       "EMPTY_STATE": {
         "TITLE": "Nuk u gjetën FAQ",
-        "NO_PENDING_TITLE": "Nuk ka më Pyetje të Shpeshta në pritje për rishikim",
         "SUBTITLE": "Pyetjet e Shpeshta ndihmojnë asistentin tuaj të japë përgjigje të shpejta dhe të sakta për pyetjet e klientëve tuaj. Ato mund të gjenerohen automatikisht nga përmbajtja juaj ose të shtohen manualisht.",
         "CLEAR_SEARCH": "Pastro filtrat aktivë",
         "FEATURE_SPOTLIGHT": {
           "TITLE": "Pyetjet e Shpeshta Cosmos",
           "NOTE": "Pyetjet e Shpeshta Cosmos zbulojnë pyetjet e zakonshme të klientëve—qoftë ato që mungojnë në bazën tuaj të njohurive ose që kërkohen shpesh—dhe gjenerojnë Pyetje të Shpeshta relevante për të përmirësuar mbështetjen. Ju mund të rishikoni çdo sugjerim dhe të vendosni nëse do ta miratoni apo refuzoni."
         }
+      }
+    },
+    "FAQ_SUGGESTIONS": {
+      "HEADER": "FAQ suggestions",
+      "SEARCH_PLACEHOLDER": "Search suggestions...",
+      "QUEUE_COUNT": "{count} suggestion to review | {count} suggestions to review",
+      "QUEUE_HINT": "Ranked by customer demand",
+      "SOURCE_COUNT": "{count} conversation | {count} conversations",
+      "REVIEW": "Review sources",
+      "APPROVE": "Mirato",
+      "APPROVE_FAQ": "Approve FAQ",
+      "DISMISS": "Dismiss",
+      "SAVE": "Ruaj ndryshimet",
+      "DETAILS": {
+        "TITLE": "Review FAQ suggestion",
+        "DESCRIPTION": "Cosmos grouped {count} conversation into this suggestion. Review the evidence and refine the FAQ before approval. | Cosmos grouped {count} conversations into this suggestion. Review the evidence and refine the FAQ before approval.",
+        "SOURCES": "Source conversations",
+        "SOURCE_PROGRESS": "{visible} of {total}",
+        "NO_SOURCES": "No accessible source conversations were found.",
+        "RETRY": "Retry"
+      },
+      "EMPTY_STATE": {
+        "TITLE": "The review queue is clear",
+        "SUBTITLE": "New FAQ suggestions will appear here when they are ready to review.",
+        "CLEAR_SEARCH": "Clear search"
+      },
+      "SUCCESS": {
+        "APPROVED": "FAQ approved and added to Cosmos's knowledge.",
+        "DISMISSED": "Suggestion dismissed.",
+        "SAVED": "Suggestion updated."
+      },
+      "ERRORS": {
+        "LOAD": "There was an error loading FAQ suggestions. Please try again.",
+        "LOAD_DETAILS": "There was an error loading the source conversations.",
+        "APPROVE": "There was an error approving the FAQ. Please try again.",
+        "DISMISS": "There was an error dismissing the suggestion. Please try again.",
+        "SAVE": "There was an error saving the suggestion. Please try again."
       }
     },
     "INBOXES": {

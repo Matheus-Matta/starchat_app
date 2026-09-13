@@ -8,6 +8,8 @@ import RadioCard from 'dashboard/components-next/radioCard/RadioCard.vue';
 import FairDistribution from 'dashboard/components-next/AssignmentPolicy/components/FairDistribution.vue';
 import DataTable from 'dashboard/components-next/AssignmentPolicy/components/DataTable.vue';
 import AddDataDropdown from 'dashboard/components-next/AssignmentPolicy/components/AddDataDropdown.vue';
+import DurationInput from 'dashboard/components-next/input/DurationInput.vue';
+import { DURATION_UNITS } from 'dashboard/components-next/input/constants';
 import WithLabel from 'v3/components/Form/WithLabel.vue';
 import Button from 'dashboard/components-next/button/Button.vue';
 import Input from 'dashboard/components-next/input/Input.vue';
@@ -23,6 +25,7 @@ import {
   DEFAULT_FAIR_DISTRIBUTION_WINDOW,
   DEFAULT_EQUAL_DISTRIBUTION_WINDOW_HOURS,
   DEFAULT_EQUAL_DISTRIBUTION_BALANCE_THRESHOLD,
+  DEFAULT_EXCLUDE_OLDER_THAN_HOURS,
 } from 'dashboard/routes/dashboard/settings/assignmentPolicy/constants';
 
 const props = defineProps({
@@ -37,7 +40,9 @@ const props = defineProps({
       fairDistributionLimit: DEFAULT_FAIR_DISTRIBUTION_LIMIT,
       fairDistributionWindow: DEFAULT_FAIR_DISTRIBUTION_WINDOW,
       equalDistributionWindowHours: DEFAULT_EQUAL_DISTRIBUTION_WINDOW_HOURS,
-      equalDistributionBalanceThreshold: DEFAULT_EQUAL_DISTRIBUTION_BALANCE_THRESHOLD,
+      equalDistributionBalanceThreshold:
+        DEFAULT_EQUAL_DISTRIBUTION_BALANCE_THRESHOLD,
+      excludeOlderThanHours: DEFAULT_EXCLUDE_OLDER_THAN_HOURS,
     }),
   },
   mode: {
@@ -52,7 +57,13 @@ const props = defineProps({
   isInboxLoading: { type: Boolean, default: false },
 });
 
-const emit = defineEmits(['submit', 'addInbox', 'deleteInbox', 'validationChange']);
+const emit = defineEmits([
+  'submit',
+  'addInbox',
+  'deleteInbox',
+  'navigateToInbox',
+  'validationChange',
+]);
 
 const { t } = useI18n();
 const route = useRoute();
@@ -71,11 +82,14 @@ const deriveOperationMode = data => {
   if (!data) return ROUND_ROBIN;
   const order = data.assignmentOrder;
   // balanced (legacy) and equal_distribution both map to the ED mode
-  if (order === EQUAL_DISTRIBUTION || order === BALANCED) return EQUAL_DISTRIBUTION;
+  if (order === EQUAL_DISTRIBUTION || order === BALANCED)
+    return EQUAL_DISTRIBUTION;
   // round_robin with custom fair-distribution settings → Custom
   const hasCustomFair =
-    (data.fairDistributionLimit != null && data.fairDistributionLimit !== DEFAULT_FAIR_DISTRIBUTION_LIMIT) ||
-    (data.fairDistributionWindow != null && data.fairDistributionWindow !== DEFAULT_FAIR_DISTRIBUTION_WINDOW);
+    (data.fairDistributionLimit != null &&
+      data.fairDistributionLimit !== DEFAULT_FAIR_DISTRIBUTION_LIMIT) ||
+    (data.fairDistributionWindow != null &&
+      data.fairDistributionWindow !== DEFAULT_FAIR_DISTRIBUTION_WINDOW);
   if (hasCustomFair) return CUSTOM;
   return ROUND_ROBIN;
 };
@@ -95,7 +109,8 @@ const state = reactive({
   // --- EQUAL DISTRIBUTION sub-config ---
   edConversationPriority: EARLIEST_CREATED,
   equalDistributionWindowHours: DEFAULT_EQUAL_DISTRIBUTION_WINDOW_HOURS,
-  equalDistributionBalanceThreshold: DEFAULT_EQUAL_DISTRIBUTION_BALANCE_THRESHOLD,
+  equalDistributionBalanceThreshold:
+    DEFAULT_EQUAL_DISTRIBUTION_BALANCE_THRESHOLD,
 
   // --- CUSTOM sub-config ---
   customAssignmentOrder: ROUND_ROBIN,
@@ -106,6 +121,27 @@ const state = reactive({
   // shown only when customAssignmentOrder === EQUAL_DISTRIBUTION
   customEdWindowHours: DEFAULT_EQUAL_DISTRIBUTION_WINDOW_HOURS,
   customEdBalanceThreshold: DEFAULT_EQUAL_DISTRIBUTION_BALANCE_THRESHOLD,
+
+  // --- applies to every mode ---
+  excludeOlderThanHours: DEFAULT_EXCLUDE_OLDER_THAN_HOURS,
+});
+
+// Duration limits for the stale-conversation threshold: 1 hour to 999 days (in minutes)
+const MIN_EXCLUSION_MINUTES = 60;
+const MAX_EXCLUSION_MINUTES = 1438560;
+const exclusionUnit = ref(DURATION_UNITS.DAYS);
+
+// DurationInput works in minutes; the policy stores hours, so bridge the two
+const excludeOlderThanMinutes = computed({
+  get() {
+    return state.excludeOlderThanHours == null
+      ? null
+      : state.excludeOlderThanHours * 60;
+  },
+  set(minutes) {
+    state.excludeOlderThanHours =
+      minutes == null ? null : Math.round(minutes / 60);
+  },
 });
 
 const validationState = ref({ isValid: false });
@@ -117,7 +153,9 @@ const operationModeOptions = computed(() =>
   OPTIONS.OPERATION_MODES.map((key, idx) => ({
     key,
     label: t(`${BASE_KEY}.FORM.OPERATION_MODE.${key.toUpperCase()}.LABEL`),
-    description: t(`${BASE_KEY}.FORM.OPERATION_MODE.${key.toUpperCase()}.DESCRIPTION`),
+    description: t(
+      `${BASE_KEY}.FORM.OPERATION_MODE.${key.toUpperCase()}.DESCRIPTION`
+    ),
     isActive: state.operationMode === key,
     // last mode (Custom) spans the full row in the 2-col grid
     spanFull: idx === OPTIONS.OPERATION_MODES.length - 1,
@@ -128,19 +166,29 @@ const priorityOptions = stateKey =>
   OPTIONS.PRIORITY.map(key => ({
     key,
     label: t(`${BASE_KEY}.FORM.ASSIGNMENT_PRIORITY.${key.toUpperCase()}.LABEL`),
-    description: t(`${BASE_KEY}.FORM.ASSIGNMENT_PRIORITY.${key.toUpperCase()}.DESCRIPTION`),
+    description: t(
+      `${BASE_KEY}.FORM.ASSIGNMENT_PRIORITY.${key.toUpperCase()}.DESCRIPTION`
+    ),
     isActive: state[stateKey] === key,
   }));
 
-const rrPriorityOptions = computed(() => priorityOptions('rrConversationPriority'));
-const edPriorityOptions = computed(() => priorityOptions('edConversationPriority'));
-const customPriorityOptions = computed(() => priorityOptions('customConversationPriority'));
+const rrPriorityOptions = computed(() =>
+  priorityOptions('rrConversationPriority')
+);
+const edPriorityOptions = computed(() =>
+  priorityOptions('edConversationPriority')
+);
+const customPriorityOptions = computed(() =>
+  priorityOptions('customConversationPriority')
+);
 
 const customOrderOptions = computed(() =>
   OPTIONS.ORDER.map(key => ({
     key,
     label: t(`${BASE_KEY}.FORM.ASSIGNMENT_ORDER.${key.toUpperCase()}.LABEL`),
-    description: t(`${BASE_KEY}.FORM.ASSIGNMENT_ORDER.${key.toUpperCase()}.DESCRIPTION`),
+    description: t(
+      `${BASE_KEY}.FORM.ASSIGNMENT_ORDER.${key.toUpperCase()}.DESCRIPTION`
+    ),
     isActive: state.customAssignmentOrder === key,
   }))
 );
@@ -148,7 +196,9 @@ const customOrderOptions = computed(() =>
 const isRoundRobinMode = computed(() => state.operationMode === ROUND_ROBIN);
 const isEDMode = computed(() => state.operationMode === EQUAL_DISTRIBUTION);
 const isCustomMode = computed(() => state.operationMode === CUSTOM);
-const customOrderIsED = computed(() => state.customAssignmentOrder === EQUAL_DISTRIBUTION);
+const customOrderIsED = computed(
+  () => state.customAssignmentOrder === EQUAL_DISTRIBUTION
+);
 
 const buttonLabel = computed(() =>
   t(`${BASE_KEY}.${props.mode.toUpperCase()}.${props.mode}_BUTTON`)
@@ -171,7 +221,8 @@ const resetForm = () => {
     rrConversationPriority: EARLIEST_CREATED,
     edConversationPriority: EARLIEST_CREATED,
     equalDistributionWindowHours: DEFAULT_EQUAL_DISTRIBUTION_WINDOW_HOURS,
-    equalDistributionBalanceThreshold: DEFAULT_EQUAL_DISTRIBUTION_BALANCE_THRESHOLD,
+    equalDistributionBalanceThreshold:
+      DEFAULT_EQUAL_DISTRIBUTION_BALANCE_THRESHOLD,
     customAssignmentOrder: ROUND_ROBIN,
     customConversationPriority: EARLIEST_CREATED,
     customFairDistributionLimit: DEFAULT_FAIR_DISTRIBUTION_LIMIT,
@@ -183,7 +234,12 @@ const resetForm = () => {
 };
 
 const buildPayload = () => {
-  const base = { name: state.name, description: state.description, enabled: state.enabled };
+  const base = {
+    name: state.name,
+    description: state.description,
+    enabled: state.enabled,
+    excludeOlderThanHours: state.excludeOlderThanHours,
+  };
 
   if (state.operationMode === ROUND_ROBIN) {
     return {
@@ -203,7 +259,9 @@ const buildPayload = () => {
       fairDistributionLimit: DEFAULT_FAIR_DISTRIBUTION_LIMIT,
       fairDistributionWindow: DEFAULT_FAIR_DISTRIBUTION_WINDOW,
       equalDistributionWindowHours: Number(state.equalDistributionWindowHours),
-      equalDistributionBalanceThreshold: Number(state.equalDistributionBalanceThreshold),
+      equalDistributionBalanceThreshold: Number(
+        state.equalDistributionBalanceThreshold
+      ),
     };
   }
 
@@ -217,7 +275,9 @@ const buildPayload = () => {
   };
   if (state.customAssignmentOrder === EQUAL_DISTRIBUTION) {
     payload.equalDistributionWindowHours = Number(state.customEdWindowHours);
-    payload.equalDistributionBalanceThreshold = Number(state.customEdBalanceThreshold);
+    payload.equalDistributionBalanceThreshold = Number(
+      state.customEdBalanceThreshold
+    );
   }
   return payload;
 };
@@ -242,29 +302,44 @@ watch(
 
       // RR
       rrConversationPriority:
-        mode === ROUND_ROBIN ? (newData.conversationPriority ?? EARLIEST_CREATED) : EARLIEST_CREATED,
+        mode === ROUND_ROBIN
+          ? (newData.conversationPriority ?? EARLIEST_CREATED)
+          : EARLIEST_CREATED,
 
       // ED (also hydrate from legacy balanced — treat window_hours=0 for balanced)
       edConversationPriority:
-        mode === EQUAL_DISTRIBUTION ? (newData.conversationPriority ?? EARLIEST_CREATED) : EARLIEST_CREATED,
+        mode === EQUAL_DISTRIBUTION
+          ? (newData.conversationPriority ?? EARLIEST_CREATED)
+          : EARLIEST_CREATED,
       equalDistributionWindowHours: isLegacyBalanced
         ? 0
-        : (newData.equalDistributionWindowHours ?? DEFAULT_EQUAL_DISTRIBUTION_WINDOW_HOURS),
+        : (newData.equalDistributionWindowHours ??
+          DEFAULT_EQUAL_DISTRIBUTION_WINDOW_HOURS),
       equalDistributionBalanceThreshold:
-        newData.equalDistributionBalanceThreshold ?? DEFAULT_EQUAL_DISTRIBUTION_BALANCE_THRESHOLD,
+        newData.equalDistributionBalanceThreshold ??
+        DEFAULT_EQUAL_DISTRIBUTION_BALANCE_THRESHOLD,
+      excludeOlderThanHours:
+        newData.excludeOlderThanHours ?? DEFAULT_EXCLUDE_OLDER_THAN_HOURS,
 
       // Custom
-      customAssignmentOrder: mode === CUSTOM ? (newData.assignmentOrder ?? ROUND_ROBIN) : ROUND_ROBIN,
+      customAssignmentOrder:
+        mode === CUSTOM
+          ? (newData.assignmentOrder ?? ROUND_ROBIN)
+          : ROUND_ROBIN,
       customConversationPriority:
-        mode === CUSTOM ? (newData.conversationPriority ?? EARLIEST_CREATED) : EARLIEST_CREATED,
+        mode === CUSTOM
+          ? (newData.conversationPriority ?? EARLIEST_CREATED)
+          : EARLIEST_CREATED,
       customFairDistributionLimit:
         newData.fairDistributionLimit ?? DEFAULT_FAIR_DISTRIBUTION_LIMIT,
       customFairDistributionWindow:
         newData.fairDistributionWindow ?? DEFAULT_FAIR_DISTRIBUTION_WINDOW,
       customEdWindowHours:
-        newData.equalDistributionWindowHours ?? DEFAULT_EQUAL_DISTRIBUTION_WINDOW_HOURS,
+        newData.equalDistributionWindowHours ??
+        DEFAULT_EQUAL_DISTRIBUTION_WINDOW_HOURS,
       customEdBalanceThreshold:
-        newData.equalDistributionBalanceThreshold ?? DEFAULT_EQUAL_DISTRIBUTION_BALANCE_THRESHOLD,
+        newData.equalDistributionBalanceThreshold ??
+        DEFAULT_EQUAL_DISTRIBUTION_BALANCE_THRESHOLD,
     });
   },
   { immediate: true, deep: true }
@@ -348,7 +423,11 @@ defineExpose({ resetForm });
           <!-- Medição de carga -->
           <div class="px-4 py-3 bg-n-solid-2 border-b border-n-weak">
             <p class="text-sm font-semibold text-n-slate-12 mb-0">
-              {{ t(`${BASE_KEY}.FORM.OPERATION_MODE.EQUAL_DISTRIBUTION.CONFIG_DESCRIPTION`) }}
+              {{
+                t(
+                  `${BASE_KEY}.FORM.OPERATION_MODE.EQUAL_DISTRIBUTION.CONFIG_DESCRIPTION`
+                )
+              }}
             </p>
           </div>
           <div class="p-4 bg-n-solid-1 flex flex-col gap-5">
@@ -356,7 +435,11 @@ defineExpose({ resetForm });
             <div class="grid grid-cols-1 xs:grid-cols-2 gap-4">
               <div class="flex flex-col gap-1">
                 <label class="text-sm font-medium text-n-slate-12">
-                  {{ t(`${BASE_KEY}.FORM.OPERATION_MODE.EQUAL_DISTRIBUTION.WINDOW_HOURS_LABEL`) }}
+                  {{
+                    t(
+                      `${BASE_KEY}.FORM.OPERATION_MODE.EQUAL_DISTRIBUTION.WINDOW_HOURS_LABEL`
+                    )
+                  }}
                 </label>
                 <Input
                   v-model="state.equalDistributionWindowHours"
@@ -365,12 +448,20 @@ defineExpose({ resetForm });
                   :min="0"
                 />
                 <p class="text-xs text-n-slate-11 mb-0">
-                  {{ t(`${BASE_KEY}.FORM.OPERATION_MODE.EQUAL_DISTRIBUTION.WINDOW_HOURS_HINT`) }}
+                  {{
+                    t(
+                      `${BASE_KEY}.FORM.OPERATION_MODE.EQUAL_DISTRIBUTION.WINDOW_HOURS_HINT`
+                    )
+                  }}
                 </p>
               </div>
               <div class="flex flex-col gap-1">
                 <label class="text-sm font-medium text-n-slate-12">
-                  {{ t(`${BASE_KEY}.FORM.OPERATION_MODE.EQUAL_DISTRIBUTION.THRESHOLD_LABEL`) }}
+                  {{
+                    t(
+                      `${BASE_KEY}.FORM.OPERATION_MODE.EQUAL_DISTRIBUTION.THRESHOLD_LABEL`
+                    )
+                  }}
                 </label>
                 <Input
                   v-model="state.equalDistributionBalanceThreshold"
@@ -380,7 +471,11 @@ defineExpose({ resetForm });
                   :max="100"
                 />
                 <p class="text-xs text-n-slate-11 mb-0">
-                  {{ t(`${BASE_KEY}.FORM.OPERATION_MODE.EQUAL_DISTRIBUTION.THRESHOLD_HINT`) }}
+                  {{
+                    t(
+                      `${BASE_KEY}.FORM.OPERATION_MODE.EQUAL_DISTRIBUTION.THRESHOLD_HINT`
+                    )
+                  }}
                 </p>
               </div>
             </div>
@@ -445,14 +540,26 @@ defineExpose({ resetForm });
               class="rounded-lg border border-n-weak overflow-hidden"
             >
               <div class="px-3 py-2 bg-n-solid-2 border-b border-n-weak">
-                <p class="text-xs font-semibold text-n-slate-11 mb-0 uppercase tracking-wide">
-                  {{ t(`${BASE_KEY}.FORM.OPERATION_MODE.EQUAL_DISTRIBUTION.CONFIG_DESCRIPTION`) }}
+                <p
+                  class="text-xs font-semibold text-n-slate-11 mb-0 uppercase tracking-wide"
+                >
+                  {{
+                    t(
+                      `${BASE_KEY}.FORM.OPERATION_MODE.EQUAL_DISTRIBUTION.CONFIG_DESCRIPTION`
+                    )
+                  }}
                 </p>
               </div>
-              <div class="grid grid-cols-1 xs:grid-cols-2 gap-4 p-3 bg-n-alpha-1">
+              <div
+                class="grid grid-cols-1 xs:grid-cols-2 gap-4 p-3 bg-n-alpha-1"
+              >
                 <div class="flex flex-col gap-1">
                   <label class="text-sm font-medium text-n-slate-12">
-                    {{ t(`${BASE_KEY}.FORM.OPERATION_MODE.EQUAL_DISTRIBUTION.WINDOW_HOURS_LABEL`) }}
+                    {{
+                      t(
+                        `${BASE_KEY}.FORM.OPERATION_MODE.EQUAL_DISTRIBUTION.WINDOW_HOURS_LABEL`
+                      )
+                    }}
                   </label>
                   <Input
                     v-model="state.customEdWindowHours"
@@ -461,12 +568,20 @@ defineExpose({ resetForm });
                     :min="0"
                   />
                   <p class="text-xs text-n-slate-11 mb-0">
-                    {{ t(`${BASE_KEY}.FORM.OPERATION_MODE.EQUAL_DISTRIBUTION.WINDOW_HOURS_HINT`) }}
+                    {{
+                      t(
+                        `${BASE_KEY}.FORM.OPERATION_MODE.EQUAL_DISTRIBUTION.WINDOW_HOURS_HINT`
+                      )
+                    }}
                   </p>
                 </div>
                 <div class="flex flex-col gap-1">
                   <label class="text-sm font-medium text-n-slate-12">
-                    {{ t(`${BASE_KEY}.FORM.OPERATION_MODE.EQUAL_DISTRIBUTION.THRESHOLD_LABEL`) }}
+                    {{
+                      t(
+                        `${BASE_KEY}.FORM.OPERATION_MODE.EQUAL_DISTRIBUTION.THRESHOLD_LABEL`
+                      )
+                    }}
                   </label>
                   <Input
                     v-model="state.customEdBalanceThreshold"
@@ -476,7 +591,11 @@ defineExpose({ resetForm });
                     :max="100"
                   />
                   <p class="text-xs text-n-slate-11 mb-0">
-                    {{ t(`${BASE_KEY}.FORM.OPERATION_MODE.EQUAL_DISTRIBUTION.THRESHOLD_HINT`) }}
+                    {{
+                      t(
+                        `${BASE_KEY}.FORM.OPERATION_MODE.EQUAL_DISTRIBUTION.THRESHOLD_HINT`
+                      )
+                    }}
                   </p>
                 </div>
               </div>
@@ -517,13 +636,38 @@ defineExpose({ resetForm });
                 </p>
               </div>
               <FairDistribution
-                v-model:fair-distribution-limit="state.customFairDistributionLimit"
-                v-model:fair-distribution-window="state.customFairDistributionWindow"
+                v-model:fair-distribution-limit="
+                  state.customFairDistributionLimit
+                "
+                v-model:fair-distribution-window="
+                  state.customFairDistributionWindow
+                "
                 v-model:window-unit="state.customWindowUnit"
               />
             </div>
           </div>
         </div>
+      </div>
+    </div>
+
+    <div class="pt-4 pb-2 flex-col flex gap-4">
+      <div class="flex flex-col items-start gap-1 py-1">
+        <label class="text-sm font-medium text-n-slate-12 py-1">
+          {{ t(`${BASE_KEY}.FORM.EXCLUDE_OLDER_THAN.LABEL`) }}
+        </label>
+        <p class="mb-0 text-n-slate-11 text-sm">
+          {{ t(`${BASE_KEY}.FORM.EXCLUDE_OLDER_THAN.DESCRIPTION`) }}
+        </p>
+      </div>
+      <div
+        class="flex items-center gap-2 [&>select]:!bg-n-alpha-2 [&>select]:!outline-none [&>select]:hover:brightness-110"
+      >
+        <DurationInput
+          v-model:unit="exclusionUnit"
+          v-model:model-value="excludeOlderThanMinutes"
+          :min="MIN_EXCLUSION_MINUTES"
+          :max="MAX_EXCLUSION_MINUTES"
+        />
       </div>
     </div>
 
@@ -550,16 +694,24 @@ defineExpose({ resetForm });
         </div>
         <AddDataDropdown
           :label="t(`${BASE_KEY}.FORM.INBOXES.ADD_BUTTON`)"
-          :search-placeholder="t(`${BASE_KEY}.FORM.INBOXES.DROPDOWN.SEARCH_PLACEHOLDER`)"
+          :search-placeholder="
+            t(`${BASE_KEY}.FORM.INBOXES.DROPDOWN.SEARCH_PLACEHOLDER`)
+          "
           :items="inboxList"
           @add="$emit('addInbox', $event)"
         />
       </div>
 
       <!-- Auto-assignment warning -->
-      <div class="flex items-start gap-2 rounded-lg border border-amber-200 bg-amber-50 dark:border-amber-800 dark:bg-amber-950 px-3 py-2.5">
-        <span class="i-lucide-triangle-alert mt-0.5 shrink-0 text-amber-600 dark:text-amber-400 size-4" />
-        <p class="mb-0 text-xs text-amber-800 dark:text-amber-300 leading-relaxed">
+      <div
+        class="flex items-start gap-2 rounded-lg border border-amber-200 bg-amber-50 dark:border-amber-800 dark:bg-amber-950 px-3 py-2.5"
+      >
+        <span
+          class="i-lucide-triangle-alert mt-0.5 shrink-0 text-amber-600 dark:text-amber-400 size-4"
+        />
+        <p
+          class="mb-0 text-xs text-amber-800 dark:text-amber-300 leading-relaxed"
+        >
           {{ t(`${BASE_KEY}.FORM.INBOXES.AUTO_ASSIGNMENT_NOTICE`) }}
         </p>
       </div>

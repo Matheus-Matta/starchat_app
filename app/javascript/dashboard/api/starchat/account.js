@@ -15,6 +15,10 @@ class StarchatAccountAPI extends ApiClient {
     return axios.post(`${this.url}subscription`);
   }
 
+  selectBillingCurrency(currency) {
+    return axios.post(`${this.url}select_billing_currency`, { currency });
+  }
+
   getLimits() {
     return axios.get(`${this.url}limits`).catch(error => {
       // Suppress 404 errors for installations that don't have this route
@@ -33,6 +37,11 @@ class StarchatAccountAPI extends ApiClient {
 
   createTopupCheckout(credits) {
     return axios.post(`${this.url}topup_checkout`, { credits });
+  }
+
+  // Topup packages for the account's billing currency.
+  getTopupOptions() {
+    return axios.get(`${this.url}topup_options`);
   }
 }
 

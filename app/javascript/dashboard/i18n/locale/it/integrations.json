@@ -1,25 +1,27 @@
 {
   "INTEGRATION_SETTINGS": {
     "SHOPIFY": {
+      "HEADER": "Shopify",
       "DELETE": {
-        "TITLE": "Delete Shopify Integration",
-        "MESSAGE": "Are you sure you want to delete the Shopify integration?"
+        "TITLE": "Elimina Integrazione Shopify",
+        "MESSAGE": "Sei sicuro di voler eliminare l'integrazione Shopify?"
       },
       "STORE_URL": {
-        "TITLE": "Connect Shopify Store",
-        "LABEL": "Store URL",
+        "TITLE": "Connetti Store Shopify",
+        "LABEL": "URL Store",
         "PLACEHOLDER": "your-store.myshopify.com",
-        "HELP": "Enter your Shopify store's myshopify.com URL",
-        "CANCEL": "annulla",
-        "SUBMIT": "Connect Store"
+        "HELP": "Inserisci l'URL del tuo store Shopify myshopify.com",
+        "CANCEL": "Annulla",
+        "SUBMIT": "Connetti Store"
       },
-      "ERROR": "There was an error connecting to Shopify. Please try again or contact support if the issue persists.",
-      "HEADER": "Shopify"
+      "ERROR": "Si è verificato un errore nella connessione a Shopify. Si prega di riprovare o contattare il supporto se il problema persiste."
     },
     "HEADER": "Integrazioni",
-    "DESCRIPTION": "Starchats integrates with multiple tools and services to improve your team's efficiency. Explore the list below to configure your favorite apps.",
-    "LEARN_MORE": "Learn more about integrations",
-    "LOADING": "Fetching integrations",
+    "DESCRIPTION": "Starchats si integra con più strumenti e servizi per migliorare l'efficienza del tuo team. Esplora l'elenco qui sotto per configurare le tue app preferite.",
+    "LEARN_MORE": "Scopri di più sulle integrazioni",
+    "LOADING": "Caricamento integrazioni",
+    "SEARCH_PLACEHOLDER": "Cerca integrazioni...",
+    "NO_RESULTS": "Nessuna integrazione trovata corrispondente alla tua ricerca",
     "COSMOS": {
       "DISABLED": "Cosmos non è abilitato sul tuo account.",
       "CLICK_HERE_TO_CONFIGURE": "Clicca qui per configurare",
@@ -27,25 +29,48 @@
       "FAILED_TO_LOAD_CONSOLE": "Caricamento della Console Cosmos non riuscito. Aggiorna e riprova."
     },
     "WEBHOOK": {
-      "SUBSCRIBED_EVENTS": "Eventi iscritti",
-      "LEARN_MORE": "Learn more about webhooks",
+      "SUBSCRIBED_EVENTS": "Eventi Sottoscritti",
+      "LEARN_MORE": "Scopri di più sui webhooks",
+      "PAYWALL": {
+        "TITLE": "Webhooks are available on paid plans",
+        "AVAILABLE_ON": "Use webhooks to receive real-time events from your Starchats account.",
+        "UPGRADE_PROMPT": "Upgrade to the Startups, Business, or Enterprise plan to use webhooks.",
+        "UPGRADE_NOW": "Aggiorna ora",
+        "CANCEL_ANYTIME": "Change or cancel your plan anytime."
+      },
+      "SECRET": {
+        "LABEL": "Secret",
+        "COPY": "Copia secret negli appunti",
+        "COPY_SUCCESS": "Secret copiato negli appunti",
+        "TOGGLE": "Cambia visibilità secret",
+        "CREATED_DESC": "Il tuo webhook è stato creato. Usa il secret qui sotto per verificare le signature del webhook. Per favore copialo ora — lo puoi ritrovare più tardi nel modulo di modifica webhook.",
+        "DONE": "Fatto"
+      },
+      "COUNT": "{n} webhook | {n} webhook",
+      "SEARCH_PLACEHOLDER": "Cerca webhook...",
+      "NO_RESULTS": "Nessun webhook trovato corrispondente alla tua ricerca",
       "FORM": {
         "CANCEL": "Annulla",
         "DESC": "Gli eventi Webhook ti forniscono le informazioni in tempo reale su ciò che sta accadendo nel tuo account Starchats. Per favore inserisci un URL valido per configurare un callback.",
         "SUBSCRIPTIONS": {
           "LABEL": "Eventi",
           "EVENTS": {
-            "CONVERSATION_CREATED": "Conversazione creata",
+            "CONVERSATION_CREATED": "Conversazione Creata",
             "CONVERSATION_STATUS_CHANGED": "Stato conversazione cambiato",
             "CONVERSATION_UPDATED": "Conversazione aggiornata",
             "MESSAGE_CREATED": "Messaggio creato",
             "MESSAGE_UPDATED": "Messaggio aggiornato",
             "WEBWIDGET_TRIGGERED": "Widget live chat aperto dall'utente",
-            "CONTACT_CREATED": "Contact created",
-            "CONTACT_UPDATED": "Contact updated",
-            "CONVERSATION_TYPING_ON": "Conversation Typing On",
-            "CONVERSATION_TYPING_OFF": "Conversation Typing Off"
+            "CONTACT_CREATED": "Contatto creato",
+            "CONTACT_UPDATED": "Contatto aggiornato",
+            "CONVERSATION_TYPING_ON": "Digitazione conversazione attiva",
+            "CONVERSATION_TYPING_OFF": "Digitazione conversazione disattiva",
+            "INBOX_UPDATED": "Inbox aggiornata"
           }
+        },
+        "NAME": {
+          "LABEL": "Nome Webhook",
+          "PLACEHOLDER": "Inserisci un nome per il webhook"
         },
         "END_POINT": {
           "LABEL": "URL del webhook",
@@ -53,11 +78,7 @@
           "ERROR": "Inserisci un URL valido"
         },
         "EDIT_SUBMIT": "Aggiorna webhook",
-        "ADD_SUBMIT": "Crea webhook",
-        "NAME": {
-          "LABEL": "Nome Webhook",
-          "PLACEHOLDER": "Inserisci un nome per il webhook"
-        }
+        "ADD_SUBMIT": "Crea webhook"
       },
       "TITLE": "Webhook",
       "CONFIGURE": "Configura",
@@ -97,111 +118,62 @@
           "ERROR_MESSAGE": "Impossibile connettersi al server Woot, riprova più tardi"
         },
         "CONFIRM": {
-          "TITLE": "Conferma eliminazione",
+          "TITLE": "Conferma Eliminazione",
           "MESSAGE": "Sei sicuro di voler eliminare il webhook? ({webhookURL})",
-          "YES": "Sì, elimina ",
-          "NO": "No, conserva"
+          "YES": "Sì, Elimina ",
+          "NO": "No, Conserva"
         }
-      },
-      "SECRET": {
-        "LABEL": "Secret",
-        "COPY": "Copia secret negli appunti",
-        "COPY_SUCCESS": "Secret copiato negli appunti",
-        "TOGGLE": "Cambia visibilità secret",
-        "CREATED_DESC": "Il tuo webhook è stato creato. Usa il secret qui sotto per verificare le signature del webhook. Per favore copialo ora — lo puoi ritrovare più tardi nel modulo di modifica webhook.",
-        "DONE": "Fatto"
-      },
-      "COUNT": "{n} webhook | {n} webhook",
-      "SEARCH_PLACEHOLDER": "Cerca webhook...",
-      "NO_RESULTS": "Nessun webhook trovato corrispondente alla tua ricerca"
+      }
     },
     "SLACK": {
+      "HEADER": "Slack",
       "DELETE": "Elimina",
       "DELETE_CONFIRMATION": {
-        "TITLE": "Delete the integration",
-        "MESSAGE": "Are you sure you want to delete the integration? Doing so will result in the loss of access to conversations on your Slack workspace."
+        "TITLE": "Elimina l'integrazione",
+        "MESSAGE": "Sei sicuro di voler eliminare l'integrazione? Così facendo si perderà l'accesso alle conversazioni nel tuo workspace Slack."
       },
       "HELP_TEXT": {
         "TITLE": "Stai utilizzando l'integrazione Slack",
-        "BODY": "With this integration, all of your incoming conversations will be synced to the ***{selectedChannelName}*** channel in your Slack workspace. You can manage all your customer conversations right within the channel and never miss a message.\n\nHere are the main features of the integration:\n\n**Respond to conversations from within Slack:** To respond to a conversation in the ***{selectedChannelName}*** Slack channel, simply type out your message and send it as a thread. This will create a response back to the customer through Starchats. It's that simple!\n\n **Create private notes:** If you want to create private notes instead of replies, start your message with ***`note:`***. This ensures that your message is kept private and won't be visible to the customer.\n\n**Associate an agent profile:** If the person who replied on Slack has an agent profile in Starchats under the same email, the replies will be associated with that agent profile automatically. This means you can easily track who said what and when. On the other hand, when the replier doesn't have an associated agent profile, the replies will appear from the bot profile to the customer.",
-        "SELECTED": "selected"
+        "BODY": "Con questa integrazione, tutte le conversazioni in arrivo verranno sincronizzate nel canale ***{selectedChannelName}*** del tuo workspace Slack. Potrai gestire tutte le conversazioni con i clienti direttamente dal canale e non perderai mai un messaggio.\n\nEcco le principali funzionalità dell’integrazione:\n\n**Rispondi alle conversazioni direttamente da Slack:** Per rispondere a una conversazione nel canale Slack ***{selectedChannelName}***, ti basta scrivere il tuo messaggio e inviarlo come thread. Questo invierà automaticamente la risposta al cliente tramite Starchats. Semplice!\n\n**Crea note private:** Se vuoi aggiungere note private invece di risposte, inizia il messaggio con ***`note:`***. In questo modo il messaggio resterà privato e non sarà visibile al cliente.\n\n**Associa un profilo operatore:** Se la persona che risponde su Slack ha un profilo operatore in app con lo stesso indirizzo email, le risposte verranno associate automaticamente a quel profilo. In questo modo potrai sapere facilmente chi ha risposto e quando. Se invece chi risponde non ha un profilo operatore associato, le risposte verranno inviate al cliente dal profilo del bot.",
+        "SELECTED": "selezionato"
       },
       "SELECT_CHANNEL": {
-        "OPTION_LABEL": "Select a channel",
+        "OPTION_LABEL": "Seleziona un canale",
         "UPDATE": "Aggiorna",
-        "BUTTON_TEXT": "Connect channel",
-        "DESCRIPTION": "Your Slack workspace is now linked with Starchats. However, the integration is currently inactive. To activate the integration and connect a channel to Starchats, please click the button below.\n\n**Note:** If you are attempting to connect a private channel, add the Starchats app to the Slack channel before proceeding with this step.",
-        "ATTENTION_REQUIRED": "Attention required",
-        "EXPIRED": "Your Slack integration has expired. To continue receiving messages on Slack, please delete the integration and connect your workspace again."
+        "BUTTON_TEXT": "Connetti canale",
+        "DESCRIPTION": "Il tuo workspace Slack è ora collegato a Starchats. Tuttavia, l'integrazione è attualmente inattiva. Per attivare l'integrazione e collegare un canale a Starchats, fare clic sul pulsante qui sotto.\n\n**Nota:** Se stai tentando di collegare un canale privato, aggiungi l'app Starchats al canale Slack prima di procedere con questo passaggio.",
+        "ATTENTION_REQUIRED": "Attenzione richiesta",
+        "EXPIRED": "La tua integrazione con Slack è scaduta. Per continuare a ricevere messaggi su Slack, elimina l'integrazione e connetti nuovamente il tuo workspace."
       },
-      "UPDATE_ERROR": "There was an error updating the integration, please try again",
-      "UPDATE_SUCCESS": "The channel is connected successfully",
-      "FAILED_TO_FETCH_CHANNELS": "There was an error fetching the channels from Slack, please try again",
-      "HEADER": "Slack"
+      "UPDATE_ERROR": "Si è verificato un errore durante l'aggiornamento dell'integrazione, riprova",
+      "UPDATE_SUCCESS": "Il canale è connesso con successo",
+      "FAILED_TO_FETCH_CHANNELS": "Si è verificato un errore nel recupero dei canali da Slack, per favore riprova"
     },
     "DYTE": {
-      "CLICK_HERE_TO_JOIN": "Click here to join",
-      "LEAVE_THE_ROOM": "Leave the room",
-      "START_VIDEO_CALL_HELP_TEXT": "Start a new video call with the customer",
-      "JOIN_ERROR": "There was an error joining the call, please try again",
-      "CREATE_ERROR": "There was an error creating a meeting link, please try again"
+      "CLICK_HERE_TO_JOIN": "Clicca qui per unirti",
+      "LEAVE_THE_ROOM": "Lascia la stanza",
+      "START_VIDEO_CALL_HELP_TEXT": "Avvia una nuova videochiamata con il cliente",
+      "JOIN_ERROR": "Si è verificato un errore nell'unirsi alla chiamata, riprova",
+      "CREATE_ERROR": "Si è verificato un errore durante la creazione di un link alla riunione, riprova"
     },
     "OPEN_AI": {
       "AI_ASSIST": "AI Assist",
-      "WITH_AI": " {option} with AI ",
+      "WITH_AI": " {option} con l'AI ",
       "OPTIONS": {
-        "REPLY_SUGGESTION": "Reply Suggestion",
-        "SUMMARIZE": "Summarize",
-        "REPHRASE": "Improve Writing",
-        "FIX_SPELLING_GRAMMAR": "Fix Spelling and Grammar",
-        "SHORTEN": "Shorten",
-        "EXPAND": "Expand",
-        "MAKE_FRIENDLY": "Change message tone to friendly",
-        "MAKE_FORMAL": "Use formal tone",
-        "SIMPLIFY": "Simplify",
+        "REPLY_SUGGESTION": "Suggerimenti di Risposta",
+        "SUMMARIZE": "Riassumi",
+        "REPHRASE": "Migliora la Scrittura",
+        "FIX_SPELLING_GRAMMAR": "Correggi ortografia e grammatica",
+        "SHORTEN": "Abbrevia",
+        "EXPAND": "Espandi",
+        "MAKE_FRIENDLY": "Cambia il tono del messaggio in amichevole",
+        "MAKE_FORMAL": "Usa un tono formale",
+        "SIMPLIFY": "Semplifica",
         "CONFIDENT": "Usa un tono sicuro",
         "PROFESSIONAL": "Usa un tono professionale",
         "CASUAL": "Usa un tono informale",
         "STRAIGHTFORWARD": "Usa un tono diretto"
       },
-      "ASSISTANCE_MODAL": {
-        "DRAFT_TITLE": "Draft content",
-        "GENERATED_TITLE": "Generated content",
-        "AI_WRITING": "AI is writing",
-        "BUTTONS": {
-          "APPLY": "Use this suggestion",
-          "CANCEL": "annulla"
-        }
-      },
-      "CTA_MODAL": {
-        "TITLE": "Integrate with OpenAI",
-        "DESC": "Bring advanced AI features to your dashboard with OpenAI's GPT models. To begin, enter the API key from your OpenAI account.",
-        "KEY_PLACEHOLDER": "Enter your OpenAI API key",
-        "BUTTONS": {
-          "NEED_HELP": "Hai bisogno di aiuto?",
-          "DISMISS": "Dismiss",
-          "FINISH": "Finish Setup"
-        },
-        "DISMISS_MESSAGE": "You can setup OpenAI integration later Whenever you want.",
-        "SUCCESS_MESSAGE": "OpenAI integration setup successfully"
-      },
-      "TITLE": "Improve With AI",
-      "SUMMARY_TITLE": "Summary with AI",
-      "REPLY_TITLE": "Reply suggestion with AI",
-      "SUBTITLE": "An improved reply will be generated using AI, based on your current draft.",
-      "TONE": {
-        "TITLE": "Tone",
-        "OPTIONS": {
-          "PROFESSIONAL": "Professional",
-          "FRIENDLY": "Friendly"
-        }
-      },
-      "BUTTONS": {
-        "GENERATE": "Generate",
-        "GENERATING": "Generating...",
-        "CANCEL": "Annulla"
-      },
-      "GENERATE_ERROR": "There was an error processing the content, please try again",
       "REPLY_OPTIONS": {
         "IMPROVE_REPLY": "Migliora la risposta",
         "IMPROVE_REPLY_SELECTION": "Migliora il testo selezionato",
@@ -219,7 +191,45 @@
         "SUGGESTION": "Suggerisci una risposta",
         "SUMMARIZE": "Riassumi la conversazione",
         "ASK_COPILOT": "Chiedi a Copilot"
-      }
+      },
+      "ASSISTANCE_MODAL": {
+        "DRAFT_TITLE": "Contenuti in bozza",
+        "GENERATED_TITLE": "Contenuti generati",
+        "AI_WRITING": "L'AI sta scrivendo",
+        "BUTTONS": {
+          "APPLY": "Usa questo suggerimento",
+          "CANCEL": "Annulla"
+        }
+      },
+      "CTA_MODAL": {
+        "TITLE": "Integra con OpenAI",
+        "DESC": "Porta funzionalità AI avanzate nella tua dashboard con i modelli GPT di OpenAI. Per iniziare, inserisci la chiave API dal tuo account OpenAI.",
+        "KEY_PLACEHOLDER": "Inserisci la tua chiave API OpenAI",
+        "BUTTONS": {
+          "NEED_HELP": "Hai bisogno di aiuto?",
+          "DISMISS": "Ignora",
+          "FINISH": "Completa Setup"
+        },
+        "DISMISS_MESSAGE": "Puoi configurare l'integrazione di OpenAI più tardi quando vuoi.",
+        "SUCCESS_MESSAGE": "Setup integrazione OpenAI completato con successo"
+      },
+      "TITLE": "Migliora con AI",
+      "SUMMARY_TITLE": "Riassunto con AI",
+      "REPLY_TITLE": "Suggerimenti di risposta con AI",
+      "SUBTITLE": "Una risposta migliorata verrà generata utilizzando l'AI, in base alla tua bozza attuale.",
+      "TONE": {
+        "TITLE": "Tono",
+        "OPTIONS": {
+          "PROFESSIONAL": "Professionale",
+          "FRIENDLY": "Amichevole"
+        }
+      },
+      "BUTTONS": {
+        "GENERATE": "Genera",
+        "GENERATING": "Generazione...",
+        "CANCEL": "Annulla"
+      },
+      "GENERATE_ERROR": "Si è verificato un errore nell'elaborazione del contenuto, verifica la tua chiave API OpenAI e riprova"
     },
     "DELETE": {
       "BUTTON_TEXT": "Elimina",
@@ -231,14 +241,17 @@
       "BUTTON_TEXT": "Connetti"
     },
     "DASHBOARD_APPS": {
-      "TITLE": "App dashboard",
-      "HEADER_BTN_TXT": "Aggiungi una nuova app dashboard",
-      "SIDEBAR_TXT": "<p><b>App dashboard</b></p><p>Le app dashboard consentono alle organizzazioni di incorporare un'applicazione all'interno del cruscotto Starchats per fornire il contesto per gli agenti di assistenza clienti. Questa funzione consente di creare un'applicazione in modo indipendente e incorporata all'interno della dashboard per fornire informazioni all'utente, i loro ordini, o la loro cronologia di pagamento precedente.</p><p>Quando hai incorporato la tua applicazione usando il cruscotto in Starchats, la tua applicazione avrà il contesto della conversazione e del contatto come evento finestra. Implementa un ascoltatore per l'evento del messaggio sulla tua pagina per ricevere il contesto.</p><p>Per aggiungere una nuova app dashboard, clicca sul pulsante 'Aggiungi una nuova app dashboard'.</p>",
-      "DESCRIPTION": "Le app dashboard consentono alle organizzazioni di incorporare un'applicazione all'interno della dashboard per fornire il contesto per gli agenti di assistenza clienti. Questa funzione consente di creare un'applicazione in modo indipendente e incorporare che per fornire informazioni sull'utente, i suoi ordini o la loro cronologia di pagamento precedente.",
-      "LEARN_MORE": "Learn more about Dashboard Apps",
+      "TITLE": "App Dashboard",
+      "HEADER_BTN_TXT": "Aggiungi una nuova App Dashboard",
+      "SIDEBAR_TXT": "<p><b>App dashboard</b></p><p>Le app dashboard consentono alle organizzazioni di incorporare un'applicazione all'interno di Starchats per fornire informazioni aggiuntive agli operatorii. Questa funzione consente di creare un'applicazione in modo indipendente e incorporata all'interno della dashboard per fornire informazioni degli utenti, ad esempio ordini o pagamenti effettuati.</p><p>Quando integri la tua applicazione usando la dashboard Starchats, la tua applicazione avrà il context della conversazione e del contatto come evento window. Implementa un listener per l'evento del messaggio sulla tua pagina per ricevere i dati.</p><p>Per aggiungere una nuova app dashboard, clicca sul pulsante 'Aggiungi una nuova app dashboard'.</p>",
+      "DESCRIPTION": "Le app dashboard consentono alle organizzazioni di incorporare un'applicazione all'interno della dashboard per fornire dati aggiuntivi agli operatori. Questa funzione consente di creare un'applicazione in modo indipendente e incorporarla per fornire informazioni sull'utente, i suoi ordini o la loro cronologia di pagamento precedente.",
+      "LEARN_MORE": "Scopri di più sulle App Dashboard",
+      "COUNT": "{n} app dashboard | {n} app dashboard",
+      "SEARCH_PLACEHOLDER": "Cerca app dashboard...",
+      "NO_RESULTS": "Nessuna app dashboard trovata corrispondente alla tua ricerca",
       "LIST": {
         "404": "Non ci sono ancora app dashboard configurate su questo account",
-        "LOADING": "Recupero delle app dashboard...",
+        "LOADING": "Caricamento app dashboard...",
         "TABLE_HEADER": {
           "NAME": "Nome",
           "ENDPOINT": "Endpoint",
@@ -252,11 +265,11 @@
         "TITLE_PLACEHOLDER": "Inserisci un nome per la tua app dashboard",
         "TITLE_ERROR": "È richiesto un nome per l'app dashboard",
         "URL_LABEL": "Endpoint",
-        "URL_PLACEHOLDER": "Inserisci l'URL dell'endpoint dove la tua app è ospitata",
+        "URL_PLACEHOLDER": "Inserisci l'URL dell'endpoint dove la tua app è hostata",
         "URL_ERROR": "È richiesto un URL valido"
       },
       "CREATE": {
-        "HEADER": "Aggiungi una nuova app dashboard",
+        "HEADER": "Aggiungi una nuova App Dashboard",
         "FORM_SUBMIT": "Invia",
         "FORM_CANCEL": "Annulla",
         "API_SUCCESS": "App dashboard configurata con successo",
@@ -270,127 +283,197 @@
         "API_ERROR": "Non è stato possibile aggiornare l'app. Riprova più tardi"
       },
       "DELETE": {
-        "CONFIRM_YES": "Sì, eliminalo",
-        "CONFIRM_NO": "No, mantienilo",
+        "CONFIRM_YES": "Sì, elimina",
+        "CONFIRM_NO": "No, mantieni",
         "TITLE": "Conferma eliminazione",
         "MESSAGE": "Sei sicuro di voler eliminare l'app - {appName}?",
         "API_SUCCESS": "App dashboard cancellata con successo",
         "API_ERROR": "Non è stato possibile eliminare l'app. Riprova più tardi"
-      },
-      "COUNT": "{n} app dashboard | {n} app dashboard",
-      "SEARCH_PLACEHOLDER": "Cerca app dashboard...",
-      "NO_RESULTS": "Nessuna app dashboard trovata corrispondente alla tua ricerca"
+      }
     },
     "LINEAR": {
-      "ADD_OR_LINK_BUTTON": "Create/Link Linear Issue",
-      "LOADING": "Fetching linear issues...",
-      "LOADING_ERROR": "There was an error fetching the linear issues, please try again",
+      "HEADER": "Linear",
+      "ADD_OR_LINK_BUTTON": "Crea/collega issue Linear",
+      "LOADING": "Caricamento issue Linear...",
+      "LOADING_ERROR": "Si è verificato un errore nel recupero delle issue Linear, si prega di riprovare",
       "CREATE": "Crea",
       "LINK": {
-        "SEARCH": "Search issues",
-        "SELECT": "Select issue",
+        "SEARCH": "Cerca issue",
+        "SELECT": "Seleziona issue",
         "TITLE": "Link",
-        "EMPTY_LIST": "No linear issues found",
-        "LOADING": "Loading",
-        "ERROR": "There was an error fetching the linear issues, please try again",
-        "LINK_SUCCESS": "Issue linked successfully",
-        "LINK_ERROR": "There was an error linking the issue, please try again",
-        "LINK_TITLE": "Conversation (#{conversationId}) with {name}"
+        "EMPTY_LIST": "Nessuna issue Linear trovata",
+        "LOADING": "Caricamento",
+        "ERROR": "Si è verificato un errore nel recupero delle issue Linear, si prega di riprovare",
+        "LINK_SUCCESS": "Issue collegata con successo",
+        "LINK_ERROR": "Si è verificato un errore durante il collegamento della issue, per favore riprova",
+        "LINK_TITLE": "Conversazione (#{conversationId}) con {name}"
       },
       "ADD_OR_LINK": {
-        "TITLE": "Create/link linear issue",
-        "DESCRIPTION": "Create Linear issues from conversations, or link existing ones for seamless tracking.",
+        "TITLE": "Crea/collega issue Linear",
+        "DESCRIPTION": "Creare issue Linear dalle conversazioni, o collega quelle esistenti per un monitoraggio costante.",
         "FORM": {
           "TITLE": {
             "LABEL": "Titolo",
-            "PLACEHOLDER": "Enter title",
-            "REQUIRED_ERROR": "Il titolo è obbligatorio"
+            "PLACEHOLDER": "Inserisci titolo",
+            "REQUIRED_ERROR": "Titolo richiesto"
           },
           "DESCRIPTION": {
             "LABEL": "Descrizione",
-            "PLACEHOLDER": "Enter description"
+            "PLACEHOLDER": "Inserisci descrizione"
           },
           "TEAM": {
             "LABEL": "Team",
             "PLACEHOLDER": "Seleziona team",
-            "SEARCH": "Search team",
-            "REQUIRED_ERROR": "Team is required"
+            "SEARCH": "Cerca team",
+            "REQUIRED_ERROR": "Team richiesto"
           },
           "ASSIGNEE": {
-            "LABEL": "Assignee",
-            "PLACEHOLDER": "Select assignee",
-            "SEARCH": "Search assignee"
+            "LABEL": "Assegnatario",
+            "PLACEHOLDER": "Seleziona assegnatario",
+            "SEARCH": "Cerca assegnatario"
           },
           "PRIORITY": {
             "LABEL": "Priorità",
-            "PLACEHOLDER": "Select priority",
-            "SEARCH": "Search priority"
+            "PLACEHOLDER": "Seleziona priorità",
+            "SEARCH": "Cerca priorità"
           },
           "LABEL": {
             "LABEL": "Etichetta",
-            "PLACEHOLDER": "Select label",
-            "SEARCH": "Search label"
+            "PLACEHOLDER": "Seleziona etichetta",
+            "SEARCH": "Cerca etichetta"
           },
           "STATUS": {
             "LABEL": "Stato",
-            "PLACEHOLDER": "Select status",
-            "SEARCH": "Search status"
+            "PLACEHOLDER": "Seleziona stato",
+            "SEARCH": "Cerca stato"
           },
           "PROJECT": {
-            "LABEL": "Project",
-            "PLACEHOLDER": "Select project",
-            "SEARCH": "Search project"
+            "LABEL": "Progetto",
+            "PLACEHOLDER": "Seleziona progetto",
+            "SEARCH": "Cerca progetto"
           }
         },
         "CREATE": "Crea",
-        "CANCEL": "annulla",
-        "CREATE_SUCCESS": "Issue created successfully",
-        "CREATE_ERROR": "There was an error creating the issue, please try again",
-        "LOADING_TEAM_ERROR": "There was an error fetching the teams, please try again",
-        "LOADING_TEAM_ENTITIES_ERROR": "There was an error fetching the team entities, please try again"
+        "CANCEL": "Annulla",
+        "CREATE_SUCCESS": "Issue creata con successo",
+        "CREATE_ERROR": "Si è verificato un errore durante la creazione della issue, per favore riprova",
+        "LOADING_TEAM_ERROR": "Si è verificato un errore nel caricamento dei team, riprova",
+        "LOADING_TEAM_ENTITIES_ERROR": "Si è verificato un errore nel caricamento delle entità dei team, riprova"
       },
       "ISSUE": {
         "STATUS": "Stato",
         "PRIORITY": "Priorità",
-        "ASSIGNEE": "Assignee",
+        "ASSIGNEE": "Assegnatario",
         "LABELS": "Etichette",
-        "CREATED_AT": "Created at {createdAt}"
+        "CREATED_AT": "Creato {createdAt}"
       },
       "UNLINK": {
-        "TITLE": "Unlink",
-        "SUCCESS": "Issue unlinked successfully",
-        "ERROR": "There was an error unlinking the issue, please try again"
+        "TITLE": "Disconnetti",
+        "SUCCESS": "Issue scollegata con successo",
+        "ERROR": "Si è verificato un errore durante lo scollegamento della issue, riprova"
       },
-      "NO_LINKED_ISSUES": "No linked issues found",
+      "NO_LINKED_ISSUES": "Nessuna issue collegata trovata",
       "DELETE": {
-        "TITLE": "Are you sure you want to delete the integration?",
-        "MESSAGE": "Are you sure you want to delete the integration?",
-        "CONFIRM": "Yes, delete",
-        "CANCEL": "annulla"
+        "TITLE": "Sei sicuro di voler eliminare l'integrazione?",
+        "MESSAGE": "Sei sicuro di voler eliminare l'integrazione?",
+        "CONFIRM": "Sì, elimina",
+        "CANCEL": "Annulla"
       },
       "CTA": {
-        "TITLE": "Connect to Linear",
-        "AGENT_DESCRIPTION": "Linear workspace is not connected. Request your administrator to connect a workspace to use this integration.",
-        "DESCRIPTION": "Linear workspace is not connected. Click the button below to connect your workspace to use this integration.",
-        "BUTTON_TEXT": "Connect Linear workspace"
-      },
-      "HEADER": "Linear"
+        "TITLE": "Connetti a Linear",
+        "AGENT_DESCRIPTION": "Il workspace di Linear non è connesso. Richiedi all'amministratore di connettere un workspace per utilizzare questa integrazione.",
+        "DESCRIPTION": "Il workspace di Linear non è connesso. Fai clic sul pulsante qui sotto per collegare il workspace per utilizzare questa integrazione.",
+        "BUTTON_TEXT": "Connetti workspace Linear"
+      }
     },
     "NOTION": {
+      "HEADER": "Notion",
       "DELETE": {
-        "TITLE": "Are you sure you want to delete the Notion integration?",
-        "MESSAGE": "Deleting this integration will remove access to your Notion workspace and stop all related functionality.",
-        "CONFIRM": "Yes, delete",
-        "CANCEL": "annulla"
-      },
-      "HEADER": "Notion"
-    },
-    "SEARCH_PLACEHOLDER": "Cerca integrazioni...",
-    "NO_RESULTS": "Nessuna integrazione trovata corrispondente alla tua ricerca"
+        "TITLE": "Sei sicuro di voler eliminare l'integrazione di Notion?",
+        "MESSAGE": "L'eliminazione di questa integrazione rimuoverà l'accesso al tuo workspace Notion e interromperà tutte le funzionalità correlate.",
+        "CONFIRM": "Sì, elimina",
+        "CANCEL": "Annulla"
+      }
+    }
   },
   "COSMOS": {
     "NAME": "Cosmos",
     "HEADER_KNOW_MORE": "Scopri di più",
+    "OVERVIEW": {
+      "HEADER": "Panoramica",
+      "WELCOME": {
+        "LABEL": "Cosmos summary",
+        "LOADING": "Generating summary…"
+      },
+      "INBOX_BANNER": {
+        "TEXT": "This assistant isn't connected to any inbox yet, so it won't respond to conversations.",
+        "ACTION": "Connect inbox",
+        "DISMISS": "Ignora"
+      },
+      "COVERAGE_BANNER": {
+        "TEXT": "{count} FAQ suggestions are ready for review, keeping coverage at {coverage}%. Approve them so your assistant can resolve more on its own.",
+        "ACTION": "Review suggestions",
+        "DISMISS": "Ignora"
+      },
+      "RANGES": {
+        "LAST_DAYS": "Last {count} days",
+        "THIS_MONTH": "Questo mese",
+        "LAST_MONTH": "Il mese scorso"
+      },
+      "METRICS": {
+        "HANDLED": {
+          "LABEL": "Conversations handled",
+          "HINT": "Distinct conversations this assistant replied in."
+        },
+        "AUTO_RESOLUTION": {
+          "LABEL": "Auto-resolution rate",
+          "HINT": "Share of handled conversations closed without a human reply."
+        },
+        "HANDOFF": {
+          "LABEL": "Handoff rate",
+          "HINT": "Share of handled conversations escalated to a human agent."
+        },
+        "HOURS_SAVED": {
+          "LABEL": "Time saved",
+          "HINT": "Estimate: Cosmos replies times ~2 minutes of assumed agent effort per reply. Directional, not measured labor."
+        },
+        "REOPEN": {
+          "LABEL": "Reopen rate",
+          "HINT": "Auto-resolved conversations that were reopened afterwards."
+        },
+        "DEPTH": {
+          "LABEL": "Messages / conversation",
+          "HINT": "Average replies the assistant sends per conversation."
+        }
+      },
+      "DRILLDOWN": {
+        "EMPTY": "No records found for this metric.",
+        "ERROR": "Could not load records. Please try again.",
+        "LOAD_MORE": "Carica altro",
+        "RESULT_COUNT_CONVERSATION": "{count} conversation | {count} conversations"
+      },
+      "KNOWLEDGE": {
+        "TITLE": "Knowledge coverage",
+        "COVERAGE": "{pct}% approved",
+        "APPROVED": "Approved FAQs",
+        "SUGGESTIONS": "FAQ suggestions",
+        "DOCUMENTS": "Documenti"
+      },
+      "LINKS": {
+        "DOCS": {
+          "TITLE": "Cosmos docs",
+          "DESCRIPTION": "Guides and how-tos for Cosmos"
+        },
+        "PLAYGROUND": {
+          "TITLE": "Area di prova",
+          "DESCRIPTION": "Test this assistant's replies"
+        },
+        "BILLING": {
+          "TITLE": "Fatturazione",
+          "DESCRIPTION": "Manage credits and plan"
+        }
+      }
+    },
     "ASSISTANT_SWITCHER": {
       "ASSISTANTS": "Assistenti",
       "SWITCH_ASSISTANT": "Cambia assistenti",
@@ -441,6 +524,18 @@
       "DESCRIPTION": "Usa questo playground per inviare messaggi al tuo assistente e controllare se risponde correttamente, rapidamente e con il tono che ti aspetti.",
       "CREDIT_NOTE": "I messaggi inviati qui vengono scalati dai crediti Cosmos."
     },
+    "PAYWALL": {
+      "TITLE": "Aggiorna per usare Cosmos AI",
+      "AVAILABLE_ON": "Cosmos non è disponibile sul piano gratuito.",
+      "UPGRADE_PROMPT": "Aggiorna il tuo piano per ottenere l'accesso ai nostri assistenti, copilot e altro ancora.",
+      "UPGRADE_NOW": "Aggiorna ora",
+      "CANCEL_ANYTIME": "Puoi modificare o annullare il tuo piano in qualsiasi momento"
+    },
+    "ENTERPRISE_PAYWALL": {
+      "AVAILABLE_ON": "Cosmos AI è disponibile solo nei piani Enterprise.",
+      "UPGRADE_PROMPT": "Aggiorna il tuo piano per ottenere l'accesso ai nostri assistenti, copilot e altro ancora.",
+      "ASK_ADMIN": "Contatta il tuo amministratore per l'aggiornamento."
+    },
     "BANNER": {
       "RESPONSES": "Hai usato oltre l'80% del tuo limite di risposte. Per continuare a utilizzare Cosmos AI, per favore aggiorna.",
       "DOCUMENTS": "Raggiunto il limite di documenti. Aggiorna per continuare a usare Cosmos AI."
@@ -480,10 +575,6 @@
           "LABEL": "Nome",
           "PLACEHOLDER": "Inserisci il nome dell'assistente",
           "ERROR": "Il nome è richiesto"
-        },
-        "TEMPERATURE": {
-          "LABEL": "Temperatura della Risposta",
-          "DESCRIPTION": "Regola quanto dovrebbero essere creative o restrittive le risposte dell'assistente. I valori più bassi producono risposte più mirate e deterministiche, mentre i valori più elevati consentono di ottenere risultati più creativi e variegati."
         },
         "DESCRIPTION": {
           "LABEL": "Descrizione",
@@ -726,6 +817,7 @@
     "DOCUMENTS": {
       "HEADER": "Documenti",
       "ADD_NEW": "Crea un nuovo documento",
+      "FAQ_COUNT": "{n} FAQ | {n} FAQs",
       "SELECTED": "{count} selezionate",
       "SELECT_ALL": "Seleziona tutto ({count})",
       "UNSELECT_ALL": "Deseleziona tutto ({count})",
@@ -739,53 +831,73 @@
         "ERROR_MESSAGE": "There was an error deleting the documents, please try again."
       },
       "BULK_SYNC": {
-        "SUCCESS_MESSAGE_ONE": "Refresh queued for 1 document",
-        "SUCCESS_MESSAGE": "Refresh queued for {count} documents",
-        "ZERO_MESSAGE": "No documents marked for refresh.",
-        "ERROR_MESSAGE": "There was an error queuing the refresh, please try again."
+        "SUCCESS_MESSAGE_ONE": "Riaggiornamento in coda per 1 documento",
+        "SUCCESS_MESSAGE": "Riaggiornamento in coda per {count} documenti",
+        "ZERO_MESSAGE": "Nessun documento contrassegnato per il riaggiornamento.",
+        "ERROR_MESSAGE": "Si è verificato un errore nella coda di riaggiornamento, riprova."
       },
       "SYNC": {
-        "QUEUED_MESSAGE": "Refresh queued. We'll update the document shortly.",
-        "ERROR_MESSAGE": "Could not queue refresh, please try again."
+        "QUEUED_MESSAGE": "Riaggiornamento in coda. Il documento verrà aggiornato a breve.",
+        "ERROR_MESSAGE": "Impossibile avviare la coda di riaggiornamento, riprova."
       },
       "FILTERS": {
         "SOURCE": {
-          "ALL": "All sources",
-          "WEB": "Web pages",
-          "PDF": "PDFs"
+          "ALL": "Tutte le fonti",
+          "WEB": "Pagine web",
+          "PDF": "PDF"
         },
         "STATUS": {
-          "ANY": "Any status",
-          "UPDATED": "Updated",
-          "NEEDS_UPDATE": "Needs update",
-          "UPDATING": "Updating",
+          "ANY": "Tutti gli stati",
+          "UPDATED": "Aggiornato",
+          "NEEDS_UPDATE": "Richiede aggiornamento",
+          "UPDATING": "Aggiornamento in corso",
           "FAILED": "Non Riuscito"
         },
         "SORT": {
-          "RECENTLY_UPDATED": "Recently updated",
-          "RECENTLY_CREATED": "Recently created"
+          "RECENTLY_UPDATED": "Aggiornato di recente",
+          "RECENTLY_CREATED": "Creato di recente"
         },
         "SEARCH_PLACEHOLDER": "Cerca..."
       },
       "SYNC_STATUS": {
-        "SYNCED": "last updated {time}",
+        "SYNCED": "ultimo aggiornamento {time}",
         "SYNCING": "aggiornamento...",
-        "STALE_SYNC": "update stalled",
-        "FAILED": "Failed to sync",
-        "NEVER_SYNCED": "not updated yet"
+        "STALE_SYNC": "aggiornamento in stallo",
+        "FAILED": "Sincronizzazione fallita",
+        "NEVER_SYNCED": "non ancora aggiornato"
       },
       "SYNC_ERRORS": {
         "NOT_FOUND": "Pagina non trovata",
-        "ACCESS_DENIED": "Access denied",
-        "TIMEOUT": "Page took too long to respond",
-        "CONTENT_EMPTY": "Page returned empty content",
-        "FETCH_FAILED": "Could not fetch page",
-        "SYNC_ERROR": "Unexpected error",
-        "DEFAULT": "Sync error"
+        "ACCESS_DENIED": "Accesso negato",
+        "TIMEOUT": "La pagina ha impiegato troppo tempo per rispondere",
+        "CONTENT_EMPTY": "La pagina ha restituito contenuto vuoto",
+        "FETCH_FAILED": "Impossibile recuperare la pagina",
+        "SYNC_ERROR": "Errore imprevisto",
+        "DEFAULT": "Errore di sincronizzazione"
       },
       "RELATED_RESPONSES": {
         "TITLE": "FAQ Correlate",
-        "DESCRIPTION": "Queste FAQ vengono generate direttamente dai Documenti."
+        "EMPTY": "No FAQs have been generated from this document yet."
+      },
+      "DETAILS": {
+        "DESCRIPTION": "Review the crawled content and the FAQs generated from this source.",
+        "SOURCE": "Source",
+        "GENERATED_FAQS": "Generated FAQs",
+        "LAST_UPDATED": "Last updated",
+        "NOT_AVAILABLE": "Non disponibile",
+        "CONTENT_TAB": "Crawled content",
+        "PDF_TAB": "PDF details",
+        "CONTENT_TITLE": "Crawled content",
+        "PDF_TITLE": "PDF file",
+        "PDF_DESCRIPTION": "Review the original PDF source.",
+        "CHARACTER_COUNT": "{count} characters extracted",
+        "COPY_CONTENT": "Copia",
+        "COPY_SUCCESS": "Crawled content copied to clipboard",
+        "COPY_ERROR": "Could not copy crawled content",
+        "VIEW_RAW": "View raw",
+        "VIEW_PREVIEW": "View preview",
+        "UNREADABLE_CONTENT": "Readable content could not be extracted from this document. You can view the raw extracted content.",
+        "EMPTY_CONTENT": "No crawled content is available for this document yet."
       },
       "FORM_DESCRIPTION": "Inserisci l'URL del documento per aggiungerlo come fonte e scegli l'assistente con cui associarlo.",
       "CREATE": {
@@ -825,16 +937,16 @@
         "ERROR_MESSAGE": "Si è verificato un errore durante l'eliminazione del documento, riprova."
       },
       "OPTIONS": {
-        "VIEW_RELATED_RESPONSES": "Visualizza FAQ Correlate",
-        "SYNC_NOW": "Refresh now",
-        "RETRY_SYNC": "Retry refresh",
+        "VIEW_DETAILS": "Visualizza dettagli",
+        "SYNC_NOW": "Aggiorna ora",
+        "RETRY_SYNC": "Riprova ad aggiornare",
         "DELETE_DOCUMENT": "Elimina Documento"
       },
       "EMPTY_STATE": {
         "TITLE": "Nessun documento disponibile",
         "SUBTITLE": "I documenti sono utilizzati dal tuo assistente per generare FAQ. Puoi importare documenti per fornire contesto al tuo assistente.",
-        "FILTERED_TITLE": "No matching documents",
-        "FILTERED_SUBTITLE": "Try changing the source, status, or search term.",
+        "FILTERED_TITLE": "Nessun documento corrispondente",
+        "FILTERED_SUBTITLE": "Prova a cambiare fonte, stato o chiave di ricerca.",
         "FEATURE_SPOTLIGHT": {
           "TITLE": "Documento Cosmos",
           "NOTE": "Un documento in Cosmos serve come risorsa di knowledge base per l'assistente. Collegando documenti help center e guide, Cosmos può analizzare il contenuto e fornire risposte accurate per le richieste dei clienti."
@@ -874,6 +986,18 @@
         "CONFIRM": "Sì, elimina",
         "SUCCESS_MESSAGE": "Strumento personalizzato eliminato correttamente",
         "ERROR_MESSAGE": "Impossibile eliminare lo strumento personalizzato"
+      },
+      "PAYWALL": {
+        "TITLE": "Aggiorna per utilizzare gli strumenti con Cosmos",
+        "AVAILABLE_ON": "Gli strumenti Cosmos sono disponibili solo nei piani Business e Enterprise. Si prega di aggiornare al piano Business per utilizzare la funzionalità.",
+        "UPGRADE_PROMPT": "",
+        "UPGRADE_NOW": "Apri fatturazione",
+        "CANCEL_ANYTIME": ""
+      },
+      "ENTERPRISE_PAYWALL": {
+        "AVAILABLE_ON": "Gli strumenti Cosmos sono disponibili solo nei piani a pagamento.",
+        "UPGRADE_PROMPT": "Aggiorna a un piano a pagamento per utilizzare questa funzione.",
+        "ASK_ADMIN": "Contatta il tuo amministratore per l'aggiornamento."
       },
       "TEST": {
         "BUTTON": "Test connection",
@@ -960,7 +1084,6 @@
     },
     "RESPONSES": {
       "HEADER": "FAQ",
-      "PENDING_FAQS": "FAQ In Attesa",
       "ADD_NEW": "Crea nuova FAQ",
       "DOCUMENTABLE": {
         "CONVERSATION": "Conversazione #{id}"
@@ -969,12 +1092,10 @@
       "SELECT_ALL": "Seleziona tutto ({count})",
       "UNSELECT_ALL": "Deseleziona tutto ({count})",
       "SEARCH_PLACEHOLDER": "Cerca FAQ...",
-      "BULK_APPROVE_BUTTON": "Approva",
-      "BULK_DELETE_BUTTON": "Elimina",
-      "BULK_APPROVE": {
-        "SUCCESS_MESSAGE": "FAQ approvate con successo",
-        "ERROR_MESSAGE": "Si è verificato un errore nell'approvazione delle FAQ, riprova."
+      "ERRORS": {
+        "LOAD": "There was an error loading FAQs. Please try again."
       },
+      "BULK_DELETE_BUTTON": "Elimina",
       "BULK_DELETE": {
         "TITLE": "Eliminare FAQ?",
         "DESCRIPTION": "Sei sicuro di voler eliminare le FAQ selezionate? Questa azione non può essere annullata.",
@@ -989,20 +1110,9 @@
         "SUCCESS_MESSAGE": "FAQ eliminata con successo",
         "ERROR_MESSAGE": "Si è verificato un errore durante l'eliminazione della FAQ, riprova."
       },
-      "FILTER": {
-        "ASSISTANT": "Assistente: {selected}",
-        "STATUS": "Stato: {selected}",
-        "ALL_ASSISTANTS": "Tutti"
-      },
-      "STATUS": {
-        "TITLE": "Stato",
-        "PENDING": "In Sospeso",
-        "APPROVED": "Approvate",
-        "ALL": "Tutte"
-      },
-      "PENDING_BANNER": {
-        "TITLE": "Cosmos ha trovato delle FAQ tra le domande dei tuoi clienti.",
-        "ACTION": "Clicca qui per rivedere"
+      "SUGGESTIONS_BANNER": {
+        "TITLE": "Cosmos grouped recurring customer questions into FAQ suggestions.",
+        "ACTION": "Review suggestions"
       },
       "FORM_DESCRIPTION": "Aggiungi una domanda e la sua risposta corrispondente alla knowledge base e seleziona l'assistente con cui dovrebbe essere associata.",
       "CREATE": {
@@ -1035,13 +1145,49 @@
       },
       "EMPTY_STATE": {
         "TITLE": "Nessuna FAQ Trovata",
-        "NO_PENDING_TITLE": "Non ci sono più FAQ in attesa da rivedere",
         "SUBTITLE": "Le FAQ aiutano il tuo assistente a fornire risposte rapide e accurate alle domande dei tuoi clienti. Possono essere generate automaticamente dai tuoi contenuti o possono essere aggiunte manualmente.",
         "CLEAR_SEARCH": "Rimuovi filtri attivi",
         "FEATURE_SPOTLIGHT": {
           "TITLE": "Cosmos FAQ",
           "NOTE": "Cosmos FAQ rileva le domande più frequenti dei clienti, anche se mancano dalla tua knowledge base, e suggerisce delle FAQ per migliorare il supporto. È possibile rivedere ogni suggerimento e decidere se approvarlo o rifiutarlo."
         }
+      }
+    },
+    "FAQ_SUGGESTIONS": {
+      "HEADER": "FAQ suggestions",
+      "SEARCH_PLACEHOLDER": "Search suggestions...",
+      "QUEUE_COUNT": "{count} suggestion to review | {count} suggestions to review",
+      "QUEUE_HINT": "Ranked by customer demand",
+      "SOURCE_COUNT": "{count} conversation | {count} conversations",
+      "REVIEW": "Review sources",
+      "APPROVE": "Approva",
+      "APPROVE_FAQ": "Approve FAQ",
+      "DISMISS": "Ignora",
+      "SAVE": "Salva modifiche",
+      "DETAILS": {
+        "TITLE": "Review FAQ suggestion",
+        "DESCRIPTION": "Cosmos grouped {count} conversation into this suggestion. Review the evidence and refine the FAQ before approval. | Cosmos grouped {count} conversations into this suggestion. Review the evidence and refine the FAQ before approval.",
+        "SOURCES": "Source conversations",
+        "SOURCE_PROGRESS": "{visible} of {total}",
+        "NO_SOURCES": "No accessible source conversations were found.",
+        "RETRY": "Riprova"
+      },
+      "EMPTY_STATE": {
+        "TITLE": "The review queue is clear",
+        "SUBTITLE": "New FAQ suggestions will appear here when they are ready to review.",
+        "CLEAR_SEARCH": "Clear search"
+      },
+      "SUCCESS": {
+        "APPROVED": "FAQ approved and added to Cosmos's knowledge.",
+        "DISMISSED": "Suggestion dismissed.",
+        "SAVED": "Suggestion updated."
+      },
+      "ERRORS": {
+        "LOAD": "There was an error loading FAQ suggestions. Please try again.",
+        "LOAD_DETAILS": "There was an error loading the source conversations.",
+        "APPROVE": "There was an error approving the FAQ. Please try again.",
+        "DISMISS": "There was an error dismissing the suggestion. Please try again.",
+        "SAVE": "There was an error saving the suggestion. Please try again."
       }
     },
     "INBOXES": {

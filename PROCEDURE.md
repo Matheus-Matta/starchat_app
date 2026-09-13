@@ -202,6 +202,43 @@ does not fail on that, it *hangs*: Rails 7.1 renders the error page through
   campaign. Prepended modules fail at call time, not at boot, so `zeitwerk:check` says
   nothing — only the suite finds them.
 
+## The frontend port (v4.14.1 -> v4.17.1)
+
+The backend port froze `app/javascript`; this one lands it. The frontend was three
+tags behind the backend, so the delta is taken straight from `xlat2(v4.14.1)` to
+`xlat2(v4.17.1)`: build both endpoints with the same translation, `git commit-tree` a
+synthetic commit carrying the later tree on the earlier parent, then cherry-pick that
+and restore every non-frontend path from HEAD. 686 conflicts, of which:
+
+- **570** non-English locale files: resolved to upstream's, per the AGENTS rule that
+  Crowdin owns them.
+- **12** `locale/en/*.json`: merged key by key with `script/port/json3way.py` — upstream's
+  new keys come in, this fork's edits and deletions win. Verify afterwards that no key the
+  fork's code still calls was dropped: `SLASH_COMMANDS.IMAGE` had been deleted here, and
+  the v4.17 editor calls it again.
+- **28** favicons/app icons: this fork deleted them for `public/brand-assets/`; kept deleted.
+- the rest by hand.
+
+Watch for these, all of which the suite caught after the merge looked clean:
+
+- Resolving a conflict by keeping *both* sides duplicates whatever each side declared in
+  full — props, imports, methods, whole `computed` blocks. Ten files parsed only after
+  deduplication. `npx eslint <changed files>` and grepping for `Parsing error` finds them
+  in one pass.
+- Upstream components reach for things this fork removed: `Paywall.vue`, `UpgradePage`,
+  and five references to the `billing_settings_index` route that no longer exists. A
+  `router.push` to a missing route throws at runtime, so every reference has to go, not
+  just the import.
+- Fixtures translated on the way in break expectations computed from their content: the
+  SDK cookie hash had to be recomputed once `images.chatwoot.com` became `images.starchats.com`.
+- Specs that came with rejected features (the whole `Dashboard.spec.js`, the paywall blocks
+  of `commandbar.spec.js` and `useGoToCommandHotKeys.spec.js`) are deleted, not repaired.
+
+`filterHelpers.compareDates` is the one place this port took upstream's behaviour over the
+fork's: the fork compared raw timestamps while `filter_service.rb` casts both sides with
+`::date`, so the list and the API disagreed on date filters. Upstream's whole-UTC-day
+comparison keeps the fork's date-only parsing fix and matches the backend.
+
 ## Known, pre-existing, not touched by this port
 
 - `bundle exec rubocop` cannot start: `.rubocop.yml` configures `Starchats/AttachmentDownload`

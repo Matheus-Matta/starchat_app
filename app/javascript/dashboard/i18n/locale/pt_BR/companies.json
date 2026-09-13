@@ -53,6 +53,10 @@
         "ERROR_MESSAGE": "Ocorreu um erro, tente novamente"
       }
     },
+    "SELECTOR": {
+      "PLACEHOLDER": "Selecionar empresa",
+      "CREATE_OPTION": "Adicionar \"{name}\""
+    },
     "CREATE": {
       "TITLE": "Adicionar detalhes da empresa",
       "ACTIONS": {

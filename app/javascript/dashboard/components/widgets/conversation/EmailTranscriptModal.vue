@@ -358,7 +358,11 @@ export default {
             }}</label>
           </div>
           <div
-            v-if="!isBulk && currentChat.meta.assignee"
+            v-if="
+              !isBulk &&
+              currentChat.meta.assignee &&
+              currentChat.meta.assignee_type !== 'AgentBot'
+            "
             class="flex items-center gap-2"
           >
             <input

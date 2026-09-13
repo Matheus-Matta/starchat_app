@@ -14,6 +14,7 @@ import automation from './automation/automation.routes';
 import auditlogs from './auditlogs/audit.routes';
 import canned from './canned/canned.routes';
 import inbox from './inbox/inbox.routes';
+import templates from './templates/templates.routes';
 import integrations from './integrations/integrations.routes';
 import labels from './labels/labels.routes';
 import macros from './macros/macros.routes';
@@ -26,6 +27,7 @@ import profile from './profile/profile.routes';
 import security from './security/security.routes';
 import protocolPolicies from './protocolPolicies/protocolPolicies.routes';
 import conversationWorkflow from './conversationWorkflow/conversationWorkflow.routes';
+import data from './data/data.routes';
 
 export default {
   routes: [
@@ -56,7 +58,9 @@ export default {
     ...auditlogs.routes,
     ...canned.routes,
     ...inbox.routes,
+    ...templates.routes,
     ...integrations.routes,
+    ...data.routes,
     ...labels.routes,
     ...macros.routes,
     ...reports.routes,

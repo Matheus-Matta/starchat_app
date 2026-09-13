@@ -1,45 +1,24 @@
 {
   "CHAT_LIST": {
-    "UNREAD_COUNT_OVERFLOW": "9+",
-    "SENDING": "Sending",
+    "LOADING": "Fetching conversations",
     "LOAD_MORE_CONVERSATIONS": "Load more conversations",
+    "EOF": "All conversations loaded 🎉",
+    "LIST": {
+      "404": "There are no active conversations in this group."
+    },
+    "FAILED_TO_SEND": "Failed to send",
+    "FETCH_ERROR": "Couldn't load conversations. Please try again.",
+    "TAB_HEADING": "Conversations",
+    "MENTION_HEADING": "Mentions",
+    "UNATTENDED_HEADING": "Unattended",
     "SEARCH": {
       "INPUT": "Search for People, Chats, Saved Replies .."
     },
-    "MESSAGE_READ": "Read",
-    "DELIVERED": "Delivered successfully",
-    "SORT_TOOLTIP_LABEL": "Sort conversations",
-    "VIEW_TWEET_IN_TWITTER": "View tweet in Twitter",
+    "FILTER_ALL": "All",
     "ASSIGNEE_TYPE_TABS": {
       "me": "Mine",
       "all": "All",
       "unassigned": "Unassigned"
-    },
-    "SORT_ORDER_ITEMS": {
-      "waiting_since_desc": {
-        "TEXT": "Pending Response: Shortest first"
-      },
-      "last_activity_at_desc": {
-        "TEXT": "Last activity: Newest first"
-      },
-      "last_activity_at_asc": {
-        "TEXT": "Last activity: Oldest first"
-      },
-      "priority_desc": {
-        "TEXT": "Priority: Highest first"
-      },
-      "created_at_desc": {
-        "TEXT": "Created at: Newest first"
-      },
-      "priority_asc": {
-        "TEXT": "Priority: Lowest first"
-      },
-      "waiting_since_asc": {
-        "TEXT": "Pending Response: Longest first"
-      },
-      "created_at_asc": {
-        "TEXT": "Created at: Oldest first"
-      }
     },
     "CHAT_STATUS_FILTER_ITEMS": {
       "open": {
@@ -58,6 +37,12 @@
         "TEXT": "Pending"
       }
     },
+    "VIEW_FILTER": "View",
+    "SORT_TOOLTIP_LABEL": "Sort conversations",
+    "CHAT_SORT": {
+      "ORDER_BY": "Order by",
+      "STATUS": "Status"
+    },
     "CHAT_TIME_STAMP": {
       "LAST_ACTIVITY": {
         "ACTIVE": "Last activity",
@@ -68,7 +53,35 @@
         "OLDEST": "Created at:"
       }
     },
-    "RECEIVED_VIA_EMAIL": "Received via email",
+    "SORT_ORDER_ITEMS": {
+      "last_activity_at_asc": {
+        "TEXT": "Last activity: Oldest first"
+      },
+      "last_activity_at_desc": {
+        "TEXT": "Last activity: Newest first"
+      },
+      "created_at_desc": {
+        "TEXT": "Created at: Newest first"
+      },
+      "created_at_asc": {
+        "TEXT": "Created at: Oldest first"
+      },
+      "priority_desc": {
+        "TEXT": "Priority: Highest first"
+      },
+      "priority_asc": {
+        "TEXT": "Priority: Lowest first"
+      },
+      "waiting_since_asc": {
+        "TEXT": "Pending Response: Longest first"
+      },
+      "waiting_since_desc": {
+        "TEXT": "Pending Response: Shortest first"
+      },
+      "unread": {
+        "TEXT": "Unread Count: Highest first"
+      }
+    },
     "ATTACHMENTS": {
       "video": {
         "CONTENT": "Video message"
@@ -116,28 +129,19 @@
       "TITLE": "Sort conversation",
       "DROPDOWN_TITLE": "Sort by"
     },
-    "FILTER_ALL": "All",
-    "VIEW_FILTER": "View",
-    "LIST": {
-      "404": "There are no active conversations in this group."
-    },
-    "NO_CONTENT": "No content available",
-    "TAB_HEADING": "Conversations",
+    "RECEIVED_VIA_EMAIL": "Received via email",
+    "VIEW_TWEET_IN_TWITTER": "View tweet in Twitter",
+    "REPLY_TO_TWEET": "Reply to this tweet",
     "LINK_TO_STORY": "Go to instagram story",
-    "READ": "Read successfully",
-    "FAILED_TO_SEND": "Failed to send",
-    "EOF": "All conversations loaded 🎉",
-    "HIDE_QUOTED_TEXT": "Hide Quoted Text",
-    "MENTION_HEADING": "Mentions",
-    "SHOW_QUOTED_TEXT": "Show Quoted Text",
-    "LOADING": "Fetching conversations",
     "SENT": "Sent successfully",
-    "UNATTENDED_HEADING": "Unattended",
-    "CHAT_SORT": {
-      "ORDER_BY": "Order by",
-      "STATUS": "Status"
-    },
+    "READ": "Read successfully",
+    "DELIVERED": "Delivered successfully",
     "NO_MESSAGES": "No Messages",
-    "REPLY_TO_TWEET": "Reply to this tweet"
+    "NO_CONTENT": "No content available",
+    "HIDE_QUOTED_TEXT": "Hide Quoted Text",
+    "SHOW_QUOTED_TEXT": "Show Quoted Text",
+    "MESSAGE_READ": "Read",
+    "SENDING": "Sending",
+    "UNREAD_COUNT_OVERFLOW": "9+"
   }
 }
