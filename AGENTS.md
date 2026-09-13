@@ -68,6 +68,16 @@
 - The setup workflow in `.codex/environments/environment.toml` should dynamically generate per-worktree DB/port values (Rails, Vite, Redis DB index) to avoid collisions.
 - Start each worktree with its own Overmind socket/title so multiple instances can run at the same time.
 
+## Merge Policy
+
+- During merges, treat the current Starchats branch as the source of truth.
+- When incoming code diverges from an existing local implementation, keep the current local version. Do not replace, blend, or restore incoming behavior for that existing code.
+- Bring in only genuinely new incoming items that do not already exist in the current code, such as new files, modules, methods, migrations, routes, translations, or self-contained sections.
+- Adapt every accepted new item to the current Starchats architecture, naming, dependencies, product behavior, styling, i18n, and Enterprise extension rules. Never copy it mechanically.
+- If a new incoming item depends on a divergent incoming change that was rejected, adapt it to the current implementation. If that cannot be done safely, leave it out and report the dependency instead of changing the current behavior.
+- Apply this policy during both automatic and manual conflict resolution. Review non-conflicting incoming changes too, because Git may apply a divergent change without producing a conflict marker.
+- For `db/schema.rb` and lockfiles, preserve the current project state and regenerate only the effects required by accepted new migrations or manifest entries.
+
 ## Commit Messages
 
 - Prefer Conventional Commits: `type(scope): subject` (scope optional)
