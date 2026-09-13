@@ -1,25 +1,27 @@
 {
   "INTEGRATION_SETTINGS": {
     "SHOPIFY": {
+      "HEADER": "Shopify",
       "DELETE": {
-        "TITLE": "Delete Shopify Integration",
-        "MESSAGE": "Are you sure you want to delete the Shopify integration?"
+        "TITLE": "የShopify አገናኝ ማጥፊያ",
+        "MESSAGE": "እርግጠኛ ነዎት የShopify አገናኝነትን ማጥፊያ ይፈልጋሉ?"
       },
       "STORE_URL": {
-        "TITLE": "Connect Shopify Store",
-        "LABEL": "Store URL",
+        "TITLE": "የShopify ሱቅ ያገናኙ",
+        "LABEL": "የሱቅ አድራሻ",
         "PLACEHOLDER": "your-store.myshopify.com",
-        "HELP": "Enter your Shopify store's myshopify.com URL",
-        "CANCEL": "Cancel",
-        "SUBMIT": "Connect Store"
+        "HELP": "የShopify ሱቅዎ የmyshopify.com አድራሻ ያስገቡ",
+        "CANCEL": "ሰርዝ",
+        "SUBMIT": "ሱቅ ያገናኙ"
       },
-      "ERROR": "There was an error connecting to Shopify. Please try again or contact support if the issue persists.",
-      "HEADER": "Shopify"
+      "ERROR": "ከShopify ጋር ለመገናኘት ስህተት ተከስቷል። እባክዎ እንደገና ይሞክሩ ወይም ችግሩ ከቀጠለ ደጋፊን ያግኙ።"
     },
-    "HEADER": "Integrations",
-    "DESCRIPTION": "Starchats integrates with multiple tools and services to improve your team's efficiency. Explore the list below to configure your favorite apps.",
-    "LEARN_MORE": "Learn more about integrations",
-    "LOADING": "Fetching integrations",
+    "HEADER": "አካባቢዎች",
+    "DESCRIPTION": "Starchats ከብዙ መሣሪያዎችና አገልግሎቶች ጋር ተያይዞ የቡድናችሁን ብቃት ለማሻሻል ይሰራል። ከታች ያለውን ዝርዝር ይመልከቱ እና የተወደዱትን መተግበሪያዎች ያስተካክሉ።",
+    "LEARN_MORE": "ስለ አገናኝቶች ተጨማሪ ያውቁ",
+    "LOADING": "አገናኝቶችን እየሰበሰበ",
+    "SEARCH_PLACEHOLDER": "አገናኞችን ፈልግ...",
+    "NO_RESULTS": "የፈለጉትን አገናኝቶች አልተገኙም",
     "COSMOS": {
       "DISABLED": "Cosmos በአካውንትዎ ላይ አልተነሳም።",
       "CLICK_HERE_TO_CONFIGURE": "ለማስተካከል እዚህ ጠቅ ያድርጉ",
@@ -27,81 +29,14 @@
       "FAILED_TO_LOAD_CONSOLE": "Cosmos Console ለመጫን አልተሳካም። እባክዎን ዳግም ያስመልክቱ እና ይሞክሩ።"
     },
     "WEBHOOK": {
-      "SUBSCRIBED_EVENTS": "Subscribed Events",
-      "LEARN_MORE": "Learn more about webhooks",
-      "FORM": {
-        "CANCEL": "Cancel",
-        "DESC": "Webhook events provide you the realtime information about what's happening in your Starchats account. Please enter a valid URL to configure a callback.",
-        "SUBSCRIPTIONS": {
-          "LABEL": "Events",
-          "EVENTS": {
-            "CONVERSATION_CREATED": "Conversation Created",
-            "CONVERSATION_STATUS_CHANGED": "Conversation Status Changed",
-            "CONVERSATION_UPDATED": "Conversation Updated",
-            "MESSAGE_CREATED": "Message created",
-            "MESSAGE_UPDATED": "Message updated",
-            "WEBWIDGET_TRIGGERED": "Live chat widget opened by the user",
-            "CONTACT_CREATED": "Contact created",
-            "CONTACT_UPDATED": "Contact updated",
-            "CONVERSATION_TYPING_ON": "Conversation Typing On",
-            "CONVERSATION_TYPING_OFF": "Conversation Typing Off"
-          }
-        },
-        "END_POINT": {
-          "LABEL": "Webhook URL",
-          "PLACEHOLDER": "Example: {webhookExampleURL}",
-          "ERROR": "Please enter a valid URL"
-        },
-        "EDIT_SUBMIT": "Update webhook",
-        "ADD_SUBMIT": "Create webhook",
-        "NAME": {
-          "LABEL": "የWebhook ስም",
-          "PLACEHOLDER": "የWebhook ስም አስገባ"
-        }
-      },
-      "TITLE": "Webhook",
-      "CONFIGURE": "Configure",
-      "HEADER": "Webhook settings",
-      "HEADER_BTN_TXT": "Add new webhook",
-      "LOADING": "Fetching attached webhooks",
-      "SEARCH_404": "There are no items matching this query",
-      "SIDEBAR_TXT": "<p><b>Webhooks</b> </p> <p>Webhooks are HTTP callbacks which can be defined for every account. They are triggered by events like message creation in Starchats. You can create more than one webhook for this account. <br /><br /> For creating a <b>webhook</b>, click on the <b>Add new webhook</b> button. You can also remove any existing webhook by clicking on the Delete button.</p>",
-      "LIST": {
-        "404": "There are no webhooks configured for this account.",
-        "TITLE": "Manage webhooks",
-        "TABLE_HEADER": {
-          "WEBHOOK_ENDPOINT": "Webhook endpoint",
-          "ACTIONS": "Actions"
-        }
-      },
-      "EDIT": {
-        "BUTTON_TEXT": "Edit",
-        "TITLE": "Edit webhook",
-        "API": {
-          "SUCCESS_MESSAGE": "Webhook configuration updated successfully",
-          "ERROR_MESSAGE": "Could not connect to Woot Server, Please try again later"
-        }
-      },
-      "ADD": {
-        "CANCEL": "Cancel",
-        "TITLE": "Add new webhook",
-        "API": {
-          "SUCCESS_MESSAGE": "Webhook configuration added successfully",
-          "ERROR_MESSAGE": "Could not connect to Woot Server, Please try again later"
-        }
-      },
-      "DELETE": {
-        "BUTTON_TEXT": "Delete",
-        "API": {
-          "SUCCESS_MESSAGE": "Webhook deleted successfully",
-          "ERROR_MESSAGE": "Could not connect to Woot Server, Please try again later"
-        },
-        "CONFIRM": {
-          "TITLE": "Confirm Deletion",
-          "MESSAGE": "Are you sure to delete the webhook? ({webhookURL})",
-          "YES": "Yes, Delete ",
-          "NO": "No, Keep it"
-        }
+      "SUBSCRIBED_EVENTS": "ተመዝግቧል የሆኑ ክስተቶች",
+      "LEARN_MORE": "ስለ webhooks ተጨማሪ ያውቁ",
+      "PAYWALL": {
+        "TITLE": "Webhooks are available on paid plans",
+        "AVAILABLE_ON": "Use webhooks to receive real-time events from your Starchats account.",
+        "UPGRADE_PROMPT": "Upgrade to the Startups, Business, or Enterprise plan to use webhooks.",
+        "UPGRADE_NOW": "Upgrade now",
+        "CANCEL_ANYTIME": "Change or cancel your plan anytime."
       },
       "SECRET": {
         "LABEL": "ምስጢር",
@@ -113,95 +48,132 @@
       },
       "COUNT": "{n} የድር ማስተካከያ | {n} የድር ማስተካከያዎች",
       "SEARCH_PLACEHOLDER": "የድር ማስተካከያዎችን ፈልጉ...",
-      "NO_RESULTS": "የፈለጉትን የድር ማስተካከያዎች አልተገኙም"
+      "NO_RESULTS": "የፈለጉትን የድር ማስተካከያዎች አልተገኙም",
+      "FORM": {
+        "CANCEL": "ሰርዝ",
+        "DESC": "የዌብሁክ ክስተቶች በStarchats አካውንትዎ ውስጥ ምን እንደሚከሰት በሕይወት ጊዜ መረጃ ይሰጣሉ። እባክዎ ትክክለኛ ዩአርኤል አስገባ ለመቀጠል እንዲሆን ያዘጋጁ።",
+        "SUBSCRIPTIONS": {
+          "LABEL": "ክስተቶች",
+          "EVENTS": {
+            "CONVERSATION_CREATED": "ውይይት ተፈጥሯል",
+            "CONVERSATION_STATUS_CHANGED": "የውይይት ሁኔታ ተቀየረ",
+            "CONVERSATION_UPDATED": "ውይይት ተሻሽሏል",
+            "MESSAGE_CREATED": "መልእክት ተፈጥሯል",
+            "MESSAGE_UPDATED": "መልእክት ተሻሽሏል",
+            "WEBWIDGET_TRIGGERED": "በተጠቃሚው የተከፈተ ቀጥታ ውይይት ዊጅት",
+            "CONTACT_CREATED": "እውቂያ ተፈጥሯል",
+            "CONTACT_UPDATED": "እውቂያ ተሻሽሏል",
+            "CONVERSATION_TYPING_ON": "ውይይት ማስተካከያ በተጠቃሚ ላይ ነው",
+            "CONVERSATION_TYPING_OFF": "ውይይት ማስተካከያ ከተጠቃሚ ላይ አልተጠቀሰም",
+            "INBOX_UPDATED": "Inbox updated"
+          }
+        },
+        "NAME": {
+          "LABEL": "የWebhook ስም",
+          "PLACEHOLDER": "የWebhook ስም አስገባ"
+        },
+        "END_POINT": {
+          "LABEL": "የዌብሁክ ዩአርኤል",
+          "PLACEHOLDER": "ለምሳሌ፡ {webhookExampleURL}",
+          "ERROR": "እባክዎ ትክክለኛ ዩአርኤል አስገባ"
+        },
+        "EDIT_SUBMIT": "ዌብሁክን አሻሽል",
+        "ADD_SUBMIT": "ዌብሁክ ፍጠር"
+      },
+      "TITLE": "ዌብሁክ",
+      "CONFIGURE": "አዋቂ አድርግ",
+      "HEADER": "የዌብሁክ ቅንብሮች",
+      "HEADER_BTN_TXT": "አዲስ ዌብሁክ አክል",
+      "LOADING": "ተያያዥ ዌብሁኮችን እየሰበሰበ ነው",
+      "SEARCH_404": "ይህን ጥያቄ የሚያስማሙ ንጥሎች የሉም",
+      "SIDEBAR_TXT": "<p><b>ዌብሁኮች</b> </p> <p>ዌብሁኮች ለእያንዳንዱ አካውንት ሊቀመጡ የሚችሉ የHTTP ተጠሪዎች ናቸው። እነሱ በStarchats ውስጥ መልእክት ፍጠር ያሉ ክስተቶች ተነስተው ይነሳሉ። ለዚህ አካውንት ከአንድ በላይ ዌብሁክ ማምረት ትችላለህ። <br /><br /> የ<b>ዌብሁክ</b> ለማምረት በ<b>አዲስ ዌብሁክ አክል</b> አዝራር ጠቅ አድርግ። እንዲሁም ያለውን ዌብሁክ በመሰረዝ ትችላለህ።</p>",
+      "LIST": {
+        "404": "ለዚህ አካውንት የተያዙ ዌብሁኮች የሉም።",
+        "TITLE": "ዌብሁኮችን አስተዳደር አድርግ",
+        "TABLE_HEADER": {
+          "WEBHOOK_ENDPOINT": "Webhook መድረሻ",
+          "ACTIONS": "እርምጃዎች"
+        }
+      },
+      "EDIT": {
+        "BUTTON_TEXT": "አርትዕ",
+        "TITLE": "ዌብሁክን አርትዕ",
+        "API": {
+          "SUCCESS_MESSAGE": "የዌብሁክ ቅንብር በተሳካ ሁኔታ ተሻሽሏል",
+          "ERROR_MESSAGE": "ወደ Woot አገልግሎት ማገናኘት አልተቻለም፣ እባክዎ በኋላ ደግመው ይሞክሩ"
+        }
+      },
+      "ADD": {
+        "CANCEL": "ሰርዝ",
+        "TITLE": "አዲስ ዌብሁክ አክል",
+        "API": {
+          "SUCCESS_MESSAGE": "የዌብሁክ ቅንብር በተሳካ ሁኔታ ታክሏል",
+          "ERROR_MESSAGE": "ወደ Woot አገልግሎት ማገናኘት አልተቻለም፣ እባክዎ በኋላ ደግመው ይሞክሩ"
+        }
+      },
+      "DELETE": {
+        "BUTTON_TEXT": "ሰርዝ",
+        "API": {
+          "SUCCESS_MESSAGE": "ዌብሁክ በተሳካ ሁኔታ ተሰርዟል",
+          "ERROR_MESSAGE": "ወደ Woot አገልግሎት ማገናኘት አልተቻለም፣ እባክዎ በኋላ ደግመው ይሞክሩ"
+        },
+        "CONFIRM": {
+          "TITLE": "ማስረጃ አረጋግጥ",
+          "MESSAGE": "Webhook ለማስወገድ እርግጠኛ ነዎት? ({webhookURL})",
+          "YES": "አዎን፣ ሰርዝ ",
+          "NO": "አይ፣ አስቀምጥው"
+        }
+      }
     },
     "SLACK": {
-      "DELETE": "Delete",
+      "HEADER": "Slack",
+      "DELETE": "ሰርዝ",
       "DELETE_CONFIRMATION": {
-        "TITLE": "Delete the integration",
-        "MESSAGE": "Are you sure you want to delete the integration? Doing so will result in the loss of access to conversations on your Slack workspace."
+        "TITLE": "አገናኝ ሰርዝ",
+        "MESSAGE": "አገናኙን ለመሰረዝ እርግጠኛ ነህ? እንደዚህ ማድረግ በSlack ስፍራህ ያሉ ውይይቶች የመዳረሻ መብት እንዲጠፋ ያደርጋል።"
       },
       "HELP_TEXT": {
-        "TITLE": "How to use the Slack Integration?",
+        "TITLE": "Slack አገናኝን እንዴት መጠቀም እንደሚቻል?",
         "BODY": "With this integration, all of your incoming conversations will be synced to the ***{selectedChannelName}*** channel in your Slack workspace. You can manage all your customer conversations right within the channel and never miss a message.\n\nHere are the main features of the integration:\n\n**Respond to conversations from within Slack:** To respond to a conversation in the ***{selectedChannelName}*** Slack channel, simply type out your message and send it as a thread. This will create a response back to the customer through Starchats. It's that simple!\n\n **Create private notes:** If you want to create private notes instead of replies, start your message with ***`note:`***. This ensures that your message is kept private and won't be visible to the customer.\n\n**Associate an agent profile:** If the person who replied on Slack has an agent profile in Starchats under the same email, the replies will be associated with that agent profile automatically. This means you can easily track who said what and when. On the other hand, when the replier doesn't have an associated agent profile, the replies will appear from the bot profile to the customer.",
-        "SELECTED": "selected"
+        "SELECTED": "ተመርጧል"
       },
       "SELECT_CHANNEL": {
-        "OPTION_LABEL": "Select a channel",
-        "UPDATE": "Update",
-        "BUTTON_TEXT": "Connect channel",
-        "DESCRIPTION": "Your Slack workspace is now linked with Starchats. However, the integration is currently inactive. To activate the integration and connect a channel to Starchats, please click the button below.\n\n**Note:** If you are attempting to connect a private channel, add the Starchats app to the Slack channel before proceeding with this step.",
-        "ATTENTION_REQUIRED": "Attention required",
-        "EXPIRED": "Your Slack integration has expired. To continue receiving messages on Slack, please delete the integration and connect your workspace again."
+        "OPTION_LABEL": "ቻናል ይምረጡ",
+        "UPDATE": "አዘምን",
+        "BUTTON_TEXT": "ቻናል ያገናኙ",
+        "DESCRIPTION": "Slack ስፍራህ ከStarchats ጋር አሁን ተገናኝቷል። ነገር ግን አገናኙ በአሁኑ ጊዜ አልተነሳም። አገናኙን ለማንቀሳቀስ እና ቻናል ለStarchats ለማገናኘት ከዚህ በታች ያለውን አዝራር ይጫኑ።\n\n**ማስታወሻ:** የግል ቻናል ለማገናኘት እትም ከሆነ Starchats መተግበሪያውን በSlack ቻናል ውስጥ ከመቀላቀል በፊት ያክሉ።",
+        "ATTENTION_REQUIRED": "ትኩረት ያስፈልጋል",
+        "EXPIRED": "የSlack አገናኝዎ ያልተጠበቀ ነው። በSlack ላይ መልዕክቶችን ለመቀጠል እባክዎ አገናኙን ሰርዝ እና ስፍራዎን እንደገና ያገናኙ።"
       },
-      "UPDATE_ERROR": "There was an error updating the integration, please try again",
-      "UPDATE_SUCCESS": "The channel is connected successfully",
-      "FAILED_TO_FETCH_CHANNELS": "There was an error fetching the channels from Slack, please try again",
-      "HEADER": "Slack"
+      "UPDATE_ERROR": "አገናኙን ለማዘምን ላይ ስህተት አጋጥሟል፣ እባክዎ እንደገና ይሞክሩ",
+      "UPDATE_SUCCESS": "ቻናሉ በተሳካ ሁኔታ ተገናኝቷል",
+      "FAILED_TO_FETCH_CHANNELS": "ከSlack ቻናሎችን ለማግኘት ላይ ስህተት አጋጥሟል፣ እባክዎ እንደገና ይሞክሩ"
     },
     "DYTE": {
-      "CLICK_HERE_TO_JOIN": "Click here to join",
-      "LEAVE_THE_ROOM": "Leave the room",
-      "START_VIDEO_CALL_HELP_TEXT": "Start a new video call with the customer",
-      "JOIN_ERROR": "There was an error joining the call, please try again",
-      "CREATE_ERROR": "There was an error creating a meeting link, please try again"
+      "CLICK_HERE_TO_JOIN": "ለመቀላቀል እዚህ ጠቅ አድርግ",
+      "LEAVE_THE_ROOM": "ከክፍሉ ውጣ",
+      "START_VIDEO_CALL_HELP_TEXT": "ከደንበኛው ጋር አዲስ የቪዲዮ ጥሪ ጀምር",
+      "JOIN_ERROR": "በጥሪው ላይ ለመቀላቀል ስህተት አጋጥሟል፣ እባክዎ ደግመው ይሞክሩ",
+      "CREATE_ERROR": "የስብሰባ አገናኝ ለመፍጠር ስህተት አጋጥሟል፣ እባክዎ ደግመው ይሞክሩ"
     },
     "OPEN_AI": {
-      "AI_ASSIST": "AI Assist",
-      "WITH_AI": " {option} with AI ",
+      "AI_ASSIST": "AI እገዛ",
+      "WITH_AI": " {option} ከ AI ጋር ",
       "OPTIONS": {
-        "REPLY_SUGGESTION": "Reply Suggestion",
-        "SUMMARIZE": "Summarize",
-        "REPHRASE": "Improve Writing",
-        "FIX_SPELLING_GRAMMAR": "Fix Spelling and Grammar",
-        "SHORTEN": "Shorten",
-        "EXPAND": "Expand",
-        "MAKE_FRIENDLY": "Change message tone to friendly",
-        "MAKE_FORMAL": "Use formal tone",
-        "SIMPLIFY": "Simplify",
+        "REPLY_SUGGESTION": "የመልስ ምክር",
+        "SUMMARIZE": "ማጠቃለያ",
+        "REPHRASE": "ጽሑፍ ያሻሽሉ",
+        "FIX_SPELLING_GRAMMAR": "ስህተትን እና አንቀሳቃሽን ያስተካክሉ",
+        "SHORTEN": "አጭር አድርግ",
+        "EXPAND": "አሰፋ",
+        "MAKE_FRIENDLY": "የመልእክት ቅኔን ወደ ደስተኛ ቀይር",
+        "MAKE_FORMAL": "ቅኔ በአካላዊ ቅኔ አጠቀም",
+        "SIMPLIFY": "ቀላል አድርግ",
         "CONFIDENT": "እምነታማ ቃላት ይጠቀሙ",
         "PROFESSIONAL": "ሙያዊ ቃላት ይጠቀሙ",
         "CASUAL": "ቀላል ቃላት ይጠቀሙ",
         "STRAIGHTFORWARD": "ቀላል ድምፅ ተጠቀም"
       },
-      "ASSISTANCE_MODAL": {
-        "DRAFT_TITLE": "Draft content",
-        "GENERATED_TITLE": "Generated content",
-        "AI_WRITING": "AI is writing",
-        "BUTTONS": {
-          "APPLY": "Use this suggestion",
-          "CANCEL": "Cancel"
-        }
-      },
-      "CTA_MODAL": {
-        "TITLE": "Integrate with OpenAI",
-        "DESC": "Bring advanced AI features to your dashboard with OpenAI's GPT models. To begin, enter the API key from your OpenAI account.",
-        "KEY_PLACEHOLDER": "Enter your OpenAI API key",
-        "BUTTONS": {
-          "NEED_HELP": "Need help?",
-          "DISMISS": "Dismiss",
-          "FINISH": "Finish Setup"
-        },
-        "DISMISS_MESSAGE": "You can setup OpenAI integration later Whenever you want.",
-        "SUCCESS_MESSAGE": "OpenAI integration setup successfully"
-      },
-      "TITLE": "Improve With AI",
-      "SUMMARY_TITLE": "Summary with AI",
-      "REPLY_TITLE": "Reply suggestion with AI",
-      "SUBTITLE": "An improved reply will be generated using AI, based on your current draft.",
-      "TONE": {
-        "TITLE": "Tone",
-        "OPTIONS": {
-          "PROFESSIONAL": "Professional",
-          "FRIENDLY": "Friendly"
-        }
-      },
-      "BUTTONS": {
-        "GENERATE": "Generate",
-        "GENERATING": "Generating...",
-        "CANCEL": "Cancel"
-      },
-      "GENERATE_ERROR": "There was an error processing the content, please verify your OpenAI API key and try again",
       "REPLY_OPTIONS": {
         "IMPROVE_REPLY": "መልስ አሻሽል",
         "IMPROVE_REPLY_SELECTION": "ምርጫውን አሻሽል",
@@ -219,178 +191,289 @@
         "SUGGESTION": "መልስ አሳስብ",
         "SUMMARIZE": "ውይይቱን አጠቃላይ አድርግ",
         "ASK_COPILOT": "Copilot ጠይቅ"
-      }
+      },
+      "ASSISTANCE_MODAL": {
+        "DRAFT_TITLE": "የሥነ-ምግባር ዝግጅት",
+        "GENERATED_TITLE": "የተፈጥሮ ዝግጅት",
+        "AI_WRITING": "AI በመጽሐፍ ላይ ነው",
+        "BUTTONS": {
+          "APPLY": "ይህን ምክር አጠቀም",
+          "CANCEL": "ሰርዝ"
+        }
+      },
+      "CTA_MODAL": {
+        "TITLE": "ከOpenAI ጋር አገናኝ",
+        "DESC": "ከOpenAI የGPT ሞዴሎች ጋር የተሻለ የAI ባህሪያትን ወደ ዳሽቦርድዎ ያመጡ። ለመጀመሪያ ከOpenAI አካውንትዎ የAPI ቁልፍ ያስገቡ።",
+        "KEY_PLACEHOLDER": "የOpenAI API ቁልፍዎን ያስገቡ",
+        "BUTTONS": {
+          "NEED_HELP": "እርዳታ ይፈልጋሉ?",
+          "DISMISS": "አስወግድ",
+          "FINISH": "ቅንብሩን አሟላ"
+        },
+        "DISMISS_MESSAGE": "OpenAI አገናኝን በኋላ በፈለጉት ጊዜ ማቀናበር ይችላሉ።",
+        "SUCCESS_MESSAGE": "OpenAI አገናኝ በተሳካ ሁኔታ ተቋቋመ"
+      },
+      "TITLE": "በAI ያሻሽሉ",
+      "SUMMARY_TITLE": "ከAI ጋር ማጠቃለያ",
+      "REPLY_TITLE": "ከAI ጋር የመልስ ምክር",
+      "SUBTITLE": "በAI በመሠረት የተሻሻለ መልስ እንደሚፈጠር ነው፣ በአሁኑ የምርጫዎ ላይ የተመሠረተ።",
+      "TONE": {
+        "TITLE": "ድምጽ",
+        "OPTIONS": {
+          "PROFESSIONAL": "ሙያዊ",
+          "FRIENDLY": "ደስተኛ"
+        }
+      },
+      "BUTTONS": {
+        "GENERATE": "ፍጠር",
+        "GENERATING": "በመፍጠር ላይ...",
+        "CANCEL": "ሰርዝ"
+      },
+      "GENERATE_ERROR": "ይዘቱን ለማከናወን ላይ ስህተት አጋጥሟል፣ እባክዎ የOpenAI API ቁልፍዎን ያረጋግጡ እና እንደገና ይሞክሩ"
     },
     "DELETE": {
-      "BUTTON_TEXT": "Delete",
+      "BUTTON_TEXT": "ሰርዝ",
       "API": {
-        "SUCCESS_MESSAGE": "Integration deleted successfully"
+        "SUCCESS_MESSAGE": "አካባቢው በተሳካ ሁኔታ ተሰርዟል"
       }
     },
     "CONNECT": {
-      "BUTTON_TEXT": "Connect"
+      "BUTTON_TEXT": "አገናኝ"
     },
     "DASHBOARD_APPS": {
-      "TITLE": "Dashboard Apps",
-      "HEADER_BTN_TXT": "Add a new dashboard app",
-      "SIDEBAR_TXT": "<p><b>Dashboard Apps</b></p><p>Dashboard Apps allow organizations to embed an application inside the Starchats dashboard to provide the context for customer support agents. This feature allows you to create an application independently and embed that inside the dashboard to provide user information, their orders, or their previous payment history.</p><p>When you embed your application using the dashboard in Starchats, your application will get the context of the conversation and contact as a window event. Implement a listener for the message event on your page to receive the context.</p><p>To add a new dashboard app, click on the button 'Add a new dashboard app'.</p>",
-      "DESCRIPTION": "Dashboard Apps allow organizations to embed an application inside the dashboard to provide the context for customer support agents. This feature allows you to create an application independently and embed that to provide user information, their orders, or their previous payment history.",
-      "LEARN_MORE": "Learn more about Dashboard Apps",
-      "LIST": {
-        "404": "There are no dashboard apps configured on this account yet",
-        "LOADING": "Fetching dashboard apps...",
-        "TABLE_HEADER": {
-          "NAME": "Name",
-          "ENDPOINT": "Endpoint",
-          "ACTIONS": "እርምጃዎች"
-        },
-        "EDIT_TOOLTIP": "Edit app",
-        "DELETE_TOOLTIP": "Delete app"
-      },
-      "FORM": {
-        "TITLE_LABEL": "Name",
-        "TITLE_PLACEHOLDER": "Enter a name for your dashboard app",
-        "TITLE_ERROR": "A name for the dashboard app is required",
-        "URL_LABEL": "Endpoint",
-        "URL_PLACEHOLDER": "Enter the endpoint URL where your app is hosted",
-        "URL_ERROR": "A valid URL is required"
-      },
-      "CREATE": {
-        "HEADER": "Add a new dashboard app",
-        "FORM_SUBMIT": "Submit",
-        "FORM_CANCEL": "Cancel",
-        "API_SUCCESS": "Dashboard app configured successfully",
-        "API_ERROR": "We couldn't create an app. Please try again later"
-      },
-      "UPDATE": {
-        "HEADER": "Edit dashboard app",
-        "FORM_SUBMIT": "Update",
-        "FORM_CANCEL": "Cancel",
-        "API_SUCCESS": "Dashboard app updated successfully",
-        "API_ERROR": "We couldn't update the app. Please try again later"
-      },
-      "DELETE": {
-        "CONFIRM_YES": "Yes, delete it",
-        "CONFIRM_NO": "No, keep it",
-        "TITLE": "Confirm deletion",
-        "MESSAGE": "Are you sure to delete the app - {appName}?",
-        "API_SUCCESS": "Dashboard app deleted successfully",
-        "API_ERROR": "We couldn't delete the app. Please try again later"
-      },
+      "TITLE": "የዳሽቦርድ መተግበሪያዎች",
+      "HEADER_BTN_TXT": "አዲስ የዳሽቦርድ መተግበሪያ አክል",
+      "SIDEBAR_TXT": "<p><b>የዳሽቦርድ መተግበሪያዎች</b></p><p>የዳሽቦርድ መተግበሪያዎች ድርጅቶች በStarchats ዳሽቦርድ ውስጥ መተግበሪያ ለመገጣጠም እንዲችሉ ያስችላቸዋል። ይህ ባህሪ በተለየ ሁኔታ መተግበሪያ ለመፍጠር እና በዳሽቦርድ ውስጥ ለተጠቃሚ መረጃ፣ ትዕዛዞቻቸው ወይም ያለፉ የክፍያ ታሪኮቻቸው ለማቅረብ ይረዳል።</p><p>በStarchats ዳሽቦርድ ውስጥ መተግበሪያዎን ሲገጥሙ የውይይትና የእውቂያ አገናኝ እንደ መስኮት ክስተት ያገኛሉ። በገፅዎ ላይ ለመልእክት ክስተት ተቀባይ እንዲሆን አስፈጻሚ አድርጉ።</p><p>አዲስ የዳሽቦርድ መተግበሪያ ለማክለብ በ'አዲስ የዳሽቦርድ መተግበሪያ አክል' አዝራር ጠቅ አድርጉ።</p>",
+      "DESCRIPTION": "የዳሽቦርድ መተግበሪያዎች ድርጅቶች በዳሽቦርድ ውስጥ መተግበሪያ ለመገጣጠም እንዲችሉ ያስችላቸዋል። ይህ ባህሪ በተለየ ሁኔታ መተግበሪያ ለመፍጠር እና ለተጠቃሚ መረጃ፣ ትዕዛዞቻቸው ወይም ያለፉ የክፍያ ታሪኮቻቸው ለማቅረብ ይረዳል።",
+      "LEARN_MORE": "ስለ Dashboard መተግበሪያዎች ተጨማሪ ያውቁ",
       "COUNT": "{n} የዳሽቦርድ መተግበሪያ | {n} የዳሽቦርድ መተግበሪያዎች",
       "SEARCH_PLACEHOLDER": "የዳሽቦርድ መተግበሪያዎችን ይፈልጉ...",
-      "NO_RESULTS": "በፍለጋዎ የሚስማሙ የዳሽቦርድ መተግበሪያዎች አልተገኙም"
+      "NO_RESULTS": "በፍለጋዎ የሚስማሙ የዳሽቦርድ መተግበሪያዎች አልተገኙም",
+      "LIST": {
+        "404": "እስካሁን በዚህ አካውንት ላይ የታካሚ የዳሽቦርድ መተግበሪያዎች የሉም",
+        "LOADING": "የዳሽቦርድ መተግበሪያዎችን እየሰበሰበ...",
+        "TABLE_HEADER": {
+          "NAME": "ስም",
+          "ENDPOINT": "መድረሻ",
+          "ACTIONS": "እርምጃዎች"
+        },
+        "EDIT_TOOLTIP": "መተግበሪያ አርትዕ",
+        "DELETE_TOOLTIP": "መተግበሪያ ሰርዝ"
+      },
+      "FORM": {
+        "TITLE_LABEL": "ስም",
+        "TITLE_PLACEHOLDER": "ለዳሽቦርድ መተግበሪያዎ ስም አስገባ",
+        "TITLE_ERROR": "ለዳሽቦርድ መተግበሪያ ስም አስፈላጊ ነው",
+        "URL_LABEL": "መድረሻ",
+        "URL_PLACEHOLDER": "መተግበሪያዎ የተቀመጠበትን መድረሻ ዩአርኤል አስገባ",
+        "URL_ERROR": "ትክክለኛ ዩአርኤል አስፈላጊ ነው"
+      },
+      "CREATE": {
+        "HEADER": "አዲስ የዳሽቦርድ መተግበሪያ አክል",
+        "FORM_SUBMIT": "አስገባ",
+        "FORM_CANCEL": "ሰርዝ",
+        "API_SUCCESS": "የዳሽቦርድ መተግበሪያ በተሳካ ሁኔታ ተቀይሯል",
+        "API_ERROR": "መተግበሪያ ማፍጠር አልተቻለም። እባክዎ በኋላ ደግመው ይሞክሩ"
+      },
+      "UPDATE": {
+        "HEADER": "የዳሽቦርድ መተግበሪያ አርትዕ",
+        "FORM_SUBMIT": "አሻሽል",
+        "FORM_CANCEL": "ሰርዝ",
+        "API_SUCCESS": "የዳሽቦርድ መተግበሪያ በተሳካ ሁኔታ ተሻሽሏል",
+        "API_ERROR": "መተግበሪያውን ማሻሻል አልተቻለም። እባክዎ በኋላ ደግመው ይሞክሩ"
+      },
+      "DELETE": {
+        "CONFIRM_YES": "አዎን፣ ሰርዝትው",
+        "CONFIRM_NO": "አይ፣ አስቀምጥው",
+        "TITLE": "ማስረጃ አረጋግጥ",
+        "MESSAGE": "መተግበሪያውን - {appName} ለማስወገድ እርግጠኛ ነዎት?",
+        "API_SUCCESS": "የዳሽቦርድ መተግበሪያ በተሳካ ሁኔታ ተሰርዟል",
+        "API_ERROR": "መተግበሪያውን ማስወገድ አልተቻለም። እባክዎ በኋላ ደግመው ይሞክሩ"
+      }
     },
     "LINEAR": {
-      "ADD_OR_LINK_BUTTON": "Create/Link Linear Issue",
-      "LOADING": "Fetching linear issues...",
-      "LOADING_ERROR": "There was an error fetching the linear issues, please try again",
-      "CREATE": "Create",
+      "HEADER": "Linear",
+      "ADD_OR_LINK_BUTTON": "Linear ጉዳይ ፍጠር/ያገናኝ",
+      "LOADING": "Linear ጉዳዮችን እየተመለከቱ...",
+      "LOADING_ERROR": "Linear ጉዳዮችን ለማግኘት ላይ ስህተት አጋጥሟል፣ እባክዎ እንደገና ይሞክሩ",
+      "CREATE": "ፍጠር",
       "LINK": {
-        "SEARCH": "Search issues",
-        "SELECT": "Select issue",
-        "TITLE": "Link",
-        "EMPTY_LIST": "No linear issues found",
-        "LOADING": "Loading",
-        "ERROR": "There was an error fetching the linear issues, please try again",
-        "LINK_SUCCESS": "Issue linked successfully",
-        "LINK_ERROR": "There was an error linking the issue, please try again",
-        "LINK_TITLE": "Conversation (#{conversationId}) with {name}"
+        "SEARCH": "ጉዳዮችን ፈልግ",
+        "SELECT": "ጉዳይ ይምረጡ",
+        "TITLE": "አገናኝ",
+        "EMPTY_LIST": "ምንም የlinear ጉዳዮች አልተገኙም",
+        "LOADING": "በመጫን ላይ",
+        "ERROR": "Linear ጉዳዮችን ለማግኘት ላይ ስህተት አጋጥሟል፣ እባክዎ እንደገና ይሞክሩ",
+        "LINK_SUCCESS": "ጉዳዩ በተሳካ ሁኔታ ተገናኝቷል",
+        "LINK_ERROR": "ጉዳዩን ለመገናኘት ላይ ስህተት አጋጥሟል፣ እባክዎ እንደገና ይሞክሩ",
+        "LINK_TITLE": "ንግግር (#{conversationId}) ከ {name} ጋር"
       },
       "ADD_OR_LINK": {
-        "TITLE": "Create/link linear issue",
-        "DESCRIPTION": "Create Linear issues from conversations, or link existing ones for seamless tracking.",
+        "TITLE": "Linear ጉዳይ ፍጠር/ያገናኝ",
+        "DESCRIPTION": "ከውይይቶች የLinear ጉዳዮችን ፍጠር ወይም አሁን ያሉትን ለቀጣይ መከታተያ ያገናኝ።",
         "FORM": {
           "TITLE": {
-            "LABEL": "Title",
-            "PLACEHOLDER": "Enter title",
-            "REQUIRED_ERROR": "Title is required"
+            "LABEL": "ርዕስ",
+            "PLACEHOLDER": "ርዕስ ያስገቡ",
+            "REQUIRED_ERROR": "ርዕስ ያስፈልጋል"
           },
           "DESCRIPTION": {
-            "LABEL": "Description",
-            "PLACEHOLDER": "Enter description"
+            "LABEL": "መግለጫ",
+            "PLACEHOLDER": "መግለጫ ያስገቡ"
           },
           "TEAM": {
-            "LABEL": "Team",
-            "PLACEHOLDER": "Select team",
-            "SEARCH": "Search team",
-            "REQUIRED_ERROR": "Team is required"
+            "LABEL": "ቡድን",
+            "PLACEHOLDER": "ቡድን ይምረጡ",
+            "SEARCH": "ቡድን ይፈልጉ",
+            "REQUIRED_ERROR": "ቡድን ያስፈልጋል"
           },
           "ASSIGNEE": {
-            "LABEL": "Assignee",
-            "PLACEHOLDER": "Select assignee",
-            "SEARCH": "Search assignee"
+            "LABEL": "ተሰጥቷል",
+            "PLACEHOLDER": "ተሰጥቷል የሚለውን ይምረጡ",
+            "SEARCH": "ተሰጥቷል የሚለውን ይፈልጉ"
           },
           "PRIORITY": {
-            "LABEL": "Priority",
-            "PLACEHOLDER": "Select priority",
-            "SEARCH": "Search priority"
+            "LABEL": "ቅደም ተከተል",
+            "PLACEHOLDER": "ቅድሚያ ይምረጡ",
+            "SEARCH": "ቅድሚያ ይፈልጉ"
           },
           "LABEL": {
-            "LABEL": "Label",
-            "PLACEHOLDER": "Select label",
-            "SEARCH": "Search label"
+            "LABEL": "መለያ",
+            "PLACEHOLDER": "መለያ ይምረጡ",
+            "SEARCH": "መለያ ይፈልጉ"
           },
           "STATUS": {
-            "LABEL": "Status",
-            "PLACEHOLDER": "Select status",
-            "SEARCH": "Search status"
+            "LABEL": "ሁኔታ",
+            "PLACEHOLDER": "ሁኔታ ይምረጡ",
+            "SEARCH": "ሁኔታ ይፈልጉ"
           },
           "PROJECT": {
-            "LABEL": "Project",
-            "PLACEHOLDER": "Select project",
-            "SEARCH": "Search project"
+            "LABEL": "ፕሮጀክት",
+            "PLACEHOLDER": "ፕሮጀክት ይምረጡ",
+            "SEARCH": "ፕሮጀክት ይፈልጉ"
           }
         },
-        "CREATE": "Create",
-        "CANCEL": "Cancel",
-        "CREATE_SUCCESS": "Issue created successfully",
-        "CREATE_ERROR": "There was an error creating the issue, please try again",
-        "LOADING_TEAM_ERROR": "There was an error fetching the teams, please try again",
-        "LOADING_TEAM_ENTITIES_ERROR": "There was an error fetching the team entities, please try again"
+        "CREATE": "ፍጠር",
+        "CANCEL": "ሰርዝ",
+        "CREATE_SUCCESS": "ጉዳዩ በተሳካ ሁኔታ ተፈጥሯል",
+        "CREATE_ERROR": "ጉዳዩን ለማፍራት ላይ ስህተት አጋጥሟል፣ እባክዎ እንደገና ይሞክሩ",
+        "LOADING_TEAM_ERROR": "ቡድኖችን ለማግኘት ላይ ስህተት አጋጥሟል፣ እባክዎ እንደገና ይሞክሩ",
+        "LOADING_TEAM_ENTITIES_ERROR": "የቡድን ንዑሶችን ለማግኘት ላይ ስህተት አጋጥሟል፣ እባክዎ እንደገና ይሞክሩ"
       },
       "ISSUE": {
-        "STATUS": "Status",
-        "PRIORITY": "Priority",
-        "ASSIGNEE": "Assignee",
-        "LABELS": "Labels",
-        "CREATED_AT": "Created at {createdAt}"
+        "STATUS": "ሁኔታ",
+        "PRIORITY": "ቅደም ተከተል",
+        "ASSIGNEE": "ተሰጥቷል",
+        "LABELS": "መለያዎች",
+        "CREATED_AT": "ተፈጥሯል {createdAt}"
       },
       "UNLINK": {
-        "TITLE": "Unlink",
-        "SUCCESS": "Issue unlinked successfully",
-        "ERROR": "There was an error unlinking the issue, please try again"
+        "TITLE": "አልፎ አጥፋ",
+        "SUCCESS": "ጉዳዩ በተሳካ ሁኔታ ተያይዞ ነው",
+        "ERROR": "ጉዳዩን ለመሰረዝ ስህተት አጋጥሟል፣ እባክዎን እንደገና ይሞክሩ"
       },
-      "NO_LINKED_ISSUES": "No linked issues found",
+      "NO_LINKED_ISSUES": "ተገናኝቷ ያልተገኙ ችግሮች የሉም",
       "DELETE": {
-        "TITLE": "Are you sure you want to delete the integration?",
-        "MESSAGE": "Are you sure you want to delete the integration?",
-        "CONFIRM": "Yes, delete",
-        "CANCEL": "Cancel"
+        "TITLE": "እርግጠኛ ነዎት እንደ አንድ አካል መሳተፍ መሰረዝ ይፈልጋሉ?",
+        "MESSAGE": "እርግጠኛ ነዎት እንደ አንድ አካል መሳተፍ መሰረዝ ይፈልጋሉ?",
+        "CONFIRM": "አዎን፣ አጥፋ",
+        "CANCEL": "ሰርዝ"
       },
       "CTA": {
-        "TITLE": "Connect to Linear",
-        "AGENT_DESCRIPTION": "Linear workspace is not connected. Request your administrator to connect a workspace to use this integration.",
-        "DESCRIPTION": "Linear workspace is not connected. Click the button below to connect your workspace to use this integration.",
-        "BUTTON_TEXT": "Connect Linear workspace"
-      },
-      "HEADER": "Linear"
+        "TITLE": "Linear አገልግሎት ያገናኙ",
+        "AGENT_DESCRIPTION": "Linear የስራ ቦታ አልተገናኘም። ይህን አገናኝ ለመጠቀም እባክዎ አስተዳደሩን የስራ ቦታ እንዲገናኝ ይጠይቁ።",
+        "DESCRIPTION": "Linear የስራ ቦታ አልተገናኘም። ይህን አገናኝ ለመጠቀም የስራ ቦታዎን ለመገናኘት በታች ያለውን አዝራር ይጫኑ።",
+        "BUTTON_TEXT": "Linear የስራ ቦታ ያገናኙ"
+      }
     },
     "NOTION": {
+      "HEADER": "Notion",
       "DELETE": {
-        "TITLE": "Are you sure you want to delete the Notion integration?",
-        "MESSAGE": "Deleting this integration will remove access to your Notion workspace and stop all related functionality.",
-        "CONFIRM": "Yes, delete",
-        "CANCEL": "Cancel"
-      },
-      "HEADER": "Notion"
-    },
-    "SEARCH_PLACEHOLDER": "አገናኞችን ፈልግ...",
-    "NO_RESULTS": "የፈለጉትን አገናኝቶች አልተገኙም"
+        "TITLE": "እርግጠኛ ነህ እንደ Notion አገናኝ መሰረዝ?",
+        "MESSAGE": "ይህን አገናኝ መሰረዝ የ Notion ስፔስ ወደ መዳረሻ መዳረሻዎን እንዲያስወግድ እና ሁሉንም ተያያዥ ተግባሮች እንዲቆሙ ያደርጋል።",
+        "CONFIRM": "አዎን፣ ሰርዝ",
+        "CANCEL": "ሰርዝ"
+      }
+    }
   },
   "COSMOS": {
     "NAME": "ካፕቴን",
     "HEADER_KNOW_MORE": "ተጨማሪ ያውቁ",
+    "OVERVIEW": {
+      "HEADER": "አጠቃላይ እይታ",
+      "WELCOME": {
+        "LABEL": "Cosmos summary",
+        "LOADING": "Generating summary…"
+      },
+      "INBOX_BANNER": {
+        "TEXT": "This assistant isn't connected to any inbox yet, so it won't respond to conversations.",
+        "ACTION": "Connect inbox",
+        "DISMISS": "Dismiss"
+      },
+      "COVERAGE_BANNER": {
+        "TEXT": "{count} FAQ suggestions are ready for review, keeping coverage at {coverage}%. Approve them so your assistant can resolve more on its own.",
+        "ACTION": "Review suggestions",
+        "DISMISS": "Dismiss"
+      },
+      "RANGES": {
+        "LAST_DAYS": "Last {count} days",
+        "THIS_MONTH": "This month",
+        "LAST_MONTH": "Last month"
+      },
+      "METRICS": {
+        "HANDLED": {
+          "LABEL": "Conversations handled",
+          "HINT": "Distinct conversations this assistant replied in."
+        },
+        "AUTO_RESOLUTION": {
+          "LABEL": "Auto-resolution rate",
+          "HINT": "Share of handled conversations closed without a human reply."
+        },
+        "HANDOFF": {
+          "LABEL": "Handoff rate",
+          "HINT": "Share of handled conversations escalated to a human agent."
+        },
+        "HOURS_SAVED": {
+          "LABEL": "Time saved",
+          "HINT": "Estimate: Cosmos replies times ~2 minutes of assumed agent effort per reply. Directional, not measured labor."
+        },
+        "REOPEN": {
+          "LABEL": "Reopen rate",
+          "HINT": "Auto-resolved conversations that were reopened afterwards."
+        },
+        "DEPTH": {
+          "LABEL": "Messages / conversation",
+          "HINT": "Average replies the assistant sends per conversation."
+        }
+      },
+      "DRILLDOWN": {
+        "EMPTY": "No records found for this metric.",
+        "ERROR": "Could not load records. Please try again.",
+        "LOAD_MORE": "Load more",
+        "RESULT_COUNT_CONVERSATION": "{count} conversation | {count} conversations"
+      },
+      "KNOWLEDGE": {
+        "TITLE": "Knowledge coverage",
+        "COVERAGE": "{pct}% approved",
+        "APPROVED": "Approved FAQs",
+        "SUGGESTIONS": "FAQ suggestions",
+        "DOCUMENTS": "ሰነዶች"
+      },
+      "LINKS": {
+        "DOCS": {
+          "TITLE": "Cosmos docs",
+          "DESCRIPTION": "Guides and how-tos for Cosmos"
+        },
+        "PLAYGROUND": {
+          "TITLE": "መጫወቻ ቦታ",
+          "DESCRIPTION": "Test this assistant's replies"
+        },
+        "BILLING": {
+          "TITLE": "ክፍያ",
+          "DESCRIPTION": "Manage credits and plan"
+        }
+      }
+    },
     "ASSISTANT_SWITCHER": {
       "ASSISTANTS": "አገልጋዮች",
       "SWITCH_ASSISTANT": "በአገልጋዮች መካከል ቀይር",
@@ -441,6 +524,18 @@
       "DESCRIPTION": "ይህን መጫወቻ ቦታ ተጠቅመህ መልእክቶችን ወደ አስማሪህ ላክ እና ትክክለኛ፣ ፈጣን እና በተጠባበቀው ቅኔ እንደሚመለስ አረጋግጥ።",
       "CREDIT_NOTE": "እዚህ የተላኩ መልእክቶች ወደ ካፕቴን ክሬዲቶችዎ ይቆጠራሉ።"
     },
+    "PAYWALL": {
+      "TITLE": "Cosmos AI እንዲጠቀሙ ያሻሽሉ",
+      "AVAILABLE_ON": "Cosmos በነፃ እቅድ ላይ አይገኝም።",
+      "UPGRADE_PROMPT": "እርስዎ እቅድዎን ያሻሽሉ እንዲሁም እርዳኞቻችንን፣ ኮፒሎትን እና ተጨማሪ ነገሮችን ያግኙ።",
+      "UPGRADE_NOW": "አሁን ያሻሽሉ",
+      "CANCEL_ANYTIME": "እቅድዎን በማንኛውም ጊዜ መቀየር ወይም መሰረዝ ይችላሉ"
+    },
+    "ENTERPRISE_PAYWALL": {
+      "AVAILABLE_ON": "Cosmos AI በኢንተርፕራይዝ እቅዶች ብቻ ይገኛል።",
+      "UPGRADE_PROMPT": "እባክዎ እቅድዎን ያሻሽሉ እንዲሁም እንደ አስማሚዎቻችን፣ ኮፓይሎት እና ተጨማሪ አገልግሎቶች ያግኙ።",
+      "ASK_ADMIN": "እባክዎ ለእቅድ ማሻሻያ ከአስተዳደሩ ጋር ያግኙ።"
+    },
     "BANNER": {
       "RESPONSES": "የመልስ አገዛዝዎን ከ<b>80</b>% በላይ ተጠቅመዋል። Cosmos AI ለመቀጠል እባክዎ እቅድዎን ያሻሽሉ።",
       "DOCUMENTS": "የሰነድ አገዛዝ ደረሰ። Cosmos AI ለመቀጠል እባክዎ እቅድዎን ያሻሽሉ።"
@@ -480,10 +575,6 @@
           "LABEL": "ስም",
           "PLACEHOLDER": "የእርዳታ ስም ያስገቡ",
           "ERROR": "ስም አስፈላጊ ነው"
-        },
-        "TEMPERATURE": {
-          "LABEL": "የምላሽ ሙቀት",
-          "DESCRIPTION": "እንዴት ፈጠራዊ ወይም ገደብ ያለ መልስ እንደሚሰጥ ያስተካክሉ። ዝቅተኛ እሴቶች ትክክለኛና ተወላጅ መልሶችን ያመነታሉ፣ ከፍተኛ እሴቶች ግን በተለያዩና ፈጠራዊ መልሶች ላይ ያስተዋውቃሉ።"
         },
         "DESCRIPTION": {
           "LABEL": "መግለጫ",
@@ -726,6 +817,7 @@
     "DOCUMENTS": {
       "HEADER": "ሰነዶች",
       "ADD_NEW": "አዲስ ሰነድ ፍጠር",
+      "FAQ_COUNT": "{n} FAQ | {n} FAQs",
       "SELECTED": "{count} ተመረጡ",
       "SELECT_ALL": "ሁሉንም ይምረጡ ({count})",
       "UNSELECT_ALL": "ሁሉንም አልምረጥም ({count})",
@@ -785,7 +877,27 @@
       },
       "RELATED_RESPONSES": {
         "TITLE": "ተዛማጅ የFAQ ጥያቄዎች",
-        "DESCRIPTION": "እነዚህ የFAQ ጥያቄዎች ቀጥተኛ ከሰነዱ ተፈጥረዋል።"
+        "EMPTY": "No FAQs have been generated from this document yet."
+      },
+      "DETAILS": {
+        "DESCRIPTION": "Review the crawled content and the FAQs generated from this source.",
+        "SOURCE": "Source",
+        "GENERATED_FAQS": "Generated FAQs",
+        "LAST_UPDATED": "Last updated",
+        "NOT_AVAILABLE": "Not available",
+        "CONTENT_TAB": "Crawled content",
+        "PDF_TAB": "PDF details",
+        "CONTENT_TITLE": "Crawled content",
+        "PDF_TITLE": "PDF file",
+        "PDF_DESCRIPTION": "Review the original PDF source.",
+        "CHARACTER_COUNT": "{count} characters extracted",
+        "COPY_CONTENT": "ቅዳ",
+        "COPY_SUCCESS": "Crawled content copied to clipboard",
+        "COPY_ERROR": "Could not copy crawled content",
+        "VIEW_RAW": "View raw",
+        "VIEW_PREVIEW": "View preview",
+        "UNREADABLE_CONTENT": "Readable content could not be extracted from this document. You can view the raw extracted content.",
+        "EMPTY_CONTENT": "No crawled content is available for this document yet."
       },
       "FORM_DESCRIPTION": "ሰነዱን እንደ የእውቀት ምንጭ ለማከማቸት የሰነዱን URL ያስገቡ እና ከዚያ ጋር ለማገናኘት እገዛ አገልጋይን ይምረጡ።",
       "CREATE": {
@@ -825,7 +937,7 @@
         "ERROR_MESSAGE": "ሰነዱን ለማስወገድ ስህተት አጋጥሟል፣ እባክዎን እንደገና ይሞክሩ።"
       },
       "OPTIONS": {
-        "VIEW_RELATED_RESPONSES": "ተዛማጅ ምላሾችን እይ",
+        "VIEW_DETAILS": "ዝርዝሮችን እይ",
         "SYNC_NOW": "Refresh now",
         "RETRY_SYNC": "Retry refresh",
         "DELETE_DOCUMENT": "ሰነድ ሰርዝ"
@@ -874,6 +986,18 @@
         "CONFIRM": "አዎን፣ ሰርዝ",
         "SUCCESS_MESSAGE": "ብልጽግና ተጠቃሚ መሣሪያ ተሰርዟል",
         "ERROR_MESSAGE": "ብልጽግና መሣሪያውን ማስወገድ አልተሳካም"
+      },
+      "PAYWALL": {
+        "TITLE": "Upgrade to use tools with Cosmos",
+        "AVAILABLE_ON": "Cosmos Tools are only available in Business and Enterprise plans. Please upgrade to Business plan to use the feature.",
+        "UPGRADE_PROMPT": "",
+        "UPGRADE_NOW": "Open billing",
+        "CANCEL_ANYTIME": ""
+      },
+      "ENTERPRISE_PAYWALL": {
+        "AVAILABLE_ON": "Cosmos Tools are only available in the paid plans.",
+        "UPGRADE_PROMPT": "Please upgrade to a paid plan to use this feature.",
+        "ASK_ADMIN": "Please reach out to your administrator for the upgrade."
       },
       "TEST": {
         "BUTTON": "Test connection",
@@ -960,7 +1084,6 @@
     },
     "RESPONSES": {
       "HEADER": "FAQ ጥያቄዎች",
-      "PENDING_FAQS": "በመጠባበቂያ ላይ ያሉ የተደጋጋሚ ጥያቄዎች",
       "ADD_NEW": "አዲስ FAQ ፍጠር",
       "DOCUMENTABLE": {
         "CONVERSATION": "ውይይት #{id}"
@@ -969,12 +1092,10 @@
       "SELECT_ALL": "ሁሉንም ይምረጡ ({count})",
       "UNSELECT_ALL": "ሁሉንም አልምረጥም ({count})",
       "SEARCH_PLACEHOLDER": "የተደጋጋሚ ጥያቄዎችን ይፈልጉ...",
-      "BULK_APPROVE_BUTTON": "አረጋግጥ",
-      "BULK_DELETE_BUTTON": "አጥፋ",
-      "BULK_APPROVE": {
-        "SUCCESS_MESSAGE": "የተደረገ ጥያቄዎች በተሳካ ሁኔታ ተፈቅዷል",
-        "ERROR_MESSAGE": "የተደረገውን ጥያቄዎች ማፈቀድ ላይ ስህተት አለ፣ እባክዎ እንደገና ይሞክሩ።"
+      "ERRORS": {
+        "LOAD": "There was an error loading FAQs. Please try again."
       },
+      "BULK_DELETE_BUTTON": "አጥፋ",
       "BULK_DELETE": {
         "TITLE": "ጥያቄዎችን ማጥፋት ይፈልጋሉ?",
         "DESCRIPTION": "የተመረጡትን ጥያቄዎች ማጥፋት እርግጠኛ ነዎት? ይህ እርምጃ አይተካልም።",
@@ -989,20 +1110,9 @@
         "SUCCESS_MESSAGE": "FAQ በተሳካ ሁኔታ ተሰርዟል",
         "ERROR_MESSAGE": "FAQ ለማጥፋት ስህተት አጋጥሟል፣ እባክህ እንደገና ይሞክሩ።"
       },
-      "FILTER": {
-        "ASSISTANT": "አስማሪ: {selected}",
-        "STATUS": "ሁኔታ: {selected}",
-        "ALL_ASSISTANTS": "ሁሉም"
-      },
-      "STATUS": {
-        "TITLE": "ሁኔታ",
-        "PENDING": "በመጠባበቅ ላይ",
-        "APPROVED": "ተፈቅዷል",
-        "ALL": "ሁሉም"
-      },
-      "PENDING_BANNER": {
-        "TITLE": "Cosmos ደንበኞችዎ የሚፈልጉትን አንዳንድ የተደጋጋሚ ጥያቄዎች ተገናኝቷል።",
-        "ACTION": "እዚህ ይጫኑ ለማረጋገጥ"
+      "SUGGESTIONS_BANNER": {
+        "TITLE": "Cosmos grouped recurring customer questions into FAQ suggestions.",
+        "ACTION": "Review suggestions"
       },
       "FORM_DESCRIPTION": "ጥያቄ እና ከዚያ ተዛማጅ መልስ ወደ እውቀት ቋት ያክሉ እና ከሚዛመደው አስማሪ ይምረጡ።",
       "CREATE": {
@@ -1035,13 +1145,49 @@
       },
       "EMPTY_STATE": {
         "TITLE": "FAQ አልተገኘም",
-        "NO_PENDING_TITLE": "ለማረጋገጥ ተጠባባቂ ያልተጠበቁ የFAQ ጥያቄዎች አልተገኙም",
         "SUBTITLE": "የተደጋጋሚ ጥያቄዎች አገልጋይዎን ከደንበኞችዎ ጥያቄዎች በፍጥነትና ትክክለኛ መልስ ለማቅረብ ይረዳሉ። እነዚህ ከይዘትዎ በራስሰር ሊፈጠሩ ወይም በእጅ ሊጨምሩ ይችላሉ።",
         "CLEAR_SEARCH": "እየሰሩ ያሉ አሰሳዎችን አጽዳ",
         "FEATURE_SPOTLIGHT": {
           "TITLE": "Cosmos ተደጋጋሚ ጥያቄዎች",
           "NOTE": "Cosmos ተደጋጋሚ ጥያቄዎች በደንበኞች መካከል የተለመዱ ጥያቄዎችን ይገነባል—እነሱ ከእርዳታ መረጃ ቤትዎ ውስጥ እንኳን ከሌለው ወይም በተደጋጋሚ የሚጠየቁ ሆነው—እና የሚዛመዱ ተደጋጋሚ ጥያቄዎችን ለድጋፍ ማሻሻል ይፈጥራል። እያንዳንዱን ምክር ማስተካከል ወይም ማቋረጥ መወሰን ይችላሉ።"
         }
+      }
+    },
+    "FAQ_SUGGESTIONS": {
+      "HEADER": "FAQ suggestions",
+      "SEARCH_PLACEHOLDER": "Search suggestions...",
+      "QUEUE_COUNT": "{count} suggestion to review | {count} suggestions to review",
+      "QUEUE_HINT": "Ranked by customer demand",
+      "SOURCE_COUNT": "{count} conversation | {count} conversations",
+      "REVIEW": "Review sources",
+      "APPROVE": "አረጋግጥ",
+      "APPROVE_FAQ": "Approve FAQ",
+      "DISMISS": "Dismiss",
+      "SAVE": "ለውጦች አስቀምጥ",
+      "DETAILS": {
+        "TITLE": "Review FAQ suggestion",
+        "DESCRIPTION": "Cosmos grouped {count} conversation into this suggestion. Review the evidence and refine the FAQ before approval. | Cosmos grouped {count} conversations into this suggestion. Review the evidence and refine the FAQ before approval.",
+        "SOURCES": "Source conversations",
+        "SOURCE_PROGRESS": "{visible} of {total}",
+        "NO_SOURCES": "No accessible source conversations were found.",
+        "RETRY": "Retry"
+      },
+      "EMPTY_STATE": {
+        "TITLE": "The review queue is clear",
+        "SUBTITLE": "New FAQ suggestions will appear here when they are ready to review.",
+        "CLEAR_SEARCH": "Clear search"
+      },
+      "SUCCESS": {
+        "APPROVED": "FAQ approved and added to Cosmos's knowledge.",
+        "DISMISSED": "Suggestion dismissed.",
+        "SAVED": "Suggestion updated."
+      },
+      "ERRORS": {
+        "LOAD": "There was an error loading FAQ suggestions. Please try again.",
+        "LOAD_DETAILS": "There was an error loading the source conversations.",
+        "APPROVE": "There was an error approving the FAQ. Please try again.",
+        "DISMISS": "There was an error dismissing the suggestion. Please try again.",
+        "SAVE": "There was an error saving the suggestion. Please try again."
       }
     },
     "INBOXES": {

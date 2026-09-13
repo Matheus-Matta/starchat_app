@@ -50,7 +50,7 @@ class Whatsapp::OneoffCampaignService
 
     if contact.phone_number.blank?
       Rails.logger.info "Skipping contact #{contact.name} - no phone number"
-      campaign_contact.update!(status: :failed, error_message: 'No phone number')
+      skip_contact(campaign_contact, 'No phone number')
       return
     end
 
@@ -60,14 +60,14 @@ class Whatsapp::OneoffCampaignService
       else
         msg = 'No template_params or message found for WhatsApp campaign'
         Rails.logger.error "Skipping contact #{contact.name} - #{msg}"
-        campaign_contact.update!(status: :failed, error_message: msg)
+        skip_contact(campaign_contact, msg)
       end
       return
     end
 
     processed_template_params = process_liquid_template_params(contact)
     if processed_template_params.nil?
-      campaign_contact.update!(status: :failed, error_message: 'Liquid variables resolved to blank values')
+      skip_contact(campaign_contact, 'Liquid variables resolved to blank values')
       return
     end
 
@@ -81,7 +81,9 @@ class Whatsapp::OneoffCampaignService
     contacts.each do |contact|
       campaign_contact = campaign.campaign_contacts.find_or_create_by!(contact: contact)
       campaign_contact.update!(status: :pending, sent_at: nil, error_message: nil)
+      reset_recipient(contact)
       process_contact(contact, campaign_contact)
+      record_recipient_outcome(contact, campaign_contact)
     end
 
     Rails.logger.info "Campaign #{campaign.id} processing completed"
@@ -124,6 +126,7 @@ class Whatsapp::OneoffCampaignService
 
     source_id = channel.send_template(to, template_info, nil)
     campaign_contact.update!(status: :sent, sent_at: Time.current)
+    mark_recipient_sent(campaign_contact.contact, source_id)
 
     register_campaign_message(campaign_contact.contact, source_id, template_params, campaign_contact: campaign_contact)
   rescue StandardError => e
@@ -214,6 +217,7 @@ class Whatsapp::OneoffCampaignService
   def finalize_ycloud_campaign_send(message, source_id, campaign_contact)
     if source_id.present?
       message.update!(source_id: source_id)
+      mark_recipient_sent(campaign_contact.contact, source_id)
       return
     end
 
@@ -223,6 +227,48 @@ class Whatsapp::OneoffCampaignService
 
   def ycloud?
     channel.provider == 'ycloud'
+  end
+
+  # Delivery analytics read campaign_recipients, and the WhatsApp status webhook moves them
+  # to delivered/read by source_id, so every contact this campaign touches needs one.
+  def reset_recipient(contact)
+    recipient = campaign.campaign_recipients.find_or_initialize_by(contact: contact)
+    recipient.account = campaign.account
+    recipient.inbox = campaign.inbox
+    recipient.assign_attributes(
+      status: :queued, source_id: nil, sent_at: nil, failed_at: nil,
+      error_code: nil, error_title: nil, error_message: nil,
+      message_content: campaign.message
+    )
+    recipient.save!
+  end
+
+  def recipient_for(contact)
+    campaign.campaign_recipients.find_by(contact: contact)
+  end
+
+  def skip_contact(campaign_contact, message)
+    campaign_contact.update!(status: :failed, error_message: message)
+    recipient_for(campaign_contact.contact)&.mark_skipped!(message)
+  end
+
+  def mark_recipient_sent(contact, source_id)
+    return if source_id.blank?
+
+    recipient_for(contact)&.mark_sent!(source_id)
+  end
+
+  def record_recipient_outcome(contact, campaign_contact)
+    recipient = recipient_for(contact)
+    return if recipient.nil? || !recipient.queued?
+
+    if campaign_contact.failed?
+      recipient.mark_failed!(message: campaign_contact.error_message)
+    elsif campaign_contact.sent?
+      # A provider that answered without a message id still counts as sent; it just
+      # cannot receive delivered/read updates later.
+      recipient.update!(status: :sent, sent_at: campaign_contact.sent_at || Time.current)
+    end
   end
 end
 

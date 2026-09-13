@@ -1,5 +1,112 @@
 {
   "AUTOMATION": {
+    "HEADER": "Automation",
+    "DESCRIPTION": "Automation can replace and streamline existing processes that require manual effort, such as adding labels and assigning conversations to the most suitable agent. This allows the team to focus on their strengths while reducing time spent on routine tasks.",
+    "LEARN_MORE": "Learn more about automation",
+    "HEADER_BTN_TXT": "Add Automation Rule",
+    "LOADING": "Fetching automation rules",
+    "ADD": {
+      "TITLE": "Add Automation Rule",
+      "SUBMIT": "Create",
+      "CANCEL_BUTTON_TEXT": "Cancel",
+      "FORM": {
+        "NAME": {
+          "PLACEHOLDER": "Enter rule name",
+          "LABEL": "Rule Name",
+          "ERROR": "Name is required"
+        },
+        "DESC": {
+          "PLACEHOLDER": "Enter rule description",
+          "LABEL": "Description",
+          "ERROR": "Description is required"
+        },
+        "EVENT": {
+          "PLACEHOLDER": "Please select one",
+          "LABEL": "Event",
+          "ERROR": "Event is required"
+        },
+        "RUN_TYPE": {
+          "LABEL": "When should this rule run?",
+          "OPTIONS": {
+            "INSTANT": {
+              "LABEL": "Run instantly",
+              "DESCRIPTION": "Runs the moment an event happens, as long as the conditions match."
+            },
+            "WAIT": {
+              "LABEL": "Run after a wait",
+              "DESCRIPTION": "Waits for a set time and runs only if things are still the same. If they change, the rule is skipped."
+            }
+          }
+        },
+        "WAIT": {
+          "LABEL": "Wait condition",
+          "WHEN_LABEL": "When",
+          "STATUS_LABEL": "Status is",
+          "FOR_LABEL": "For",
+          "INBOX_LABEL": "Inbox",
+          "ERROR": "The wait must be between 10 minutes and 30 days",
+          "OPTIONS": {
+            "CONVERSATION_STATUS": "Conversation stays in a status",
+            "CUSTOMER_UNRESPONSIVE": "Customer hasn't replied",
+            "AGENT_UNRESPONSIVE": "No teammate has replied"
+          },
+          "DURATION": {
+            "MINUTES": "{count} minute | {count} minutes",
+            "HOURS": "{count} hour | {count} hours",
+            "DAYS": "{count} day | {count} days"
+          },
+          "EXPLANATION": {
+            "CONVERSATION_STATUS": "The clock starts when a conversation moves into this status. If it is still there {duration} later, the actions below run. If the status changes before then, nothing happens.",
+            "CUSTOMER_UNRESPONSIVE": "The clock starts when a teammate replies. If the customer hasn't written back {duration} later, the actions below run. If they do reply, nothing happens, and the next teammate reply starts the clock again.",
+            "AGENT_UNRESPONSIVE": "The clock starts when a customer sends a message. If no teammate has replied {duration} later, the actions below run. If someone replies before then, nothing happens."
+          },
+          "FOOTNOTE": "Only new activity starts a clock. Conversations already sitting in this state are picked up the next time something happens on them."
+        },
+        "CONDITIONS": {
+          "LABEL": "Conditions"
+        },
+        "ACTIONS": {
+          "LABEL": "Actions"
+        }
+      },
+      "CONDITION_BUTTON_LABEL": "Add Condition",
+      "ACTION_BUTTON_LABEL": "Add Action",
+      "API": {
+        "ERROR_MESSAGE": "Could not able to create a automation rule, Please try again later",
+        "SUCCESS_MESSAGE": "Automation rule added successfully"
+      }
+    },
+    "LIST": {
+      "TABLE_HEADER": {
+        "DESCRIPTION": "Description",
+        "CREATED_ON": "Created on",
+        "ACTIVE": "Active",
+        "NAME": "Name"
+      },
+      "404": "No automation rules found",
+      "404_DELAYED": "No rules run after a wait yet",
+      "TABS": {
+        "INSTANT": "Runs instantly",
+        "DELAYED": "Runs after a wait"
+      },
+      "DELAY_BADGE": "Runs after {delay}",
+      "DELAY_DISABLED_BANNER": "Delayed execution is turned off for this account, so the rules below that run after a wait are paused until it is turned back on."
+    },
+    "DELETE": {
+      "TITLE": "Delete Automation Rule",
+      "CONFIRM": {
+        "TITLE": "Confirm Deletion",
+        "MESSAGE": "Are you sure to delete ",
+        "NO": "No, Keep ",
+        "YES": "Yes, Delete "
+      },
+      "API": {
+        "ERROR_MESSAGE": "Could not able to delete a automation rule, Please try again later",
+        "SUCCESS_MESSAGE": "Automation rule deleted successfully"
+      },
+      "SUBMIT": "Delete",
+      "CANCEL_BUTTON_TEXT": "Cancel"
+    },
     "EDIT": {
       "TITLE": "Edit Automation Rule",
       "API": {
@@ -9,6 +116,13 @@
       "SUBMIT": "Update",
       "CANCEL_BUTTON_TEXT": "Cancel"
     },
+    "CLONE": {
+      "API": {
+        "ERROR_MESSAGE": "Could not clone automation rule, Please try again later",
+        "SUCCESS_MESSAGE": "Automation cloned successfully"
+      },
+      "TOOLTIP": "Clone"
+    },
     "FORM": {
       "RESET_MESSAGE": "Changing event type will reset the conditions and events you have added below",
       "EDIT": "Edit",
@@ -16,28 +130,19 @@
       "CREATE": "Create",
       "DELETE": "Delete"
     },
-    "DESCRIPTION": "Automation can replace and streamline existing processes that require manual effort, such as adding labels and assigning conversations to the most suitable agent. This allows the team to focus on their strengths while reducing time spent on routine tasks.",
-    "MESSAGE_TYPES": {
-      "INCOMING": "Incoming Message",
-      "OUTGOING": "Outgoing Message"
+    "CONDITION": {
+      "DELETE_MESSAGE": "You need to have atleast one condition to save",
+      "CONTACT_CUSTOM_ATTR_LABEL": "Contact Custom Attributes",
+      "CONVERSATION_CUSTOM_ATTR_LABEL": "Conversation Custom Attributes"
     },
-    "NONE_OPTION": "None",
-    "PRIORITY_TYPES": {
-      "URGENT": "Urgent",
-      "LOW": "Low",
-      "HIGH": "High",
-      "NONE": "None",
-      "MEDIUM": "Medium"
+    "ACTION": {
+      "DELETE_MESSAGE": "You need to have atleast one action to save",
+      "TEAM_MESSAGE_INPUT_PLACEHOLDER": "Enter your message here",
+      "TEAM_DROPDOWN_PLACEHOLDER": "Select teams",
+      "EMAIL_INPUT_PLACEHOLDER": "Enter email",
+      "URL_INPUT_PLACEHOLDER": "Enter URL",
+      "INSERT_CONTACT_EMAIL": "Use contact's email"
     },
-    "HEADER_BTN_TXT": "Add Automation Rule",
-    "ATTACHMENT": {
-      "LABEL_UPLOAD_FAILED": "Upload Failed",
-      "LABEL_UPLOADING": "Uploading...",
-      "UPLOAD_ERROR": "Could not upload attachment, Please try again",
-      "LABEL_IDLE": "Upload Attachment",
-      "LABEL_UPLOADED": "Successfully Uploaded"
-    },
-    "HEADER": "Automation",
     "TOGGLE": {
       "DEACTIVATION_TITLE": "Deactivate Automation Rule",
       "DEACTIVATION_DESCRIPTION": "This action will deactivate the automation rule '{automationName}'. Are you sure you want to proceed?",
@@ -50,56 +155,23 @@
       "DEACTIVATION_ERROR": "Could not Deactivate Automation, Please try again later",
       "DEACTIVATION_SUCCESFUL": "Automation Rule Deactivated Successfully"
     },
-    "CLONE": {
-      "API": {
-        "ERROR_MESSAGE": "Could not clone automation rule, Please try again later",
-        "SUCCESS_MESSAGE": "Automation cloned successfully"
-      },
-      "TOOLTIP": "Clone"
+    "ATTACHMENT": {
+      "LABEL_UPLOAD_FAILED": "Upload Failed",
+      "LABEL_UPLOADING": "Uploading...",
+      "UPLOAD_ERROR": "Could not upload attachment, Please try again",
+      "LABEL_IDLE": "Upload Attachment",
+      "LABEL_UPLOADED": "Successfully Uploaded"
     },
-    "ADD": {
-      "TITLE": "Add Automation Rule",
-      "API": {
-        "ERROR_MESSAGE": "Could not able to create a automation rule, Please try again later",
-        "SUCCESS_MESSAGE": "Automation rule added successfully"
-      },
-      "FORM": {
-        "CONDITIONS": {
-          "LABEL": "Conditions"
-        },
-        "DESC": {
-          "PLACEHOLDER": "Enter rule description",
-          "LABEL": "Description",
-          "ERROR": "Description is required"
-        },
-        "ACTIONS": {
-          "LABEL": "Actions"
-        },
-        "EVENT": {
-          "PLACEHOLDER": "Please select one",
-          "LABEL": "Event",
-          "ERROR": "Event is required"
-        },
-        "NAME": {
-          "PLACEHOLDER": "Enter rule name",
-          "LABEL": "Rule Name",
-          "ERROR": "Name is required"
-        }
-      },
-      "SUBMIT": "Create",
-      "CONDITION_BUTTON_LABEL": "Add Condition",
-      "CANCEL_BUTTON_TEXT": "Cancel",
-      "ACTION_BUTTON_LABEL": "Add Action"
+    "ERRORS": {
+      "VALUE_MUST_BE_BETWEEN_1_AND_998": "Value must be between 1 and 998",
+      "FILTER_OPERATOR_REQUIRED": "Filter operator is required",
+      "ATLEAST_ONE_CONDITION_REQUIRED": "At least one condition is required",
+      "ATLEAST_ONE_ACTION_REQUIRED": "At least one action is required",
+      "VALUE_REQUIRED": "Value is required",
+      "ACTION_PARAMETERS_REQUIRED": "Action parameters are required",
+      "ATTRIBUTE_KEY_REQUIRED": "Attribute key is required"
     },
-    "LIST": {
-      "TABLE_HEADER": {
-        "DESCRIPTION": "Description",
-        "CREATED_ON": "Created on",
-        "ACTIVE": "Active",
-        "NAME": "Name"
-      },
-      "404": "No automation rules found"
-    },
+    "NONE_OPTION": "None",
     "EVENTS": {
       "CONVERSATION_RESOLVED": "Conversation Resolved",
       "MESSAGE_CREATED": "Message Created",
@@ -107,7 +179,6 @@
       "CONVERSATION_CREATED": "Conversation Created",
       "CONVERSATION_OPENED": "Conversation Opened"
     },
-    "LOADING": "Fetching automation rules",
     "ACTIONS": {
       "SEND_MESSAGE": "Send a Message",
       "ADD_SLA": "Add SLA",
@@ -126,60 +197,34 @@
       "SNOOZE_CONVERSATION": "Snooze Conversation",
       "RESOLVE_CONVERSATION": "Resolve Conversation"
     },
-    "CONDITION": {
-      "DELETE_MESSAGE": "You need to have atleast one condition to save",
-      "CONTACT_CUSTOM_ATTR_LABEL": "Contact Custom Attributes",
-      "CONVERSATION_CUSTOM_ATTR_LABEL": "Conversation Custom Attributes"
+    "MESSAGE_TYPES": {
+      "INCOMING": "Incoming Message",
+      "OUTGOING": "Outgoing Message"
     },
-    "LEARN_MORE": "Learn more about automation",
+    "PRIORITY_TYPES": {
+      "URGENT": "Urgent",
+      "LOW": "Low",
+      "HIGH": "High",
+      "NONE": "None",
+      "MEDIUM": "Medium"
+    },
     "ATTRIBUTES": {
-      "ASSIGNEE_NAME": "Assignee",
-      "PRIORITY": "Priority",
-      "MESSAGE_CONTAINS": "Message Contains",
       "MESSAGE_TYPE": "Message Type",
-      "BROWSER_LANGUAGE": "Browser Language",
-      "LABELS": "Labels",
-      "INBOX": "Inbox",
-      "STATUS": "Status",
-      "TEAM_NAME": "Team",
-      "COMPANY_NAME": "Company",
-      "MAIL_SUBJECT": "Email Subject",
+      "MESSAGE_CONTAINS": "Message Content",
       "EMAIL": "Email",
-      "REFERER_LINK": "Referrer Link",
+      "INBOX": "Inbox",
       "CONVERSATION_LANGUAGE": "Conversation Language",
       "PHONE_NUMBER": "Phone Number",
-      "COUNTRY_NAME": "Country"
-    },
-    "ERRORS": {
-      "VALUE_MUST_BE_BETWEEN_1_AND_998": "Value must be between 1 and 998",
-      "FILTER_OPERATOR_REQUIRED": "Filter operator is required",
-      "ATLEAST_ONE_CONDITION_REQUIRED": "At least one condition is required",
-      "ATLEAST_ONE_ACTION_REQUIRED": "At least one action is required",
-      "VALUE_REQUIRED": "Value is required",
-      "ACTION_PARAMETERS_REQUIRED": "Action parameters are required",
-      "ATTRIBUTE_KEY_REQUIRED": "Attribute key is required"
-    },
-    "ACTION": {
-      "EMAIL_INPUT_PLACEHOLDER": "Enter email",
-      "URL_INPUT_PLACEHOLDER": "Enter URL",
-      "DELETE_MESSAGE": "You need to have atleast one action to save",
-      "TEAM_DROPDOWN_PLACEHOLDER": "Select teams",
-      "TEAM_MESSAGE_INPUT_PLACEHOLDER": "Enter your message here"
-    },
-    "DELETE": {
-      "TITLE": "Delete Automation Rule",
-      "CONFIRM": {
-        "TITLE": "Confirm Deletion",
-        "MESSAGE": "Are you sure to delete ",
-        "NO": "No, Keep ",
-        "YES": "Yes, Delete "
-      },
-      "API": {
-        "ERROR_MESSAGE": "Could not able to delete a automation rule, Please try again later",
-        "SUCCESS_MESSAGE": "Automation rule deleted successfully"
-      },
-      "SUBMIT": "Delete",
-      "CANCEL_BUTTON_TEXT": "Cancel"
+      "STATUS": "Status",
+      "BROWSER_LANGUAGE": "Browser Language",
+      "MAIL_SUBJECT": "Email Subject",
+      "COUNTRY_NAME": "Country",
+      "COMPANY_NAME": "Company",
+      "REFERER_LINK": "Referrer Link",
+      "ASSIGNEE_NAME": "Assignee",
+      "TEAM_NAME": "Team",
+      "PRIORITY": "Priority",
+      "LABELS": "Labels"
     }
   }
 }

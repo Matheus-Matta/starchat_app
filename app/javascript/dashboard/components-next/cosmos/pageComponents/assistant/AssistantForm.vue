@@ -119,6 +119,7 @@ watch(
 
     <Editor
       v-model="state.description"
+      :max-length="500"
       :label="t('COSMOS.ASSISTANTS.FORM.DESCRIPTION.LABEL')"
       :placeholder="t('COSMOS.ASSISTANTS.FORM.DESCRIPTION.PLACEHOLDER')"
       :message="formErrors.description"

@@ -1,12 +1,68 @@
 {
-  "COMPANIES_LAYOUT": {
-    "PAGINATION_FOOTER": {
-      "SHOWING": "Showing {startItem} – {endItem} of {totalItems} company | Showing {startItem} – {endItem} of {totalItems} companies"
-    }
-  },
   "COMPANIES": {
-    "EMPTY_STATE": {
-      "TITLE": "No companies found"
+    "HEADER": "Companies",
+    "SORT_BY": {
+      "LABEL": "Sort by",
+      "OPTIONS": {
+        "DOMAIN": "Domain",
+        "CREATED_AT": "Created at",
+        "CONTACTS_COUNT": "Contacts count",
+        "LAST_ACTIVITY_AT": "Last activity",
+        "NAME": "Name"
+      }
+    },
+    "ORDER": {
+      "LABEL": "Order",
+      "OPTIONS": {
+        "ASCENDING": "Ascending",
+        "DESCENDING": "Descending"
+      }
+    },
+    "SEARCH_PLACEHOLDER": "Search companies...",
+    "LOADING": "Loading companies...",
+    "UNNAMED": "Unnamed Company",
+    "CONTACTS_COUNT": "{n} contact | {n} contacts",
+    "ACTIONS": {
+      "CREATE": "Add company",
+      "IMPORT": {
+        "MENU_LABEL": "Import companies",
+        "TITLE": "Import companies",
+        "DESCRIPTION": "Import companies through a CSV or Excel file (XLS/XLSX).",
+        "DOWNLOAD_LABEL": "Download a sample CSV.",
+        "LABEL": "File (CSV or Excel):",
+        "IMPORT": "Import",
+        "CHOOSE_FILE": "Choose file",
+        "CHANGE": "Change",
+        "SUCCESS_MESSAGE": "You will be notified via email when the import is complete.",
+        "ERROR_MESSAGE": "There was an error, please try again"
+      },
+      "EXPORT": {
+        "MENU_LABEL": "Export companies",
+        "TITLE": "Export companies",
+        "FORMAT_CSV_LABEL": "CSV",
+        "FORMAT_CSV_DESC": "Compatible with Excel, Google Sheets, and other programs",
+        "FORMAT_XLSX_LABEL": "XLSX (Excel)",
+        "FORMAT_XLSX_DESC": "Native Excel file with formatting",
+        "DOWNLOAD": "Download",
+        "SEND_EMAIL": "Send by email",
+        "SUCCESS_MESSAGE": "Export is in progress. You will be notified on email when the export file is ready to download.",
+        "DOWNLOAD_SUCCESS_MESSAGE": "Download started successfully.",
+        "ERROR_MESSAGE": "There was an error, please try again"
+      }
+    },
+    "SELECTOR": {
+      "PLACEHOLDER": "Select company",
+      "CREATE_OPTION": "Add \"{name}\""
+    },
+    "CREATE": {
+      "TITLE": "Add company details",
+      "ACTIONS": {
+        "SAVE": "Add company"
+      },
+      "MESSAGES": {
+        "SUCCESS": "Company created.",
+        "ERROR": "Could not create the company."
+      }
     },
     "DETAIL": {
       "LOADING": "Loading company details...",
@@ -110,65 +166,13 @@
         }
       }
     },
-    "SEARCH_PLACEHOLDER": "Search companies...",
-    "CREATE": {
-      "TITLE": "Add company details",
-      "ACTIONS": {
-        "SAVE": "Add company"
-      },
-      "MESSAGES": {
-        "SUCCESS": "Company created.",
-        "ERROR": "Could not create the company."
-      }
-    },
-    "UNNAMED": "Unnamed Company",
-    "ACTIONS": {
-      "CREATE": "Add company",
-      "IMPORT": {
-        "MENU_LABEL": "Import companies",
-        "TITLE": "Import companies",
-        "DESCRIPTION": "Import companies through a CSV or Excel file (XLS/XLSX).",
-        "DOWNLOAD_LABEL": "Download a sample CSV.",
-        "LABEL": "File (CSV or Excel):",
-        "IMPORT": "Import",
-        "CHOOSE_FILE": "Choose file",
-        "CHANGE": "Change",
-        "SUCCESS_MESSAGE": "You will be notified via email when the import is complete.",
-        "ERROR_MESSAGE": "There was an error, please try again"
-      },
-      "EXPORT": {
-        "MENU_LABEL": "Export companies",
-        "TITLE": "Export companies",
-        "FORMAT_CSV_LABEL": "CSV",
-        "FORMAT_CSV_DESC": "Compatible with Excel, Google Sheets, and other programs",
-        "FORMAT_XLSX_LABEL": "XLSX (Excel)",
-        "FORMAT_XLSX_DESC": "Native Excel file with formatting",
-        "DOWNLOAD": "Download",
-        "SEND_EMAIL": "Send by email",
-        "SUCCESS_MESSAGE": "Export is in progress. You will be notified on email when the export file is ready to download.",
-        "DOWNLOAD_SUCCESS_MESSAGE": "Download started successfully.",
-        "ERROR_MESSAGE": "There was an error, please try again"
-      }
-    },
-    "SORT_BY": {
-      "LABEL": "Sort by",
-      "OPTIONS": {
-        "DOMAIN": "Domain",
-        "CREATED_AT": "Created at",
-        "CONTACTS_COUNT": "Contacts count",
-        "LAST_ACTIVITY_AT": "Last activity",
-        "NAME": "Name"
-      }
-    },
-    "HEADER": "Companies",
-    "CONTACTS_COUNT": "{n} contact | {n} contacts",
-    "LOADING": "Loading companies...",
-    "ORDER": {
-      "LABEL": "Order",
-      "OPTIONS": {
-        "ASCENDING": "Ascending",
-        "DESCENDING": "Descending"
-      }
+    "EMPTY_STATE": {
+      "TITLE": "No companies found"
+    }
+  },
+  "COMPANIES_LAYOUT": {
+    "PAGINATION_FOOTER": {
+      "SHOWING": "Showing {startItem} – {endItem} of {totalItems} company | Showing {startItem} – {endItem} of {totalItems} companies"
     }
   }
 }

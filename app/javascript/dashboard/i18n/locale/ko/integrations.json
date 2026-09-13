@@ -1,25 +1,27 @@
 {
   "INTEGRATION_SETTINGS": {
     "SHOPIFY": {
+      "HEADER": "Shopify",
       "DELETE": {
-        "TITLE": "Delete Shopify Integration",
-        "MESSAGE": "Are you sure you want to delete the Shopify integration?"
+        "TITLE": "Shopify 연동 삭제",
+        "MESSAGE": "Shopify 연동을 삭제하시겠습니까?"
       },
       "STORE_URL": {
-        "TITLE": "Connect Shopify Store",
-        "LABEL": "Store URL",
+        "TITLE": "Shopify 스토어 연결",
+        "LABEL": "스토어 URL",
         "PLACEHOLDER": "your-store.myshopify.com",
-        "HELP": "Enter your Shopify store's myshopify.com URL",
+        "HELP": "Shopify 스토어의 myshopify.com URL을 입력하십시오",
         "CANCEL": "취소",
-        "SUBMIT": "Connect Store"
+        "SUBMIT": "스토어 연결"
       },
-      "ERROR": "There was an error connecting to Shopify. Please try again or contact support if the issue persists.",
-      "HEADER": "Shopify"
+      "ERROR": "Shopify에 연결하는 중 오류가 발생했습니다. 다시 시도하시거나 문제가 지속되면 지원팀에 문의하십시오."
     },
     "HEADER": "통합",
-    "DESCRIPTION": "Starchats integrates with multiple tools and services to improve your team's efficiency. Explore the list below to configure your favorite apps.",
-    "LEARN_MORE": "Learn more about integrations",
-    "LOADING": "Fetching integrations",
+    "DESCRIPTION": "Starchats은 다양한 도구 및 서비스와 통합하여 팀의 효율성을 향상시킵니다. 아래 목록을 탐색하여 자주 사용하는 앱을 구성하십시오.",
+    "LEARN_MORE": "통합에 대해 자세히 알아보기",
+    "LOADING": "통합을 가져오는 중",
+    "SEARCH_PLACEHOLDER": "통합 검색...",
+    "NO_RESULTS": "검색과 일치하는 통합이 없습니다",
     "COSMOS": {
       "DISABLED": "계정에서 Cosmos이 활성화되어 있지 않습니다.",
       "CLICK_HERE_TO_CONFIGURE": "여기를 클릭하여 구성하십시오",
@@ -27,81 +29,14 @@
       "FAILED_TO_LOAD_CONSOLE": "Cosmos 콘솔을 로드하지 못했습니다. 페이지를 새로고침한 후 다시 시도하십시오."
     },
     "WEBHOOK": {
-      "SUBSCRIBED_EVENTS": "Subscribed Events",
-      "LEARN_MORE": "Learn more about webhooks",
-      "FORM": {
-        "CANCEL": "취소",
-        "DESC": "웹훅 이벤트는 Starchats 계정에서 일어나는 일에 대한 실시간 정보를 제공합니다. 콜백을 구성하려면 유효한 URL을 입력하십시오.",
-        "SUBSCRIPTIONS": {
-          "LABEL": "Events",
-          "EVENTS": {
-            "CONVERSATION_CREATED": "Conversation Created",
-            "CONVERSATION_STATUS_CHANGED": "Conversation Status Changed",
-            "CONVERSATION_UPDATED": "Conversation Updated",
-            "MESSAGE_CREATED": "Message created",
-            "MESSAGE_UPDATED": "Message updated",
-            "WEBWIDGET_TRIGGERED": "Live chat widget opened by the user",
-            "CONTACT_CREATED": "Contact created",
-            "CONTACT_UPDATED": "Contact updated",
-            "CONVERSATION_TYPING_ON": "Conversation Typing On",
-            "CONVERSATION_TYPING_OFF": "Conversation Typing Off"
-          }
-        },
-        "END_POINT": {
-          "LABEL": "웹훅 URL",
-          "PLACEHOLDER": "Example: {webhookExampleURL}",
-          "ERROR": "올바른 URL을 입력하십시오."
-        },
-        "EDIT_SUBMIT": "Update webhook",
-        "ADD_SUBMIT": "웹훅 만들기",
-        "NAME": {
-          "LABEL": "webhook 이름",
-          "PLACEHOLDER": "webhook 이름을 입력하십시오"
-        }
-      },
-      "TITLE": "웹훅",
-      "CONFIGURE": "구성",
-      "HEADER": "웹훅 설정",
-      "HEADER_BTN_TXT": "새 웹훅 추가",
-      "LOADING": "첨부된 웹훅을 가져오는 중",
-      "SEARCH_404": "이 쿼리와 일치하는 항목이 없음",
-      "SIDEBAR_TXT": "<p><b>라벨</b></p><p>라벨은 대화를 분류하고 우선순위를 정하는 데 도움이 된다. 사이드패널에서 대화에 라벨을 할당할 수 있다.</p><p>라벨은 계정에 연결되며 조직에서 사용자 정의 워크플로우를 만드는 데 사용할 수 있다. 라벨에 사용자 정의 색상을 지정할 수 있으며, 라벨을 쉽게 식별할 수 있다. 사이드바에 라벨을 표시하여 대화를 쉽게 필터링할 수 있다.</p>",
-      "LIST": {
-        "404": "이 계정에 구성된 웹훅이 없음.",
-        "TITLE": "웹훅 관리",
-        "TABLE_HEADER": {
-          "WEBHOOK_ENDPOINT": "웹훅 엔드포인트",
-          "ACTIONS": "액션"
-        }
-      },
-      "EDIT": {
-        "BUTTON_TEXT": "수정",
-        "TITLE": "Edit webhook",
-        "API": {
-          "SUCCESS_MESSAGE": "Webhook configuration updated successfully",
-          "ERROR_MESSAGE": "Woot 서버에 연결할 수 없음. 나중에 다시 시도하십시오."
-        }
-      },
-      "ADD": {
-        "CANCEL": "취소",
-        "TITLE": "새 웹훅 추가",
-        "API": {
-          "SUCCESS_MESSAGE": "Webhook configuration added successfully",
-          "ERROR_MESSAGE": "Woot 서버에 연결할 수 없음. 나중에 다시 시도하십시오."
-        }
-      },
-      "DELETE": {
-        "BUTTON_TEXT": "삭제",
-        "API": {
-          "SUCCESS_MESSAGE": "웹훅이 성공적으로 삭제됨",
-          "ERROR_MESSAGE": "Woot 서버에 연결할 수 없음. 나중에 다시 시도하십시오."
-        },
-        "CONFIRM": {
-          "TITLE": "삭제 확인",
-          "MESSAGE": "Are you sure to delete the webhook? ({webhookURL})",
-          "YES": "예, 삭제합니다. ",
-          "NO": "아니요, 유지합니다."
-        }
+      "SUBSCRIBED_EVENTS": "구독된 이벤트",
+      "LEARN_MORE": "webhook에 대해 자세히 알아보기",
+      "PAYWALL": {
+        "TITLE": "Webhooks are available on paid plans",
+        "AVAILABLE_ON": "Use webhooks to receive real-time events from your Starchats account.",
+        "UPGRADE_PROMPT": "Upgrade to the Startups, Business, or Enterprise plan to use webhooks.",
+        "UPGRADE_NOW": "지금 업그레이드",
+        "CANCEL_ANYTIME": "Change or cancel your plan anytime."
       },
       "SECRET": {
         "LABEL": "Secret",
@@ -113,95 +48,132 @@
       },
       "COUNT": "{n}개의 웹훅 | {n}개의 웹훅",
       "SEARCH_PLACEHOLDER": "웹훅 검색...",
-      "NO_RESULTS": "검색과 일치하는 웹훅이 없습니다"
+      "NO_RESULTS": "검색과 일치하는 웹훅이 없습니다",
+      "FORM": {
+        "CANCEL": "취소",
+        "DESC": "webhook 이벤트는 Starchats 계정에서 일어나는 일에 대한 실시간 정보를 제공합니다. 콜백을 구성하려면 유효한 URL을 입력하십시오.",
+        "SUBSCRIPTIONS": {
+          "LABEL": "이벤트",
+          "EVENTS": {
+            "CONVERSATION_CREATED": "대화 생성됨",
+            "CONVERSATION_STATUS_CHANGED": "대화 상태 변경됨",
+            "CONVERSATION_UPDATED": "대화 업데이트됨",
+            "MESSAGE_CREATED": "메시지 생성됨",
+            "MESSAGE_UPDATED": "메시지 업데이트됨",
+            "WEBWIDGET_TRIGGERED": "사용자가 실시간 채팅 위젯을 열었습니다",
+            "CONTACT_CREATED": "연락처 생성됨",
+            "CONTACT_UPDATED": "연락처 업데이트됨",
+            "CONVERSATION_TYPING_ON": "대화 입력 중",
+            "CONVERSATION_TYPING_OFF": "대화 입력 중지",
+            "INBOX_UPDATED": "Inbox updated"
+          }
+        },
+        "NAME": {
+          "LABEL": "webhook 이름",
+          "PLACEHOLDER": "webhook 이름을 입력하십시오"
+        },
+        "END_POINT": {
+          "LABEL": "webhook URL",
+          "PLACEHOLDER": "예: {webhookExampleURL}",
+          "ERROR": "올바른 URL을 입력하십시오."
+        },
+        "EDIT_SUBMIT": "webhook 업데이트",
+        "ADD_SUBMIT": "webhook 만들기"
+      },
+      "TITLE": "webhook",
+      "CONFIGURE": "구성",
+      "HEADER": "webhook 설정",
+      "HEADER_BTN_TXT": "새 webhook 추가",
+      "LOADING": "연결된 webhook을 가져오는 중",
+      "SEARCH_404": "이 쿼리와 일치하는 항목이 없습니다",
+      "SIDEBAR_TXT": "<p><b>webhook</b> </p> <p>webhook은 모든 계정에 대해 정의할 수 있는 HTTP 콜백입니다. Starchats에서 메시지 생성과 같은 이벤트에 의해 트리거됩니다. 이 계정에 대해 하나 이상의 webhook을 만들 수 있습니다. <br /><br /> <b>webhook</b>을 만들려면 <b>새 webhook 추가</b> 버튼을 클릭하십시오. 삭제 버튼을 클릭하여 기존 webhook을 제거할 수도 있습니다.</p>",
+      "LIST": {
+        "404": "이 계정에 구성된 webhook이 없습니다.",
+        "TITLE": "webhook 관리",
+        "TABLE_HEADER": {
+          "WEBHOOK_ENDPOINT": "webhook 엔드포인트",
+          "ACTIONS": "액션"
+        }
+      },
+      "EDIT": {
+        "BUTTON_TEXT": "수정",
+        "TITLE": "webhook 수정",
+        "API": {
+          "SUCCESS_MESSAGE": "webhook 구성이 성공적으로 업데이트되었습니다",
+          "ERROR_MESSAGE": "Woot 서버에 연결할 수 없습니다. 나중에 다시 시도하십시오."
+        }
+      },
+      "ADD": {
+        "CANCEL": "취소",
+        "TITLE": "새 webhook 추가",
+        "API": {
+          "SUCCESS_MESSAGE": "webhook 구성이 성공적으로 추가되었습니다",
+          "ERROR_MESSAGE": "Woot 서버에 연결할 수 없습니다. 나중에 다시 시도하십시오."
+        }
+      },
+      "DELETE": {
+        "BUTTON_TEXT": "삭제",
+        "API": {
+          "SUCCESS_MESSAGE": "webhook이 성공적으로 삭제되었습니다",
+          "ERROR_MESSAGE": "Woot 서버에 연결할 수 없습니다. 나중에 다시 시도하십시오."
+        },
+        "CONFIRM": {
+          "TITLE": "삭제 확인",
+          "MESSAGE": "webhook을 삭제하시겠습니까? ({webhookURL})",
+          "YES": "예, 삭제합니다 ",
+          "NO": "아니요, 유지합니다"
+        }
+      }
     },
     "SLACK": {
+      "HEADER": "Slack",
       "DELETE": "삭제",
       "DELETE_CONFIRMATION": {
-        "TITLE": "Delete the integration",
-        "MESSAGE": "Are you sure you want to delete the integration? Doing so will result in the loss of access to conversations on your Slack workspace."
+        "TITLE": "연동 삭제",
+        "MESSAGE": "연동을 삭제하시겠습니까? 삭제하면 Slack 워크스페이스의 대화에 대한 액세스가 사라집니다."
       },
       "HELP_TEXT": {
-        "TITLE": "Using Slack Integration",
-        "BODY": "With this integration, all of your incoming conversations will be synced to the ***{selectedChannelName}*** channel in your Slack workspace. You can manage all your customer conversations right within the channel and never miss a message.\n\nHere are the main features of the integration:\n\n**Respond to conversations from within Slack:** To respond to a conversation in the ***{selectedChannelName}*** Slack channel, simply type out your message and send it as a thread. This will create a response back to the customer through Starchats. It's that simple!\n\n **Create private notes:** If you want to create private notes instead of replies, start your message with ***`note:`***. This ensures that your message is kept private and won't be visible to the customer.\n\n**Associate an agent profile:** If the person who replied on Slack has an agent profile in Starchats under the same email, the replies will be associated with that agent profile automatically. This means you can easily track who said what and when. On the other hand, when the replier doesn't have an associated agent profile, the replies will appear from the bot profile to the customer.",
-        "SELECTED": "selected"
+        "TITLE": "Slack 연동 사용 방법",
+        "BODY": "이 연동을 통해 모든 수신 대화가 Slack 워크스페이스의 ***{selectedChannelName}*** 채널에 동기화됩니다. 채널 내에서 바로 모든 고객 대화를 관리할 수 있으며 메시지를 놓치지 않습니다.\n\n이 연동의 주요 기능은 다음과 같습니다:\n\n**Slack 내에서 대화에 응답하기:** ***{selectedChannelName}*** Slack 채널에서 대화에 응답하려면 메시지를 입력하고 스레드로 전송하십시오. 이렇게 하면 Starchats을 통해 고객에게 응답이 생성됩니다. 매우 간단합니다!\n\n **비공개 메모 작성:** 답장 대신 비공개 메모를 작성하려면 메시지를 ***`note:`***로 시작하십시오. 이렇게 하면 메시지가 비공개로 유지되며 고객에게 표시되지 않습니다.\n\n**상담원 프로필 연결:** Slack에서 답장한 사람이 동일한 이메일로 Starchats에 상담원 프로필을 가지고 있는 경우, 답장이 자동으로 해당 상담원 프로필과 연결됩니다. 이를 통해 누가 언제 무엇을 말했는지 쉽게 추적할 수 있습니다. 반면 답장한 사람에게 연결된 상담원 프로필이 없는 경우, 고객에게는 봇 프로필에서 보낸 것으로 표시됩니다.",
+        "SELECTED": "선택됨"
       },
       "SELECT_CHANNEL": {
-        "OPTION_LABEL": "Select a channel",
+        "OPTION_LABEL": "채널 선택",
         "UPDATE": "업데이트",
-        "BUTTON_TEXT": "Connect channel",
-        "DESCRIPTION": "Your Slack workspace is now linked with Starchats. However, the integration is currently inactive. To activate the integration and connect a channel to Starchats, please click the button below.\n\n**Note:** If you are attempting to connect a private channel, add the Starchats app to the Slack channel before proceeding with this step.",
-        "ATTENTION_REQUIRED": "Attention required",
-        "EXPIRED": "Your Slack integration has expired. To continue receiving messages on Slack, please delete the integration and connect your workspace again."
+        "BUTTON_TEXT": "채널 연결",
+        "DESCRIPTION": "Slack 워크스페이스가 Starchats에 연결되었습니다. 그러나 현재 연동이 비활성 상태입니다. 연동을 활성화하고 채널을 Starchats에 연결하려면 아래 버튼을 클릭하십시오.\n\n**참고:** 비공개 채널을 연결하려는 경우, 이 단계를 진행하기 전에 Starchats 앱을 Slack 채널에 추가하십시오.",
+        "ATTENTION_REQUIRED": "주의가 필요합니다",
+        "EXPIRED": "Slack 연동이 만료되었습니다. Slack에서 메시지를 계속 수신하려면 연동을 삭제하고 워크스페이스를 다시 연결하십시오."
       },
-      "UPDATE_ERROR": "There was an error updating the integration, please try again",
-      "UPDATE_SUCCESS": "The channel is connected successfully",
-      "FAILED_TO_FETCH_CHANNELS": "There was an error fetching the channels from Slack, please try again",
-      "HEADER": "Slack"
+      "UPDATE_ERROR": "연동을 업데이트하는 중 오류가 발생했습니다. 다시 시도하십시오.",
+      "UPDATE_SUCCESS": "채널이 성공적으로 연결되었습니다",
+      "FAILED_TO_FETCH_CHANNELS": "Slack에서 채널을 가져오는 중 오류가 발생했습니다. 다시 시도하십시오."
     },
     "DYTE": {
-      "CLICK_HERE_TO_JOIN": "Click here to join",
-      "LEAVE_THE_ROOM": "Leave the room",
-      "START_VIDEO_CALL_HELP_TEXT": "Start a new video call with the customer",
-      "JOIN_ERROR": "There was an error joining the call, please try again",
-      "CREATE_ERROR": "There was an error creating a meeting link, please try again"
+      "CLICK_HERE_TO_JOIN": "여기를 클릭하여 참여하십시오",
+      "LEAVE_THE_ROOM": "방 나가기",
+      "START_VIDEO_CALL_HELP_TEXT": "고객과 새 영상 통화를 시작합니다",
+      "JOIN_ERROR": "통화에 참여하는 중 오류가 발생했습니다. 다시 시도하십시오.",
+      "CREATE_ERROR": "회의 링크를 생성하는 중 오류가 발생했습니다. 다시 시도하십시오."
     },
     "OPEN_AI": {
-      "AI_ASSIST": "AI Assist",
-      "WITH_AI": " {option} with AI ",
+      "AI_ASSIST": "AI 어시스트",
+      "WITH_AI": " AI로 {option} ",
       "OPTIONS": {
-        "REPLY_SUGGESTION": "Reply Suggestion",
-        "SUMMARIZE": "Summarize",
-        "REPHRASE": "Improve Writing",
-        "FIX_SPELLING_GRAMMAR": "Fix Spelling and Grammar",
-        "SHORTEN": "Shorten",
-        "EXPAND": "Expand",
-        "MAKE_FRIENDLY": "Change message tone to friendly",
-        "MAKE_FORMAL": "Use formal tone",
-        "SIMPLIFY": "Simplify",
+        "REPLY_SUGGESTION": "답장 제안",
+        "SUMMARIZE": "요약",
+        "REPHRASE": "문장 개선",
+        "FIX_SPELLING_GRAMMAR": "맞춤법 및 문법 수정",
+        "SHORTEN": "줄이기",
+        "EXPAND": "확장",
+        "MAKE_FRIENDLY": "메시지 톤을 친근하게 변경",
+        "MAKE_FORMAL": "격식체 사용",
+        "SIMPLIFY": "간소화",
         "CONFIDENT": "자신감 있는 톤 사용",
         "PROFESSIONAL": "전문적인 톤 사용",
         "CASUAL": "캐주얼한 톤 사용",
         "STRAIGHTFORWARD": "직설적인 톤 사용"
       },
-      "ASSISTANCE_MODAL": {
-        "DRAFT_TITLE": "Draft content",
-        "GENERATED_TITLE": "Generated content",
-        "AI_WRITING": "AI is writing",
-        "BUTTONS": {
-          "APPLY": "Use this suggestion",
-          "CANCEL": "취소"
-        }
-      },
-      "CTA_MODAL": {
-        "TITLE": "Integrate with OpenAI",
-        "DESC": "Bring advanced AI features to your dashboard with OpenAI's GPT models. To begin, enter the API key from your OpenAI account.",
-        "KEY_PLACEHOLDER": "Enter your OpenAI API key",
-        "BUTTONS": {
-          "NEED_HELP": "Need help?",
-          "DISMISS": "Dismiss",
-          "FINISH": "Finish Setup"
-        },
-        "DISMISS_MESSAGE": "You can setup OpenAI integration later Whenever you want.",
-        "SUCCESS_MESSAGE": "OpenAI integration setup successfully"
-      },
-      "TITLE": "Improve With AI",
-      "SUMMARY_TITLE": "Summary with AI",
-      "REPLY_TITLE": "Reply suggestion with AI",
-      "SUBTITLE": "An improved reply will be generated using AI, based on your current draft.",
-      "TONE": {
-        "TITLE": "Tone",
-        "OPTIONS": {
-          "PROFESSIONAL": "Professional",
-          "FRIENDLY": "Friendly"
-        }
-      },
-      "BUTTONS": {
-        "GENERATE": "Generate",
-        "GENERATING": "Generating...",
-        "CANCEL": "취소"
-      },
-      "GENERATE_ERROR": "There was an error processing the content, please try again",
       "REPLY_OPTIONS": {
         "IMPROVE_REPLY": "답장 개선",
         "IMPROVE_REPLY_SELECTION": "선택 항목 개선",
@@ -219,178 +191,289 @@
         "SUGGESTION": "답장 제안",
         "SUMMARIZE": "대화 요약",
         "ASK_COPILOT": "Copilot에게 질문"
-      }
+      },
+      "ASSISTANCE_MODAL": {
+        "DRAFT_TITLE": "초안 내용",
+        "GENERATED_TITLE": "생성된 내용",
+        "AI_WRITING": "AI가 작성 중입니다",
+        "BUTTONS": {
+          "APPLY": "이 제안 사용",
+          "CANCEL": "취소"
+        }
+      },
+      "CTA_MODAL": {
+        "TITLE": "OpenAI와 통합",
+        "DESC": "OpenAI의 GPT 모델을 사용하여 대시보드에 고급 AI 기능을 도입하십시오. 시작하려면 OpenAI 계정의 API 키를 입력하십시오.",
+        "KEY_PLACEHOLDER": "OpenAI API 키를 입력하십시오",
+        "BUTTONS": {
+          "NEED_HELP": "도움이 필요하십니까?",
+          "DISMISS": "닫기",
+          "FINISH": "설정 완료"
+        },
+        "DISMISS_MESSAGE": "OpenAI 연동은 원하실 때 언제든지 설정할 수 있습니다.",
+        "SUCCESS_MESSAGE": "OpenAI 연동이 성공적으로 설정되었습니다"
+      },
+      "TITLE": "AI로 개선",
+      "SUMMARY_TITLE": "AI 요약",
+      "REPLY_TITLE": "AI 답장 제안",
+      "SUBTITLE": "현재 초안을 기반으로 AI를 사용하여 개선된 답장이 생성됩니다.",
+      "TONE": {
+        "TITLE": "톤",
+        "OPTIONS": {
+          "PROFESSIONAL": "전문적",
+          "FRIENDLY": "친근한"
+        }
+      },
+      "BUTTONS": {
+        "GENERATE": "생성",
+        "GENERATING": "생성 중...",
+        "CANCEL": "취소"
+      },
+      "GENERATE_ERROR": "내용을 처리하는 중 오류가 발생했습니다. OpenAI API 키를 확인한 후 다시 시도하십시오."
     },
     "DELETE": {
       "BUTTON_TEXT": "삭제",
       "API": {
-        "SUCCESS_MESSAGE": "통합이 성공적으로 삭제됨."
+        "SUCCESS_MESSAGE": "통합이 성공적으로 삭제되었습니다"
       }
     },
     "CONNECT": {
       "BUTTON_TEXT": "연결"
     },
     "DASHBOARD_APPS": {
-      "TITLE": "Dashboard Apps",
-      "HEADER_BTN_TXT": "Add a new dashboard app",
-      "SIDEBAR_TXT": "<p><b>Dashboard Apps</b></p><p>Dashboard Apps allow organizations to embed an application inside the Starchats dashboard to provide the context for customer support agents. This feature allows you to create an application independently and embed that inside the dashboard to provide user information, their orders, or their previous payment history.</p><p>When you embed your application using the dashboard in Starchats, your application will get the context of the conversation and contact as a window event. Implement a listener for the message event on your page to receive the context.</p><p>To add a new dashboard app, click on the button 'Add a new dashboard app'.</p>",
-      "DESCRIPTION": "Dashboard Apps allow organizations to embed an application inside the dashboard to provide the context for customer support agents. This feature allows you to create an application independently and embed that to provide user information, their orders, or their previous payment history.",
-      "LEARN_MORE": "Learn more about Dashboard Apps",
+      "TITLE": "대시보드 앱",
+      "HEADER_BTN_TXT": "새 대시보드 앱 추가",
+      "SIDEBAR_TXT": "<p><b>대시보드 앱</b></p><p>대시보드 앱을 사용하면 조직이 Starchats 대시보드 내에 애플리케이션을 임베드하여 고객 지원 상담원에게 컨텍스트를 제공할 수 있습니다. 이 기능을 사용하면 독립적으로 애플리케이션을 만들고 대시보드 내에 임베드하여 사용자 정보, 주문 내역 또는 이전 결제 내역을 제공할 수 있습니다.</p><p>Starchats의 대시보드를 사용하여 애플리케이션을 임베드하면, 애플리케이션은 대화 및 연락처 컨텍스트를 윈도우 이벤트로 수신합니다. 컨텍스트를 수신하려면 페이지에서 메시지 이벤트에 대한 리스너를 구현하십시오.</p><p>새 대시보드 앱을 추가하려면 '새 대시보드 앱 추가' 버튼을 클릭하십시오.</p>",
+      "DESCRIPTION": "대시보드 앱을 사용하면 조직이 대시보드 내에 애플리케이션을 임베드하여 고객 지원 상담원에게 컨텍스트를 제공할 수 있습니다. 이 기능을 사용하면 독립적으로 애플리케이션을 만들고 임베드하여 사용자 정보, 주문 내역 또는 이전 결제 내역을 제공할 수 있습니다.",
+      "LEARN_MORE": "대시보드 앱에 대해 자세히 알아보기",
+      "COUNT": "{n}개의 대시보드 앱 | {n}개의 대시보드 앱",
+      "SEARCH_PLACEHOLDER": "대시보드 앱 검색...",
+      "NO_RESULTS": "검색과 일치하는 대시보드 앱이 없습니다",
       "LIST": {
-        "404": "There are no dashboard apps configured on this account yet",
-        "LOADING": "Fetching dashboard apps...",
+        "404": "이 계정에 구성된 대시보드 앱이 아직 없습니다",
+        "LOADING": "대시보드 앱을 가져오는 중...",
         "TABLE_HEADER": {
           "NAME": "이름",
-          "ENDPOINT": "Endpoint",
+          "ENDPOINT": "엔드포인트",
           "ACTIONS": "액션"
         },
-        "EDIT_TOOLTIP": "Edit app",
-        "DELETE_TOOLTIP": "Delete app"
+        "EDIT_TOOLTIP": "앱 수정",
+        "DELETE_TOOLTIP": "앱 삭제"
       },
       "FORM": {
         "TITLE_LABEL": "이름",
-        "TITLE_PLACEHOLDER": "Enter a name for your dashboard app",
-        "TITLE_ERROR": "A name for the dashboard app is required",
-        "URL_LABEL": "Endpoint",
-        "URL_PLACEHOLDER": "Enter the endpoint URL where your app is hosted",
-        "URL_ERROR": "A valid URL is required"
+        "TITLE_PLACEHOLDER": "대시보드 앱의 이름을 입력하십시오",
+        "TITLE_ERROR": "대시보드 앱의 이름은 필수입니다",
+        "URL_LABEL": "엔드포인트",
+        "URL_PLACEHOLDER": "앱이 호스팅되는 엔드포인트 URL을 입력하십시오",
+        "URL_ERROR": "유효한 URL이 필요합니다"
       },
       "CREATE": {
-        "HEADER": "Add a new dashboard app",
+        "HEADER": "새 대시보드 앱 추가",
         "FORM_SUBMIT": "보내기",
         "FORM_CANCEL": "취소",
-        "API_SUCCESS": "Dashboard app configured successfully",
-        "API_ERROR": "We couldn't create an app. Please try again later"
+        "API_SUCCESS": "대시보드 앱이 성공적으로 구성되었습니다",
+        "API_ERROR": "앱을 만들 수 없었습니다. 나중에 다시 시도하십시오."
       },
       "UPDATE": {
-        "HEADER": "Edit dashboard app",
+        "HEADER": "대시보드 앱 수정",
         "FORM_SUBMIT": "업데이트",
         "FORM_CANCEL": "취소",
-        "API_SUCCESS": "Dashboard app updated successfully",
-        "API_ERROR": "We couldn't update the app. Please try again later"
+        "API_SUCCESS": "대시보드 앱이 성공적으로 업데이트되었습니다",
+        "API_ERROR": "앱을 업데이트할 수 없었습니다. 나중에 다시 시도하십시오."
       },
       "DELETE": {
-        "CONFIRM_YES": "Yes, delete it",
-        "CONFIRM_NO": "No, keep it",
-        "TITLE": "Confirm deletion",
-        "MESSAGE": "Are you sure to delete the app - {appName}?",
-        "API_SUCCESS": "Dashboard app deleted successfully",
-        "API_ERROR": "We couldn't delete the app. Please try again later"
-      },
-      "COUNT": "{n}개의 대시보드 앱 | {n}개의 대시보드 앱",
-      "SEARCH_PLACEHOLDER": "대시보드 앱 검색...",
-      "NO_RESULTS": "검색과 일치하는 대시보드 앱이 없습니다"
+        "CONFIRM_YES": "예, 삭제합니다",
+        "CONFIRM_NO": "아니요, 유지합니다",
+        "TITLE": "삭제 확인",
+        "MESSAGE": "앱을 삭제하시겠습니까 - {appName}?",
+        "API_SUCCESS": "대시보드 앱이 성공적으로 삭제되었습니다",
+        "API_ERROR": "앱을 삭제할 수 없었습니다. 나중에 다시 시도하십시오."
+      }
     },
     "LINEAR": {
-      "ADD_OR_LINK_BUTTON": "Create/Link Linear Issue",
-      "LOADING": "Fetching linear issues...",
-      "LOADING_ERROR": "There was an error fetching the linear issues, please try again",
+      "HEADER": "Linear",
+      "ADD_OR_LINK_BUTTON": "Linear 이슈 생성/연결",
+      "LOADING": "Linear 이슈를 가져오는 중...",
+      "LOADING_ERROR": "Linear 이슈를 가져오는 중 오류가 발생했습니다. 다시 시도하십시오.",
       "CREATE": "만들기",
       "LINK": {
-        "SEARCH": "Search issues",
-        "SELECT": "Select issue",
-        "TITLE": "링크",
-        "EMPTY_LIST": "No linear issues found",
-        "LOADING": "Loading",
-        "ERROR": "There was an error fetching the linear issues, please try again",
-        "LINK_SUCCESS": "Issue linked successfully",
-        "LINK_ERROR": "There was an error linking the issue, please try again",
-        "LINK_TITLE": "Conversation (#{conversationId}) with {name}"
+        "SEARCH": "이슈 검색",
+        "SELECT": "이슈 선택",
+        "TITLE": "연결",
+        "EMPTY_LIST": "Linear 이슈를 찾을 수 없습니다",
+        "LOADING": "로딩 중",
+        "ERROR": "Linear 이슈를 가져오는 중 오류가 발생했습니다. 다시 시도하십시오.",
+        "LINK_SUCCESS": "이슈가 성공적으로 연결되었습니다",
+        "LINK_ERROR": "이슈를 연결하는 중 오류가 발생했습니다. 다시 시도하십시오.",
+        "LINK_TITLE": "대화 (#{conversationId}) - {name}"
       },
       "ADD_OR_LINK": {
-        "TITLE": "Create/link linear issue",
-        "DESCRIPTION": "Create Linear issues from conversations, or link existing ones for seamless tracking.",
+        "TITLE": "Linear 이슈 생성/연결",
+        "DESCRIPTION": "대화에서 Linear 이슈를 생성하거나 기존 이슈를 연결하여 원활하게 추적할 수 있습니다.",
         "FORM": {
           "TITLE": {
-            "LABEL": "Title",
-            "PLACEHOLDER": "Enter title",
-            "REQUIRED_ERROR": "Title is required"
+            "LABEL": "제목",
+            "PLACEHOLDER": "제목을 입력하십시오",
+            "REQUIRED_ERROR": "제목은 필수입니다"
           },
           "DESCRIPTION": {
-            "LABEL": "내용",
-            "PLACEHOLDER": "Enter description"
+            "LABEL": "설명",
+            "PLACEHOLDER": "설명을 입력하십시오"
           },
           "TEAM": {
-            "LABEL": "Team",
+            "LABEL": "팀",
             "PLACEHOLDER": "팀 선택",
-            "SEARCH": "Search team",
-            "REQUIRED_ERROR": "Team is required"
+            "SEARCH": "팀 검색",
+            "REQUIRED_ERROR": "팀은 필수입니다"
           },
           "ASSIGNEE": {
-            "LABEL": "Assignee",
-            "PLACEHOLDER": "Select assignee",
-            "SEARCH": "Search assignee"
+            "LABEL": "담당자",
+            "PLACEHOLDER": "담당자 선택",
+            "SEARCH": "담당자 검색"
           },
           "PRIORITY": {
-            "LABEL": "Priority",
-            "PLACEHOLDER": "Select priority",
-            "SEARCH": "Search priority"
+            "LABEL": "우선순위",
+            "PLACEHOLDER": "우선순위 선택",
+            "SEARCH": "우선순위 검색"
           },
           "LABEL": {
-            "LABEL": "Label",
-            "PLACEHOLDER": "Select label",
-            "SEARCH": "Search label"
+            "LABEL": "라벨",
+            "PLACEHOLDER": "라벨 선택",
+            "SEARCH": "라벨 검색"
           },
           "STATUS": {
             "LABEL": "상태",
-            "PLACEHOLDER": "Select status",
-            "SEARCH": "Search status"
+            "PLACEHOLDER": "상태 선택",
+            "SEARCH": "상태 검색"
           },
           "PROJECT": {
-            "LABEL": "Project",
-            "PLACEHOLDER": "Select project",
-            "SEARCH": "Search project"
+            "LABEL": "프로젝트",
+            "PLACEHOLDER": "프로젝트 선택",
+            "SEARCH": "프로젝트 검색"
           }
         },
         "CREATE": "만들기",
         "CANCEL": "취소",
-        "CREATE_SUCCESS": "Issue created successfully",
-        "CREATE_ERROR": "There was an error creating the issue, please try again",
-        "LOADING_TEAM_ERROR": "There was an error fetching the teams, please try again",
-        "LOADING_TEAM_ENTITIES_ERROR": "There was an error fetching the team entities, please try again"
+        "CREATE_SUCCESS": "이슈가 성공적으로 생성되었습니다",
+        "CREATE_ERROR": "이슈를 생성하는 중 오류가 발생했습니다. 다시 시도하십시오.",
+        "LOADING_TEAM_ERROR": "팀을 가져오는 중 오류가 발생했습니다. 다시 시도하십시오.",
+        "LOADING_TEAM_ENTITIES_ERROR": "팀 엔티티를 가져오는 중 오류가 발생했습니다. 다시 시도하십시오."
       },
       "ISSUE": {
         "STATUS": "상태",
-        "PRIORITY": "Priority",
-        "ASSIGNEE": "Assignee",
+        "PRIORITY": "우선순위",
+        "ASSIGNEE": "담당자",
         "LABELS": "라벨",
-        "CREATED_AT": "Created at {createdAt}"
+        "CREATED_AT": "생성일: {createdAt}"
       },
       "UNLINK": {
-        "TITLE": "Unlink",
-        "SUCCESS": "Issue unlinked successfully",
-        "ERROR": "There was an error unlinking the issue, please try again"
+        "TITLE": "연결 해제",
+        "SUCCESS": "이슈 연결이 성공적으로 해제되었습니다",
+        "ERROR": "이슈 연결을 해제하는 중 오류가 발생했습니다. 다시 시도하십시오."
       },
-      "NO_LINKED_ISSUES": "No linked issues found",
+      "NO_LINKED_ISSUES": "연결된 이슈가 없습니다",
       "DELETE": {
-        "TITLE": "Are you sure you want to delete the integration?",
-        "MESSAGE": "Are you sure you want to delete the integration?",
-        "CONFIRM": "Yes, delete",
+        "TITLE": "연동을 삭제하시겠습니까?",
+        "MESSAGE": "연동을 삭제하시겠습니까?",
+        "CONFIRM": "예, 삭제합니다",
         "CANCEL": "취소"
       },
       "CTA": {
-        "TITLE": "Connect to Linear",
-        "AGENT_DESCRIPTION": "Linear workspace is not connected. Request your administrator to connect a workspace to use this integration.",
-        "DESCRIPTION": "Linear workspace is not connected. Click the button below to connect your workspace to use this integration.",
-        "BUTTON_TEXT": "Connect Linear workspace"
-      },
-      "HEADER": "Linear"
+        "TITLE": "Linear에 연결",
+        "AGENT_DESCRIPTION": "Linear 워크스페이스가 연결되어 있지 않습니다. 이 연동을 사용하려면 관리자에게 워크스페이스 연결을 요청하십시오.",
+        "DESCRIPTION": "Linear 워크스페이스가 연결되어 있지 않습니다. 이 연동을 사용하려면 아래 버튼을 클릭하여 워크스페이스를 연결하십시오.",
+        "BUTTON_TEXT": "Linear 워크스페이스 연결"
+      }
     },
     "NOTION": {
+      "HEADER": "Notion",
       "DELETE": {
-        "TITLE": "Are you sure you want to delete the Notion integration?",
-        "MESSAGE": "Deleting this integration will remove access to your Notion workspace and stop all related functionality.",
-        "CONFIRM": "Yes, delete",
+        "TITLE": "Notion 연동을 삭제하시겠습니까?",
+        "MESSAGE": "이 연동을 삭제하면 Notion 워크스페이스에 대한 액세스가 제거되고 모든 관련 기능이 중지됩니다.",
+        "CONFIRM": "예, 삭제합니다",
         "CANCEL": "취소"
-      },
-      "HEADER": "Notion"
-    },
-    "SEARCH_PLACEHOLDER": "통합 검색...",
-    "NO_RESULTS": "검색과 일치하는 통합이 없습니다"
+      }
+    }
   },
   "COSMOS": {
     "NAME": "Cosmos",
     "HEADER_KNOW_MORE": "자세히 알아보기",
+    "OVERVIEW": {
+      "HEADER": "개요",
+      "WELCOME": {
+        "LABEL": "Cosmos summary",
+        "LOADING": "Generating summary…"
+      },
+      "INBOX_BANNER": {
+        "TEXT": "This assistant isn't connected to any inbox yet, so it won't respond to conversations.",
+        "ACTION": "Connect inbox",
+        "DISMISS": "닫기"
+      },
+      "COVERAGE_BANNER": {
+        "TEXT": "{count} FAQ suggestions are ready for review, keeping coverage at {coverage}%. Approve them so your assistant can resolve more on its own.",
+        "ACTION": "Review suggestions",
+        "DISMISS": "닫기"
+      },
+      "RANGES": {
+        "LAST_DAYS": "Last {count} days",
+        "THIS_MONTH": "이번 달",
+        "LAST_MONTH": "지난 달"
+      },
+      "METRICS": {
+        "HANDLED": {
+          "LABEL": "Conversations handled",
+          "HINT": "Distinct conversations this assistant replied in."
+        },
+        "AUTO_RESOLUTION": {
+          "LABEL": "Auto-resolution rate",
+          "HINT": "Share of handled conversations closed without a human reply."
+        },
+        "HANDOFF": {
+          "LABEL": "Handoff rate",
+          "HINT": "Share of handled conversations escalated to a human agent."
+        },
+        "HOURS_SAVED": {
+          "LABEL": "Time saved",
+          "HINT": "Estimate: Cosmos replies times ~2 minutes of assumed agent effort per reply. Directional, not measured labor."
+        },
+        "REOPEN": {
+          "LABEL": "Reopen rate",
+          "HINT": "Auto-resolved conversations that were reopened afterwards."
+        },
+        "DEPTH": {
+          "LABEL": "Messages / conversation",
+          "HINT": "Average replies the assistant sends per conversation."
+        }
+      },
+      "DRILLDOWN": {
+        "EMPTY": "No records found for this metric.",
+        "ERROR": "Could not load records. Please try again.",
+        "LOAD_MORE": "더 불러오기",
+        "RESULT_COUNT_CONVERSATION": "{count} conversation | {count} conversations"
+      },
+      "KNOWLEDGE": {
+        "TITLE": "Knowledge coverage",
+        "COVERAGE": "{pct}% approved",
+        "APPROVED": "Approved FAQs",
+        "SUGGESTIONS": "FAQ suggestions",
+        "DOCUMENTS": "문서"
+      },
+      "LINKS": {
+        "DOCS": {
+          "TITLE": "Cosmos docs",
+          "DESCRIPTION": "Guides and how-tos for Cosmos"
+        },
+        "PLAYGROUND": {
+          "TITLE": "플레이그라운드",
+          "DESCRIPTION": "Test this assistant's replies"
+        },
+        "BILLING": {
+          "TITLE": "청구",
+          "DESCRIPTION": "Manage credits and plan"
+        }
+      }
+    },
     "ASSISTANT_SWITCHER": {
       "ASSISTANTS": "어시스턴트",
       "SWITCH_ASSISTANT": "어시스턴트 간 전환",
@@ -441,6 +524,18 @@
       "DESCRIPTION": "이 플레이그라운드를 사용하여 어시스턴트에게 메시지를 보내고 정확하고 빠르게 기대하는 톤으로 응답하는지 확인하십시오.",
       "CREDIT_NOTE": "여기에서 보낸 메시지는 Cosmos 크레딧에 포함됩니다."
     },
+    "PAYWALL": {
+      "TITLE": "Cosmos AI를 사용하려면 업그레이드하십시오",
+      "AVAILABLE_ON": "Cosmos은 무료 요금제에서 사용할 수 없습니다.",
+      "UPGRADE_PROMPT": "어시스턴트, Copilot 등에 액세스하려면 요금제를 업그레이드하십시오.",
+      "UPGRADE_NOW": "지금 업그레이드",
+      "CANCEL_ANYTIME": "언제든지 요금제를 변경하거나 취소할 수 있습니다"
+    },
+    "ENTERPRISE_PAYWALL": {
+      "AVAILABLE_ON": "Cosmos AI는 Enterprise 요금제에서만 사용할 수 있습니다.",
+      "UPGRADE_PROMPT": "어시스턴트, Copilot 등에 액세스하려면 요금제를 업그레이드하십시오.",
+      "ASK_ADMIN": "업그레이드를 위해 관리자에게 문의하십시오."
+    },
     "BANNER": {
       "RESPONSES": "응답 한도의 80% 이상을 사용했습니다. Cosmos AI를 계속 사용하려면 업그레이드하십시오.",
       "DOCUMENTS": "문서 한도에 도달했습니다. Cosmos AI를 계속 사용하려면 업그레이드하십시오."
@@ -480,10 +575,6 @@
           "LABEL": "이름",
           "PLACEHOLDER": "어시스턴트 이름을 입력하십시오",
           "ERROR": "이름은 필수입니다"
-        },
-        "TEMPERATURE": {
-          "LABEL": "응답 온도",
-          "DESCRIPTION": "어시스턴트의 응답이 얼마나 창의적이거나 제한적이어야 하는지 조정합니다. 낮은 값은 더 집중적이고 결정론적인 응답을 생성하고, 높은 값은 더 창의적이고 다양한 출력을 허용합니다."
         },
         "DESCRIPTION": {
           "LABEL": "설명",
@@ -726,6 +817,7 @@
     "DOCUMENTS": {
       "HEADER": "문서",
       "ADD_NEW": "새 문서 만들기",
+      "FAQ_COUNT": "{n} FAQ | {n} FAQs",
       "SELECTED": "{count}개 선택됨",
       "SELECT_ALL": "전체 선택 ({count})",
       "UNSELECT_ALL": "전체 선택 해제 ({count})",
@@ -785,7 +877,27 @@
       },
       "RELATED_RESPONSES": {
         "TITLE": "관련 FAQ",
-        "DESCRIPTION": "이 FAQ는 문서에서 직접 생성되었습니다."
+        "EMPTY": "No FAQs have been generated from this document yet."
+      },
+      "DETAILS": {
+        "DESCRIPTION": "Review the crawled content and the FAQs generated from this source.",
+        "SOURCE": "Source",
+        "GENERATED_FAQS": "Generated FAQs",
+        "LAST_UPDATED": "Last updated",
+        "NOT_AVAILABLE": "사용 불가",
+        "CONTENT_TAB": "Crawled content",
+        "PDF_TAB": "PDF details",
+        "CONTENT_TITLE": "Crawled content",
+        "PDF_TITLE": "PDF file",
+        "PDF_DESCRIPTION": "Review the original PDF source.",
+        "CHARACTER_COUNT": "{count} characters extracted",
+        "COPY_CONTENT": "복사",
+        "COPY_SUCCESS": "Crawled content copied to clipboard",
+        "COPY_ERROR": "Could not copy crawled content",
+        "VIEW_RAW": "View raw",
+        "VIEW_PREVIEW": "View preview",
+        "UNREADABLE_CONTENT": "Readable content could not be extracted from this document. You can view the raw extracted content.",
+        "EMPTY_CONTENT": "No crawled content is available for this document yet."
       },
       "FORM_DESCRIPTION": "문서의 URL을 입력하여 지식 소스로 추가하고 연결할 어시스턴트를 선택하십시오.",
       "CREATE": {
@@ -825,7 +937,7 @@
         "ERROR_MESSAGE": "문서를 삭제하는 중 오류가 발생했습니다. 다시 시도하십시오."
       },
       "OPTIONS": {
-        "VIEW_RELATED_RESPONSES": "관련 응답 보기",
+        "VIEW_DETAILS": "상세보기",
         "SYNC_NOW": "Refresh now",
         "RETRY_SYNC": "Retry refresh",
         "DELETE_DOCUMENT": "문서 삭제"
@@ -874,6 +986,18 @@
         "CONFIRM": "예, 삭제합니다",
         "SUCCESS_MESSAGE": "사용자 정의 도구가 성공적으로 삭제되었습니다",
         "ERROR_MESSAGE": "사용자 정의 도구를 삭제하지 못했습니다"
+      },
+      "PAYWALL": {
+        "TITLE": "Upgrade to use tools with Cosmos",
+        "AVAILABLE_ON": "Cosmos Tools are only available in Business and Enterprise plans. Please upgrade to Business plan to use the feature.",
+        "UPGRADE_PROMPT": "",
+        "UPGRADE_NOW": "청구서 열기",
+        "CANCEL_ANYTIME": ""
+      },
+      "ENTERPRISE_PAYWALL": {
+        "AVAILABLE_ON": "Cosmos Tools are only available in the paid plans.",
+        "UPGRADE_PROMPT": "Please upgrade to a paid plan to use this feature.",
+        "ASK_ADMIN": "업그레이드에 대해 관리자에게 문의하십시오."
       },
       "TEST": {
         "BUTTON": "Test connection",
@@ -960,7 +1084,6 @@
     },
     "RESPONSES": {
       "HEADER": "FAQ",
-      "PENDING_FAQS": "대기 중인 FAQ",
       "ADD_NEW": "새 FAQ 만들기",
       "DOCUMENTABLE": {
         "CONVERSATION": "대화 #{id}"
@@ -969,12 +1092,10 @@
       "SELECT_ALL": "전체 선택 ({count})",
       "UNSELECT_ALL": "전체 선택 해제 ({count})",
       "SEARCH_PLACEHOLDER": "FAQ 검색...",
-      "BULK_APPROVE_BUTTON": "승인",
-      "BULK_DELETE_BUTTON": "삭제",
-      "BULK_APPROVE": {
-        "SUCCESS_MESSAGE": "FAQ가 성공적으로 승인되었습니다",
-        "ERROR_MESSAGE": "FAQ를 승인하는 중 오류가 발생했습니다. 다시 시도하십시오."
+      "ERRORS": {
+        "LOAD": "There was an error loading FAQs. Please try again."
       },
+      "BULK_DELETE_BUTTON": "삭제",
       "BULK_DELETE": {
         "TITLE": "FAQ를 삭제하시겠습니까?",
         "DESCRIPTION": "선택한 FAQ를 삭제하시겠습니까? 이 작업은 되돌릴 수 없습니다.",
@@ -989,20 +1110,9 @@
         "SUCCESS_MESSAGE": "FAQ가 성공적으로 삭제되었습니다",
         "ERROR_MESSAGE": "FAQ를 삭제하는 중 오류가 발생했습니다. 다시 시도하십시오."
       },
-      "FILTER": {
-        "ASSISTANT": "어시스턴트: {selected}",
-        "STATUS": "상태: {selected}",
-        "ALL_ASSISTANTS": "전체"
-      },
-      "STATUS": {
-        "TITLE": "상태",
-        "PENDING": "대기 중",
-        "APPROVED": "승인됨",
-        "ALL": "전체"
-      },
-      "PENDING_BANNER": {
-        "TITLE": "Cosmos이 고객이 찾고 있던 FAQ를 발견했습니다.",
-        "ACTION": "여기를 클릭하여 검토하십시오"
+      "SUGGESTIONS_BANNER": {
+        "TITLE": "Cosmos grouped recurring customer questions into FAQ suggestions.",
+        "ACTION": "Review suggestions"
       },
       "FORM_DESCRIPTION": "지식 베이스에 질문과 해당 답변을 추가하고 연결할 어시스턴트를 선택하십시오.",
       "CREATE": {
@@ -1035,13 +1145,49 @@
       },
       "EMPTY_STATE": {
         "TITLE": "FAQ를 찾을 수 없습니다",
-        "NO_PENDING_TITLE": "검토할 대기 중인 FAQ가 더 이상 없습니다",
         "SUBTITLE": "FAQ는 어시스턴트가 고객의 질문에 빠르고 정확한 답변을 제공하는 데 도움이 됩니다. 콘텐츠에서 자동으로 생성되거나 수동으로 추가할 수 있습니다.",
         "CLEAR_SEARCH": "활성 필터 지우기",
         "FEATURE_SPOTLIGHT": {
           "TITLE": "Cosmos FAQ",
           "NOTE": "Cosmos FAQ는 지식 베이스에서 누락되었거나 자주 질문되는 일반적인 고객 질문을 감지하고 관련 FAQ를 생성하여 지원을 개선합니다. 각 제안을 검토하고 승인 또는 거부를 결정할 수 있습니다."
         }
+      }
+    },
+    "FAQ_SUGGESTIONS": {
+      "HEADER": "FAQ suggestions",
+      "SEARCH_PLACEHOLDER": "Search suggestions...",
+      "QUEUE_COUNT": "{count} suggestion to review | {count} suggestions to review",
+      "QUEUE_HINT": "Ranked by customer demand",
+      "SOURCE_COUNT": "{count} conversation | {count} conversations",
+      "REVIEW": "Review sources",
+      "APPROVE": "승인",
+      "APPROVE_FAQ": "Approve FAQ",
+      "DISMISS": "닫기",
+      "SAVE": "변경사항 저장",
+      "DETAILS": {
+        "TITLE": "Review FAQ suggestion",
+        "DESCRIPTION": "Cosmos grouped {count} conversation into this suggestion. Review the evidence and refine the FAQ before approval. | Cosmos grouped {count} conversations into this suggestion. Review the evidence and refine the FAQ before approval.",
+        "SOURCES": "Source conversations",
+        "SOURCE_PROGRESS": "{visible} of {total}",
+        "NO_SOURCES": "No accessible source conversations were found.",
+        "RETRY": "재시도"
+      },
+      "EMPTY_STATE": {
+        "TITLE": "The review queue is clear",
+        "SUBTITLE": "New FAQ suggestions will appear here when they are ready to review.",
+        "CLEAR_SEARCH": "Clear search"
+      },
+      "SUCCESS": {
+        "APPROVED": "FAQ approved and added to Cosmos's knowledge.",
+        "DISMISSED": "Suggestion dismissed.",
+        "SAVED": "Suggestion updated."
+      },
+      "ERRORS": {
+        "LOAD": "There was an error loading FAQ suggestions. Please try again.",
+        "LOAD_DETAILS": "There was an error loading the source conversations.",
+        "APPROVE": "There was an error approving the FAQ. Please try again.",
+        "DISMISS": "There was an error dismissing the suggestion. Please try again.",
+        "SAVE": "There was an error saving the suggestion. Please try again."
       }
     },
     "INBOXES": {

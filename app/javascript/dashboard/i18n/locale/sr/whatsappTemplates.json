@@ -3,11 +3,18 @@
     "MODAL": {
       "TITLE": "Whatsapp šabloni",
       "SUBTITLE": "Izaberite koji whatsapp šablon želite da pošaljete",
-      "TEMPLATE_SELECTED_SUBTITLE": "Obrada {templateName}"
+      "TEMPLATE_SELECTED_SUBTITLE": "Configure template: {templateName}"
     },
     "PICKER": {
       "SEARCH_PLACEHOLDER": "Pretraži šablone",
       "NO_TEMPLATES_FOUND": "Nijedan šablon nije pronađen",
+      "HEADER": "Header",
+      "BODY": "Body",
+      "FOOTER": "Footer",
+      "BUTTONS": "Buttons",
+      "CATEGORY": "Kategorija",
+      "MEDIA_CONTENT": "Media Content",
+      "MEDIA_CONTENT_FALLBACK": "media content",
       "NO_TEMPLATES_AVAILABLE": "No WhatsApp templates available. Click refresh to sync templates from WhatsApp.",
       "REFRESH_BUTTON": "Refresh templates",
       "REFRESH_SUCCESS": "Templates refresh initiated. It may take a couple of minutes to update.",
@@ -16,23 +23,17 @@
         "LANGUAGE": "Jezik",
         "TEMPLATE_BODY": "Telo šablona",
         "CATEGORY": "Kategorija"
-      },
-      "HEADER": "Header",
-      "BODY": "Body",
-      "FOOTER": "Footer",
-      "BUTTONS": "Buttons",
-      "CATEGORY": "Kategorija",
-      "MEDIA_CONTENT": "Media Content",
-      "MEDIA_CONTENT_FALLBACK": "media content"
+      }
     },
     "PARSER": {
       "VARIABLES_LABEL": "Promenljive",
+      "HEADER_VARIABLES_LABEL": "Header variables",
+      "LANGUAGE": "Jezik",
+      "CATEGORY": "Kategorija",
       "VARIABLE_PLACEHOLDER": "Unesite vrednost za {variable}",
       "GO_BACK_LABEL": "Povratak",
       "SEND_MESSAGE_LABEL": "Pošalji poruku",
       "FORM_ERROR_MESSAGE": "Molim vas popunite sve promenljive pre slanja",
-      "LANGUAGE": "Jezik",
-      "CATEGORY": "Kategorija",
       "MEDIA_HEADER_LABEL": "{type} Header",
       "OTP_CODE": "Enter 4-8 digit OTP",
       "EXPIRY_MINUTES": "Enter expiry minutes",

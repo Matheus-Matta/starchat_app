@@ -1,132 +1,191 @@
 {
-  "EMAIL_PROVIDERS": {
-    "GOOGLE": {
-      "TITLE": "Google",
-      "DESCRIPTION": "Connect using Google Workspace or Gmail"
-    },
-    "MICROSOFT": {
-      "TITLE": "Microsoft",
-      "DESCRIPTION": "Connect using Microsoft 365 or Outlook"
-    },
-    "OTHER_PROVIDERS": {
-      "TITLE": "Other Providers",
-      "DESCRIPTION": "Configure manually using SMTP/IMAP settings"
-    }
-  },
-  "SETTINGS_POPUP": {
-    "FORWARD_EMAIL_NOT_CONFIGURED": "Forward email address is not configured"
-  },
   "INBOX_MGMT": {
+    "HEADER": "Inboxes",
+    "DESCRIPTION": "A channel is the mode of communication your customer chooses to interact with you. An inbox is where you manage interactions for a specific channel. It can include communications from various sources such as email, live chat, and social media.",
+    "LEARN_MORE": "Learn more about inboxes",
+    "RECONNECTION_REQUIRED": "Your inbox is disconnected. You won't receive new messages until you reauthorize it.",
+    "CLICK_TO_RECONNECT": "Click here to reconnect.",
+    "WHATSAPP_REGISTRATION_INCOMPLETE": "Your WhatsApp Business registration isn't complete. Please check your display name status in Meta Business Manager before reconnecting.",
+    "COMPLETE_REGISTRATION": "Complete Registration",
     "LIST": {
       "404": "There are no inboxes attached to this account."
     },
-    "LEARN_MORE": "Learn more about inboxes",
-    "VIEW": "View",
-    "ANTI_SPAM": {
-      "TITLE": "Anti Spam",
-      "DESCRIPTION": "Configure rules to block repetitive messages from the same agent.",
-      "ACTIVE": "Enable Anti Spam",
-      "MAX_MESSAGES": "Maximum identical messages",
-      "TIME_WINDOW": "Time window (minutes)",
-      "BLOCK_DURATION": "Block duration (minutes)",
-      "HELP_TEXT": "If an agent sends the same message more times than allowed within the time window, the message will be blocked."
-    },
-    "ACCOUNT_HEALTH": {
-      "VALUES": {
-        "STATUSES": {
-          "DECLINED": "Declined",
-          "AVAILABLE_WITHOUT_REVIEW": "Available",
-          "APPROVED": "Approved",
-          "PENDING_REVIEW": "Pending Review",
-          "REJECTED": "Rejected"
-        },
-        "MODES": {
-          "SANDBOX": "Sandbox",
-          "LIVE": "Live"
-        },
-        "TIERS": {
-          "TIER_100K": "100,000 conversations/day",
-          "TIER_10K": "10,000 conversations/day",
-          "TIER_1K": "1,000 conversations/day",
-          "TIER_50": "50 conversations/day",
-          "TIER_UNLIMITED": "Unlimited",
-          "TIER_250": "250 conversations/day"
-        }
+    "CREATE_FLOW": {
+      "INBOX": {
+        "TITLE": "Create Inbox",
+        "BODY": "Authenticate your account and create an inbox."
       },
-      "NO_DATA": "No account health data available.",
-      "DESCRIPTION": "Monitor your WhatsApp Business account status and messaging limits.",
-      "TITLE": "Account Health",
-      "GO_TO_SETTINGS": "Go to Settings",
-      "FIELDS": {
-        "DISPLAY_PHONE_NUMBER": {
-          "LABEL": "Phone Number",
-          "TOOLTIP": "The phone number associated with your WhatsApp Business account."
-        },
-        "MESSAGING_LIMIT_TIER": {
-          "LABEL": "Messaging Limit",
-          "TOOLTIP": "The maximum number of unique users you can send messages to per day."
-        },
-        "ACCOUNT_MODE": {
-          "LABEL": "Account Mode",
-          "TOOLTIP": "Whether your account is in Live mode (real customers) or Sandbox mode (testing)."
-        },
-        "QUALITY_RATING": {
-          "LABEL": "Quality Rating",
-          "TOOLTIP": "Quality score based on recent messages flagged as spam or blocked by users."
-        },
-        "VERIFIED_NAME": {
-          "LABEL": "Verified Name",
-          "TOOLTIP": "The verified business name displayed to users in WhatsApp."
-        },
-        "DISPLAY_NAME_STATUS": {
-          "LABEL": "Display Name Status",
-          "TOOLTIP": "The review status of your WhatsApp Business display name."
-        }
-      }
-    },
-    "CHANNELS": {
-      "EMAIL": "Email",
-      "SMS": "SMS",
-      "TWITTER_PROFILE": "Twitter",
-      "WEB_WIDGET": "Website",
-      "LINE": "Line",
-      "API": "API Channel",
-      "MESSENGER": "Messenger",
-      "VOICE": "Voice",
-      "EVOLUTION": "Evolution",
-      "TWILIO_SMS": "Twilio SMS",
-      "TELEGRAM": "Telegram",
-      "INSTAGRAM": "Instagram",
-      "WHATSAPP": "WhatsApp"
-    },
-    "NOTE": "Note: ",
-    "PRE_CHAT_FORM": {
-      "DESCRIPTION": "Pre chat forms enable you to capture user information before they start conversation with you.",
-      "SET_FIELDS": "Pre chat form fields",
-      "REQUIRE_EMAIL": {
-        "LABEL": "Visitors should provide their name and email address before starting the chat"
+      "FINISH": {
+        "TITLE": "Voilà!",
+        "BODY": "You are all set to go!"
       },
-      "SET_FIELDS_HEADER": {
-        "TYPE": "Type",
-        "PLACE_HOLDER": "Placeholder",
-        "LABEL": "Label",
-        "KEY": "Key",
-        "REQUIRED": "Required",
-        "FIELDS": "Fields"
+      "CHANNEL": {
+        "TITLE": "Choose Channel",
+        "BODY": "Choose the provider you want to integrate with Starchats."
       },
-      "ENABLE": {
-        "LABEL": "Enable pre chat form",
-        "OPTIONS": {
-          "ENABLED": "Yes",
-          "DISABLED": "No"
-        }
+      "QRCODE": {
+        "TITLE": "Scan the QR Code",
+        "BODY": "Use WhatsApp to scan the QR Code.",
+        "WAITING": "Waiting for QR Code...",
+        "ALT": "QR Code for WhatsApp connection"
       },
-      "PRE_CHAT_MESSAGE": {
-        "PLACEHOLDER": "This message would be visible to the users along with the form",
-        "LABEL": "Pre chat message"
+      "AGENT": {
+        "TITLE": "Add Agents",
+        "BODY": "Add agents to the created inbox."
       }
     },
     "ADD": {
+      "CHANNEL_NAME": {
+        "PLACEHOLDER": "Enter your inbox name (eg: Acme Inc)",
+        "LABEL": "Inbox Name",
+        "ERROR": "Please enter a valid inbox name"
+      },
+      "WEBSITE_NAME": {
+        "PLACEHOLDER": "Enter your website name (eg: Acme Inc)",
+        "LABEL": "Website Name"
+      },
+      "FB": {
+        "HELP": "PS: By signing in, we only get access to your Page's messages. Your private messages can never be accessed by Starchats.",
+        "CHOOSE_PAGE": "Choose Page",
+        "CHOOSE_PLACEHOLDER": "Select a page from the list",
+        "INBOX_NAME": "Inbox Name",
+        "ADD_NAME": "Add a name for your inbox",
+        "PICK_NAME": "Pick a Name for your Inbox",
+        "PICK_A_VALUE": "Pick a value",
+        "CREATE_INBOX": "Create Inbox",
+        "RESTRICTED_WARNING": "Facebook inbox creation is temporarily unavailable due to an API-level issue on Meta’s side, not a problem with Starchats. We’re working closely with Meta to resolve it as quickly as possible.",
+        "STATUS_LINK": "View status updates"
+      },
+      "INSTAGRAM": {
+        "CONTINUE_WITH_INSTAGRAM": "Continue with Instagram",
+        "CONNECT_YOUR_INSTAGRAM_PROFILE": "Connect your Instagram Profile",
+        "HELP": "To add your Instagram profile as a channel, you need to authenticate your Instagram Profile by clicking on 'Continue with Instagram' ",
+        "ERROR_MESSAGE": "There was an error connecting to Instagram, please try again",
+        "ERROR_AUTH": "There was an error connecting to Instagram, please try again",
+        "NEW_INBOX_SUGGESTION": "This Instagram account was previously linked to a different inbox and has now been migrated here. All new messages will appear here. The old inbox will no longer be able to send or receive messages for this account.",
+        "DUPLICATE_INBOX_BANNER": "This Instagram account was migrated to the new Instagram channel inbox. You won’t be able to send/receive Instagram messages from this inbox anymore.",
+        "RESTRICTED_WARNING": "Instagram inbox creation is temporarily unavailable due to an API-level issue on Meta’s side, not a problem with Starchats. We’re working closely with Meta to resolve it as quickly as possible.",
+        "SETTINGS_RESTRICTED_WARNING": "Instagram messaging is currently affected by an API-level issue on Meta’s side, not a problem with Starchats. Some messages or actions may be delayed or unavailable. We’re working closely with Meta to resolve it as quickly as possible.",
+        "STATUS_LINK": "View status updates"
+      },
+      "TIKTOK": {
+        "CONTINUE_WITH_TIKTOK": "Continue with TikTok",
+        "CONNECT_YOUR_TIKTOK_PROFILE": "Connect your TikTok Profile",
+        "HELP": "To add your TikTok profile as a channel, you need to authenticate your TikTok Profile by clicking on 'Continue with TikTok' ",
+        "ERROR_MESSAGE": "There was an error connecting to TikTok, please try again",
+        "ERROR_AUTH": "There was an error connecting to TikTok, please try again",
+        "NORTH_AMERICA_WARNING": "TikTok connections for North American accounts are temporarily unavailable while we wait for an update from the TikTok team."
+      },
+      "TWITTER": {
+        "TWEETS": {
+          "ENABLE": "Create conversations from mentioned Tweets"
+        },
+        "ERROR_MESSAGE": "There was an error connecting to Twitter, please try again",
+        "HELP": "To add your Twitter profile as a channel, you need to authenticate your Twitter Profile by clicking on 'Sign in with Twitter' "
+      },
+      "WEBSITE_CHANNEL": {
+        "CHANNEL_GREETING_TOGGLE": {
+          "DISABLED": "Disabled",
+          "HELP_TEXT": "Auto-send greeting messages when customers start a conversation and send their first message.",
+          "LABEL": "Enable channel greeting",
+          "ENABLED": "Enabled"
+        },
+        "CHANNEL_GREETING_MESSAGE": {
+          "PLACEHOLDER": "Acme Inc typically replies in a few hours.",
+          "LABEL": "Channel greeting message"
+        },
+        "CHANNEL_WEBHOOK_URL": {
+          "PLACEHOLDER": "Please enter your Webhook URL",
+          "LABEL": "Webhook URL",
+          "ERROR": "Please enter a valid URL"
+        },
+        "CHANNEL_WELCOME_TITLE": {
+          "PLACEHOLDER": "Hi there !",
+          "LABEL": "Welcome Heading"
+        },
+        "API": {
+          "ERROR_MESSAGE": "We were not able to create a website channel, please try again"
+        },
+        "TITLE": "Website channel",
+        "REPLY_TIME": {
+          "IN_A_DAY": "In a day",
+          "IN_A_FEW_HOURS": "In a few hours",
+          "HELP_TEXT": "This reply time will be displayed on the live chat widget",
+          "TITLE": "Set Reply time",
+          "IN_A_FEW_MINUTES": "In a few minutes"
+        },
+        "LOADING_MESSAGE": "Creating Website Support Channel",
+        "SUBMIT_BUTTON": "Create inbox",
+        "WIDGET_COLOR": {
+          "PLACEHOLDER": "Update the widget color used in widget",
+          "LABEL": "Widget Color"
+        },
+        "CHANNEL_DOMAIN": {
+          "PLACEHOLDER": "Enter your website domain (eg: acme.com)",
+          "LABEL": "Website Domain"
+        },
+        "DESC": "Create a channel for your website and start supporting your customers via our website widget.",
+        "CHANNEL_AVATAR": {
+          "LABEL": "Channel Avatar"
+        },
+        "CHANNEL_WELCOME_TAGLINE": {
+          "PLACEHOLDER": "We make it simple to connect with us. Ask us anything, or share your feedback.",
+          "LABEL": "Welcome Tagline"
+        }
+      },
+      "TWILIO": {
+        "API_KEY": {
+          "PLACEHOLDER": "Please enter your API Key SID",
+          "LABEL": "API Key SID",
+          "USE_API_KEY": "Use API Key Authentication",
+          "ERROR": "This field is required"
+        },
+        "ACCOUNT_SID": {
+          "PLACEHOLDER": "Please enter your Twilio Account SID",
+          "LABEL": "Account SID",
+          "ERROR": "This field is required"
+        },
+        "API": {
+          "ERROR_MESSAGE": "We were not able to authenticate Twilio credentials, please try again"
+        },
+        "TITLE": "Twilio SMS/WhatsApp Channel",
+        "MESSAGING_SERVICE_SID": {
+          "PLACEHOLDER": "Please enter your Twilio Messaging Service SID",
+          "LABEL": "Messaging Service SID",
+          "USE_MESSAGING_SERVICE": "Use a Twilio Messaging Service",
+          "ERROR": "This field is required"
+        },
+        "SUBMIT_BUTTON": "Create Twilio Channel",
+        "PHONE_NUMBER": {
+          "PLACEHOLDER": "Please enter the phone number from which message will be sent.",
+          "LABEL": "Phone Number",
+          "ERROR": "Please provide a valid phone number that starts with a `+` sign and does not contain any spaces."
+        },
+        "API_CALLBACK": {
+          "TITLE": "Callback URL",
+          "SUBTITLE": "You have to configure the message callback URL in Twilio with the URL mentioned here."
+        },
+        "DESC": "Integrate Twilio and start supporting your customers via SMS or WhatsApp.",
+        "AUTH_TOKEN": {
+          "PLACEHOLDER": "Please enter your Twilio Auth Token",
+          "LABEL": "Auth Token",
+          "ERROR": "This field is required"
+        },
+        "CHANNEL_TYPE": {
+          "ERROR": "Please select your Channel Type",
+          "LABEL": "Channel Type"
+        },
+        "API_KEY_SECRET": {
+          "PLACEHOLDER": "Please enter your API Key Secret",
+          "LABEL": "API Key Secret",
+          "ERROR": "This field is required"
+        },
+        "CHANNEL_NAME": {
+          "PLACEHOLDER": "Please enter a inbox name",
+          "LABEL": "Inbox Name",
+          "ERROR": "This field is required"
+        }
+      },
       "SMS": {
         "DESC": "Start supporting your customers via SMS.",
         "API": {
@@ -179,10 +238,228 @@
           "BANDWIDTH": "Bandwidth"
         }
       },
-      "CHANNEL_NAME": {
-        "PLACEHOLDER": "Enter your inbox name (eg: Acme Inc)",
-        "LABEL": "Inbox Name",
-        "ERROR": "Please enter a valid inbox name"
+      "WHATSAPP": {
+        "TITLE": "WhatsApp Channel",
+        "DESC": "Start supporting your customers via WhatsApp.",
+        "PROVIDERS": {
+          "LABEL": "API Provider",
+          "WHATSAPP_EMBEDDED": "WhatsApp Business",
+          "TWILIO": "Twilio",
+          "WHATSAPP_CLOUD": "WhatsApp Cloud",
+          "WHATSAPP_CLOUD_DESC": "Quick setup through Meta",
+          "WHATSAPP_CLOUD_MANUAL_SETUP_DESC": "Manual setup with Cloud API credentials",
+          "TWILIO_DESC": "Connect via Twilio credentials",
+          "360_DIALOG": "360Dialog",
+          "EVOLUTION": "Evolution",
+          "YCLOUD": "YCloud",
+          "YCLOUD_DESC": "Connect your own YCloud account and WhatsApp number",
+          "EVOLUTION_DESC": "Connect your WhatsApp with QR code"
+        },
+        "SELECT_PROVIDER": {
+          "TITLE": "Select your API provider",
+          "DESCRIPTION": "Choose your WhatsApp provider. You can connect directly through Meta which requires no setup, or connect through Twilio using your account credentials.",
+          "RESTRICTION_DESCRIPTION": "Choose your WhatsApp provider. You can connect WhatsApp Cloud manually using your Cloud API credentials, or connect through Twilio using your account credentials."
+        },
+        "INBOX_NAME": {
+          "PLACEHOLDER": "Please enter an inbox name",
+          "LABEL": "Inbox Name",
+          "ERROR": "This field is required"
+        },
+        "PHONE_NUMBER": {
+          "PLACEHOLDER": "Please enter the phone number from which message will be sent.",
+          "LABEL": "Phone number",
+          "ERROR": "Please provide a valid phone number that starts with a `+` sign and does not contain any spaces."
+        },
+        "PHONE_NUMBER_ID": {
+          "PLACEHOLDER": "Please enter the Phone number ID obtained from Facebook developer dashboard.",
+          "LABEL": "Phone number ID",
+          "ERROR": "Please enter a valid value."
+        },
+        "BUSINESS_ACCOUNT_ID": {
+          "PLACEHOLDER": "Please enter the Business Account ID obtained from Facebook developer dashboard.",
+          "LABEL": "Business Account ID",
+          "ERROR": "Please enter a valid value."
+        },
+        "WEBHOOK_VERIFY_TOKEN": {
+          "PLACEHOLDER": "Enter a verify token which you want to configure for Facebook webhooks.",
+          "LABEL": "Webhook Verify Token",
+          "ERROR": "Please enter a valid value."
+        },
+        "API_KEY": {
+          "PLACEHOLDER": "API key",
+          "LABEL": "API key",
+          "ERROR": "Please enter a valid value.",
+          "SUBTITLE": "Configure the WhatsApp API key."
+        },
+        "API_CALLBACK": {
+          "WEBHOOK_URL": "Webhook URL",
+          "WEBHOOK_VERIFICATION_TOKEN": "Webhook Verification Token",
+          "TITLE": "Callback URL",
+          "SUBTITLE": "You have to configure the webhook URL and the verification token in the Facebook Developer portal with the values shown below."
+        },
+        "SUBMIT_BUTTON": "Create WhatsApp Channel",
+        "EMBEDDED_SIGNUP": {
+          "TITLE": "Quick setup with Meta",
+          "DESC": "Use Quick setup with Meta to connect a new number or an existing number from the WhatsApp Business app. You will be redirected to Meta to log into your WhatsApp Business account. Having admin access will help make the setup smooth and easy.",
+          "BENEFITS": {
+            "EASY_SETUP": "No manual configuration required",
+            "SECURE_AUTH": "Secure OAuth based authentication",
+            "AUTO_CONFIG": "Automatic webhook and phone number configuration",
+            "TITLE": "Benefits of Embedded Signup:"
+          },
+          "LEARN_MORE": {
+            "TEXT": "To learn more about quick setup, pricing, and limitations, visit {link}.",
+            "LINK_TEXT": "this link"
+          },
+          "SUBMIT_BUTTON": "Connect with WhatsApp Business",
+          "AUTH_PROCESSING": "Authenticating with Meta",
+          "WAITING_FOR_BUSINESS_INFO": "Please complete business setup in the Meta window...",
+          "PROCESSING": "Setting up your WhatsApp Business Account",
+          "LOADING_SDK": "Loading Facebook SDK...",
+          "CANCELLED": "WhatsApp Signup was cancelled",
+          "SUCCESS_TITLE": "WhatsApp Business Account Connected!",
+          "WAITING_FOR_AUTH": "Waiting for authentication...",
+          "INVALID_BUSINESS_DATA": "Invalid business data received from Facebook. Please try again.",
+          "SIGNUP_ERROR": "Signup error occurred",
+          "AUTH_NOT_COMPLETED": "Authentication not completed. Please restart the process.",
+          "SUCCESS_FALLBACK": "WhatsApp Business Account has been successfully configured",
+          "MANUAL_FALLBACK": "If your number is already connected to the WhatsApp Business Platform (API), or if you’re a tech provider onboarding your own number, please use the {link} flow",
+          "MANUAL_LINK_TEXT": "manual setup flow",
+          "ACCESS_REQUEST": {
+            "TITLE": "Quick setup with Meta",
+            "DESCRIPTION": "Connect a new number or an existing number from the WhatsApp Business app without manual configuration. To request this option, tell our team what your business does, how you’ll use WhatsApp, and which Starchats account needs access.",
+            "FOOTNOTE": "We’ll review your request and let you know if this option can be enabled. You can also continue with manual setup below.",
+            "BUTTON": "Request access"
+          },
+          "RESTRICTED_WARNING": "WhatsApp Embedded Signup is temporarily unavailable due to an API-level issue on Meta’s side, not a problem with Starchats. You can use manual setup for eligible Cloud API numbers. We’re working closely with Meta to resolve it as quickly as possible.",
+          "STATUS_LINK": "View status updates"
+        },
+        "API": {
+          "ERROR_MESSAGE": "We were not able to save the WhatsApp channel",
+          "MANUAL_RESTRICTION_WARNING": "WhatsApp Embedded Signup is temporarily unavailable due to an API-level issue on Meta’s side, not a problem with Starchats. Manual setup works only for numbers already connected to WhatsApp Cloud API. Numbers using WhatsApp Business app coexistence are not supported in this flow yet. We’re working closely with Meta to resolve the issue as quickly as possible. Thanks for your patience.",
+          "STATUS_LINK": "View status updates"
+        },
+        "YCLOUD": {
+          "TITLE": "Connect YCloud",
+          "DESCRIPTION": "Use the API key and WhatsApp identifiers from your YCloud account. Configure the webhook URL below in YCloud and paste its signing secret here.",
+          "INBOX_NAME": "Inbox name",
+          "PHONE_NUMBER": "WhatsApp phone number (E.164)",
+          "WABA_ID": "WhatsApp Business Account ID",
+          "API_KEY": "YCloud API key",
+          "WEBHOOK_SECRET": "Webhook signing secret",
+          "WEBHOOK_URL": "YCloud webhook URL",
+          "WEBHOOK_INSTRUCTION": "Subscribe this URL to whatsapp.inbound_message.received, whatsapp.message.updated, and whatsapp.smb.message.echoes.",
+          "SUBMIT": "Create YCloud channel",
+          "REQUIRED_FIELDS": "Fill in all YCloud connection fields.",
+          "ERROR_MESSAGE": "We were not able to connect the YCloud channel."
+        }
+      },
+      "VOICE": {
+        "SUBMIT_BUTTON": "Create Voice Channel",
+        "PHONE_NUMBER": {
+          "PLACEHOLDER": "Enter your phone number (e.g. +1234567890)",
+          "LABEL": "Phone Number",
+          "ERROR": "Please provide a valid phone number in E.164 format (e.g. +1234567890)"
+        },
+        "DESC": "Integrate Twilio Voice and start supporting your customers via phone calls.",
+        "TWILIO": {
+          "ACCOUNT_SID": {
+            "REQUIRED": "Account SID is required",
+            "PLACEHOLDER": "Enter your Twilio Account SID",
+            "LABEL": "Account SID"
+          },
+          "API_KEY_SID": {
+            "REQUIRED": "API Key SID is required",
+            "PLACEHOLDER": "Enter your Twilio API Key SID",
+            "LABEL": "API Key SID"
+          },
+          "AUTH_TOKEN": {
+            "REQUIRED": "Auth Token is required",
+            "PLACEHOLDER": "Enter your Twilio Auth Token",
+            "LABEL": "Auth Token"
+          },
+          "API_KEY_SECRET": {
+            "REQUIRED": "API Key Secret is required",
+            "PLACEHOLDER": "Enter your Twilio API Key Secret",
+            "LABEL": "API Key Secret"
+          }
+        },
+        "CONFIGURATION": {
+          "TWILIO_VOICE_URL_SUBTITLE": "Configure this URL as the Voice URL on your Twilio phone number and TwiML App.",
+          "TWILIO_VOICE_URL_TITLE": "Twilio Voice URL",
+          "TWILIO_STATUS_URL_SUBTITLE": "Configure this URL as the Status Callback URL on your Twilio phone number.",
+          "TWILIO_STATUS_URL_TITLE": "Twilio Status Callback URL"
+        },
+        "API": {
+          "ERROR_MESSAGE": "We were not able to create the voice channel"
+        },
+        "TITLE": "Voice Channel"
+      },
+      "API_CHANNEL": {
+        "WEBHOOK_URL": {
+          "PLACEHOLDER": "Webhook URL",
+          "SUBTITLE": "Configure the URL where you want to receive callbacks on events.",
+          "LABEL": "Webhook URL"
+        },
+        "SUBMIT_BUTTON": "Create API Channel",
+        "DESC": "Integrate with API channel and start supporting your customers.",
+        "API": {
+          "ERROR_MESSAGE": "We were not able to save the api channel"
+        },
+        "TITLE": "API Channel",
+        "CHANNEL_NAME": {
+          "PLACEHOLDER": "Please enter a channel name",
+          "LABEL": "Channel Name",
+          "ERROR": "This field is required"
+        }
+      },
+      "EMAIL_CHANNEL": {
+        "EMAIL": {
+          "PLACEHOLDER": "Email",
+          "SUBTITLE": "Provide the email address where your customers send support requests.",
+          "LABEL": "Email"
+        },
+        "API": {
+          "ERROR_MESSAGE": "We were not able to save the email channel"
+        },
+        "TITLE": "Email Channel",
+        "SUBMIT_BUTTON": "Create Email Channel",
+        "FINISH_MESSAGE": "Start forwarding your emails to the following email address.",
+        "DESC": "Integrate your email inbox.",
+        "CHANNEL_NAME": {
+          "PLACEHOLDER": "Please enter a channel name",
+          "LABEL": "Channel Name",
+          "ERROR": "This field is required"
+        }
+      },
+      "LINE_CHANNEL": {
+        "SUBMIT_BUTTON": "Create LINE Channel",
+        "API_CALLBACK": {
+          "TITLE": "Callback URL",
+          "SUBTITLE": "You have to configure the webhook URL in LINE application with the URL mentioned here."
+        },
+        "LINE_CHANNEL_TOKEN": {
+          "PLACEHOLDER": "LINE Channel Token",
+          "LABEL": "LINE Channel Token"
+        },
+        "DESC": "Integrate with LINE channel and start supporting your customers.",
+        "LINE_CHANNEL_SECRET": {
+          "PLACEHOLDER": "LINE Channel Secret",
+          "LABEL": "LINE Channel Secret"
+        },
+        "API": {
+          "ERROR_MESSAGE": "We were not able to save the LINE channel"
+        },
+        "TITLE": "LINE Channel",
+        "CHANNEL_NAME": {
+          "PLACEHOLDER": "Please enter a channel name",
+          "LABEL": "Channel Name",
+          "ERROR": "This field is required"
+        },
+        "LINE_CHANNEL_ID": {
+          "PLACEHOLDER": "LINE Channel ID",
+          "LABEL": "LINE Channel ID"
+        }
       },
       "TELEGRAM_CHANNEL": {
         "SUBMIT_BUTTON": "Create Telegram Channel",
@@ -249,56 +526,23 @@
         "TITLE_FINISH": "Voilà!",
         "TITLE": "Choose a channel"
       },
-      "VOICE": {
-        "SUBMIT_BUTTON": "Create Voice Channel",
-        "PHONE_NUMBER": {
-          "PLACEHOLDER": "Enter your phone number (e.g. +1234567890)",
-          "LABEL": "Phone Number",
-          "ERROR": "Please provide a valid phone number in E.164 format (e.g. +1234567890)"
-        },
-        "DESC": "Integrate Twilio Voice and start supporting your customers via phone calls.",
-        "TWILIO": {
-          "ACCOUNT_SID": {
-            "REQUIRED": "Account SID is required",
-            "PLACEHOLDER": "Enter your Twilio Account SID",
-            "LABEL": "Account SID"
-          },
-          "API_KEY_SID": {
-            "REQUIRED": "API Key SID is required",
-            "PLACEHOLDER": "Enter your Twilio API Key SID",
-            "LABEL": "API Key SID"
-          },
-          "AUTH_TOKEN": {
-            "REQUIRED": "Auth Token is required",
-            "PLACEHOLDER": "Enter your Twilio Auth Token",
-            "LABEL": "Auth Token"
-          },
-          "API_KEY_SECRET": {
-            "REQUIRED": "API Key Secret is required",
-            "PLACEHOLDER": "Enter your Twilio API Key Secret",
-            "LABEL": "API Key Secret"
-          }
-        },
-        "CONFIGURATION": {
-          "TWILIO_VOICE_URL_SUBTITLE": "Configure this URL as the Voice URL on your Twilio phone number and TwiML App.",
-          "TWILIO_VOICE_URL_TITLE": "Twilio Voice URL",
-          "TWILIO_STATUS_URL_SUBTITLE": "Configure this URL as the Status Callback URL on your Twilio phone number.",
-          "TWILIO_STATUS_URL_TITLE": "Twilio Status Callback URL"
-        },
-        "API": {
-          "ERROR_MESSAGE": "We were not able to create the voice channel"
-        },
-        "TITLE": "Voice Channel"
+      "AGENTS": {
+        "DESC": "Here you can add agents to manage your newly created inbox. Only these selected agents will have access to your inbox. Agents which are not part of this inbox will not be able to see or respond to messages in this inbox when they login. <br> <b>PS:</b> As an administrator, if you need access to all inboxes, you should add yourself as agent to all inboxes that you create.",
+        "VALIDATION_ERROR": "Add at least one agent to your new Inbox",
+        "TITLE": "Agents",
+        "PICK_AGENTS": "Pick agents for the inbox"
       },
-      "FB": {
-        "CHOOSE_PLACEHOLDER": "Select a page from the list",
-        "CHOOSE_PAGE": "Choose Page",
-        "INBOX_NAME": "Inbox Name",
-        "HELP": "PS: By signing in, we only get access to your Page's messages. Your private messages can never be accessed by Starchats.",
-        "CREATE_INBOX": "Create Inbox",
-        "PICK_NAME": "Pick a Name for your Inbox",
-        "ADD_NAME": "Add a name for your inbox",
-        "PICK_A_VALUE": "Pick a value"
+      "DETAILS": {
+        "TITLE": "Inbox Details",
+        "DESC": "From the dropdown below, select the Facebook Page you want to connect to Starchats. You can also give a custom name to your inbox for better identification."
+      },
+      "FINISH": {
+        "TITLE": "Nailed It!",
+        "DESC": "You have successfully finished integrating your Facebook Page with Starchats. Next time a customer messages your Page, the conversation will automatically appear on your inbox.<br>We are also providing you with a widget script that you can easily add to your website. Once this is live on your website, customers can message you right from your website without the help of any external tool and the conversation will appear right here, on Starchats.<br>Cool, huh? Well, we sure try to be :)"
+      },
+      "EMAIL_PROVIDER": {
+        "TITLE": "Select your email provider",
+        "DESCRIPTION": "Select an email provider from the list below. If you don't see your email provider in the list, you can select the other provider option and provide the IMAP and SMTP Credentials."
       },
       "MICROSOFT": {
         "EMAIL_PLACEHOLDER": "Enter email address",
@@ -307,102 +551,12 @@
         "ERROR_MESSAGE": "There was an error connecting to Microsoft, please try again",
         "TITLE": "Microsoft Email"
       },
-      "WEBSITE_NAME": {
-        "PLACEHOLDER": "Enter your website name (eg: Acme Inc)",
-        "LABEL": "Website Name"
-      },
-      "LINE_CHANNEL": {
-        "SUBMIT_BUTTON": "Create LINE Channel",
-        "API_CALLBACK": {
-          "TITLE": "Callback URL",
-          "SUBTITLE": "You have to configure the webhook URL in LINE application with the URL mentioned here."
-        },
-        "LINE_CHANNEL_TOKEN": {
-          "PLACEHOLDER": "LINE Channel Token",
-          "LABEL": "LINE Channel Token"
-        },
-        "DESC": "Integrate with LINE channel and start supporting your customers.",
-        "LINE_CHANNEL_SECRET": {
-          "PLACEHOLDER": "LINE Channel Secret",
-          "LABEL": "LINE Channel Secret"
-        },
-        "API": {
-          "ERROR_MESSAGE": "We were not able to save the LINE channel"
-        },
-        "TITLE": "LINE Channel",
-        "CHANNEL_NAME": {
-          "PLACEHOLDER": "Please enter a channel name",
-          "LABEL": "Channel Name",
-          "ERROR": "This field is required"
-        },
-        "LINE_CHANNEL_ID": {
-          "PLACEHOLDER": "LINE Channel ID",
-          "LABEL": "LINE Channel ID"
-        }
-      },
-      "DETAILS": {
-        "TITLE": "Inbox Details",
-        "DESC": "From the dropdown below, select the Facebook Page you want to connect to Starchats. You can also give a custom name to your inbox for better identification."
-      },
-      "WEBSITE_CHANNEL": {
-        "CHANNEL_GREETING_TOGGLE": {
-          "DISABLED": "Disabled",
-          "HELP_TEXT": "Auto-send greeting messages when customers start a conversation and send their first message.",
-          "LABEL": "Enable channel greeting",
-          "ENABLED": "Enabled"
-        },
-        "CHANNEL_GREETING_MESSAGE": {
-          "PLACEHOLDER": "Acme Inc typically replies in a few hours.",
-          "LABEL": "Channel greeting message"
-        },
-        "CHANNEL_WEBHOOK_URL": {
-          "PLACEHOLDER": "Please enter your Webhook URL",
-          "LABEL": "Webhook URL",
-          "ERROR": "Please enter a valid URL"
-        },
-        "CHANNEL_WELCOME_TITLE": {
-          "PLACEHOLDER": "Hi there !",
-          "LABEL": "Welcome Heading"
-        },
-        "API": {
-          "ERROR_MESSAGE": "We were not able to create a website channel, please try again"
-        },
-        "TITLE": "Website channel",
-        "REPLY_TIME": {
-          "IN_A_DAY": "In a day",
-          "IN_A_FEW_HOURS": "In a few hours",
-          "HELP_TEXT": "This reply time will be displayed on the live chat widget",
-          "TITLE": "Set Reply time",
-          "IN_A_FEW_MINUTES": "In a few minutes"
-        },
-        "LOADING_MESSAGE": "Creating Website Support Channel",
-        "SUBMIT_BUTTON": "Create inbox",
-        "WIDGET_COLOR": {
-          "PLACEHOLDER": "Update the widget color used in widget",
-          "LABEL": "Widget Color"
-        },
-        "CHANNEL_DOMAIN": {
-          "PLACEHOLDER": "Enter your website domain (eg: acme.com)",
-          "LABEL": "Website Domain"
-        },
-        "DESC": "Create a channel for your website and start supporting your customers via our website widget.",
-        "CHANNEL_AVATAR": {
-          "LABEL": "Channel Avatar"
-        },
-        "CHANNEL_WELCOME_TAGLINE": {
-          "PLACEHOLDER": "We make it simple to connect with us. Ask us anything, or share your feedback.",
-          "LABEL": "Welcome Tagline"
-        }
-      },
-      "AGENTS": {
-        "DESC": "Here you can add agents to manage your newly created inbox. Only these selected agents will have access to your inbox. Agents which are not part of this inbox will not be able to see or respond to messages in this inbox when they login. <br> <b>PS:</b> As an administrator, if you need access to all inboxes, you should add yourself as agent to all inboxes that you create.",
-        "VALIDATION_ERROR": "Add at least one agent to your new Inbox",
-        "TITLE": "Agents",
-        "PICK_AGENTS": "Pick agents for the inbox"
-      },
-      "FINISH": {
-        "TITLE": "Nailed It!",
-        "DESC": "You have successfully finished integrating your Facebook Page with Starchats. Next time a customer messages your Page, the conversation will automatically appear on your inbox.<br>We are also providing you with a widget script that you can easily add to your website. Once this is live on your website, customers can message you right from your website without the help of any external tool and the conversation will appear right here, on Starchats.<br>Cool, huh? Well, we sure try to be :)"
+      "GOOGLE": {
+        "EMAIL_PLACEHOLDER": "Enter email address",
+        "DESCRIPTION": "Click on the Sign in with Google button to get started. You will redirected to the email sign in page. Once you accept the requested permissions, you would be redirected back to the inbox creation step.",
+        "SIGN_IN": "Sign in with Google",
+        "ERROR_MESSAGE": "There was an error connecting to Google, please try again",
+        "TITLE": "Google Email"
       },
       "EVOLUTION_QR": {
         "PAIRING_CODE": "Pairing Code",
@@ -419,31 +573,6 @@
           "CLOSE": "Closed",
           "CONNECTED": "Connected",
           "DISCONNECTED": "Disconnected"
-        }
-      },
-      "TWITTER": {
-        "TWEETS": {
-          "ENABLE": "Create conversations from mentioned Tweets"
-        },
-        "ERROR_MESSAGE": "There was an error connecting to Twitter, please try again",
-        "HELP": "To add your Twitter profile as a channel, you need to authenticate your Twitter Profile by clicking on 'Sign in with Twitter' "
-      },
-      "API_CHANNEL": {
-        "WEBHOOK_URL": {
-          "PLACEHOLDER": "Webhook URL",
-          "SUBTITLE": "Configure the URL where you want to receive callbacks on events.",
-          "LABEL": "Webhook URL"
-        },
-        "SUBMIT_BUTTON": "Create API Channel",
-        "DESC": "Integrate with API channel and start supporting your customers.",
-        "API": {
-          "ERROR_MESSAGE": "We were not able to save the api channel"
-        },
-        "TITLE": "API Channel",
-        "CHANNEL_NAME": {
-          "PLACEHOLDER": "Please enter a channel name",
-          "LABEL": "Channel Name",
-          "ERROR": "This field is required"
         }
       },
       "EVOLUTION": {
@@ -519,205 +648,84 @@
           "SYNC_CONTACT_NAME": "Sync Contact Name",
           "SYNC_CONTACT_NAME_HELP": "Automatically updates the contact name with the WhatsApp display name (pushName) received on messages."
         }
-      },
-      "GOOGLE": {
-        "EMAIL_PLACEHOLDER": "Enter email address",
-        "DESCRIPTION": "Click on the Sign in with Google button to get started. You will redirected to the email sign in page. Once you accept the requested permissions, you would be redirected back to the inbox creation step.",
-        "SIGN_IN": "Sign in with Google",
-        "ERROR_MESSAGE": "There was an error connecting to Google, please try again",
-        "TITLE": "Google Email"
-      },
-      "EMAIL_PROVIDER": {
-        "TITLE": "Select your email provider",
-        "DESCRIPTION": "Select an email provider from the list below. If you don't see your email provider in the list, you can select the other provider option and provide the IMAP and SMTP Credentials."
-      },
-      "TWILIO": {
-        "API_KEY": {
-          "PLACEHOLDER": "Please enter your API Key SID",
-          "LABEL": "API Key SID",
-          "USE_API_KEY": "Use API Key Authentication",
-          "ERROR": "This field is required"
-        },
-        "ACCOUNT_SID": {
-          "PLACEHOLDER": "Please enter your Twilio Account SID",
-          "LABEL": "Account SID",
-          "ERROR": "This field is required"
-        },
-        "API": {
-          "ERROR_MESSAGE": "We were not able to authenticate Twilio credentials, please try again"
-        },
-        "TITLE": "Twilio SMS/WhatsApp Channel",
-        "MESSAGING_SERVICE_SID": {
-          "PLACEHOLDER": "Please enter your Twilio Messaging Service SID",
-          "LABEL": "Messaging Service SID",
-          "USE_MESSAGING_SERVICE": "Use a Twilio Messaging Service",
-          "ERROR": "This field is required"
-        },
-        "SUBMIT_BUTTON": "Create Twilio Channel",
-        "PHONE_NUMBER": {
-          "PLACEHOLDER": "Please enter the phone number from which message will be sent.",
-          "LABEL": "Phone Number",
-          "ERROR": "Please provide a valid phone number that starts with a `+` sign and does not contain any spaces."
-        },
-        "API_CALLBACK": {
-          "TITLE": "Callback URL",
-          "SUBTITLE": "You have to configure the message callback URL in Twilio with the URL mentioned here."
-        },
-        "DESC": "Integrate Twilio and start supporting your customers via SMS or WhatsApp.",
-        "AUTH_TOKEN": {
-          "PLACEHOLDER": "Please enter your Twilio Auth Token",
-          "LABEL": "Auth Token",
-          "ERROR": "This field is required"
-        },
-        "CHANNEL_TYPE": {
-          "ERROR": "Please select your Channel Type",
-          "LABEL": "Channel Type"
-        },
-        "API_KEY_SECRET": {
-          "PLACEHOLDER": "Please enter your API Key Secret",
-          "LABEL": "API Key Secret",
-          "ERROR": "This field is required"
-        },
-        "CHANNEL_NAME": {
-          "PLACEHOLDER": "Please enter a inbox name",
-          "LABEL": "Inbox Name",
-          "ERROR": "This field is required"
-        }
-      },
-      "INSTAGRAM": {
-        "NEW_INBOX_SUGGESTION": "This Instagram account was previously linked to a different inbox and has now been migrated here. All new messages will appear here. The old inbox will no longer be able to send or receive messages for this account.",
-        "HELP": "To add your Instagram profile as a channel, you need to authenticate your Instagram Profile by clicking on 'Continue with Instagram' ",
-        "CONTINUE_WITH_INSTAGRAM": "Continue with Instagram",
-        "ERROR_MESSAGE": "There was an error connecting to Instagram, please try again",
-        "ERROR_AUTH": "There was an error connecting to Instagram, please try again",
-        "CONNECT_YOUR_INSTAGRAM_PROFILE": "Connect your Instagram Profile",
-        "DUPLICATE_INBOX_BANNER": "This Instagram account was migrated to the new Instagram channel inbox. You won’t be able to send/receive Instagram messages from this inbox anymore."
-      },
-      "EMAIL_CHANNEL": {
-        "EMAIL": {
-          "PLACEHOLDER": "Email",
-          "SUBTITLE": "Provide the email address where your customers send support requests.",
-          "LABEL": "Email"
-        },
-        "API": {
-          "ERROR_MESSAGE": "We were not able to save the email channel"
-        },
-        "TITLE": "Email Channel",
-        "SUBMIT_BUTTON": "Create Email Channel",
-        "FINISH_MESSAGE": "Start forwarding your emails to the following email address.",
-        "DESC": "Integrate your email inbox.",
-        "CHANNEL_NAME": {
-          "PLACEHOLDER": "Please enter a channel name",
-          "LABEL": "Channel Name",
-          "ERROR": "This field is required"
-        }
-      },
-      "WHATSAPP": {
-        "SELECT_PROVIDER": {
-          "TITLE": "Select your API provider",
-          "DESCRIPTION": "Choose your WhatsApp provider. You can connect directly through Meta which requires no setup, or connect through Twilio using your account credentials."
-        },
-        "API_KEY": {
-          "PLACEHOLDER": "API key",
-          "LABEL": "API key",
-          "ERROR": "Please enter a valid value.",
-          "SUBTITLE": "Configure the WhatsApp API key."
-        },
-        "INBOX_NAME": {
-          "PLACEHOLDER": "Please enter an inbox name",
-          "LABEL": "Inbox Name",
-          "ERROR": "This field is required"
-        },
-        "EMBEDDED_SIGNUP": {
-          "INVALID_BUSINESS_DATA": "Invalid business data received from Facebook. Please try again.",
-          "LEARN_MORE": {
-            "LINK_TEXT": "this link",
-            "TEXT": "To learn more about integrated signup, pricing, and limitations, visit {link}."
-          },
-          "WAITING_FOR_BUSINESS_INFO": "Please complete business setup in the Meta window...",
-          "MANUAL_FALLBACK": "If your number is already connected to the WhatsApp Business Platform (API), or if you’re a tech provider onboarding your own number, please use the {link} flow",
-          "CANCELLED": "WhatsApp Signup was cancelled",
-          "SUCCESS_FALLBACK": "WhatsApp Business Account has been successfully configured",
-          "TITLE": "Quick setup with Meta",
-          "SIGNUP_ERROR": "Signup error occurred",
-          "AUTH_PROCESSING": "Authenticating with Meta",
-          "WAITING_FOR_AUTH": "Waiting for authentication...",
-          "SUBMIT_BUTTON": "Connect with WhatsApp Business",
-          "PROCESSING": "Setting up your WhatsApp Business Account",
-          "MANUAL_LINK_TEXT": "manual setup flow",
-          "LOADING_SDK": "Loading Facebook SDK...",
-          "BENEFITS": {
-            "EASY_SETUP": "No manual configuration required",
-            "SECURE_AUTH": "Secure OAuth based authentication",
-            "AUTO_CONFIG": "Automatic webhook and phone number configuration",
-            "TITLE": "Benefits of Embedded Signup:"
-          },
-          "SUCCESS_TITLE": "WhatsApp Business Account Connected!",
-          "DESC": "Use the WhatsApp Embedded Signup flow to quickly connect new numbers. You will be redirected to Meta to log into your WhatsApp Business account. Having admin access will help make the setup smooth and easy.",
-          "AUTH_NOT_COMPLETED": "Authentication not completed. Please restart the process."
-        },
-        "API": {
-          "ERROR_MESSAGE": "We were not able to save the WhatsApp channel"
-        },
-        "TITLE": "WhatsApp Channel",
-        "WEBHOOK_VERIFY_TOKEN": {
-          "PLACEHOLDER": "Enter a verify token which you want to configure for Facebook webhooks.",
-          "LABEL": "Webhook Verify Token",
-          "ERROR": "Please enter a valid value."
-        },
-        "PROVIDERS": {
-          "EVOLUTION": "Evolution",
-          "YCLOUD": "YCloud",
-          "YCLOUD_DESC": "Connect your own YCloud account and WhatsApp number",
-          "360_DIALOG": "360Dialog",
-          "LABEL": "API Provider",
-          "TWILIO_DESC": "Connect via Twilio credentials",
-          "EVOLUTION_DESC": "Connect your WhatsApp with QR code",
-          "TWILIO": "Twilio",
-          "WHATSAPP_CLOUD_DESC": "Quick setup through Meta",
-          "WHATSAPP_CLOUD": "WhatsApp Cloud",
-          "WHATSAPP_EMBEDDED": "WhatsApp Business"
-        },
-        "YCLOUD": {
-          "TITLE": "Connect YCloud",
-          "DESCRIPTION": "Use the API key and WhatsApp identifiers from your YCloud account. Configure the webhook URL below in YCloud and paste its signing secret here.",
-          "INBOX_NAME": "Inbox name",
-          "PHONE_NUMBER": "WhatsApp phone number (E.164)",
-          "WABA_ID": "WhatsApp Business Account ID",
-          "API_KEY": "YCloud API key",
-          "WEBHOOK_SECRET": "Webhook signing secret",
-          "WEBHOOK_URL": "YCloud webhook URL",
-          "WEBHOOK_INSTRUCTION": "Subscribe this URL to whatsapp.inbound_message.received, whatsapp.message.updated, and whatsapp.smb.message.echoes.",
-          "SUBMIT": "Create YCloud channel",
-          "REQUIRED_FIELDS": "Fill in all YCloud connection fields.",
-          "ERROR_MESSAGE": "We were not able to connect the YCloud channel."
-        },
-        "SUBMIT_BUTTON": "Create WhatsApp Channel",
-        "BUSINESS_ACCOUNT_ID": {
-          "PLACEHOLDER": "Please enter the Business Account ID obtained from Facebook developer dashboard.",
-          "LABEL": "Business Account ID",
-          "ERROR": "Please enter a valid value."
-        },
-        "PHONE_NUMBER": {
-          "PLACEHOLDER": "Please enter the phone number from which message will be sent.",
-          "LABEL": "Phone number",
-          "ERROR": "Please provide a valid phone number that starts with a `+` sign and does not contain any spaces."
-        },
-        "API_CALLBACK": {
-          "WEBHOOK_URL": "Webhook URL",
-          "WEBHOOK_VERIFICATION_TOKEN": "Webhook Verification Token",
-          "TITLE": "Callback URL",
-          "SUBTITLE": "You have to configure the webhook URL and the verification token in the Facebook Developer portal with the values shown below."
-        },
-        "DESC": "Start supporting your customers via WhatsApp.",
-        "PHONE_NUMBER_ID": {
-          "PLACEHOLDER": "Please enter the Phone number ID obtained from Facebook developer dashboard.",
-          "LABEL": "Phone number ID",
-          "ERROR": "Please enter a valid value."
-        }
       }
     },
+    "DETAILS": {
+      "LOADING_FB": "Authenticating you with Facebook...",
+      "ERROR_FB_LOADING": "Error loading Facebook SDK. Please disable any ad-blockers and try again from a different browser.",
+      "ERROR_FB_AUTH": "Something went wrong, Please refresh page...",
+      "ERROR_FB_UNAUTHORIZED": "You're not authorized to perform this action. ",
+      "ERROR_FB_UNAUTHORIZED_HELP": "Please ensure you have access to the Facebook page with full control. You can read more about Facebook roles <a href=\" https://www.facebook.com/help/187316341316631\">here</a>.",
+      "ERROR_CHANNEL_CREATION": "We were unable to create the inbox. Please try again.",
+      "CREATING_CHANNEL": "Creating your Inbox...",
+      "TITLE": "Configure Inbox Details",
+      "DESC": ""
+    },
+    "AGENTS": {
+      "ADD_AGENTS": "Adding Agents to your Inbox...",
+      "BUTTON_TEXT": "Add agents"
+    },
+    "FINISH": {
+      "MORE_SETTINGS": "More settings",
+      "WEBSITE_SUCCESS": "You have successfully finished creating a website channel. Copy the code shown below and paste it on your website. Next time a customer use the live chat, the conversation will automatically appear on your inbox.",
+      "BUTTON_TEXT": "Take me there",
+      "WHATSAPP_QR_INSTRUCTION": "Scan the QR code above to quickly test your WhatsApp inbox",
+      "TELEGRAM_QR_INSTRUCTION": "Scan the QR code above to quickly test your Telegram inbox",
+      "MESSENGER_QR_INSTRUCTION": "Scan the QR code above to quickly test your Facebook Messenger inbox",
+      "TITLE": "Your Inbox is ready!",
+      "MESSAGE": "You can now engage with your customers through your new Channel. Happy supporting"
+    },
     "REAUTH": "Reauthorize",
+    "VIEW": "View",
+    "EDIT": {
+      "ENABLE_CONTINUITY_VIA_EMAIL": {
+        "ENABLED": "Enabled",
+        "DISABLED": "Disabled"
+      },
+      "ENABLE_HMAC": {
+        "LABEL": "Enable"
+      },
+      "SENDER_NAME_SECTION": {
+        "PROFESSIONAL": {
+          "TITLE": "Professional",
+          "SUBTITLE": "Use only the configured business name as the sender name in the email header."
+        },
+        "BUSINESS_NAME": {
+          "SAVE_BUTTON_TEXT": "Save",
+          "PLACEHOLDER": "Enter your business name",
+          "BUTTON_TEXT": "+ Configure your business name"
+        },
+        "SUB_TEXT": "Select the name shown to your customer when they receive emails from your agents.",
+        "FOR_EG": "For eg:",
+        "FRIENDLY": {
+          "FROM": "from",
+          "TITLE": "Friendly",
+          "SUBTITLE": "Add the name of the agent who sent the reply in the sender name to make it friendly."
+        },
+        "TITLE": "Sender name"
+      },
+      "ALLOW_MESSAGES_AFTER_RESOLVED": {
+        "ENABLED": "Enabled",
+        "DISABLED": "Disabled"
+      },
+      "ENABLE_CSAT": {
+        "ENABLED": "Enabled",
+        "DISABLED": "Disabled"
+      },
+      "EMAIL_COLLECT_BOX": {
+        "ENABLED": "Enabled",
+        "DISABLED": "Disabled"
+      },
+      "API": {
+        "AUTO_ASSIGNMENT_SUCCESS_MESSAGE": "Auto assignment updated successfully",
+        "ERROR_MESSAGE": "We couldn't update inbox settings. Please try again later.",
+        "SUCCESS_MESSAGE": "Inbox settings updated successfully"
+      },
+      "LOCK_TO_SINGLE_CONVERSATION": {
+        "DISABLED": "Disabled",
+        "ENABLED": "Enabled"
+      }
+    },
     "DELETE": {
       "CONFIRM": {
         "PLACE_HOLDER": "Please type {inboxName} to confirm",
@@ -735,33 +743,503 @@
       },
       "AVATAR_DELETE_BUTTON_TEXT": "Delete Avatar"
     },
+    "TABS": {
+      "BOT_CONFIGURATION": "Bot Configuration",
+      "COLLABORATORS": "Collaborators",
+      "ACCOUNT_HEALTH": "Account Health",
+      "CONFIGURATION": "Configuration",
+      "PRE_CHAT_FORM": "Pre Chat Form",
+      "CAMPAIGN": "Campaigns",
+      "SETTINGS": "Settings",
+      "VOICE": "Voice",
+      "EVOLUTION": "Evolution",
+      "INACTIVITY_POLICY": "Inactivity Policy",
+      "BUSINESS_HOURS": "Business Hours",
+      "WIDGET_BUILDER": "Widget Builder",
+      "CSAT": "CSAT"
+    },
+    "VOICE_CONFIGURATION": {
+      "ENABLE_VOICE": {
+        "LABEL": "Enable Voice Calling",
+        "DESCRIPTION": "Enable voice calling on this inbox. Agents will be able to make and receive phone calls."
+      },
+      "CREDENTIALS": {
+        "DESCRIPTION": "Voice calling requires Twilio API Key credentials. These are used to generate tokens for agent voice connections."
+      },
+      "INBOUND": {
+        "LABEL": "Allow incoming calls",
+        "DESCRIPTION": "Let customers call this number. When turned off, incoming calls are declined automatically — agents aren't notified and no conversation is created. Agents can still place outgoing calls."
+      }
+    },
+    "WHATSAPP_CALLING": {
+      "ENABLE": {
+        "LABEL": "Enable WhatsApp calling",
+        "DESCRIPTION": "Allow agents to make and receive voice calls through this WhatsApp Cloud inbox."
+      },
+      "ENABLE_FAILED": "Could not enable WhatsApp calling. Check the Meta configuration and try again.",
+      "PHONE_NUMBER": {
+        "LABEL": "Calling number",
+        "HELP_TEXT": "Calls use this WhatsApp Business phone number."
+      },
+      "PERMISSION_REQUEST_BODY": {
+        "LABEL": "Call permission message",
+        "HELP_TEXT": "Message sent when the contact must grant permission before an outbound call.",
+        "PLACEHOLDER": "Allow us to call you on WhatsApp?"
+      },
+      "HOW_IT_WORKS": {
+        "LABEL": "How calling works",
+        "DESCRIPTION": "Incoming calls appear in the call list. For outbound calls, the contact may need to grant permission before agents can call."
+      }
+    },
+    "ACCOUNT_HEALTH": {
+      "TITLE": "Account Health",
+      "DESCRIPTION": "Monitor your WhatsApp Business account status and messaging limits.",
+      "GO_TO_SETTINGS": "Go to Settings",
+      "NO_DATA": "No account health data available.",
+      "ERRORS": {
+        "AUTHORIZATION": {
+          "EMBEDDED_TITLE": "WhatsApp connection needs to be refreshed",
+          "EMBEDDED_DESCRIPTION": "Meta could not validate the connection for this inbox. Go to Configuration to reconfigure it using Embedded Signup.",
+          "MANUAL_TITLE": "WhatsApp access token needs attention",
+          "MANUAL_DESCRIPTION": "Meta could not validate the access token for this inbox. Go to Configuration to verify or replace it."
+        },
+        "GENERIC_TITLE": "WhatsApp health data is unavailable",
+        "GENERIC_DESCRIPTION": "Meta could not return the current health details. Review the error below and try again later.",
+        "GO_TO_CONFIGURATION": "Go to Configuration"
+      },
+      "SECTIONS": {
+        "BUSINESS_PROFILE": "Business profile",
+        "PHONE_NUMBER": "Phone number",
+        "HEALTH_AND_CAPACITY": "Health and capacity",
+        "BUSINESS_ACCOUNT": "Business account"
+      },
+      "FIELDS": {
+        "PROFILE_DESCRIPTION": {
+          "LABEL": "Description",
+          "TOOLTIP": "Description shown to customers in the WhatsApp business profile"
+        },
+        "PROFILE_ADDRESS": {
+          "LABEL": "Address",
+          "TOOLTIP": "Business address shown in the WhatsApp business profile"
+        },
+        "PROFILE_EMAIL": {
+          "LABEL": "Email",
+          "TOOLTIP": "Contact email shown in the WhatsApp business profile"
+        },
+        "PROFILE_WEBSITES": {
+          "LABEL": "Websites",
+          "TOOLTIP": "Website links shown in the WhatsApp business profile"
+        },
+        "DISPLAY_PHONE_NUMBER": {
+          "LABEL": "Phone Number",
+          "TOOLTIP": "The phone number associated with your WhatsApp Business account."
+        },
+        "VERIFIED_NAME": {
+          "LABEL": "Verified Name",
+          "TOOLTIP": "The verified business name displayed to users in WhatsApp."
+        },
+        "PHONE_NUMBER_ID": {
+          "LABEL": "Phone number ID",
+          "TOOLTIP": "Meta identifier for this WhatsApp phone number"
+        },
+        "COEXISTENCE": {
+          "LABEL": "Coexistence",
+          "TOOLTIP": "This number is connected to both the WhatsApp Business app and Cloud API"
+        },
+        "DISPLAY_NAME_STATUS": {
+          "LABEL": "Display Name Status",
+          "TOOLTIP": "The review status of your WhatsApp Business display name.",
+          "DESCRIPTIONS": {
+            "APPROVED": "The display name is approved and can appear at the top of WhatsApp chats. A name saved by the recipient can appear instead.",
+            "AVAILABLE_WITHOUT_REVIEW": "The display name is saved to your WhatsApp profile, but recipients may see the phone number until Meta reviews and approves it. Meta starts this review after your business reaches a higher messaging limit.",
+            "PENDING_REVIEW": "Meta is reviewing the display name. No action is needed unless Meta requests more information.",
+            "REJECTED": "Meta did not approve the display name. Review the display name guidelines, then update the name or appeal in Meta.",
+            "DECLINED": "Meta did not approve the display name. Review the display name guidelines, then update the name or appeal in Meta.",
+            "EXPIRED": "The phone number's certificate has expired, so this number cannot be registered for API use.",
+            "UNKNOWN": "Meta did not return a display name review status."
+          }
+        },
+        "LAST_ONBOARDED_TIME": {
+          "LABEL": "Last onboarded",
+          "TOOLTIP": "Most recent time Meta onboarded this phone number"
+        },
+        "PHONE_NUMBER_STATUS": {
+          "LABEL": "Phone number status",
+          "TOOLTIP": "Current connection status of this phone number on WhatsApp"
+        },
+        "QUALITY_RATING": {
+          "LABEL": "Quality Rating",
+          "TOOLTIP": "Quality score based on recent messages flagged as spam or blocked by users."
+        },
+        "MESSAGING_LIMIT_TIER": {
+          "LABEL": "Messaging Limit",
+          "TOOLTIP": "The maximum number of unique users you can send messages to per day.",
+          "DESCRIPTION": "This limit is shared by all WhatsApp phone numbers in the business portfolio."
+        },
+        "ACCOUNT_MODE": {
+          "LABEL": "Account Mode",
+          "TOOLTIP": "Whether your account is in Live mode (real customers) or Sandbox mode (testing)."
+        },
+        "CODE_VERIFICATION_STATUS": {
+          "LABEL": "Code verification",
+          "TOOLTIP": "Verification-code status reported by Meta for this phone number"
+        },
+        "THROUGHPUT_LEVEL": {
+          "LABEL": "Throughput",
+          "TOOLTIP": "Message throughput level assigned to this phone number"
+        },
+        "BUSINESS_ACCOUNT_NAME": {
+          "LABEL": "WhatsApp Business Account name",
+          "TOOLTIP": "Name of the WhatsApp Business Account linked to this phone number"
+        },
+        "BUSINESS_ACCOUNT_ID": {
+          "LABEL": "WhatsApp Business Account ID",
+          "TOOLTIP": "Meta identifier for the linked WhatsApp Business Account"
+        },
+        "BUSINESS_PORTFOLIO_NAME": {
+          "LABEL": "Business portfolio name",
+          "TOOLTIP": "Name of the Meta business portfolio that owns the WhatsApp Business Account"
+        },
+        "BUSINESS_PORTFOLIO_ID": {
+          "LABEL": "Business portfolio ID",
+          "TOOLTIP": "Meta identifier for the business portfolio that owns the WhatsApp Business Account"
+        }
+      },
+      "VALUES": {
+        "NOT_AVAILABLE": "Not available",
+        "TIERS": {
+          "TIER_250": "250 conversations/day",
+          "TIER_1K": "1,000 conversations/day",
+          "TIER_2K": "2K customers per 24h",
+          "TIER_10K": "10,000 conversations/day",
+          "TIER_100K": "100,000 conversations/day",
+          "TIER_UNLIMITED": "Unlimited",
+          "TIER_50": "50 conversations/day"
+        },
+        "STATUSES": {
+          "APPROVED": "Approved",
+          "CONNECTED": "Connected",
+          "VERIFIED": "Verified",
+          "STANDARD": "Standard",
+          "ACTIVE": "Active",
+          "EXPIRED": "Expired",
+          "FLAGGED": "Flagged",
+          "RESTRICTED": "Restricted",
+          "BANNED": "Banned",
+          "DISCONNECTED": "Disconnected",
+          "UNKNOWN": "Not available",
+          "PENDING_REVIEW": "Under review",
+          "AVAILABLE_WITHOUT_REVIEW": "Available",
+          "REJECTED": "Not approved",
+          "DECLINED": "Not approved"
+        },
+        "MODES": {
+          "SANDBOX": "Sandbox",
+          "LIVE": "Live"
+        }
+      },
+      "BUSINESS_PROFILE": {
+        "PREVIEW_LABEL": "WhatsApp business profile"
+      },
+      "WEBHOOK": {
+        "TITLE": "Webhook Configuration",
+        "DESCRIPTION": "Webhook URL is required for your WhatsApp Business Account to receive messages from customers",
+        "ACTION_REQUIRED": "Webhook not configured",
+        "REGISTER_BUTTON": "Register Webhook",
+        "REGISTER_SUCCESS": "Webhook registered successfully",
+        "REGISTER_ERROR": "Failed to register webhook. Please try again.",
+        "CONFIGURED_SUCCESS": "Webhook configured successfully",
+        "URL_MISMATCH": "Webhook URL mismatch",
+        "CONFIGURED_URL": "Configured URL",
+        "EXPECTED_URL": "Expected URL",
+        "COPY_URL": "Copy webhook URL",
+        "COPY_SUCCESS": "Webhook URL copied to clipboard"
+      }
+    },
+    "SETTINGS": "Settings",
+    "FEATURES": {
+      "USE_INBOX_AVATAR_FOR_BOT": "Use inbox name and avatar for the bot",
+      "DISPLAY_EMOJI_PICKER": "Display emoji picker on the widget",
+      "LABEL": "Features",
+      "ALLOW_END_CONVERSATION": "Allow users to end conversation from the widget",
+      "DISPLAY_FILE_PICKER": "Display file picker on the widget"
+    },
+    "SETTINGS_POPUP": {
+      "MESSENGER_HEADING": "Messenger Script",
+      "MESSENGER_SUB_HEAD": "Place this button inside your body tag",
+      "INBOX_AGENTS": "Agents",
+      "INBOX_AGENTS_SUB_TEXT": "Add or remove agents from this inbox",
+      "AGENT_ASSIGNMENT": "Conversation Assignment",
+      "AGENT_ASSIGNMENT_SUB_TEXT": "Update conversation assignment settings",
+      "UPDATE": "Update",
+      "ENABLE_EMAIL_COLLECT_BOX": "Enable email collect box",
+      "ENABLE_EMAIL_COLLECT_BOX_SUB_TEXT": "Enable or disable email collect box on new conversation",
+      "AUTO_ASSIGNMENT": "Enable auto assignment",
+      "SENDER_NAME_SECTION": "Enable Agent Name in Email",
+      "SENDER_NAME_SECTION_TEXT": "Enable/Disable showing Agent's name in email, if disabled it will show business name",
+      "ENABLE_CONTINUITY_VIA_EMAIL": "Enable conversation continuity via email",
+      "ENABLE_CONTINUITY_VIA_EMAIL_SUB_TEXT": "Conversations will continue over email if the contact email address is available.",
+      "ENABLE_CONTINUITY_VIA_EMAIL_DISABLED_TEXT": "This feature is available on a paid plan. Upgrade to enable conversation continuity via email.",
+      "LOCK_TO_SINGLE_CONVERSATION": "Lock to single conversation",
+      "LOCK_TO_SINGLE_CONVERSATION_SUB_TEXT": "Enable or disable multiple conversations for the same contact in this inbox",
+      "INBOX_UPDATE_TITLE": "Inbox Settings",
+      "INBOX_UPDATE_SUB_TEXT": "Update your inbox settings",
+      "AUTO_ASSIGNMENT_SUB_TEXT": "Enable or disable the automatic assignment of new conversations to the agents added to this inbox.",
+      "HMAC_VERIFICATION": "User Identity Validation",
+      "HMAC_DESCRIPTION": "With this key you can generate a secret token that can be used to verify the identity of your users.",
+      "HMAC_LINK_TO_DOCS": "You can read more here.",
+      "HMAC_MANDATORY_VERIFICATION": "Enforce User Identity Validation",
+      "HMAC_MANDATORY_DESCRIPTION": "If enabled, requests that cannot be verified will be rejected.",
+      "INBOX_IDENTIFIER": "Inbox Identifier",
+      "INBOX_IDENTIFIER_SUB_TEXT": "Use the `inbox_identifier` token shown here to authentication your API clients.",
+      "FORWARD_EMAIL_TITLE": "Forward to Email",
+      "FORWARD_EMAIL_SUB_TEXT": "Start forwarding your emails to the following email address.",
+      "ALLOW_MESSAGES_AFTER_RESOLVED": "Allow messages after conversation resolved",
+      "ALLOW_MESSAGES_AFTER_RESOLVED_SUB_TEXT": "Allow the end-users to send messages even after the conversation is resolved.",
+      "WHATSAPP_SECTION_SUBHEADER": "This API Key is used for the integration with the WhatsApp APIs.",
+      "WHATSAPP_SECTION_UPDATE_SUBHEADER": "Enter the new API key to be used for the integration with the WhatsApp APIs.",
+      "WHATSAPP_SECTION_TITLE": "API Key",
+      "WHATSAPP_SECTION_UPDATE_TITLE": "Update API Key",
+      "WHATSAPP_SECTION_UPDATE_PLACEHOLDER": "Enter the new API Key here",
+      "WHATSAPP_SECTION_UPDATE_BUTTON": "Update",
+      "WHATSAPP_BUSINESS_MANAGEMENT_TOKEN_ADD_TITLE": "Add Business Management Token",
+      "WHATSAPP_BUSINESS_MANAGEMENT_TOKEN_REPLACE_TITLE": "Replace Business Management Token",
+      "WHATSAPP_BUSINESS_MANAGEMENT_TOKEN_CONFIGURED": "Business management token configured",
+      "WHATSAPP_BUSINESS_MANAGEMENT_TOKEN_UPDATE_SUBHEADER": "Provide a token with access to this WhatsApp Business Account when Starchats cannot retrieve its message templates. Starchats uses this token only for template synchronization.",
+      "WHATSAPP_BUSINESS_MANAGEMENT_TOKEN_UPDATE_PLACEHOLDER": "Enter the business management token",
+      "WHATSAPP_BUSINESS_MANAGEMENT_TOKEN_ADD_BUTTON": "Add",
+      "WHATSAPP_BUSINESS_MANAGEMENT_TOKEN_REPLACE_BUTTON": "Replace",
+      "WHATSAPP_BUSINESS_MANAGEMENT_TOKEN_UPDATE_SUCCESS": "WhatsApp business management token updated successfully.",
+      "WHATSAPP_BUSINESS_MANAGEMENT_TOKEN_UPDATE_ERROR": "Could not update the business management token. Verify its WhatsApp Business Management permission and account access, then try again.",
+      "WHATSAPP_BUSINESS_MANAGEMENT_TOKEN_GUIDE_LINK": "Learn how to generate a WhatsApp Business Management token",
+      "WHATSAPP_EMBEDDED_SIGNUP_TITLE": "WhatsApp Embedded Signup",
+      "WHATSAPP_EMBEDDED_SIGNUP_SUBHEADER": "This inbox is connected through WhatsApp Embedded Signup.",
+      "WHATSAPP_EMBEDDED_SIGNUP_DESCRIPTION": "You can reconfigure this inbox to update your WhatsApp Business settings.",
+      "WHATSAPP_RECONFIGURE_BUTTON": "Reconfigure",
+      "WHATSAPP_MANUAL_TRANSFER_TITLE": "Switch to Manual Setup",
+      "WHATSAPP_MANUAL_TRANSFER_SUBHEADER": "This inbox was connected through WhatsApp embedded signup, which is no longer supported. Enter the WhatsApp Cloud API credentials from your own Meta app to switch this inbox to a manual setup. Configure the webhook in your Meta app using the verification token above before switching.",
+      "WHATSAPP_MANUAL_TRANSFER_PHONE_NUMBER_ID_LABEL": "Phone Number ID",
+      "WHATSAPP_MANUAL_TRANSFER_BUSINESS_ACCOUNT_ID_LABEL": "Business Account ID",
+      "WHATSAPP_MANUAL_TRANSFER_API_KEY_LABEL": "API Key",
+      "WHATSAPP_MANUAL_TRANSFER_API_KEY_PLACEHOLDER": "Enter a permanent access token from your Meta app",
+      "WHATSAPP_MANUAL_TRANSFER_BUTTON": "Switch to Manual Setup",
+      "WHATSAPP_MANUAL_TRANSFER_SUCCESS": "Inbox switched to manual setup successfully.",
+      "WHATSAPP_MANUAL_TRANSFER_ERROR": "Could not switch to manual setup. Please verify the credentials and try again.",
+      "WHATSAPP_CONNECT_TITLE": "Connect to WhatsApp Business",
+      "WHATSAPP_CONNECT_SUBHEADER": "Connect this inbox to WhatsApp Business for enhanced features and easier management.",
+      "WHATSAPP_CONNECT_DESCRIPTION": "You will be redirected to Meta to authorize your WhatsApp Business account.",
+      "WHATSAPP_CONNECT_BUTTON": "Connect",
+      "WHATSAPP_CONNECT_SUCCESS": "Successfully connected to WhatsApp Business!",
+      "WHATSAPP_CONNECT_ERROR": "Unable to connect to WhatsApp Business. Please try again.",
+      "WHATSAPP_RECONFIGURE_SUCCESS": "WhatsApp Business successfully reconfigured!",
+      "WHATSAPP_RECONFIGURE_ERROR": "Unable to reconfigure WhatsApp Business. Please try again.",
+      "WHATSAPP_APP_ID_MISSING": "WhatsApp App ID is not configured. Please contact your administrator.",
+      "WHATSAPP_CONFIG_ID_MISSING": "WhatsApp Configuration ID is not configured. Please contact your administrator.",
+      "WHATSAPP_LOGIN_CANCELLED": "WhatsApp login was cancelled. Please try again.",
+      "WHATSAPP_WEBHOOK_TITLE": "Webhook Verification Token",
+      "WHATSAPP_WEBHOOK_SUBHEADER": "This token is used to verify the authenticity of the webhook endpoint.",
+      "WHATSAPP_TEMPLATES_SYNC_TITLE": "Sync Templates",
+      "WHATSAPP_TEMPLATES_SYNC_SUBHEADER": "Manually sync message templates from WhatsApp to update your available templates.",
+      "WHATSAPP_TEMPLATES_SYNC_BUTTON": "Sync Templates",
+      "WHATSAPP_TEMPLATES_SYNC_SUCCESS": "Templates sync initiated successfully. It may take a couple of minutes to update.",
+      "WHATSAPP_MANUAL_MIGRATION": {
+        "BANNER": {
+          "TITLE": "Manual setup recommended",
+          "DESCRIPTION": "This inbox connects through the shared Meta app used for embedded signup, which recent Meta restrictions have affected. To avoid similar issues in the future, we recommend reconnecting it with your own Meta app.",
+          "START": "Start manual migration",
+          "GUIDE": "View guide"
+        },
+        "DIALOG": {
+          "EYEBROW": "WhatsApp manual migration",
+          "TITLE": "Reconnect WhatsApp inbox",
+          "CLOSE": "Close",
+          "ACTION_REQUIRED_TITLE": "Reconnect with your own Meta app",
+          "ACTION_REQUIRED_DESCRIPTION": "Inboxes connected through your own Meta app are not affected by restrictions on the shared embedded signup app. This guided flow updates the WhatsApp API connection without creating a new inbox.",
+          "GUIDE_LINK": "Open the manual setup guide",
+          "PRESERVED_TITLE": "Preserved",
+          "PRESERVED_DESCRIPTION": "Conversations, contacts, collaborators, routing, business hours, and inbox settings.",
+          "UPDATED_TITLE": "Updated",
+          "UPDATED_DESCRIPTION": "WABA ID, phone number ID, access token, and webhook configuration.",
+          "WABA_ID": "WABA ID",
+          "WABA_PLACEHOLDER": "Enter WABA ID",
+          "WABA_HELP": "The WhatsApp Business Account that owns this phone number.",
+          "PHONE_NUMBER_ID": "Phone Number ID",
+          "PHONE_NUMBER_PLACEHOLDER": "Enter Phone Number ID",
+          "PHONE_NUMBER_HELP": "Meta's unique ID for the WhatsApp number connected to this inbox.",
+          "DISPLAY_PHONE_NUMBER": "Display phone number",
+          "DISPLAY_PHONE_NUMBER_PLACEHOLDER": "Enter display phone number",
+          "DISPLAY_PHONE_NUMBER_HELP": "The customer-facing WhatsApp number. This cannot be changed during migration.",
+          "ACCESS_TOKEN": "Permanent access token or system user token",
+          "ACCESS_TOKEN_PLACEHOLDER": "Paste access token",
+          "TOKEN_HELP_PREFIX": "The token must include",
+          "TOKEN_HELP_MIDDLE": "Add",
+          "TOKEN_HELP_SUFFIX": "for template sync and template management.",
+          "MESSAGING_PERMISSION": "whatsapp_business_messaging.",
+          "MANAGEMENT_PERMISSION": "whatsapp_business_management",
+          "REVIEW_TITLE": "Review before reconnecting",
+          "INBOX": "Inbox",
+          "PHONE_NUMBER": "Phone number",
+          "NOT_ENTERED": "Not entered",
+          "VERIFY_NOTICE": "Starchats will verify these credentials with Meta before applying any changes. If verification fails, the current configuration is left untouched.",
+          "BACK": "Back",
+          "CANCEL": "Cancel",
+          "CONTINUE": "Continue",
+          "REVIEW_MIGRATION": "Review migration",
+          "RECONNECT": "Reconnect WhatsApp inbox"
+        },
+        "STEPS": {
+          "BEFORE_YOU_START": {
+            "TITLE": "Before you start",
+            "DESCRIPTION": "This reconnects the WhatsApp API details for this inbox. Conversations, collaborators, routing, business hours, CSAT, and bot settings will be preserved."
+          },
+          "BUSINESS_DETAILS": {
+            "TITLE": "Business details",
+            "DESCRIPTION": "Enter the WhatsApp assets from the customer Meta Business account."
+          },
+          "ACCESS_TOKEN": {
+            "TITLE": "Access token",
+            "DESCRIPTION": "Paste a permanent access token or system user token with WhatsApp permissions."
+          },
+          "REVIEW_MIGRATION": {
+            "TITLE": "Review migration",
+            "DESCRIPTION": "Confirm the connection details before reconnecting this inbox. Starchats will verify the token, WABA, and phone number with Meta before applying changes."
+          }
+        }
+      },
+      "UPDATE_PRE_CHAT_FORM_SETTINGS": "Update Pre Chat Form Settings",
+      "INBOX_UPDATE_TITLE_GENERAL": "General"
+    },
+    "HELP_CENTER": {
+      "SELECT_PLACEHOLDER": "Select Help Center",
+      "SUB_TEXT": "Attach a Help Center with the inbox",
+      "REMOVE": "Remove Help Center",
+      "PLACEHOLDER": "Select Help Center",
+      "LABEL": "Help Center"
+    },
+    "AUTO_ASSIGNMENT": {
+      "MAX_ASSIGNMENT_LIMIT": "Auto assignment limit",
+      "MAX_ASSIGNMENT_LIMIT_SUB_TEXT": "Limit the maximum number of conversations from this inbox that can be auto assigned to an agent",
+      "MAX_ASSIGNMENT_LIMIT_RANGE_ERROR": "Please enter a value greater than 0",
+      "EQUAL_DISTRIBUTION": {
+        "TITLE": "Equal Distribution",
+        "SUB_TITLE": "Smart distribution: prioritizes agents with lower workload. When workloads are similar, round-robin is maintained.",
+        "ENABLED_LABEL": "Enable Equal Distribution",
+        "ENABLED_SUB_TEXT": "When enabled, new conversations are assigned to the agent with the fewest open conversations in the configured time window.",
+        "WINDOW_HOURS_LABEL": "Time window (hours)",
+        "WINDOW_HOURS_SUB_TEXT": "Only conversations opened in this period are counted for workload comparison. Use 0 to count all open conversations.",
+        "THRESHOLD_LABEL": "Imbalance threshold (%)",
+        "THRESHOLD_SUB_TEXT": "If the spread between the most and least loaded agent exceeds this percentage, equal distribution is activated. Otherwise, round-robin is used."
+      }
+    },
+    "FACEBOOK_REAUTHORIZE": {
+      "MESSAGE_SUCCESS": "Reconnection successful",
+      "MESSAGE_ERROR": "There was an error, please try again",
+      "TITLE": "Reauthorize",
+      "SUBTITLE": "Your Facebook connection has expired, please reconnect your Facebook page to continue services"
+    },
+    "PRE_CHAT_FORM": {
+      "DESCRIPTION": "Pre chat forms enable you to capture user information before they start conversation with you.",
+      "SET_FIELDS": "Pre chat form fields",
+      "REQUIRE_EMAIL": {
+        "LABEL": "Visitors should provide their name and email address before starting the chat"
+      },
+      "SET_FIELDS_HEADER": {
+        "TYPE": "Type",
+        "PLACE_HOLDER": "Placeholder",
+        "LABEL": "Label",
+        "KEY": "Key",
+        "REQUIRED": "Required",
+        "FIELDS": "Fields"
+      },
+      "ENABLE": {
+        "LABEL": "Enable pre chat form",
+        "OPTIONS": {
+          "ENABLED": "Yes",
+          "DISABLED": "No"
+        }
+      },
+      "PRE_CHAT_MESSAGE": {
+        "PLACEHOLDER": "This message would be visible to the users along with the form",
+        "LABEL": "Pre chat message"
+      }
+    },
+    "CSAT": {
+      "DISPLAY_TYPE": {
+        "LABEL": "Display type"
+      },
+      "NOTE": "Note: CSAT surveys are sent only once per conversation",
+      "API": {
+        "ERROR_MESSAGE": "We couldn't update CSAT settings. Please try again later.",
+        "SUCCESS_MESSAGE": "CSAT settings updated successfully"
+      },
+      "TITLE": "Enable CSAT",
+      "SUBTITLE": "Automatically trigger CSAT surveys at the end of conversations to understand how customers feel about their support experience. Track satisfaction trends and identify areas for improvement over time.",
+      "MESSAGE": {
+        "PLACEHOLDER": "Please enter a message to show users with the form",
+        "LABEL": "Message"
+      },
+      "SURVEY_RULE": {
+        "SELECT_PLACEHOLDER": "select labels",
+        "DESCRIPTION_PREFIX": "Send the survey if the conversation",
+        "OPERATOR": {
+          "CONTAINS": "contains",
+          "DOES_NOT_CONTAINS": "does not contain"
+        },
+        "LABEL": "Survey rule",
+        "DESCRIPTION_SUFFIX": "any of the labels"
+      }
+    },
+    "BUSINESS_HOURS": {
+      "TOGGLE_HELP": "Enabling business availability will show the available hours on live chat widget even if all the agents are offline. Outside available hours visitors can be warned with a message and a pre-chat form.",
+      "TOGGLE_AVAILABILITY": "Enable business availability for this inbox",
+      "TITLE": "Set your availability",
+      "SUBTITLE": "Set your availability on your livechat widget",
+      "UPDATE": "Update business hours settings",
+      "UNAVAILABLE_MESSAGE_LABEL": "Unavailable message for visitors",
+      "ALL_DAY": "All-Day",
+      "WEEKLY_TITLE": "Set your weekly hours",
+      "DAY": {
+        "CHOOSE": "Choose",
+        "HOURS": "hours",
+        "UNAVAILABLE": "Unavailable",
+        "VALIDATION_ERROR": "Starting time should be before closing time.",
+        "ENABLE": "Enable availability for this day"
+      },
+      "TIMEZONE_LABEL": "Select timezone"
+    },
+    "IMAP": {
+      "EDIT": {
+        "ERROR_MESSAGE": "Unable to update IMAP settings",
+        "SUCCESS_MESSAGE": "IMAP settings updated successfully"
+      },
+      "TOGGLE_HELP": "Enabling IMAP will help the user to receive email",
+      "TOGGLE_AVAILABILITY": "Enable IMAP configuration for this inbox",
+      "NOTE_TEXT": "To enable SMTP, please configure IMAP.",
+      "PASSWORD": {
+        "LABEL": "Password",
+        "PLACE_HOLDER": "Password"
+      },
+      "ENABLE_SSL": "Enable SSL",
+      "LOGIN": {
+        "LABEL": "Login",
+        "PLACE_HOLDER": "Login"
+      },
+      "SUBTITLE": "Set your IMAP details",
+      "TITLE": "IMAP",
+      "UPDATE": "Update IMAP settings",
+      "ADDRESS": {
+        "LABEL": "Address",
+        "PLACE_HOLDER": "Address (Eg: imap.gmail.com)"
+      },
+      "AUTH_MECHANISM": "Authentication",
+      "PORT": {
+        "LABEL": "Port",
+        "PLACE_HOLDER": "Port"
+      }
+    },
     "MICROSOFT": {
       "TITLE": "Microsoft",
       "SUBTITLE": "Reauthorize your MICROSOFT account"
-    },
-    "DETAILS": {
-      "ERROR_FB_UNAUTHORIZED": "You're not authorized to perform this action. ",
-      "ERROR_FB_LOADING": "Error loading Facebook SDK. Please disable any ad-blockers and try again from a different browser.",
-      "TITLE": "Configure Inbox Details",
-      "DESC": "",
-      "LOADING_FB": "Authenticating you with Facebook...",
-      "ERROR_FB_UNAUTHORIZED_HELP": "Please ensure you have access to the Facebook page with full control. You can read more about Facebook roles <a href=\" https://www.facebook.com/help/187316341316631\">here</a>.",
-      "CREATING_CHANNEL": "Creating your Inbox...",
-      "ERROR_FB_AUTH": "Something went wrong, Please refresh page..."
-    },
-    "AGENTS": {
-      "ADD_AGENTS": "Adding Agents to your Inbox...",
-      "BUTTON_TEXT": "Add agents"
-    },
-    "FINISH": {
-      "MORE_SETTINGS": "More settings",
-      "WEBSITE_SUCCESS": "You have successfully finished creating a website channel. Copy the code shown below and paste it on your website. Next time a customer use the live chat, the conversation will automatically appear on your inbox.",
-      "BUTTON_TEXT": "Take me there",
-      "WHATSAPP_QR_INSTRUCTION": "Scan the QR code above to quickly test your WhatsApp inbox",
-      "TELEGRAM_QR_INSTRUCTION": "Scan the QR code above to quickly test your Telegram inbox",
-      "MESSENGER_QR_INSTRUCTION": "Scan the QR code above to quickly test your Facebook Messenger inbox",
-      "TITLE": "Your Inbox is ready!",
-      "MESSAGE": "You can now engage with your customers through your new Channel. Happy supporting"
     },
     "SMTP": {
       "EDIT": {
@@ -799,131 +1277,7 @@
       },
       "SSL_TLS": "SSL/TLS"
     },
-    "DESCRIPTION": "A channel is the mode of communication your customer chooses to interact with you. An inbox is where you manage interactions for a specific channel. It can include communications from various sources such as email, live chat, and social media.",
-    "TABS": {
-      "BOT_CONFIGURATION": "Bot Configuration",
-      "COLLABORATORS": "Collaborators",
-      "ACCOUNT_HEALTH": "Account Health",
-      "CONFIGURATION": "Configuration",
-      "PRE_CHAT_FORM": "Pre Chat Form",
-      "CAMPAIGN": "Campaigns",
-      "SETTINGS": "Settings",
-      "VOICE": "Voice",
-      "EVOLUTION": "Evolution",
-      "INACTIVITY_POLICY": "Inactivity Policy",
-      "BUSINESS_HOURS": "Business Hours",
-      "WIDGET_BUILDER": "Widget Builder",
-      "CSAT": "CSAT"
-    },
-    "SETTINGS_POPUP": {
-      "INBOX_IDENTIFIER": "Inbox Identifier",
-      "FORWARD_EMAIL_TITLE": "Forward to Email",
-      "ALLOW_MESSAGES_AFTER_RESOLVED": "Allow messages after conversation resolved",
-      "HMAC_MANDATORY_DESCRIPTION": "If enabled, requests that cannot be verified will be rejected.",
-      "WHATSAPP_WEBHOOK_SUBHEADER": "This token is used to verify the authenticity of the webhook endpoint.",
-      "ALLOW_MESSAGES_AFTER_RESOLVED_SUB_TEXT": "Allow the end-users to send messages even after the conversation is resolved.",
-      "WHATSAPP_RECONFIGURE_SUCCESS": "WhatsApp Business successfully reconfigured!",
-      "ENABLE_CONTINUITY_VIA_EMAIL_DISABLED_TEXT": "This feature is available on a paid plan. Upgrade to enable conversation continuity via email.",
-      "WHATSAPP_CONNECT_DESCRIPTION": "You will be redirected to Meta to authorize your WhatsApp Business account.",
-      "HMAC_VERIFICATION": "User Identity Validation",
-      "WHATSAPP_SECTION_UPDATE_TITLE": "Update API Key",
-      "WHATSAPP_RECONFIGURE_ERROR": "Unable to reconfigure WhatsApp Business. Please try again.",
-      "INBOX_AGENTS": "Agents",
-      "MESSENGER_HEADING": "Messenger Script",
-      "AGENT_ASSIGNMENT": "Conversation Assignment",
-      "AUTO_ASSIGNMENT_SUB_TEXT": "Enable or disable the automatic assignment of new conversations to the agents added to this inbox.",
-      "WHATSAPP_TEMPLATES_SYNC_SUCCESS": "Templates sync initiated successfully. It may take a couple of minutes to update.",
-      "AGENT_ASSIGNMENT_SUB_TEXT": "Update conversation assignment settings",
-      "WHATSAPP_TEMPLATES_SYNC_BUTTON": "Sync Templates",
-      "INBOX_UPDATE_SUB_TEXT": "Update your inbox settings",
-      "INBOX_IDENTIFIER_SUB_TEXT": "Use the `inbox_identifier` token shown here to authentication your API clients.",
-      "WHATSAPP_SECTION_UPDATE_SUBHEADER": "Enter the new API key to be used for the integration with the WhatsApp APIs.",
-      "WHATSAPP_SECTION_UPDATE_PLACEHOLDER": "Enter the new API Key here",
-      "MESSENGER_SUB_HEAD": "Place this button inside your body tag",
-      "ENABLE_CONTINUITY_VIA_EMAIL_SUB_TEXT": "Conversations will continue over email if the contact email address is available.",
-      "ENABLE_CONTINUITY_VIA_EMAIL": "Enable conversation continuity via email",
-      "INBOX_AGENTS_SUB_TEXT": "Add or remove agents from this inbox",
-      "LOCK_TO_SINGLE_CONVERSATION_SUB_TEXT": "Enable or disable multiple conversations for the same contact in this inbox",
-      "WHATSAPP_CONNECT_ERROR": "Unable to connect to WhatsApp Business. Please try again.",
-      "WHATSAPP_CONNECT_BUTTON": "Connect",
-      "ENABLE_EMAIL_COLLECT_BOX": "Enable email collect box",
-      "WHATSAPP_WEBHOOK_TITLE": "Webhook Verification Token",
-      "ENABLE_EMAIL_COLLECT_BOX_SUB_TEXT": "Enable or disable email collect box on new conversation",
-      "WHATSAPP_LOGIN_CANCELLED": "WhatsApp login was cancelled. Please try again.",
-      "FORWARD_EMAIL_SUB_TEXT": "Start forwarding your emails to the following email address.",
-      "WHATSAPP_RECONFIGURE_BUTTON": "Reconfigure",
-      "WHATSAPP_SECTION_SUBHEADER": "This API Key is used for the integration with the WhatsApp APIs.",
-      "UPDATE_PRE_CHAT_FORM_SETTINGS": "Update Pre Chat Form Settings",
-      "UPDATE": "Update",
-      "WHATSAPP_TEMPLATES_SYNC_SUBHEADER": "Manually sync message templates from WhatsApp to update your available templates.",
-      "WHATSAPP_APP_ID_MISSING": "WhatsApp App ID is not configured. Please contact your administrator.",
-      "WHATSAPP_CONFIG_ID_MISSING": "WhatsApp Configuration ID is not configured. Please contact your administrator.",
-      "SENDER_NAME_SECTION_TEXT": "Enable/Disable showing Agent's name in email, if disabled it will show business name",
-      "WHATSAPP_EMBEDDED_SIGNUP_SUBHEADER": "This inbox is connected through WhatsApp Embedded Signup.",
-      "WHATSAPP_CONNECT_SUCCESS": "Successfully connected to WhatsApp Business!",
-      "SENDER_NAME_SECTION": "Enable Agent Name in Email",
-      "HMAC_DESCRIPTION": "With this key you can generate a secret token that can be used to verify the identity of your users.",
-      "WHATSAPP_SECTION_UPDATE_BUTTON": "Update",
-      "INBOX_UPDATE_TITLE_GENERAL": "General",
-      "AUTO_ASSIGNMENT": "Enable auto assignment",
-      "WHATSAPP_CONNECT_SUBHEADER": "Connect this inbox to WhatsApp Business for enhanced features and easier management.",
-      "WHATSAPP_SECTION_TITLE": "API Key",
-      "HMAC_MANDATORY_VERIFICATION": "Enforce User Identity Validation",
-      "LOCK_TO_SINGLE_CONVERSATION": "Lock to single conversation",
-      "WHATSAPP_CONNECT_TITLE": "Connect to WhatsApp Business",
-      "WHATSAPP_TEMPLATES_SYNC_TITLE": "Sync Templates",
-      "WHATSAPP_EMBEDDED_SIGNUP_DESCRIPTION": "You can reconfigure this inbox to update your WhatsApp Business settings.",
-      "HMAC_LINK_TO_DOCS": "You can read more here.",
-      "WHATSAPP_EMBEDDED_SIGNUP_TITLE": "WhatsApp Embedded Signup",
-      "INBOX_UPDATE_TITLE": "Inbox Settings"
-    },
-    "RECONNECTION_REQUIRED": "Your inbox is disconnected. You won't receive new messages until you reauthorize it.",
-    "WHATSAPP_REGISTRATION_INCOMPLETE": "Your WhatsApp Business registration isn't complete. Please check your display name status in Meta Business Manager before reconnecting.",
-    "COMPLETE_REGISTRATION": "Complete Registration",
-    "SETTINGS": "Settings",
-    "INACTIVITY_POLICY": {
-      "TITLE": "Inactivity Policy",
-      "SUBTITLE": "Configure automatic resolution of inactive conversations for this inbox. These settings override the global account configuration.",
-      "ENABLE_OVERRIDE": "Enable custom policy",
-      "DURATION_LABEL": "Auto-resolve duration (minutes)",
-      "DURATION_NOTE": "Leave blank to inherit from account settings.",
-      "DURATION_PLACEHOLDER": "e.g. 1440 (24 hours)",
-      "MESSAGE_LABEL": "Auto-resolve message",
-      "MESSAGE_PLACEHOLDER": "Message sent before resolving the conversation (optional)",
-      "LABEL_LABEL": "Label to apply on auto-resolve",
-      "LABEL_PLACEHOLDER": "e.g. inactive",
-      "IGNORE_WAITING_LABEL": "Ignore conversations that are awaiting customer reply (waiting_since)",
-      "INHERITANCE_NOTE": "If blank, the global account inactivity policy will apply to this inbox.",
-      "SAVE": "Save",
-      "CLEAR": "Clear (use account settings)",
-      "SAVE_SUCCESS": "Inactivity policy updated successfully.",
-      "FLOW_SECTION_TITLE": "Conversation Flow",
-      "FLOW_SECTION_DESC": "Link a conversation flow to use re-engagement messages and dual labels. Overrides inline settings.",
-      "FLOW_ENABLED": "Use conversation flow",
-      "FLOW_SELECT_LABEL": "Linked flow",
-      "FLOW_SELECT_PLACEHOLDER": "Select flow",
-      "FLOW_NONE": "No flow",
-      "FLOW_SAVE_SUCCESS": "Linked flow updated successfully.",
-      "FLOW_MANAGE_LINK": "Manage flows"
-    },
-    "BUSINESS_HOURS": {
-      "TOGGLE_HELP": "Enabling business availability will show the available hours on live chat widget even if all the agents are offline. Outside available hours visitors can be warned with a message and a pre-chat form.",
-      "TOGGLE_AVAILABILITY": "Enable business availability for this inbox",
-      "TITLE": "Set your availability",
-      "SUBTITLE": "Set your availability on your livechat widget",
-      "UPDATE": "Update business hours settings",
-      "UNAVAILABLE_MESSAGE_LABEL": "Unavailable message for visitors",
-      "ALL_DAY": "All-Day",
-      "WEEKLY_TITLE": "Set your weekly hours",
-      "DAY": {
-        "CHOOSE": "Choose",
-        "HOURS": "hours",
-        "UNAVAILABLE": "Unavailable",
-        "VALIDATION_ERROR": "Starting time should be before closing time.",
-        "ENABLE": "Enable availability for this day"
-      },
-      "TIMEZONE_LABEL": "Select timezone"
-    },
+    "NOTE": "Note: ",
     "WIDGET_BUILDER": {
       "WIDGET_OPTIONS": {
         "WELCOME_HEADING": {
@@ -1006,80 +1360,6 @@
         "CHAT_INPUT_PLACEHOLDER": "Type your message"
       }
     },
-    "CREATE_FLOW": {
-      "INBOX": {
-        "TITLE": "Create Inbox",
-        "BODY": "Authenticate your account and create an inbox."
-      },
-      "FINISH": {
-        "TITLE": "Voilà!",
-        "BODY": "You are all set to go!"
-      },
-      "CHANNEL": {
-        "TITLE": "Choose Channel",
-        "BODY": "Choose the provider you want to integrate with Starchats."
-      },
-      "QRCODE": {
-        "TITLE": "Scan the QR Code",
-        "BODY": "Use WhatsApp to scan the QR Code.",
-        "WAITING": "Waiting for QR Code...",
-        "ALT": "QR Code for WhatsApp connection"
-      },
-      "AGENT": {
-        "TITLE": "Add Agents",
-        "BODY": "Add agents to the created inbox."
-      }
-    },
-    "VOICE_CONFIGURATION": {
-      "ENABLE_VOICE": {
-        "LABEL": "Enable Voice Calling",
-        "DESCRIPTION": "Enable voice calling on this inbox. Agents will be able to make and receive phone calls."
-      },
-      "CREDENTIALS": {
-        "DESCRIPTION": "Voice calling requires Twilio API Key credentials. These are used to generate tokens for agent voice connections."
-      }
-    },
-    "CSAT": {
-      "DISPLAY_TYPE": {
-        "LABEL": "Display type"
-      },
-      "NOTE": "Note: CSAT surveys are sent only once per conversation",
-      "API": {
-        "ERROR_MESSAGE": "We couldn't update CSAT settings. Please try again later.",
-        "SUCCESS_MESSAGE": "CSAT settings updated successfully"
-      },
-      "TITLE": "Enable CSAT",
-      "SUBTITLE": "Automatically trigger CSAT surveys at the end of conversations to understand how customers feel about their support experience. Track satisfaction trends and identify areas for improvement over time.",
-      "MESSAGE": {
-        "PLACEHOLDER": "Please enter a message to show users with the form",
-        "LABEL": "Message"
-      },
-      "SURVEY_RULE": {
-        "SELECT_PLACEHOLDER": "select labels",
-        "DESCRIPTION_PREFIX": "Send the survey if the conversation",
-        "OPERATOR": {
-          "CONTAINS": "contains",
-          "DOES_NOT_CONTAINS": "does not contain"
-        },
-        "LABEL": "Survey rule",
-        "DESCRIPTION_SUFFIX": "any of the labels"
-      }
-    },
-    "AUTO_ASSIGNMENT": {
-      "MAX_ASSIGNMENT_LIMIT": "Auto assignment limit",
-      "MAX_ASSIGNMENT_LIMIT_SUB_TEXT": "Limit the maximum number of conversations from this inbox that can be auto assigned to an agent",
-      "MAX_ASSIGNMENT_LIMIT_RANGE_ERROR": "Please enter a value greater than 0",
-      "EQUAL_DISTRIBUTION": {
-        "TITLE": "Equal Distribution",
-        "SUB_TITLE": "Smart distribution: prioritizes agents with lower workload. When workloads are similar, round-robin is maintained.",
-        "ENABLED_LABEL": "Enable Equal Distribution",
-        "ENABLED_SUB_TEXT": "When enabled, new conversations are assigned to the agent with the fewest open conversations in the configured time window.",
-        "WINDOW_HOURS_LABEL": "Time window (hours)",
-        "WINDOW_HOURS_SUB_TEXT": "Only conversations opened in this period are counted for workload comparison. Use 0 to count all open conversations.",
-        "THRESHOLD_LABEL": "Imbalance threshold (%)",
-        "THRESHOLD_SUB_TEXT": "If the spread between the most and least loaded agent exceeds this percentage, equal distribution is activated. Otherwise, round-robin is used."
-      }
-    },
     "EMAIL_PROVIDERS": {
       "MICROSOFT": {
         "TITLE": "Microsoft",
@@ -1094,112 +1374,60 @@
         "DESCRIPTION": "Connect with Google"
       }
     },
-    "EDIT": {
-      "ENABLE_CONTINUITY_VIA_EMAIL": {
-        "ENABLED": "Enabled",
-        "DISABLED": "Disabled"
-      },
-      "ENABLE_HMAC": {
-        "LABEL": "Enable"
-      },
-      "SENDER_NAME_SECTION": {
-        "PROFESSIONAL": {
-          "TITLE": "Professional",
-          "SUBTITLE": "Use only the configured business name as the sender name in the email header."
-        },
-        "BUSINESS_NAME": {
-          "SAVE_BUTTON_TEXT": "Save",
-          "PLACEHOLDER": "Enter your business name",
-          "BUTTON_TEXT": "+ Configure your business name"
-        },
-        "SUB_TEXT": "Select the name shown to your customer when they receive emails from your agents.",
-        "FOR_EG": "For eg:",
-        "FRIENDLY": {
-          "FROM": "from",
-          "TITLE": "Friendly",
-          "SUBTITLE": "Add the name of the agent who sent the reply in the sender name to make it friendly."
-        },
-        "TITLE": "Sender name"
-      },
-      "ALLOW_MESSAGES_AFTER_RESOLVED": {
-        "ENABLED": "Enabled",
-        "DISABLED": "Disabled"
-      },
-      "ENABLE_CSAT": {
-        "ENABLED": "Enabled",
-        "DISABLED": "Disabled"
-      },
-      "EMAIL_COLLECT_BOX": {
-        "ENABLED": "Enabled",
-        "DISABLED": "Disabled"
-      },
-      "API": {
-        "AUTO_ASSIGNMENT_SUCCESS_MESSAGE": "Auto assignment updated successfully",
-        "ERROR_MESSAGE": "We couldn't update inbox settings. Please try again later.",
-        "SUCCESS_MESSAGE": "Inbox settings updated successfully"
-      },
-      "LOCK_TO_SINGLE_CONVERSATION": {
-        "DISABLED": "Disabled",
-        "ENABLED": "Enabled"
-      }
+    "CHANNELS": {
+      "EMAIL": "Email",
+      "SMS": "SMS",
+      "TWITTER_PROFILE": "Twitter",
+      "WEB_WIDGET": "Website",
+      "LINE": "Line",
+      "API": "API Channel",
+      "MESSENGER": "Messenger",
+      "VOICE": "Voice",
+      "EVOLUTION": "Evolution",
+      "TWILIO_SMS": "Twilio SMS",
+      "TELEGRAM": "Telegram",
+      "INSTAGRAM": "Instagram",
+      "WHATSAPP": "WhatsApp"
+    },
+    "ANTI_SPAM": {
+      "TITLE": "Anti Spam",
+      "DESCRIPTION": "Configure rules to block repetitive messages from the same agent.",
+      "ACTIVE": "Enable Anti Spam",
+      "MAX_MESSAGES": "Maximum identical messages",
+      "TIME_WINDOW": "Time window (minutes)",
+      "BLOCK_DURATION": "Block duration (minutes)",
+      "HELP_TEXT": "If an agent sends the same message more times than allowed within the time window, the message will be blocked."
+    },
+    "INACTIVITY_POLICY": {
+      "TITLE": "Inactivity Policy",
+      "SUBTITLE": "Configure automatic resolution of inactive conversations for this inbox. These settings override the global account configuration.",
+      "ENABLE_OVERRIDE": "Enable custom policy",
+      "DURATION_LABEL": "Auto-resolve duration (minutes)",
+      "DURATION_NOTE": "Leave blank to inherit from account settings.",
+      "DURATION_PLACEHOLDER": "e.g. 1440 (24 hours)",
+      "MESSAGE_LABEL": "Auto-resolve message",
+      "MESSAGE_PLACEHOLDER": "Message sent before resolving the conversation (optional)",
+      "LABEL_LABEL": "Label to apply on auto-resolve",
+      "LABEL_PLACEHOLDER": "e.g. inactive",
+      "IGNORE_WAITING_LABEL": "Ignore conversations that are awaiting customer reply (waiting_since)",
+      "INHERITANCE_NOTE": "If blank, the global account inactivity policy will apply to this inbox.",
+      "SAVE": "Save",
+      "CLEAR": "Clear (use account settings)",
+      "SAVE_SUCCESS": "Inactivity policy updated successfully.",
+      "FLOW_SECTION_TITLE": "Conversation Flow",
+      "FLOW_SECTION_DESC": "Link a conversation flow to use re-engagement messages and dual labels. Overrides inline settings.",
+      "FLOW_ENABLED": "Use conversation flow",
+      "FLOW_SELECT_LABEL": "Linked flow",
+      "FLOW_SELECT_PLACEHOLDER": "Select flow",
+      "FLOW_NONE": "No flow",
+      "FLOW_SAVE_SUCCESS": "Linked flow updated successfully.",
+      "FLOW_MANAGE_LINK": "Manage flows"
     },
     "SENDER_CONFIG": {
       "TITLE": "Sender Configuration",
       "DESCRIPTION": "Configure sender settings for this inbox.",
       "SEND_AGENT_NAME": "Send Agent Name",
       "SEND_AGENT_NAME_HELP": "If enabled, the agent name will be added to the message."
-    },
-    "HELP_CENTER": {
-      "SELECT_PLACEHOLDER": "Select Help Center",
-      "SUB_TEXT": "Attach a Help Center with the inbox",
-      "REMOVE": "Remove Help Center",
-      "PLACEHOLDER": "Select Help Center",
-      "LABEL": "Help Center"
-    },
-    "HEADER": "Inboxes",
-    "IMAP": {
-      "EDIT": {
-        "ERROR_MESSAGE": "Unable to update IMAP settings",
-        "SUCCESS_MESSAGE": "IMAP settings updated successfully"
-      },
-      "TOGGLE_HELP": "Enabling IMAP will help the user to receive email",
-      "TOGGLE_AVAILABILITY": "Enable IMAP configuration for this inbox",
-      "NOTE_TEXT": "To enable SMTP, please configure IMAP.",
-      "PASSWORD": {
-        "LABEL": "Password",
-        "PLACE_HOLDER": "Password"
-      },
-      "ENABLE_SSL": "Enable SSL",
-      "LOGIN": {
-        "LABEL": "Login",
-        "PLACE_HOLDER": "Login"
-      },
-      "SUBTITLE": "Set your IMAP details",
-      "TITLE": "IMAP",
-      "UPDATE": "Update IMAP settings",
-      "ADDRESS": {
-        "LABEL": "Address",
-        "PLACE_HOLDER": "Address (Eg: imap.gmail.com)"
-      },
-      "AUTH_MECHANISM": "Authentication",
-      "PORT": {
-        "LABEL": "Port",
-        "PLACE_HOLDER": "Port"
-      }
-    },
-    "FACEBOOK_REAUTHORIZE": {
-      "MESSAGE_SUCCESS": "Reconnection successful",
-      "MESSAGE_ERROR": "There was an error, please try again",
-      "TITLE": "Reauthorize",
-      "SUBTITLE": "Your Facebook connection has expired, please reconnect your Facebook page to continue services"
-    },
-    "CLICK_TO_RECONNECT": "Click here to reconnect.",
-    "FEATURES": {
-      "USE_INBOX_AVATAR_FOR_BOT": "Use inbox name and avatar for the bot",
-      "DISPLAY_EMOJI_PICKER": "Display emoji picker on the widget",
-      "LABEL": "Features",
-      "ALLOW_END_CONVERSATION": "Allow users to end conversation from the widget",
-      "DISPLAY_FILE_PICKER": "Display file picker on the widget"
     },
     "GENERAL": {
       "NEXT": "Next",
@@ -1210,27 +1438,24 @@
         "UNAVAILABLE": "WebSocket unavailable",
         "ERROR": "WebSocket failed"
       }
-    },
-    "WHATSAPP_CALLING": {
-      "ENABLE": {
-        "LABEL": "Enable WhatsApp calling",
-        "DESCRIPTION": "Allow agents to make and receive voice calls through this WhatsApp Cloud inbox."
-      },
-      "ENABLE_FAILED": "Could not enable WhatsApp calling. Check the Meta configuration and try again.",
-      "PHONE_NUMBER": {
-        "LABEL": "Calling number",
-        "HELP_TEXT": "Calls use this WhatsApp Business phone number."
-      },
-      "PERMISSION_REQUEST_BODY": {
-        "LABEL": "Call permission message",
-        "HELP_TEXT": "Message sent when the contact must grant permission before an outbound call.",
-        "PLACEHOLDER": "Allow us to call you on WhatsApp?"
-      },
-      "HOW_IT_WORKS": {
-        "LABEL": "How calling works",
-        "DESCRIPTION": "Incoming calls appear in the call list. For outbound calls, the contact may need to grant permission before agents can call."
-      }
     }
+  },
+  "EMAIL_PROVIDERS": {
+    "GOOGLE": {
+      "TITLE": "Google",
+      "DESCRIPTION": "Connect using Google Workspace or Gmail"
+    },
+    "MICROSOFT": {
+      "TITLE": "Microsoft",
+      "DESCRIPTION": "Connect using Microsoft 365 or Outlook"
+    },
+    "OTHER_PROVIDERS": {
+      "TITLE": "Other Providers",
+      "DESCRIPTION": "Configure manually using SMTP/IMAP settings"
+    }
+  },
+  "SETTINGS_POPUP": {
+    "FORWARD_EMAIL_NOT_CONFIGURED": "Forward email address is not configured"
   },
   "ADD": {
     "EMAIL_PROVIDER": {

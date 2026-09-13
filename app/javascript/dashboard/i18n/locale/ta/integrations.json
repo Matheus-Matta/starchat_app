@@ -1,25 +1,27 @@
 {
   "INTEGRATION_SETTINGS": {
     "SHOPIFY": {
+      "HEADER": "ஷாப்பிபை",
       "DELETE": {
-        "TITLE": "Delete Shopify Integration",
-        "MESSAGE": "Are you sure you want to delete the Shopify integration?"
+        "TITLE": "Shopify ஒருங்கிணைப்பை நீக்கு",
+        "MESSAGE": "Shopify ஒருங்கிணைப்பை நீக்க விரும்புகிறீர்களா?"
       },
       "STORE_URL": {
-        "TITLE": "Connect Shopify Store",
-        "LABEL": "Store URL",
+        "TITLE": "Shopify கடையை இணைக்கவும்",
+        "LABEL": "கடை URL",
         "PLACEHOLDER": "your-store.myshopify.com",
-        "HELP": "Enter your Shopify store's myshopify.com URL",
+        "HELP": "உங்கள் Shopify கடையின் myshopify.com URL ஐ உள்ளிடவும்",
         "CANCEL": "ரத்துசெய்",
-        "SUBMIT": "Connect Store"
+        "SUBMIT": "கடை இணைக்கவும்"
       },
-      "ERROR": "There was an error connecting to Shopify. Please try again or contact support if the issue persists.",
-      "HEADER": "ஷாப்பிபை"
+      "ERROR": "Shopify-க்கு இணைக்கும்போது பிழை ஏற்பட்டது. தயவுசெய்து மீண்டும் முயற்சிக்கவும் அல்லது பிரச்சினை தொடர்ந்தால் ஆதரவுடன் தொடர்பு கொள்ளவும்."
     },
     "HEADER": "சேர்ப்புகள்",
-    "DESCRIPTION": "Starchats integrates with multiple tools and services to improve your team's efficiency. Explore the list below to configure your favorite apps.",
-    "LEARN_MORE": "Learn more about integrations",
+    "DESCRIPTION": "Starchats பல கருவிகள் மற்றும் சேவைகளுடன் ஒருங்கிணைக்கிறது, உங்கள் குழுவின் திறனை மேம்படுத்த. உங்கள் விருப்ப செயலிகளை அமைக்க கீழே உள்ள பட்டியலை ஆராயவும்.",
+    "LEARN_MORE": "ஒருங்கிணைப்புகள் பற்றி மேலும் அறியவும்",
     "LOADING": "Fetching integrations",
+    "SEARCH_PLACEHOLDER": "இணைப்புகளைத் தேடு...",
+    "NO_RESULTS": "No integrations found matching your search",
     "COSMOS": {
       "DISABLED": "உங்கள் கணக்கில் Cosmos இயங்கவில்லை.",
       "CLICK_HERE_TO_CONFIGURE": "கட்டமைக்க இங்கே கிளிக் செய்யவும்",
@@ -27,37 +29,56 @@
       "FAILED_TO_LOAD_CONSOLE": "Failed to load Cosmos Console. Please refresh and try again."
     },
     "WEBHOOK": {
-      "SUBSCRIBED_EVENTS": "Subscribed Events",
-      "LEARN_MORE": "Learn more about webhooks",
+      "SUBSCRIBED_EVENTS": "சந்தா எடுத்த நிகழ்வுகள்",
+      "LEARN_MORE": "வெப்ஹுக்குகள் பற்றி மேலும் அறிக",
+      "PAYWALL": {
+        "TITLE": "Webhooks are available on paid plans",
+        "AVAILABLE_ON": "Use webhooks to receive real-time events from your Starchats account.",
+        "UPGRADE_PROMPT": "Upgrade to the Startups, Business, or Enterprise plan to use webhooks.",
+        "UPGRADE_NOW": "Upgrade now",
+        "CANCEL_ANYTIME": "Change or cancel your plan anytime."
+      },
+      "SECRET": {
+        "LABEL": "ரகசியம்",
+        "COPY": "Copy secret to clipboard",
+        "COPY_SUCCESS": "ரகசியம் கிளிப்போர்டுக்கு நகலெடுக்கப்பட்டது",
+        "TOGGLE": "ரகசியத்தை காண்பிக்க/மறைக்கவும்",
+        "CREATED_DESC": "Your webhook has been created. Use the secret below to verify webhook signatures. Please copy it now — you can also find it later in the webhook edit form.",
+        "DONE": "முடிந்தது"
+      },
+      "COUNT": "{n} வெப்ஹுக் | {n} வெப்ஹுக்குகள்",
+      "SEARCH_PLACEHOLDER": "வெப்ஹுக்குகளைத் தேடு...",
+      "NO_RESULTS": "உங்கள் தேடலுக்கு பொருந்தும் எந்த webhooks-களும் இல்லை",
       "FORM": {
         "CANCEL": "ரத்துசெய்",
         "DESC": "உங்கள் சாட்வூட் கணக்கில் என்ன நடக்கிறது என்பது குறித்த நிகழ்நேர தகவல்களை வெப்ஹூக் நிகழ்வுகள் உங்களுக்கு வழங்குகின்றன. மீட்டமைக்க சரியான URL ஐ உள்ளிடவும்.",
         "SUBSCRIPTIONS": {
-          "LABEL": "Events",
+          "LABEL": "நிகழ்வுகள்",
           "EVENTS": {
-            "CONVERSATION_CREATED": "Conversation Created",
-            "CONVERSATION_STATUS_CHANGED": "Conversation Status Changed",
-            "CONVERSATION_UPDATED": "Conversation Updated",
-            "MESSAGE_CREATED": "Message created",
-            "MESSAGE_UPDATED": "Message updated",
-            "WEBWIDGET_TRIGGERED": "Live chat widget opened by the user",
-            "CONTACT_CREATED": "Contact created",
-            "CONTACT_UPDATED": "Contact updated",
-            "CONVERSATION_TYPING_ON": "Conversation Typing On",
-            "CONVERSATION_TYPING_OFF": "Conversation Typing Off"
+            "CONVERSATION_CREATED": "உரையாடல் உருவாக்கப்பட்டது",
+            "CONVERSATION_STATUS_CHANGED": "உரையாடல் நிலை மாற்றப்பட்டது",
+            "CONVERSATION_UPDATED": "உரையாடல் புதுப்பிக்கப்பட்டது",
+            "MESSAGE_CREATED": "செய்தி உருவாக்கப்பட்டது",
+            "MESSAGE_UPDATED": "செய்தி புதுப்பிக்கப்பட்டது",
+            "WEBWIDGET_TRIGGERED": "பயனர் திறந்த நேரடி உரையாடல் விகெட்",
+            "CONTACT_CREATED": "தொடர்பு உருவாக்கப்பட்டது",
+            "CONTACT_UPDATED": "தொடர்பு புதுப்பிக்கப்பட்டது",
+            "CONVERSATION_TYPING_ON": "உரையாடல் தட்டச்சு செய்கிறது",
+            "CONVERSATION_TYPING_OFF": "உரையாடல் தட்டச்சு நிறுத்தப்பட்டது",
+            "INBOX_UPDATED": "Inbox updated"
           }
         },
-        "END_POINT": {
-          "LABEL": "வெப்ஹூக் URL",
-          "PLACEHOLDER": "Example: {webhookExampleURL}",
-          "ERROR": "சரியான URL ஐ பதிவிடவும்"
-        },
-        "EDIT_SUBMIT": "Update webhook",
-        "ADD_SUBMIT": "வெப்ஹூக்கை உருவாக்கவும்",
         "NAME": {
           "LABEL": "Webhook பெயர்",
           "PLACEHOLDER": "வெப்ஹுக் பெயரை உள்ளிடவும்"
-        }
+        },
+        "END_POINT": {
+          "LABEL": "வெப்ஹூக் URL",
+          "PLACEHOLDER": "உதாரணம்: {webhookExampleURL}",
+          "ERROR": "சரியான URL ஐ பதிவிடவும்"
+        },
+        "EDIT_SUBMIT": "Webhook ஐ புதுப்பிக்கவும்",
+        "ADD_SUBMIT": "வெப்ஹூக்கை உருவாக்கவும்"
       },
       "TITLE": "வெப்ஹூக்",
       "CONFIGURE": "உள்ளமைக்கவும்",
@@ -76,7 +97,7 @@
       },
       "EDIT": {
         "BUTTON_TEXT": "திருத்து",
-        "TITLE": "Edit webhook",
+        "TITLE": "வெப்ஹுக் திருத்தவும்",
         "API": {
           "SUCCESS_MESSAGE": "Webhook configuration updated successfully",
           "ERROR_MESSAGE": "வூட் சர்வருடன் இணைக்க முடியவில்ல, மீண்டும் முயற்சிக்கவும்"
@@ -91,117 +112,68 @@
         }
       },
       "DELETE": {
-        "BUTTON_TEXT": "Delete",
+        "BUTTON_TEXT": "அழி",
         "API": {
           "SUCCESS_MESSAGE": "வெப்ஹூக் வெற்றிகரமாக நீக்கப்பட்டது",
           "ERROR_MESSAGE": "வூட் சர்வருடன் இணைக்க முடியவில்ல, மீண்டும் முயற்சிக்கவும்"
         },
         "CONFIRM": {
           "TITLE": "நீக்குதலை உறுதிப்படுத்தவும்",
-          "MESSAGE": "Are you sure to delete the webhook? ({webhookURL})",
+          "MESSAGE": "நீங்கள் webhook-ஐ நீக்க விரும்புகிறீர்களா? ({webhookURL})",
           "YES": "ஆம், நீக்கு ",
           "NO": "இல்லை, அதை வைத்திரு"
         }
-      },
-      "SECRET": {
-        "LABEL": "ரகசியம்",
-        "COPY": "Copy secret to clipboard",
-        "COPY_SUCCESS": "ரகசியம் கிளிப்போர்டுக்கு நகலெடுக்கப்பட்டது",
-        "TOGGLE": "ரகசியத்தை காண்பிக்க/மறைக்கவும்",
-        "CREATED_DESC": "Your webhook has been created. Use the secret below to verify webhook signatures. Please copy it now — you can also find it later in the webhook edit form.",
-        "DONE": "முடிந்தது"
-      },
-      "COUNT": "{n} வெப்ஹுக் | {n} வெப்ஹுக்குகள்",
-      "SEARCH_PLACEHOLDER": "வெப்ஹுக்குகளைத் தேடு...",
-      "NO_RESULTS": "உங்கள் தேடலுக்கு பொருந்தும் எந்த webhooks-களும் இல்லை"
+      }
     },
     "SLACK": {
-      "DELETE": "Delete",
+      "HEADER": "Slack",
+      "DELETE": "அழி",
       "DELETE_CONFIRMATION": {
-        "TITLE": "Delete the integration",
-        "MESSAGE": "Are you sure you want to delete the integration? Doing so will result in the loss of access to conversations on your Slack workspace."
+        "TITLE": "இணைப்பை அழிக்கவும்",
+        "MESSAGE": "நீங்கள் இந்த ஒருங்கிணைப்பை நீக்க விரும்புகிறீர்களா? இதனால் உங்கள் Slack வேலைப்பகுதியில் உள்ள உரையாடல்களுக்கு அணுகல் இழக்கப்படும்."
       },
       "HELP_TEXT": {
         "TITLE": "Using Slack Integration",
-        "BODY": "With this integration, all of your incoming conversations will be synced to the ***{selectedChannelName}*** channel in your Slack workspace. You can manage all your customer conversations right within the channel and never miss a message.\n\nHere are the main features of the integration:\n\n**Respond to conversations from within Slack:** To respond to a conversation in the ***{selectedChannelName}*** Slack channel, simply type out your message and send it as a thread. This will create a response back to the customer through Starchats. It's that simple!\n\n **Create private notes:** If you want to create private notes instead of replies, start your message with ***`note:`***. This ensures that your message is kept private and won't be visible to the customer.\n\n**Associate an agent profile:** If the person who replied on Slack has an agent profile in Starchats under the same email, the replies will be associated with that agent profile automatically. This means you can easily track who said what and when. On the other hand, when the replier doesn't have an associated agent profile, the replies will appear from the bot profile to the customer.",
-        "SELECTED": "selected"
+        "BODY": "இந்த ஒருங்கிணைப்புடன், உங்களுக்குள் வரும் அனைத்து உரையாடல்களும் உங்கள் Slack பணிமிடத்தில் உள்ள ***{selectedChannelName}*** சேனலுடன் ஒத்திசைக்கப்படும். அந்த சேனலுக்குள்ளேயே உங்கள் அனைத்து வாடிக்கையாளர் உரையாடல்களையும் நிர்வகிக்கலாம்; இதனால் எந்தச் செய்தியையும் தவறவிடமாட்டீர்கள்.\n\nஇந்த ஒருங்கிணைப்பின் முக்கிய அம்சங்கள் இவை:\n\n**Slack-இலிருந்தே உரையாடல்களுக்கு பதிலளிக்கவும்:** ***{selectedChannelName}*** Slack சேனலில் உள்ள ஒரு உரையாடலுக்கு பதிலளிக்க, உங்கள் செய்தியைத் தட்டச்சு செய்து அதை thread ஆக அனுப்பினால் போதும். இதனால் Starchats வழியாக வாடிக்கையாளருக்கு ஒரு பதில் உருவாகும். அவ்வளவுதான்!\n\n **தனிப்பட்ட குறிப்புகளை உருவாக்கவும்:** பதில்களுக்கு பதிலாக தனிப்பட்ட குறிப்புகளை உருவாக்க விரும்பினால், உங்கள் செய்தியை ***`note:`*** என்று தொடங்குங்கள். இதனால் உங்கள் செய்தி தனிப்பட்டதாகவே இருக்கும், மேலும் அது வாடிக்கையாளருக்குப் புலப்படாது.\n\n**ஒரு முகவர் சுயவிவரத்தை இணைக்கவும்:** Slack-இல் பதிலளித்த நபருக்கு, அதே மின்னஞ்சலுடன் Starchats-இல் ஒரு முகவர் சுயவிவரம் இருந்தால், அந்த பதில்கள் தானாகவே அந்த முகவர் சுயவிவரத்துடன் இணைக்கப்படும். இதன் மூலம் யார் என்ன, எப்போது சொன்னார் என்பதை எளிதாகக் கண்காணிக்கலாம். மறுபுறம், பதிலளிப்பவருக்கு தொடர்புடைய முகவர் சுயவிவரம் இல்லையெனில், வாடிக்கையாளருக்கு அந்த பதில்கள் bot சுயவிவரத்திலிருந்து வந்ததுபோல் தோன்றும்.",
+        "SELECTED": "தேர்ந்தெடுக்கப்பட்டது"
       },
       "SELECT_CHANNEL": {
-        "OPTION_LABEL": "Select a channel",
+        "OPTION_LABEL": "ஒரு சேனலைத் தேர்ந்தெடுக்கவும்",
         "UPDATE": "புதுப்பிப்பு",
-        "BUTTON_TEXT": "Connect channel",
-        "DESCRIPTION": "Your Slack workspace is now linked with Starchats. However, the integration is currently inactive. To activate the integration and connect a channel to Starchats, please click the button below.\n\n**Note:** If you are attempting to connect a private channel, add the Starchats app to the Slack channel before proceeding with this step.",
-        "ATTENTION_REQUIRED": "Attention required",
-        "EXPIRED": "Your Slack integration has expired. To continue receiving messages on Slack, please delete the integration and connect your workspace again."
+        "BUTTON_TEXT": "சேனலை இணைக்கவும்",
+        "DESCRIPTION": "உங்கள் Slack பணியிடம் இப்போது Starchats உடன் இணைக்கப்பட்டுள்ளது. இருப்பினும், இந்த ஒருங்கிணைப்பு தற்போது செயல்படவில்லை. ஒருங்கிணைப்பை செயல்படுத்தி Slack-இல் ஒரு சேனலை Starchats உடன் இணைக்க கீழே உள்ள பொத்தானை அழுத்தவும்.\n\n**குறிப்பு:** தனிப்பட்ட சேனலை இணைக்க முயற்சிக்கும்போது, இந்த படியை தொடரும் முன் Slack சேனலில் Starchats செயலியை சேர்க்கவும்.",
+        "ATTENTION_REQUIRED": "கவனத்திற்கு",
+        "EXPIRED": "உங்கள் Slack ஒருங்கிணைப்பு காலாவதியானது. Slack-இல் செய்திகளை பெற தொடர, ஒருங்கிணைப்பை நீக்கி உங்கள் பணியிடத்தை மீண்டும் இணைக்கவும்."
       },
       "UPDATE_ERROR": "There was an error updating the integration, please try again",
-      "UPDATE_SUCCESS": "The channel is connected successfully",
-      "FAILED_TO_FETCH_CHANNELS": "There was an error fetching the channels from Slack, please try again",
-      "HEADER": "Slack"
+      "UPDATE_SUCCESS": "சேனல் வெற்றிகரமாக இணைக்கப்பட்டது",
+      "FAILED_TO_FETCH_CHANNELS": "Slack-இல் இருந்து சேனல்களை பெறுவதில் பிழை ஏற்பட்டது, தயவுசெய்து மீண்டும் முயற்சிக்கவும்"
     },
     "DYTE": {
-      "CLICK_HERE_TO_JOIN": "Click here to join",
-      "LEAVE_THE_ROOM": "Leave the room",
-      "START_VIDEO_CALL_HELP_TEXT": "Start a new video call with the customer",
-      "JOIN_ERROR": "There was an error joining the call, please try again",
+      "CLICK_HERE_TO_JOIN": "இணைய சேர இங்கே கிளிக் செய்யவும்",
+      "LEAVE_THE_ROOM": "அறையை விட்டு வெளியேறு",
+      "START_VIDEO_CALL_HELP_TEXT": "வாடிக்கையாளருடன் புதிய வீடியோ அழைப்பைத் தொடங்கவும்",
+      "JOIN_ERROR": "அழைப்பில் சேர்வதில் பிழை ஏற்பட்டது, தயவுசெய்து மீண்டும் முயற்சிக்கவும்",
       "CREATE_ERROR": "There was an error creating a meeting link, please try again"
     },
     "OPEN_AI": {
-      "AI_ASSIST": "AI Assist",
-      "WITH_AI": " {option} with AI ",
+      "AI_ASSIST": "AI உதவி",
+      "WITH_AI": " AI உடன் {option} ",
       "OPTIONS": {
-        "REPLY_SUGGESTION": "Reply Suggestion",
-        "SUMMARIZE": "Summarize",
-        "REPHRASE": "Improve Writing",
+        "REPLY_SUGGESTION": "பதில் பரிந்துரை",
+        "SUMMARIZE": "சுருக்கம்",
+        "REPHRASE": "எழுத்தை மேம்படுத்தவும்",
         "FIX_SPELLING_GRAMMAR": "Fix Spelling and Grammar",
-        "SHORTEN": "Shorten",
-        "EXPAND": "Expand",
-        "MAKE_FRIENDLY": "Change message tone to friendly",
+        "SHORTEN": "சுருக்கவும்",
+        "EXPAND": "விரிவாக்கவும்",
+        "MAKE_FRIENDLY": "செய்தி மொழியை நட்பானதாக மாற்றவும்",
         "MAKE_FORMAL": "Use formal tone",
-        "SIMPLIFY": "Simplify",
+        "SIMPLIFY": "எளிமைப்படுத்து",
         "CONFIDENT": "நம்பகமான தொனியில் பயன்படுத்தவும்",
         "PROFESSIONAL": "தொழில்முறை சுருக்கத்தைப் பயன்படுத்தவும்",
         "CASUAL": "சாதாரண சுருக்கத்தைப் பயன்படுத்தவும்",
         "STRAIGHTFORWARD": "நேரடியான தொனியில் பயன்படுத்தவும்"
       },
-      "ASSISTANCE_MODAL": {
-        "DRAFT_TITLE": "Draft content",
-        "GENERATED_TITLE": "Generated content",
-        "AI_WRITING": "AI is writing",
-        "BUTTONS": {
-          "APPLY": "Use this suggestion",
-          "CANCEL": "ரத்துசெய்"
-        }
-      },
-      "CTA_MODAL": {
-        "TITLE": "Integrate with OpenAI",
-        "DESC": "Bring advanced AI features to your dashboard with OpenAI's GPT models. To begin, enter the API key from your OpenAI account.",
-        "KEY_PLACEHOLDER": "Enter your OpenAI API key",
-        "BUTTONS": {
-          "NEED_HELP": "Need help?",
-          "DISMISS": "Dismiss",
-          "FINISH": "Finish Setup"
-        },
-        "DISMISS_MESSAGE": "You can setup OpenAI integration later Whenever you want.",
-        "SUCCESS_MESSAGE": "OpenAI integration setup successfully"
-      },
-      "TITLE": "Improve With AI",
-      "SUMMARY_TITLE": "Summary with AI",
-      "REPLY_TITLE": "Reply suggestion with AI",
-      "SUBTITLE": "An improved reply will be generated using AI, based on your current draft.",
-      "TONE": {
-        "TITLE": "Tone",
-        "OPTIONS": {
-          "PROFESSIONAL": "Professional",
-          "FRIENDLY": "Friendly"
-        }
-      },
-      "BUTTONS": {
-        "GENERATE": "Generate",
-        "GENERATING": "Generating...",
-        "CANCEL": "ரத்துசெய்"
-      },
-      "GENERATE_ERROR": "There was an error processing the content, please try again",
       "REPLY_OPTIONS": {
         "IMPROVE_REPLY": "பதில் மேம்படுத்தவும்",
         "IMPROVE_REPLY_SELECTION": "தேர்வை மேம்படுத்தவும்",
@@ -219,178 +191,289 @@
         "SUGGESTION": "பதில் பரிந்துரை செய்",
         "SUMMARIZE": "Summarize the conversation",
         "ASK_COPILOT": "கோபைலட்டிடம் கேளுங்கள்"
-      }
+      },
+      "ASSISTANCE_MODAL": {
+        "DRAFT_TITLE": "வரைவுத் தொகுப்பு உள்ளடக்கம்",
+        "GENERATED_TITLE": "உருவாக்கப்பட்ட உள்ளடக்கம்",
+        "AI_WRITING": "AI எழுதுகிறது",
+        "BUTTONS": {
+          "APPLY": "Use this suggestion",
+          "CANCEL": "ரத்துசெய்"
+        }
+      },
+      "CTA_MODAL": {
+        "TITLE": "OpenAI உடன் ஒருங்கிணைக்கவும்",
+        "DESC": "OpenAI-யின் GPT மாதிரிகளுடன் உங்கள் டாஷ்போர்டுக்கு முன்னேற்ற AI அம்சங்களை கொண்டு வாருங்கள். தொடங்க, உங்கள் OpenAI கணக்கிலிருந்து API விசையை உள்ளிடவும்.",
+        "KEY_PLACEHOLDER": "உங்கள் OpenAI API விசையை உள்ளிடவும்",
+        "BUTTONS": {
+          "NEED_HELP": "உதவி தேவைவா?",
+          "DISMISS": "மறுக்கவும்",
+          "FINISH": "அமைப்பை முடிக்கவும்"
+        },
+        "DISMISS_MESSAGE": "You can setup OpenAI integration later Whenever you want.",
+        "SUCCESS_MESSAGE": "OpenAI ஒருங்கிணைப்பு வெற்றிகரமாக அமைக்கப்பட்டது"
+      },
+      "TITLE": "AI மூலம் மேம்படுத்தவும்",
+      "SUMMARY_TITLE": "AI உடன் சுருக்கம்",
+      "REPLY_TITLE": "AI உடன் பதில் பரிந்துரை",
+      "SUBTITLE": "உங்கள் தற்போதைய வரைபடத்தின் அடிப்படையில் AI பயன்படுத்தி மேம்படுத்தப்பட்ட பதில் உருவாக்கப்படும்.",
+      "TONE": {
+        "TITLE": "சுருதி",
+        "OPTIONS": {
+          "PROFESSIONAL": "தொழில்முறை",
+          "FRIENDLY": "நண்பரான"
+        }
+      },
+      "BUTTONS": {
+        "GENERATE": "உருவாக்கு",
+        "GENERATING": "உருவாக்கப்படுகிறது...",
+        "CANCEL": "ரத்துசெய்"
+      },
+      "GENERATE_ERROR": "There was an error processing the content, please try again"
     },
     "DELETE": {
-      "BUTTON_TEXT": "Delete",
+      "BUTTON_TEXT": "அழி",
       "API": {
-        "SUCCESS_MESSAGE": "Integration deleted successfully"
+        "SUCCESS_MESSAGE": "இணைப்பு வெற்றிகரமாக நீக்கப்பட்டது"
       }
     },
     "CONNECT": {
-      "BUTTON_TEXT": "Connect"
+      "BUTTON_TEXT": "இணைக்கவும்"
     },
     "DASHBOARD_APPS": {
-      "TITLE": "Dashboard Apps",
-      "HEADER_BTN_TXT": "Add a new dashboard app",
-      "SIDEBAR_TXT": "<p><b>Dashboard Apps</b></p><p>Dashboard Apps allow organizations to embed an application inside the Starchats dashboard to provide the context for customer support agents. This feature allows you to create an application independently and embed that inside the dashboard to provide user information, their orders, or their previous payment history.</p><p>When you embed your application using the dashboard in Starchats, your application will get the context of the conversation and contact as a window event. Implement a listener for the message event on your page to receive the context.</p><p>To add a new dashboard app, click on the button 'Add a new dashboard app'.</p>",
-      "DESCRIPTION": "Dashboard Apps allow organizations to embed an application inside the dashboard to provide the context for customer support agents. This feature allows you to create an application independently and embed that to provide user information, their orders, or their previous payment history.",
+      "TITLE": "டாஷ்போர்டு செயலிகள்",
+      "HEADER_BTN_TXT": "புதிய டாஷ்போர்டு செயலியைச் சேர்க்கவும்",
+      "SIDEBAR_TXT": "<p><b>டாஷ்போர்டு செயலிகள்</b></p><p>டாஷ்போர்டு செயலிகள் நிறுவனங்களுக்கு Starchats டாஷ்போர்டு உள்ளே ஒரு செயலியை இணைக்க அனுமதிக்கிறது, இது வாடிக்கையாளர் ஆதரவு முகவர்களுக்கு சூழலை வழங்குகிறது. இந்த அம்சம், நீங்கள் தனியாக ஒரு செயலியை உருவாக்கி அதை டாஷ்போர்டில் இணைத்து பயனர் தகவல், அவர்களின் ஆர்டர்கள் அல்லது முந்தைய கட்டண வரலாறு போன்றவற்றை வழங்க உதவுகிறது.</p><p>Starchats டாஷ்போர்டில் உங்கள் செயலியை இணைக்கும் போது, உங்கள் செயலி உரையாடல் மற்றும் தொடர்பின் சூழலை ஒரு விண்டோ நிகழ்வாக பெறும். உங்கள் பக்கத்தில் message நிகழ்வுக்கான கேட்கும் செயலியை செயல்படுத்தவும்.</p><p>புதிய டாஷ்போர்டு செயலியை சேர்க்க, 'புதிய டாஷ்போர்டு செயலியைச் சேர்க்க' பொத்தானை கிளிக் செய்யவும்.</p>",
+      "DESCRIPTION": "டாஷ்போர்டு செயலிகள் நிறுவனங்களுக்கு டாஷ்போர்டு உள்ளே ஒரு செயலியை இணைத்து வாடிக்கையாளர் ஆதரவு முகவர்களுக்கு சூழலை வழங்க அனுமதிக்கிறது. இந்த அம்சம், நீங்கள் தனியாக ஒரு செயலியை உருவாக்கி அதை இணைத்து பயனர் தகவல், அவர்களின் ஆர்டர்கள் அல்லது முந்தைய கட்டண வரலாறு போன்றவற்றை வழங்க உதவுகிறது.",
       "LEARN_MORE": "Learn more about Dashboard Apps",
+      "COUNT": "{n} டாஷ்போர்டு செயலி | {n} டாஷ்போர்டு செயலிகள்",
+      "SEARCH_PLACEHOLDER": "டாஷ்போர்டு செயலிகளைத் தேடு...",
+      "NO_RESULTS": "No dashboard apps found matching your search",
       "LIST": {
         "404": "There are no dashboard apps configured on this account yet",
         "LOADING": "Fetching dashboard apps...",
         "TABLE_HEADER": {
           "NAME": "பெயர்",
-          "ENDPOINT": "Endpoint",
+          "ENDPOINT": "முடிவுச்சுட்டி",
           "ACTIONS": "செயல்கள்"
         },
-        "EDIT_TOOLTIP": "Edit app",
-        "DELETE_TOOLTIP": "Delete app"
+        "EDIT_TOOLTIP": "ஆப் தொகுக்கவும்",
+        "DELETE_TOOLTIP": "ஆப் நீக்கவும்"
       },
       "FORM": {
         "TITLE_LABEL": "பெயர்",
-        "TITLE_PLACEHOLDER": "Enter a name for your dashboard app",
-        "TITLE_ERROR": "A name for the dashboard app is required",
-        "URL_LABEL": "Endpoint",
-        "URL_PLACEHOLDER": "Enter the endpoint URL where your app is hosted",
-        "URL_ERROR": "A valid URL is required"
+        "TITLE_PLACEHOLDER": "உங்கள் டாஷ்போர்டு செயலிக்கு ஒரு பெயரை உள்ளிடவும்",
+        "TITLE_ERROR": "டாஷ்போர்டு செயலிக்கான பெயர் அவசியம்",
+        "URL_LABEL": "எண்ட்பாயிண்ட்",
+        "URL_PLACEHOLDER": "உங்கள் செயலி ஹோஸ்ட் செய்யப்பட்டுள்ள எண்ட்பாயிண்ட் URL ஐ உள்ளிடவும்",
+        "URL_ERROR": "சரியான URL தேவை"
       },
       "CREATE": {
-        "HEADER": "Add a new dashboard app",
+        "HEADER": "புதிய டாஷ்போர்டு செயலியைச் சேர்க்கவும்",
         "FORM_SUBMIT": "சமர்பிக்கவும்",
         "FORM_CANCEL": "ரத்துசெய்",
-        "API_SUCCESS": "Dashboard app configured successfully",
-        "API_ERROR": "We couldn't create an app. Please try again later"
+        "API_SUCCESS": "டாஷ்போர்டு செயலி வெற்றிகரமாக அமைக்கப்பட்டது",
+        "API_ERROR": "நாம் ஒரு செயலியை உருவாக்க முடியவில்லை. தயவுசெய்து பின்னர் மீண்டும் முயற்சிக்கவும்"
       },
       "UPDATE": {
         "HEADER": "Edit dashboard app",
         "FORM_SUBMIT": "புதுப்பிப்பு",
         "FORM_CANCEL": "ரத்துசெய்",
         "API_SUCCESS": "Dashboard app updated successfully",
-        "API_ERROR": "We couldn't update the app. Please try again later"
+        "API_ERROR": "செயலியை புதுப்பிக்க முடியவில்லை. தயவுசெய்து பின்னர் மீண்டும் முயற்சிக்கவும்"
       },
       "DELETE": {
-        "CONFIRM_YES": "Yes, delete it",
-        "CONFIRM_NO": "No, keep it",
-        "TITLE": "Confirm deletion",
-        "MESSAGE": "Are you sure to delete the app - {appName}?",
-        "API_SUCCESS": "Dashboard app deleted successfully",
-        "API_ERROR": "We couldn't delete the app. Please try again later"
-      },
-      "COUNT": "{n} டாஷ்போர்டு செயலி | {n} டாஷ்போர்டு செயலிகள்",
-      "SEARCH_PLACEHOLDER": "டாஷ்போர்டு செயலிகளைத் தேடு...",
-      "NO_RESULTS": "No dashboard apps found matching your search"
+        "CONFIRM_YES": "ஆம், அதை நீக்கவும்",
+        "CONFIRM_NO": "இல்லை, அதை வைத்திருக்கவும்",
+        "TITLE": "அழிப்பை உறுதிப்படுத்தவும்",
+        "MESSAGE": "{appName} என்ற செயலியை நீக்க விரும்புகிறீர்களா?",
+        "API_SUCCESS": "டாஷ்போர்டு செயலி வெற்றிகரமாக நீக்கப்பட்டது",
+        "API_ERROR": "செயலியை நீக்க முடியவில்லை. தயவுசெய்து பின்னர் மீண்டும் முயற்சிக்கவும்"
+      }
     },
     "LINEAR": {
-      "ADD_OR_LINK_BUTTON": "Create/Link Linear Issue",
-      "LOADING": "Fetching linear issues...",
+      "HEADER": "லினியர்",
+      "ADD_OR_LINK_BUTTON": "Linear பிரச்சினையை உருவாக்கவும்/இணைக்கவும்",
+      "LOADING": "Linear பிரச்சினைகள் பெறப்படுகிறது...",
       "LOADING_ERROR": "There was an error fetching the linear issues, please try again",
-      "CREATE": "Create",
+      "CREATE": "உருவாக்கவும்",
       "LINK": {
-        "SEARCH": "Search issues",
-        "SELECT": "Select issue",
-        "TITLE": "Link",
-        "EMPTY_LIST": "No linear issues found",
-        "LOADING": "Loading",
+        "SEARCH": "பிரச்சனைகளைத் தேடு",
+        "SELECT": "பிரச்சனையைத் தேர்ந்தெடு",
+        "TITLE": "இணைப்பு",
+        "EMPTY_LIST": "எந்த லினியர் பிரச்சனைகளும் இல்லை",
+        "LOADING": "ஏற்றுகிறது",
         "ERROR": "There was an error fetching the linear issues, please try again",
-        "LINK_SUCCESS": "Issue linked successfully",
+        "LINK_SUCCESS": "பிரச்சனை வெற்றிகரமாக இணைக்கப்பட்டது",
         "LINK_ERROR": "There was an error linking the issue, please try again",
-        "LINK_TITLE": "Conversation (#{conversationId}) with {name}"
+        "LINK_TITLE": "உரையாடல் (#{conversationId}) {name} உடன்"
       },
       "ADD_OR_LINK": {
-        "TITLE": "Create/link linear issue",
-        "DESCRIPTION": "Create Linear issues from conversations, or link existing ones for seamless tracking.",
+        "TITLE": "லினியர் பிரச்சினையை உருவாக்கவும்/இணைக்கவும்",
+        "DESCRIPTION": "உரையாடல்களில் இருந்து Linear பிரச்சனைகளை உருவாக்கவும் அல்லது தொடர்ச்சியான கண்காணிப்புக்கு உள்ளனவற்றை இணைக்கவும்.",
         "FORM": {
           "TITLE": {
-            "LABEL": "Title",
-            "PLACEHOLDER": "Enter title",
-            "REQUIRED_ERROR": "Title is required"
+            "LABEL": "தலைப்பு",
+            "PLACEHOLDER": "தலைப்பை உள்ளிடவும்",
+            "REQUIRED_ERROR": "தலைப்பு அவசியம்"
           },
           "DESCRIPTION": {
-            "LABEL": "Description",
-            "PLACEHOLDER": "Enter description"
+            "LABEL": "விளக்கம்",
+            "PLACEHOLDER": "விவரத்தை உள்ளிடவும்"
           },
           "TEAM": {
-            "LABEL": "Team",
-            "PLACEHOLDER": "Select team",
-            "SEARCH": "Search team",
-            "REQUIRED_ERROR": "Team is required"
+            "LABEL": "அணி",
+            "PLACEHOLDER": "அணி தேர்ந்தெடுக்கவும்",
+            "SEARCH": "அணியைத் தேடவும்",
+            "REQUIRED_ERROR": "குழு அவசியம்"
           },
           "ASSIGNEE": {
-            "LABEL": "Assignee",
+            "LABEL": "பொறுப்பாளர்",
             "PLACEHOLDER": "Select assignee",
             "SEARCH": "Search assignee"
           },
           "PRIORITY": {
-            "LABEL": "Priority",
-            "PLACEHOLDER": "Select priority",
-            "SEARCH": "Search priority"
+            "LABEL": "முன்னுரிமை",
+            "PLACEHOLDER": "முக்கியத்துவத்தை தேர்ந்தெடுக்கவும்",
+            "SEARCH": "முக்கியத்துவத்தை தேடவும்"
           },
           "LABEL": {
-            "LABEL": "Label",
+            "LABEL": "லேபிள்",
             "PLACEHOLDER": "Select label",
             "SEARCH": "Search label"
           },
           "STATUS": {
             "LABEL": "நிலை",
-            "PLACEHOLDER": "Select status",
-            "SEARCH": "Search status"
+            "PLACEHOLDER": "நிலை தேர்ந்தெடுக்கவும்",
+            "SEARCH": "நிலையைத் தேடவும்"
           },
           "PROJECT": {
-            "LABEL": "Project",
+            "LABEL": "திட்டம்",
             "PLACEHOLDER": "Select project",
             "SEARCH": "Search project"
           }
         },
-        "CREATE": "Create",
+        "CREATE": "உருவாக்கு",
         "CANCEL": "ரத்துசெய்",
-        "CREATE_SUCCESS": "Issue created successfully",
-        "CREATE_ERROR": "There was an error creating the issue, please try again",
+        "CREATE_SUCCESS": "பிரச்சினை வெற்றிகரமாக உருவாக்கப்பட்டது",
+        "CREATE_ERROR": "பிரச்சினை உருவாக்குவதில் பிழை ஏற்பட்டது, தயவுசெய்து மீண்டும் முயற்சிக்கவும்",
         "LOADING_TEAM_ERROR": "There was an error fetching the teams, please try again",
         "LOADING_TEAM_ENTITIES_ERROR": "There was an error fetching the team entities, please try again"
       },
       "ISSUE": {
         "STATUS": "நிலை",
-        "PRIORITY": "Priority",
-        "ASSIGNEE": "Assignee",
-        "LABELS": "Labels",
-        "CREATED_AT": "Created at {createdAt}"
+        "PRIORITY": "முன்னுரிமை",
+        "ASSIGNEE": "பொறுப்பாளர்",
+        "LABELS": "லேபல்கள்",
+        "CREATED_AT": "{createdAt} அன்று உருவாக்கப்பட்டது"
       },
       "UNLINK": {
-        "TITLE": "Unlink",
-        "SUCCESS": "Issue unlinked successfully",
-        "ERROR": "There was an error unlinking the issue, please try again"
+        "TITLE": "இணைப்பை நீக்கு",
+        "SUCCESS": "பிரச்சனை வெற்றிகரமாக இணைப்பு நீக்கப்பட்டது",
+        "ERROR": "பிரச்சனையை இணைப்பு நீக்குவதில் பிழை ஏற்பட்டது, தயவுசெய்து மீண்டும் முயற்சிக்கவும்"
       },
-      "NO_LINKED_ISSUES": "No linked issues found",
+      "NO_LINKED_ISSUES": "இணைக்கப்பட்ட பிரச்சினைகள் எதுவும் இல்லை",
       "DELETE": {
-        "TITLE": "Are you sure you want to delete the integration?",
-        "MESSAGE": "Are you sure you want to delete the integration?",
-        "CONFIRM": "Yes, delete",
+        "TITLE": "நீங்கள் ஒருங்கிணைப்பை நீக்க விரும்புகிறீர்களா?",
+        "MESSAGE": "நீங்கள் ஒருங்கிணைப்பை நீக்க விரும்புகிறீர்களா?",
+        "CONFIRM": "ஆம், நீக்கு",
         "CANCEL": "ரத்துசெய்"
       },
       "CTA": {
-        "TITLE": "Connect to Linear",
-        "AGENT_DESCRIPTION": "Linear workspace is not connected. Request your administrator to connect a workspace to use this integration.",
+        "TITLE": "Linear-க்கு இணைக்கவும்",
+        "AGENT_DESCRIPTION": "Linear பணியிடம் இணைக்கப்படவில்லை. இந்த ஒருங்கிணைப்பை பயன்படுத்த உங்கள் நிர்வாகியிடம் பணியிடத்தை இணைக்குமாறு கோரவும்.",
         "DESCRIPTION": "Linear workspace is not connected. Click the button below to connect your workspace to use this integration.",
-        "BUTTON_TEXT": "Connect Linear workspace"
-      },
-      "HEADER": "லினியர்"
+        "BUTTON_TEXT": "Linear வேலைப்பகுதியை இணைக்கவும்"
+      }
     },
     "NOTION": {
+      "HEADER": "Notion",
       "DELETE": {
-        "TITLE": "Are you sure you want to delete the Notion integration?",
-        "MESSAGE": "Deleting this integration will remove access to your Notion workspace and stop all related functionality.",
-        "CONFIRM": "Yes, delete",
+        "TITLE": "நீங்கள் Notion ஒருங்கிணைப்பை நீக்க விரும்புகிறீர்களா?",
+        "MESSAGE": "இந்த ஒருங்கிணைப்பை நீக்குவது உங்கள் Notion பணியிட அணுகலை அகற்றும் மற்றும் அனைத்து தொடர்புடைய செயல்பாடுகளையும் நிறுத்தும்.",
+        "CONFIRM": "ஆம், நீக்கு",
         "CANCEL": "ரத்துசெய்"
-      },
-      "HEADER": "Notion"
-    },
-    "SEARCH_PLACEHOLDER": "இணைப்புகளைத் தேடு...",
-    "NO_RESULTS": "No integrations found matching your search"
+      }
+    }
   },
   "COSMOS": {
     "NAME": "கேப்டன்",
     "HEADER_KNOW_MORE": "மேலும் அறியவும்",
+    "OVERVIEW": {
+      "HEADER": "Overview",
+      "WELCOME": {
+        "LABEL": "Cosmos summary",
+        "LOADING": "Generating summary…"
+      },
+      "INBOX_BANNER": {
+        "TEXT": "This assistant isn't connected to any inbox yet, so it won't respond to conversations.",
+        "ACTION": "Connect inbox",
+        "DISMISS": "Dismiss"
+      },
+      "COVERAGE_BANNER": {
+        "TEXT": "{count} FAQ suggestions are ready for review, keeping coverage at {coverage}%. Approve them so your assistant can resolve more on its own.",
+        "ACTION": "Review suggestions",
+        "DISMISS": "Dismiss"
+      },
+      "RANGES": {
+        "LAST_DAYS": "Last {count} days",
+        "THIS_MONTH": "This month",
+        "LAST_MONTH": "Last month"
+      },
+      "METRICS": {
+        "HANDLED": {
+          "LABEL": "Conversations handled",
+          "HINT": "Distinct conversations this assistant replied in."
+        },
+        "AUTO_RESOLUTION": {
+          "LABEL": "Auto-resolution rate",
+          "HINT": "Share of handled conversations closed without a human reply."
+        },
+        "HANDOFF": {
+          "LABEL": "Handoff rate",
+          "HINT": "Share of handled conversations escalated to a human agent."
+        },
+        "HOURS_SAVED": {
+          "LABEL": "Time saved",
+          "HINT": "Estimate: Cosmos replies times ~2 minutes of assumed agent effort per reply. Directional, not measured labor."
+        },
+        "REOPEN": {
+          "LABEL": "Reopen rate",
+          "HINT": "Auto-resolved conversations that were reopened afterwards."
+        },
+        "DEPTH": {
+          "LABEL": "Messages / conversation",
+          "HINT": "Average replies the assistant sends per conversation."
+        }
+      },
+      "DRILLDOWN": {
+        "EMPTY": "No records found for this metric.",
+        "ERROR": "Could not load records. Please try again.",
+        "LOAD_MORE": "Load more",
+        "RESULT_COUNT_CONVERSATION": "{count} conversation | {count} conversations"
+      },
+      "KNOWLEDGE": {
+        "TITLE": "Knowledge coverage",
+        "COVERAGE": "{pct}% approved",
+        "APPROVED": "Approved FAQs",
+        "SUGGESTIONS": "FAQ suggestions",
+        "DOCUMENTS": "ஆவணங்கள்"
+      },
+      "LINKS": {
+        "DOCS": {
+          "TITLE": "Cosmos docs",
+          "DESCRIPTION": "Guides and how-tos for Cosmos"
+        },
+        "PLAYGROUND": {
+          "TITLE": "விளையாட்டு மைதானம்",
+          "DESCRIPTION": "Test this assistant's replies"
+        },
+        "BILLING": {
+          "TITLE": "Billing",
+          "DESCRIPTION": "Manage credits and plan"
+        }
+      }
+    },
     "ASSISTANT_SWITCHER": {
       "ASSISTANTS": "உதவியாளர்கள்",
       "SWITCH_ASSISTANT": "உதவியாளர்களுக்கு இடையே மாறவும்",
@@ -441,6 +524,18 @@
       "DESCRIPTION": "உங்கள் உதவியாளருக்கு செய்திகள் அனுப்பவும், அது துல்லியமாக, விரைவாக மற்றும் எதிர்பார்க்கும் தொனியில் பதிலளிக்கிறதா என சரிபார்க்க இந்த மைதானத்தை பயன்படுத்தவும்.",
       "CREDIT_NOTE": "இங்கே அனுப்பப்படும் செய்திகள் உங்கள் Cosmos கிரெடிட்களுக்கு சேர்க்கப்படும்."
     },
+    "PAYWALL": {
+      "TITLE": "Cosmos AI ஐ பயன்படுத்த மேம்படுத்தவும்",
+      "AVAILABLE_ON": "Cosmos இலவச திட்டத்தில் கிடைக்கவில்லை.",
+      "UPGRADE_PROMPT": "எங்கள் உதவியாளர்கள், கோபைலட் மற்றும் மேலும் பலவற்றை அணுக உங்கள் திட்டத்தை மேம்படுத்தவும்.",
+      "UPGRADE_NOW": "இப்போது மேம்படுத்தவும்",
+      "CANCEL_ANYTIME": "உங்கள் திட்டத்தை எப்போது வேண்டுமானாலும் மாற்றவோ அல்லது ரத்து செய்யவோ முடியும்"
+    },
+    "ENTERPRISE_PAYWALL": {
+      "AVAILABLE_ON": "Cosmos AI என்பது Enterprise திட்டங்களில் மட்டுமே கிடைக்கிறது.",
+      "UPGRADE_PROMPT": "எங்கள் உதவியாளர்கள், கோபைலட் மற்றும் மேலும் பலவற்றுக்கு அணுகலை பெற உங்கள் திட்டத்தை மேம்படுத்தவும்.",
+      "ASK_ADMIN": "மேம்படுத்துவதற்கு உங்கள் நிர்வாகியை அணுகவும்."
+    },
     "BANNER": {
       "RESPONSES": "நீங்கள் உங்கள் பதில் வரம்பின் 80% க்கும் மேல் பயன்படுத்தியுள்ளீர்கள். Cosmos AI ஐ தொடர பயன்படுத்த, தயவுசெய்து மேம்படுத்தவும்.",
       "DOCUMENTS": "ஆவண வரம்பு எட்டியுள்ளது. Cosmos AI ஐ தொடர பயன்படுத்த, மேம்படுத்தவும்."
@@ -480,10 +575,6 @@
           "LABEL": "பெயர்",
           "PLACEHOLDER": "உதவியாளர் பெயரை உள்ளிடவும்",
           "ERROR": "பெயர் அவசியம்"
-        },
-        "TEMPERATURE": {
-          "LABEL": "பதில் வெப்பநிலை",
-          "DESCRIPTION": "உதவியாளரின் பதில்கள் எவ்வளவு படைப்பாற்றல் அல்லது கட்டுப்படுத்தப்பட்டதாக இருக்க வேண்டும் என்பதை சரிசெய்க. குறைந்த மதிப்புகள் அதிக கவனம் செலுத்திய மற்றும் தீர்மானமான பதில்களை உருவாக்கும், அதிக மதிப்புகள் அதிக படைப்பாற்றல் மற்றும் மாறுபட்ட வெளியீடுகளை அனுமதிக்கும்."
         },
         "DESCRIPTION": {
           "LABEL": "விளக்கம்",
@@ -726,6 +817,7 @@
     "DOCUMENTS": {
       "HEADER": "ஆவணங்கள்",
       "ADD_NEW": "புதிய ஆவணத்தை உருவாக்கவும்",
+      "FAQ_COUNT": "{n} FAQ | {n} FAQs",
       "SELECTED": "{count} தேர்ந்தெடுக்கப்பட்டது",
       "SELECT_ALL": "அனைத்தையும் தேர்ந்தெடு ({count})",
       "UNSELECT_ALL": "அனைத்தையும் தேர்விலிருந்து நீக்கு ({count})",
@@ -785,7 +877,27 @@
       },
       "RELATED_RESPONSES": {
         "TITLE": "சம்பந்தப்பட்ட அடிக்கடி கேட்கப்படும் கேள்விகள்",
-        "DESCRIPTION": "இந்த அடிக்கடி கேட்கப்படும் கேள்விகள் நேரடியாக ஆவணத்திலிருந்து உருவாக்கப்பட்டவை."
+        "EMPTY": "No FAQs have been generated from this document yet."
+      },
+      "DETAILS": {
+        "DESCRIPTION": "Review the crawled content and the FAQs generated from this source.",
+        "SOURCE": "Source",
+        "GENERATED_FAQS": "Generated FAQs",
+        "LAST_UPDATED": "Last updated",
+        "NOT_AVAILABLE": "Not available",
+        "CONTENT_TAB": "Crawled content",
+        "PDF_TAB": "PDF details",
+        "CONTENT_TITLE": "Crawled content",
+        "PDF_TITLE": "PDF file",
+        "PDF_DESCRIPTION": "Review the original PDF source.",
+        "CHARACTER_COUNT": "{count} characters extracted",
+        "COPY_CONTENT": "நகல்",
+        "COPY_SUCCESS": "Crawled content copied to clipboard",
+        "COPY_ERROR": "Could not copy crawled content",
+        "VIEW_RAW": "View raw",
+        "VIEW_PREVIEW": "View preview",
+        "UNREADABLE_CONTENT": "Readable content could not be extracted from this document. You can view the raw extracted content.",
+        "EMPTY_CONTENT": "No crawled content is available for this document yet."
       },
       "FORM_DESCRIPTION": "அறிவுத்தளமாக சேர்க்க ஆவணத்தின் URL ஐ உள்ளிடவும் மற்றும் அதை தொடர்புபடுத்த வேண்டிய உதவியாளரை தேர்ந்தெடுக்கவும்.",
       "CREATE": {
@@ -825,7 +937,7 @@
         "ERROR_MESSAGE": "ஆவணத்தை நீக்குவதில் பிழை ஏற்பட்டது, தயவுசெய்து மீண்டும் முயற்சிக்கவும்."
       },
       "OPTIONS": {
-        "VIEW_RELATED_RESPONSES": "சம்பந்தப்பட்ட பதில்களைப் பார்க்கவும்",
+        "VIEW_DETAILS": "View details",
         "SYNC_NOW": "Refresh now",
         "RETRY_SYNC": "Retry refresh",
         "DELETE_DOCUMENT": "ஆவணத்தை நீக்கு"
@@ -874,6 +986,18 @@
         "CONFIRM": "ஆம், நீக்கு",
         "SUCCESS_MESSAGE": "தனிப்பயன் கருவி வெற்றிகரமாக நீக்கப்பட்டது",
         "ERROR_MESSAGE": "தனிப்பயன் கருவியை நீக்க முடியவில்லை"
+      },
+      "PAYWALL": {
+        "TITLE": "Upgrade to use tools with Cosmos",
+        "AVAILABLE_ON": "Cosmos Tools are only available in Business and Enterprise plans. Please upgrade to Business plan to use the feature.",
+        "UPGRADE_PROMPT": "",
+        "UPGRADE_NOW": "Open billing",
+        "CANCEL_ANYTIME": ""
+      },
+      "ENTERPRISE_PAYWALL": {
+        "AVAILABLE_ON": "Cosmos Tools are only available in the paid plans.",
+        "UPGRADE_PROMPT": "Please upgrade to a paid plan to use this feature.",
+        "ASK_ADMIN": "Please reach out to your administrator for the upgrade."
       },
       "TEST": {
         "BUTTON": "Test connection",
@@ -960,7 +1084,6 @@
     },
     "RESPONSES": {
       "HEADER": "அடிக்கடி கேட்கப்படும் கேள்விகள்",
-      "PENDING_FAQS": "நிலுவையில் உள்ள அடிக்கடி கேட்கப்படும் கேள்விகள்",
       "ADD_NEW": "புதிய FAQ உருவாக்கவும்",
       "DOCUMENTABLE": {
         "CONVERSATION": "உரையாடல் #{id}"
@@ -969,12 +1092,10 @@
       "SELECT_ALL": "அனைத்தையும் தேர்ந்தெடு ({count})",
       "UNSELECT_ALL": "அனைத்தையும் தேர்விலிருந்து நீக்கு ({count})",
       "SEARCH_PLACEHOLDER": "அடிக்கடி கேட்கப்படும் கேள்விகள் தேடவும்...",
-      "BULK_APPROVE_BUTTON": "அங்கீகாரம் செய்யவும்",
-      "BULK_DELETE_BUTTON": "அழிக்கவும்",
-      "BULK_APPROVE": {
-        "SUCCESS_MESSAGE": "அடிக்கடி கேட்கப்படும் கேள்விகள் வெற்றிகரமாக அங்கீகாரம் செய்யப்பட்டது",
-        "ERROR_MESSAGE": "அடிக்கடி கேட்கப்படும் கேள்விகளை அங்கீகாரம் செய்யும்போது பிழை ஏற்பட்டது, தயவுசெய்து மீண்டும் முயற்சிக்கவும்."
+      "ERRORS": {
+        "LOAD": "There was an error loading FAQs. Please try again."
       },
+      "BULK_DELETE_BUTTON": "அழிக்கவும்",
       "BULK_DELETE": {
         "TITLE": "அடிக்கடி கேட்கப்படும் கேள்விகளை நீக்கவா?",
         "DESCRIPTION": "தேர்ந்தெடுக்கப்பட்ட அடிக்கடி கேட்கப்படும் கேள்விகளை நீக்க விரும்புகிறீர்களா? இந்த நடவடிக்கை மீட்க முடியாது.",
@@ -989,20 +1110,9 @@
         "SUCCESS_MESSAGE": "FAQ வெற்றிகரமாக நீக்கப்பட்டது",
         "ERROR_MESSAGE": "FAQ-ஐ நீக்குவதில் பிழை ஏற்பட்டது, தயவுசெய்து மீண்டும் முயற்சிக்கவும்."
       },
-      "FILTER": {
-        "ASSISTANT": "உதவியாளர்: {selected}",
-        "STATUS": "நிலை: {selected}",
-        "ALL_ASSISTANTS": "எல்லாம்"
-      },
-      "STATUS": {
-        "TITLE": "நிலை",
-        "PENDING": "நிலுவையில் உள்ளது",
-        "APPROVED": "அங்கீகாரம் பெற்றது",
-        "ALL": "எல்லாம்"
-      },
-      "PENDING_BANNER": {
-        "TITLE": "உங்கள் வாடிக்கையாளர்கள் தேடிய சில அடிக்கடி கேட்கப்படும் கேள்விகளை Cosmos கண்டுபிடித்துள்ளது.",
-        "ACTION": "சரிபார்க்க இங்கே கிளிக் செய்யவும்"
+      "SUGGESTIONS_BANNER": {
+        "TITLE": "Cosmos grouped recurring customer questions into FAQ suggestions.",
+        "ACTION": "Review suggestions"
       },
       "FORM_DESCRIPTION": "ஒரு கேள்வி மற்றும் அதற்கான பதிலை அறிவுத்தளத்தில் சேர்க்கவும் மற்றும் அது தொடர்புபடுத்த வேண்டிய உதவியாளரை தேர்ந்தெடுக்கவும்.",
       "CREATE": {
@@ -1035,13 +1145,49 @@
       },
       "EMPTY_STATE": {
         "TITLE": "ஏதுமில்லை கேள்விகள்",
-        "NO_PENDING_TITLE": "பரிசீலிக்க வேண்டிய மேலதிக கேள்விகள் இல்லை",
         "SUBTITLE": "FAQs help your assistant provide quick and accurate answers to questions from your customers. They can be generated automatically from your content or can be added manually.",
         "CLEAR_SEARCH": "செயலில் உள்ள வடிகட்டிகளை அழிக்கவும்",
         "FEATURE_SPOTLIGHT": {
           "TITLE": "Cosmos அடிக்கடி கேட்கப்படும் கேள்விகள்",
           "NOTE": "Cosmos FAQs பொதுவான வாடிக்கையாளர் கேள்விகளை கண்டறிந்து அவை உங்கள் அறிவுத்தளத்தில் இல்லையெனில் அல்லது அடிக்கடி கேட்கப்படும் தொடர்புடைய FAQs உருவாக்கி ஆதரவை மேம்படுத்துகிறது. ஒவ்வொரு பரிந்துரையையும் நீங்கள் மதிப்பாய்வு செய்து ஒப்புதல் அல்லது நிராகரிப்பு செய்ய முடியும்."
         }
+      }
+    },
+    "FAQ_SUGGESTIONS": {
+      "HEADER": "FAQ suggestions",
+      "SEARCH_PLACEHOLDER": "Search suggestions...",
+      "QUEUE_COUNT": "{count} suggestion to review | {count} suggestions to review",
+      "QUEUE_HINT": "Ranked by customer demand",
+      "SOURCE_COUNT": "{count} conversation | {count} conversations",
+      "REVIEW": "Review sources",
+      "APPROVE": "அங்கீகரிக்கவும்",
+      "APPROVE_FAQ": "Approve FAQ",
+      "DISMISS": "Dismiss",
+      "SAVE": "Save changes",
+      "DETAILS": {
+        "TITLE": "Review FAQ suggestion",
+        "DESCRIPTION": "Cosmos grouped {count} conversation into this suggestion. Review the evidence and refine the FAQ before approval. | Cosmos grouped {count} conversations into this suggestion. Review the evidence and refine the FAQ before approval.",
+        "SOURCES": "Source conversations",
+        "SOURCE_PROGRESS": "{visible} of {total}",
+        "NO_SOURCES": "No accessible source conversations were found.",
+        "RETRY": "Retry"
+      },
+      "EMPTY_STATE": {
+        "TITLE": "The review queue is clear",
+        "SUBTITLE": "New FAQ suggestions will appear here when they are ready to review.",
+        "CLEAR_SEARCH": "Clear search"
+      },
+      "SUCCESS": {
+        "APPROVED": "FAQ approved and added to Cosmos's knowledge.",
+        "DISMISSED": "Suggestion dismissed.",
+        "SAVED": "Suggestion updated."
+      },
+      "ERRORS": {
+        "LOAD": "There was an error loading FAQ suggestions. Please try again.",
+        "LOAD_DETAILS": "There was an error loading the source conversations.",
+        "APPROVE": "There was an error approving the FAQ. Please try again.",
+        "DISMISS": "There was an error dismissing the suggestion. Please try again.",
+        "SAVE": "There was an error saving the suggestion. Please try again."
       }
     },
     "INBOXES": {

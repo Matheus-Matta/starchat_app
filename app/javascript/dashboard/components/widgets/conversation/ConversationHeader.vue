@@ -10,7 +10,10 @@ import Avatar from 'next/avatar/Avatar.vue';
 import SLACardLabel from './components/SLACardLabel.vue';
 import ConversationCallButton from './ConversationCallButton.vue';
 import wootConstants from 'dashboard/constants/globals';
-import { conversationListPageURL, frontendURL } from 'dashboard/helper/URLHelper';
+import {
+  conversationListPageURL,
+  frontendURL,
+} from 'dashboard/helper/URLHelper';
 import { snoozedReopenTime } from 'dashboard/helper/snoozeHelpers';
 import { useInbox } from 'dashboard/composables/useInbox';
 import { useAlert } from 'dashboard/composables';
@@ -75,7 +78,9 @@ const currentContact = computed(() =>
 const senderCompany = computed(() => props.chat.meta?.sender_company);
 const companyPageUrl = computed(() =>
   senderCompany.value
-    ? frontendURL(`accounts/${accountId.value}/companies/${senderCompany.value.id}`)
+    ? frontendURL(
+        `accounts/${accountId.value}/companies/${senderCompany.value.id}`
+      )
     : null
 );
 
@@ -100,7 +105,9 @@ const hasMultipleInboxes = computed(
   () => store.getters['inboxes/getInboxes'].length > 1
 );
 
-const hasSlaPolicyId = computed(() => props.chat?.sla_policy_id);
+const hasSlaPolicyId = computed(
+  () => props.chat?.applied_sla?.id && !currentContact.value?.blocked
+);
 
 const copyConversationId = async () => {
   try {
@@ -123,7 +130,7 @@ const copyConversationId = async () => {
       <BackButton
         v-if="showBackButton"
         :back-url="backButtonUrl"
-        class="ltr:mr-2 rtl:ml-2"
+        class="me-2"
       />
       <Avatar
         :name="currentContact.name"
@@ -131,11 +138,8 @@ const copyConversationId = async () => {
         :size="32"
         :status="currentContact.availability_status"
         hide-offline-status
-        rounded-full
       />
-      <div
-        class="flex flex-col items-start min-w-0 ml-2 overflow-hidden rtl:ml-0 rtl:mr-2"
-      >
+      <div class="flex flex-col items-start min-w-0 ms-2 overflow-hidden">
         <div class="flex flex-row items-center max-w-full gap-1 p-0 m-0">
           <span
             class="text-sm font-medium truncate leading-tight text-n-slate-12"
@@ -167,7 +171,9 @@ const copyConversationId = async () => {
               :to="companyPageUrl"
               class="flex items-center gap-1 min-w-0 text-label-small text-n-slate-11 hover:text-n-slate-12 no-underline"
             >
-              <span class="i-lucide-building-2 size-3 flex-shrink-0 inline-block" />
+              <span
+                class="i-lucide-building-2 size-3 flex-shrink-0 inline-block"
+              />
               <span class="truncate">{{ senderCompany.name }}</span>
             </router-link>
           </template>

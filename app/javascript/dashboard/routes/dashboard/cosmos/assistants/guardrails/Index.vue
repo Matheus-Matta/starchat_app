@@ -1,17 +1,15 @@
 <script setup>
-import { computed, ref } from 'vue';
-import { useRoute } from 'vue-router';
+import { computed, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useAlert } from 'dashboard/composables';
-import { picoSearch } from '@scmmishra/pico-search';
+import { picoSearch } from '@chatwoot/pico-search';
 import { useStore } from 'dashboard/composables/store';
-import { useMapGetter } from 'dashboard/composables/store';
 import { useUISettings } from 'dashboard/composables/useUISettings';
+import { useAssistantSettings } from '../settings/useAssistantSettings';
 import Input from 'dashboard/components-next/input/Input.vue';
 import Button from 'dashboard/components-next/button/Button.vue';
 
-import PageLayout from 'dashboard/components-next/cosmos/PageLayout.vue';
-import SettingsHeader from 'dashboard/components-next/cosmos/pageComponents/settings/SettingsHeader.vue';
+import SettingsPageLayout from 'dashboard/components-next/cosmos/pageComponents/assistant/settings/SettingsPageLayout.vue';
 import SuggestedRules from 'dashboard/components-next/cosmos/assistant/SuggestedRules.vue';
 import AddNewRulesInput from 'dashboard/components-next/cosmos/assistant/AddNewRulesInput.vue';
 import AddNewRulesDialog from 'dashboard/components-next/cosmos/assistant/AddNewRulesDialog.vue';
@@ -19,30 +17,15 @@ import RuleCard from 'dashboard/components-next/cosmos/assistant/RuleCard.vue';
 import BulkSelectBar from 'dashboard/components-next/cosmos/assistant/BulkSelectBar.vue';
 
 const { t } = useI18n();
-const route = useRoute();
 const store = useStore();
 const { uiSettings, updateUISettings } = useUISettings();
-
-const uiFlags = useMapGetter('cosmosAssistants/getUIFlags');
-const assistantId = computed(() => Number(route.params.assistantId));
-const isFetching = computed(() => uiFlags.value.fetchingItem);
-const assistant = computed(() =>
-  store.getters['cosmosAssistants/getRecord'](assistantId.value)
-);
+const { assistantId, assistant } = useAssistantSettings();
 
 const searchQuery = ref('');
 const newInlineRule = ref('');
 const newDialogRule = ref('');
 
 const guardrailsContent = computed(() => assistant.value?.guardrails || []);
-
-const backUrl = computed(() => ({
-  name: 'cosmos_assistants_settings_index',
-  params: {
-    accountId: route.params.accountId,
-    assistantId: assistantId.value,
-  },
-}));
 
 const displayGuardrails = computed(() =>
   guardrailsContent.value.map((c, idx) => ({ id: idx, content: c }))
@@ -83,6 +66,11 @@ const closeSuggestedRules = () => {
 // Bulk selection & hover state
 const bulkSelectedIds = ref(new Set());
 const hoveredCard = ref(null);
+
+watch(assistantId, () => {
+  bulkSelectedIds.value = new Set();
+  hoveredCard.value = null;
+});
 
 const handleRuleSelect = id => {
   const selected = new Set(bulkSelectedIds.value);
@@ -173,128 +161,111 @@ const addAllExample = () => {
 </script>
 
 <template>
-  <PageLayout
-    :header-title="$t('COSMOS.ASSISTANTS.GUARDRAILS.TITLE')"
-    :is-fetching="isFetching"
-    :back-url="backUrl"
-    :show-know-more="false"
-    :show-pagination-footer="false"
-    :show-assistant-switcher="false"
+  <SettingsPageLayout
+    :heading="t('COSMOS.ASSISTANTS.GUARDRAILS.TITLE')"
+    :description="t('COSMOS.ASSISTANTS.GUARDRAILS.DESCRIPTION')"
   >
-    <template #body>
-      <SettingsHeader
-        :heading="$t('COSMOS.ASSISTANTS.GUARDRAILS.TITLE')"
-        :description="$t('COSMOS.ASSISTANTS.GUARDRAILS.DESCRIPTION')"
-      />
-      <div v-if="shouldShowSuggestedRules" class="flex mt-7 flex-col gap-4">
-        <SuggestedRules
-          :title="$t('COSMOS.ASSISTANTS.GUARDRAILS.ADD.SUGGESTED.TITLE')"
-          :items="guardrailsExample"
-          @add="addAllExample"
-          @close="closeSuggestedRules"
-        >
-          <template #default="{ item }">
-            <div class="flex items-center justify-between w-full">
-              <span class="text-sm text-n-slate-12">
-                {{ item.content }}
-              </span>
-              <Button
-                :label="
-                  $t('COSMOS.ASSISTANTS.GUARDRAILS.ADD.SUGGESTED.ADD_SINGLE')
-                "
-                ghost
-                xs
-                slate
-                class="!text-sm !text-n-slate-11 flex-shrink-0"
-                @click="addGuardrail(item.content)"
-              />
-            </div>
-          </template>
-        </SuggestedRules>
-      </div>
-      <div class="flex mt-7 flex-col gap-4">
-        <div class="flex justify-between items-center">
-          <BulkSelectBar
-            v-model="bulkSelectedIds"
-            :all-items="displayGuardrails"
-            :select-all-label="buildSelectedCountLabel"
-            :selected-count-label="selectedCountLabel"
-            :delete-label="
-              $t('COSMOS.ASSISTANTS.GUARDRAILS.BULK_ACTION.BULK_DELETE_BUTTON')
-            "
-            @bulk-delete="bulkDeleteGuardrails"
-          >
-            <template #default-actions>
-              <AddNewRulesDialog
-                v-model="newDialogRule"
-                :placeholder="
-                  t('COSMOS.ASSISTANTS.GUARDRAILS.ADD.NEW.PLACEHOLDER')
-                "
-                :button-label="t('COSMOS.ASSISTANTS.GUARDRAILS.ADD.NEW.TITLE')"
-                :confirm-label="
-                  t('COSMOS.ASSISTANTS.GUARDRAILS.ADD.NEW.CREATE')
-                "
-                :cancel-label="t('COSMOS.ASSISTANTS.GUARDRAILS.ADD.NEW.CANCEL')"
-                @add="addGuardrail"
-              />
-              <!-- Will enable this feature in future -->
-              <!-- <div class="h-4 w-px bg-n-strong" />
-              <Button
-                :label="t('COSMOS.ASSISTANTS.GUARDRAILS.ADD.NEW.TEST_ALL')"
-                xs
-                ghost
-                slate
-                class="!text-sm"
-              /> -->
-            </template>
-          </BulkSelectBar>
-          <div
-            v-if="displayGuardrails.length && bulkSelectedIds.size === 0"
-            class="max-w-[22.5rem] w-full min-w-0"
-          >
-            <Input
-              v-model="searchQuery"
-              :placeholder="
-                t('COSMOS.ASSISTANTS.GUARDRAILS.LIST.SEARCH_PLACEHOLDER')
-              "
-            />
-          </div>
-        </div>
-        <div v-if="displayGuardrails.length === 0" class="mt-1 mb-2">
-          <span class="text-n-slate-11 text-sm">
-            {{ t('COSMOS.ASSISTANTS.GUARDRAILS.EMPTY_MESSAGE') }}
+    <SuggestedRules
+      v-if="shouldShowSuggestedRules"
+      :title="t('COSMOS.ASSISTANTS.GUARDRAILS.ADD.SUGGESTED.TITLE')"
+      :items="guardrailsExample"
+      @add="addAllExample"
+      @close="closeSuggestedRules"
+    >
+      <template #default="{ item }">
+        <div class="flex items-center justify-between w-full">
+          <span class="text-sm text-n-slate-12">
+            {{ item.content }}
           </span>
-        </div>
-        <div v-else-if="filteredGuardrails.length === 0" class="mt-1 mb-2">
-          <span class="text-n-slate-11 text-sm">
-            {{ t('COSMOS.ASSISTANTS.GUARDRAILS.SEARCH_EMPTY_MESSAGE') }}
-          </span>
-        </div>
-        <div v-else class="flex flex-col gap-2">
-          <RuleCard
-            v-for="guardrail in filteredGuardrails"
-            :id="guardrail.id"
-            :key="guardrail.id"
-            :content="guardrail.content"
-            :is-selected="bulkSelectedIds.has(guardrail.id)"
-            :selectable="
-              hoveredCard === guardrail.id || bulkSelectedIds.size > 0
-            "
-            @select="handleRuleSelect"
-            @edit="editGuardrail"
-            @delete="deleteGuardrail"
-            @hover="isHovered => handleRuleHover(isHovered, guardrail.id)"
+          <Button
+            :label="t('COSMOS.ASSISTANTS.GUARDRAILS.ADD.SUGGESTED.ADD_SINGLE')"
+            ghost
+            xs
+            slate
+            class="!text-sm !text-n-slate-11 flex-shrink-0"
+            @click="addGuardrail(item.content)"
           />
         </div>
-        <AddNewRulesInput
-          v-model="newInlineRule"
-          :placeholder="
-            t('COSMOS.ASSISTANTS.GUARDRAILS.ADD.SUGGESTED.PLACEHOLDER')
+      </template>
+    </SuggestedRules>
+    <div class="flex flex-col gap-4">
+      <div class="flex justify-between items-center">
+        <BulkSelectBar
+          v-model="bulkSelectedIds"
+          :all-items="displayGuardrails"
+          :select-all-label="buildSelectedCountLabel"
+          :selected-count-label="selectedCountLabel"
+          :delete-label="
+            t('COSMOS.ASSISTANTS.GUARDRAILS.BULK_ACTION.BULK_DELETE_BUTTON')
           "
-          :label="t('COSMOS.ASSISTANTS.GUARDRAILS.ADD.SUGGESTED.SAVE')"
-          @add="addGuardrail"
+          @bulk-delete="bulkDeleteGuardrails"
+        >
+          <template #default-actions>
+            <AddNewRulesDialog
+              v-model="newDialogRule"
+              :placeholder="
+                t('COSMOS.ASSISTANTS.GUARDRAILS.ADD.NEW.PLACEHOLDER')
+              "
+              :button-label="t('COSMOS.ASSISTANTS.GUARDRAILS.ADD.NEW.TITLE')"
+              :confirm-label="t('COSMOS.ASSISTANTS.GUARDRAILS.ADD.NEW.CREATE')"
+              :cancel-label="t('COSMOS.ASSISTANTS.GUARDRAILS.ADD.NEW.CANCEL')"
+              @add="addGuardrail"
+            />
+            <!-- Will enable this feature in future -->
+            <!-- <div class="h-4 w-px bg-n-strong" />
+            <Button
+              :label="t('COSMOS.ASSISTANTS.GUARDRAILS.ADD.NEW.TEST_ALL')"
+              xs
+              ghost
+              slate
+              class="!text-sm"
+            /> -->
+          </template>
+        </BulkSelectBar>
+        <div
+          v-if="displayGuardrails.length && bulkSelectedIds.size === 0"
+          class="max-w-[22.5rem] w-full min-w-0"
+        >
+          <Input
+            v-model="searchQuery"
+            :placeholder="
+              t('COSMOS.ASSISTANTS.GUARDRAILS.LIST.SEARCH_PLACEHOLDER')
+            "
+          />
+        </div>
+      </div>
+      <div v-if="displayGuardrails.length === 0" class="mt-1 mb-2">
+        <span class="text-n-slate-11 text-sm">
+          {{ t('COSMOS.ASSISTANTS.GUARDRAILS.EMPTY_MESSAGE') }}
+        </span>
+      </div>
+      <div v-else-if="filteredGuardrails.length === 0" class="mt-1 mb-2">
+        <span class="text-n-slate-11 text-sm">
+          {{ t('COSMOS.ASSISTANTS.GUARDRAILS.SEARCH_EMPTY_MESSAGE') }}
+        </span>
+      </div>
+      <div v-else class="flex flex-col gap-2">
+        <RuleCard
+          v-for="guardrail in filteredGuardrails"
+          :id="guardrail.id"
+          :key="guardrail.id"
+          :content="guardrail.content"
+          :is-selected="bulkSelectedIds.has(guardrail.id)"
+          :selectable="hoveredCard === guardrail.id || bulkSelectedIds.size > 0"
+          @select="handleRuleSelect"
+          @edit="editGuardrail"
+          @delete="deleteGuardrail"
+          @hover="isHovered => handleRuleHover(isHovered, guardrail.id)"
         />
       </div>
-    </template>
-  </PageLayout>
+      <AddNewRulesInput
+        v-model="newInlineRule"
+        :placeholder="
+          t('COSMOS.ASSISTANTS.GUARDRAILS.ADD.SUGGESTED.PLACEHOLDER')
+        "
+        :label="t('COSMOS.ASSISTANTS.GUARDRAILS.ADD.SUGGESTED.SAVE')"
+        @add="addGuardrail"
+      />
+    </div>
+  </SettingsPageLayout>
 </template>

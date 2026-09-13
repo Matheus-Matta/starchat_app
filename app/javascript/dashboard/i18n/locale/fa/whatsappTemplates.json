@@ -3,11 +3,18 @@
     "MODAL": {
       "TITLE": "قالب های واتساپ",
       "SUBTITLE": "قالب واتساپ مورد نظر برای ارسال را انتخاب کنید",
-      "TEMPLATE_SELECTED_SUBTITLE": "فرآیند {templateName}"
+      "TEMPLATE_SELECTED_SUBTITLE": "Configure template: {templateName}"
     },
     "PICKER": {
       "SEARCH_PLACEHOLDER": "جستجوی الگوها",
       "NO_TEMPLATES_FOUND": "هیچ قالبی برای",
+      "HEADER": "Header",
+      "BODY": "Body",
+      "FOOTER": "Footer",
+      "BUTTONS": "Buttons",
+      "CATEGORY": "دسته‌بندی",
+      "MEDIA_CONTENT": "Media Content",
+      "MEDIA_CONTENT_FALLBACK": "media content",
       "NO_TEMPLATES_AVAILABLE": "No WhatsApp templates available. Click refresh to sync templates from WhatsApp.",
       "REFRESH_BUTTON": "Refresh templates",
       "REFRESH_SUCCESS": "Templates refresh initiated. It may take a couple of minutes to update.",
@@ -16,23 +23,17 @@
         "LANGUAGE": "زبان",
         "TEMPLATE_BODY": "بدنه الگو",
         "CATEGORY": "دسته‌بندی"
-      },
-      "HEADER": "Header",
-      "BODY": "Body",
-      "FOOTER": "Footer",
-      "BUTTONS": "Buttons",
-      "CATEGORY": "دسته‌بندی",
-      "MEDIA_CONTENT": "Media Content",
-      "MEDIA_CONTENT_FALLBACK": "media content"
+      }
     },
     "PARSER": {
       "VARIABLES_LABEL": "متغیرها",
+      "HEADER_VARIABLES_LABEL": "Header variables",
+      "LANGUAGE": "زبان",
+      "CATEGORY": "دسته‌بندی",
       "VARIABLE_PLACEHOLDER": "مقدار {variable} را وارد کنید",
       "GO_BACK_LABEL": "بازگشت",
       "SEND_MESSAGE_LABEL": "ارسال پیام",
       "FORM_ERROR_MESSAGE": "لطفا قبل از ارسال همه متغیرها را پر کنید",
-      "LANGUAGE": "زبان",
-      "CATEGORY": "دسته‌بندی",
       "MEDIA_HEADER_LABEL": "{type} Header",
       "OTP_CODE": "Enter 4-8 digit OTP",
       "EXPIRY_MINUTES": "Enter expiry minutes",

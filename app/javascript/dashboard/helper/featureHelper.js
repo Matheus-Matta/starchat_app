@@ -19,6 +19,7 @@ const FEATURE_HELP_URLS = {
   webhook: 'https://chwt.app/hc/webhooks',
   billing: 'https://chwt.app/pricing',
   saml: 'https://chwt.app/hc/saml',
+  cosmos: 'https://chwt.app/cosmos-docs',
   cosmos_billing: 'https://chwt.app/hc/cosmos_billing',
 };
 

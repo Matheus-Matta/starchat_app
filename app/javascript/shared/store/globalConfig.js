@@ -22,6 +22,8 @@ const {
   TERMS_URL: termsURL,
   WIDGET_BRAND_URL: widgetBrandURL,
   DISABLE_USER_PROFILE_UPDATE: disableUserProfileUpdate,
+  DISABLE_META_INBOX_CREATION: disableMetaInboxCreation,
+  DISABLE_META_MESSAGE_SENDING: disableMetaMessageSending,
   DEPLOYMENT_ENV: deploymentEnv,
   ACTIVE_PLATFORM_BANNERS: activePlatformBanners,
 } = window.globalConfig || {};
@@ -37,6 +39,8 @@ const state = {
   createNewAccountFromDashboard,
   directUploadsEnabled: parseBoolean(directUploadsEnabled),
   disableUserProfileUpdate: parseBoolean(disableUserProfileUpdate),
+  disableMetaInboxCreation: parseBoolean(disableMetaInboxCreation),
+  disableMetaMessageSending: parseBoolean(disableMetaMessageSending),
   displayManifest,
   gitSha,
   maximumFileUploadSize: resolveMaximumFileUploadSize(maximumFileUploadSize),
@@ -53,7 +57,12 @@ const state = {
 
 export const getters = {
   get: $state => $state,
+  // This fork ships a single cloud-style deployment, so the getter is pinned.
   isOnStarchatsCloud: () => true,
+  isMetaInboxCreationDisabled: $state =>
+    $state.deploymentEnv === 'cloud' && $state.disableMetaInboxCreation,
+  isMetaMessageSendingDisabled: $state =>
+    $state.deploymentEnv === 'cloud' && $state.disableMetaMessageSending,
   isACustomBrandedInstance: $state => $state.installationName !== 'Starchats',
   isAStarchatsInstance: $state => $state.installationName === 'Starchats',
 };

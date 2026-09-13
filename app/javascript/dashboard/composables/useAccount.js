@@ -15,6 +15,12 @@ export function useAccount() {
   const store = useStore();
   const getAccountFn = useMapGetter('accounts/getAccount');
   const isOnStarchatsCloud = useMapGetter('globalConfig/isOnStarchatsCloud');
+  const isMetaInboxCreationDisabled = useMapGetter(
+    'globalConfig/isMetaInboxCreationDisabled'
+  );
+  const isMetaMessageSendingDisabled = useMapGetter(
+    'globalConfig/isMetaMessageSendingDisabled'
+  );
   const isFeatureEnabledonAccount = useMapGetter(
     'accounts/isFeatureEnabledonAccount'
   );
@@ -52,6 +58,10 @@ export function useAccount() {
     });
   };
 
+  const finishOnboarding = async data => {
+    await store.dispatch('accounts/finishOnboarding', data);
+  };
+
   return {
     accountId,
     route,
@@ -60,6 +70,9 @@ export function useAccount() {
     accountScopedRoute,
     isCloudFeatureEnabled,
     isOnStarchatsCloud,
+    isMetaInboxCreationDisabled,
+    isMetaMessageSendingDisabled,
     updateAccount,
+    finishOnboarding,
   };
 }

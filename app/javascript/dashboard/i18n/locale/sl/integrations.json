@@ -1,6 +1,7 @@
 {
   "INTEGRATION_SETTINGS": {
     "SHOPIFY": {
+      "HEADER": "Shopify",
       "DELETE": {
         "TITLE": "Delete Shopify Integration",
         "MESSAGE": "Are you sure you want to delete the Shopify integration?"
@@ -13,13 +14,14 @@
         "CANCEL": "Prekliči",
         "SUBMIT": "Connect Store"
       },
-      "ERROR": "There was an error connecting to Shopify. Please try again or contact support if the issue persists.",
-      "HEADER": "Shopify"
+      "ERROR": "There was an error connecting to Shopify. Please try again or contact support if the issue persists."
     },
-    "HEADER": "Integrations",
-    "DESCRIPTION": "Starchats integrates with multiple tools and services to improve your team's efficiency. Explore the list below to configure your favorite apps.",
-    "LEARN_MORE": "Learn more about integrations",
-    "LOADING": "Fetching integrations",
+    "HEADER": "Integracije",
+    "DESCRIPTION": "Starchats se povezuje z več orodji in storitvami za izboljšanje učinkovitosti vaše ekipe. Raziščite spodnji seznam za konfiguracijo vaših priljubljenih aplikacij.",
+    "LEARN_MORE": "Izvedite več o integracijah",
+    "LOADING": "Pridobivanje integracij",
+    "SEARCH_PLACEHOLDER": "Search integrations...",
+    "NO_RESULTS": "No integrations found matching your search",
     "COSMOS": {
       "DISABLED": "Cosmos ni omogočen na vašem računu.",
       "CLICK_HERE_TO_CONFIGURE": "Kliknite tukaj za konfiguracijo",
@@ -27,81 +29,14 @@
       "FAILED_TO_LOAD_CONSOLE": "Nalaganje konzole Cosmos ni uspelo. Osvežite stran in poskusite znova."
     },
     "WEBHOOK": {
-      "SUBSCRIBED_EVENTS": "Subscribed Events",
-      "LEARN_MORE": "Learn more about webhooks",
-      "FORM": {
-        "CANCEL": "Cancel",
-        "DESC": "Webhook events provide you the realtime information about what's happening in your Starchats account. Please enter a valid URL to configure a callback.",
-        "SUBSCRIPTIONS": {
-          "LABEL": "Events",
-          "EVENTS": {
-            "CONVERSATION_CREATED": "Conversation Created",
-            "CONVERSATION_STATUS_CHANGED": "Conversation Status Changed",
-            "CONVERSATION_UPDATED": "Conversation Updated",
-            "MESSAGE_CREATED": "Message created",
-            "MESSAGE_UPDATED": "Message updated",
-            "WEBWIDGET_TRIGGERED": "Live chat widget opened by the user",
-            "CONTACT_CREATED": "Contact created",
-            "CONTACT_UPDATED": "Contact updated",
-            "CONVERSATION_TYPING_ON": "Conversation Typing On",
-            "CONVERSATION_TYPING_OFF": "Conversation Typing Off"
-          }
-        },
-        "END_POINT": {
-          "LABEL": "Webhook URL",
-          "PLACEHOLDER": "Example: {webhookExampleURL}",
-          "ERROR": "Please enter a valid URL"
-        },
-        "EDIT_SUBMIT": "Update webhook",
-        "ADD_SUBMIT": "Create webhook",
-        "NAME": {
-          "LABEL": "Webhook Name",
-          "PLACEHOLDER": "Enter the name of the webhook"
-        }
-      },
-      "TITLE": "Webhook",
-      "CONFIGURE": "Configure",
-      "HEADER": "Webhook settings",
-      "HEADER_BTN_TXT": "Add new webhook",
-      "LOADING": "Fetching attached webhooks",
-      "SEARCH_404": "There are no items matching this query",
-      "SIDEBAR_TXT": "<p><b>Webhooks</b> </p> <p>Webhooks are HTTP callbacks which can be defined for every account. They are triggered by events like message creation in Starchats. You can create more than one webhook for this account. <br /><br /> For creating a <b>webhook</b>, click on the <b>Add new webhook</b> button. You can also remove any existing webhook by clicking on the Delete button.</p>",
-      "LIST": {
-        "404": "There are no webhooks configured for this account.",
-        "TITLE": "Manage webhooks",
-        "TABLE_HEADER": {
-          "WEBHOOK_ENDPOINT": "Webhook endpoint",
-          "ACTIONS": "Actions"
-        }
-      },
-      "EDIT": {
-        "BUTTON_TEXT": "Edit",
-        "TITLE": "Edit webhook",
-        "API": {
-          "SUCCESS_MESSAGE": "Webhook configuration updated successfully",
-          "ERROR_MESSAGE": "Could not connect to Woot Server, Please try again later"
-        }
-      },
-      "ADD": {
-        "CANCEL": "Cancel",
-        "TITLE": "Add new webhook",
-        "API": {
-          "SUCCESS_MESSAGE": "Webhook configuration added successfully",
-          "ERROR_MESSAGE": "Could not connect to Woot Server, Please try again later"
-        }
-      },
-      "DELETE": {
-        "BUTTON_TEXT": "Delete",
-        "API": {
-          "SUCCESS_MESSAGE": "Webhook deleted successfully",
-          "ERROR_MESSAGE": "Could not connect to Woot Server, Please try again later"
-        },
-        "CONFIRM": {
-          "TITLE": "Confirm Deletion",
-          "MESSAGE": "Are you sure to delete the webhook? ({webhookURL})",
-          "YES": "Yes, Delete ",
-          "NO": "No, Keep it"
-        }
+      "SUBSCRIBED_EVENTS": "Naročeni dogodki",
+      "LEARN_MORE": "Izvedite več o webhook",
+      "PAYWALL": {
+        "TITLE": "Webhooks are available on paid plans",
+        "AVAILABLE_ON": "Use webhooks to receive real-time events from your Starchats account.",
+        "UPGRADE_PROMPT": "Upgrade to the Startups, Business, or Enterprise plan to use webhooks.",
+        "UPGRADE_NOW": "Upgrade now",
+        "CANCEL_ANYTIME": "Change or cancel your plan anytime."
       },
       "SECRET": {
         "LABEL": "Secret",
@@ -113,95 +48,132 @@
       },
       "COUNT": "{n} webhook | {n} webhooks",
       "SEARCH_PLACEHOLDER": "Search webhooks...",
-      "NO_RESULTS": "No webhooks found matching your search"
+      "NO_RESULTS": "No webhooks found matching your search",
+      "FORM": {
+        "CANCEL": "Prekliči",
+        "DESC": "Webhook dogodki vam zagotavljajo informacije v realnem času o dogajanju v vašem računu Starchats. Prosimo, vnesite veljaven URL za nastavitev povratnega klica.",
+        "SUBSCRIPTIONS": {
+          "LABEL": "Dogodki",
+          "EVENTS": {
+            "CONVERSATION_CREATED": "Ustvarjen pogovor",
+            "CONVERSATION_STATUS_CHANGED": "Status pogovora spremenjen",
+            "CONVERSATION_UPDATED": "Pogovor posodobljen",
+            "MESSAGE_CREATED": "Sporočilo ustvarjeno",
+            "MESSAGE_UPDATED": "Sporočilo posodobljeno",
+            "WEBWIDGET_TRIGGERED": "Uporabnik je odprl pripomoček za klepet v živo",
+            "CONTACT_CREATED": "Kontakt ustvarjen",
+            "CONTACT_UPDATED": "Kontakt posodobljen",
+            "CONVERSATION_TYPING_ON": "Conversation Typing On",
+            "CONVERSATION_TYPING_OFF": "Conversation Typing Off",
+            "INBOX_UPDATED": "Inbox updated"
+          }
+        },
+        "NAME": {
+          "LABEL": "Webhook Name",
+          "PLACEHOLDER": "Enter the name of the webhook"
+        },
+        "END_POINT": {
+          "LABEL": "URL spletnega ključa",
+          "PLACEHOLDER": "Primer: {webhookExampleURL}",
+          "ERROR": "Prosimo, vnesite veljaven URL"
+        },
+        "EDIT_SUBMIT": "Posodobi spletni ključ",
+        "ADD_SUBMIT": "Ustvari spletni ključ"
+      },
+      "TITLE": "Webhook",
+      "CONFIGURE": "Konfiguriraj",
+      "HEADER": "Nastavitve webhook",
+      "HEADER_BTN_TXT": "Dodaj nov webhook",
+      "LOADING": "Pridobivanje pripetih webhook",
+      "SEARCH_404": "Ni elementov, ki bi ustrezali temu iskanju",
+      "SIDEBAR_TXT": "<p><b>Webhook</b> </p> <p>Webhook so HTTP povratni klici, ki jih je mogoče definirati za vsak račun. Aktivirajo se ob dogodkih, kot je ustvarjanje sporočila v Starchats. Za ta račun lahko ustvarite več kot en webhook. <br /><br /> Za ustvarjanje <b>webhooka</b> kliknite na gumb <b>Dodaj nov webhook</b>. Obstoječe webhook lahko odstranite s klikom na gumb Izbriši.</p>",
+      "LIST": {
+        "404": "Za ta račun niso konfigurirani nobeni webhook",
+        "TITLE": "Upravljanje webhook",
+        "TABLE_HEADER": {
+          "WEBHOOK_ENDPOINT": "Končna točka spletnega klica",
+          "ACTIONS": "Dejanja"
+        }
+      },
+      "EDIT": {
+        "BUTTON_TEXT": "Uredi",
+        "TITLE": "Uredi webhook",
+        "API": {
+          "SUCCESS_MESSAGE": "Konfiguracija spletnega ključa je bila uspešno posodobljena",
+          "ERROR_MESSAGE": "Povezava s strežnikom Woot ni uspela, prosimo poskusite znova kasneje"
+        }
+      },
+      "ADD": {
+        "CANCEL": "Prekliči",
+        "TITLE": "Dodaj nov webhook",
+        "API": {
+          "SUCCESS_MESSAGE": "Konfiguracija spletnega ključa je bila uspešno dodana",
+          "ERROR_MESSAGE": "Povezava s strežnikom Woot ni uspela, prosimo, poskusite znova kasneje"
+        }
+      },
+      "DELETE": {
+        "BUTTON_TEXT": "Izbriši",
+        "API": {
+          "SUCCESS_MESSAGE": "Webhook je bil uspešno izbrisan",
+          "ERROR_MESSAGE": "Povezava s strežnikom Woot ni uspela, prosimo, poskusite znova kasneje"
+        },
+        "CONFIRM": {
+          "TITLE": "Potrdite brisanje",
+          "MESSAGE": "Ste prepričani, da želite izbrisati webhook? ({webhookURL})",
+          "YES": "Da, izbriši ",
+          "NO": "Ne, obdrži"
+        }
+      }
     },
     "SLACK": {
-      "DELETE": "Delete",
+      "HEADER": "Slack",
+      "DELETE": "Izbriši",
       "DELETE_CONFIRMATION": {
-        "TITLE": "Delete the integration",
-        "MESSAGE": "Are you sure you want to delete the integration? Doing so will result in the loss of access to conversations on your Slack workspace."
+        "TITLE": "Izbriši integracijo",
+        "MESSAGE": "Ali ste prepričani, da želite izbrisati integracijo? S tem boste izgubili dostop do pogovorov v vašem Slack delovnem prostoru."
       },
       "HELP_TEXT": {
-        "TITLE": "How to use the Slack Integration?",
-        "BODY": "With this integration, all of your incoming conversations will be synced to the ***{selectedChannelName}*** channel in your Slack workspace. You can manage all your customer conversations right within the channel and never miss a message.\n\nHere are the main features of the integration:\n\n**Respond to conversations from within Slack:** To respond to a conversation in the ***{selectedChannelName}*** Slack channel, simply type out your message and send it as a thread. This will create a response back to the customer through Starchats. It's that simple!\n\n **Create private notes:** If you want to create private notes instead of replies, start your message with ***`note:`***. This ensures that your message is kept private and won't be visible to the customer.\n\n**Associate an agent profile:** If the person who replied on Slack has an agent profile in Starchats under the same email, the replies will be associated with that agent profile automatically. This means you can easily track who said what and when. On the other hand, when the replier doesn't have an associated agent profile, the replies will appear from the bot profile to the customer.",
-        "SELECTED": "selected"
+        "TITLE": "Kako uporabljati Slack integracijo?",
+        "BODY": "S to integracijo se vsi dohodni pogovori sinhronizirajo v kanal ***{selectedChannelName}*** v vašem delovnem prostoru. Pogovore s strankami lahko upravljate neposredno v tem kanalu, zato ne spregledate nobenega sporočila.\n\nTukaj so glavne funkcije integracije:\n\n**Odgovarjanje na pogovore iz kanala:** Če želite odgovoriti na pogovor v kanalu ***{selectedChannelName}***, preprosto napišite sporočilo in ga pošljite kot nit. Tako se odgovor samodejno pošlje stranki. Tako preprosto je!\n\n**Ustvarjanje zasebnih opomb:** Če želite ustvariti zasebne opombe namesto odgovorov, začnite sporočilo z ***`note:`***. Tako sporočilo ostane zasebno in stranki ni vidno.\n\n**Povezava s profilom agenta:** Če ima oseba, ki odgovori v kanalu, profil agenta z istim naslovom elektronske pošte, se odgovori samodejno povežejo s tem profilom. Tako lahko preprosto spremljate, kdo je kaj napisal in kdaj. Če odgovarja oseba brez povezanega profila agenta, se odgovori stranki prikažejo iz privzetega profila.",
+        "SELECTED": "izbrano"
       },
       "SELECT_CHANNEL": {
-        "OPTION_LABEL": "Select a channel",
-        "UPDATE": "Update",
-        "BUTTON_TEXT": "Connect channel",
-        "DESCRIPTION": "Your Slack workspace is now linked with Starchats. However, the integration is currently inactive. To activate the integration and connect a channel to Starchats, please click the button below.\n\n**Note:** If you are attempting to connect a private channel, add the Starchats app to the Slack channel before proceeding with this step.",
-        "ATTENTION_REQUIRED": "Attention required",
-        "EXPIRED": "Your Slack integration has expired. To continue receiving messages on Slack, please delete the integration and connect your workspace again."
+        "OPTION_LABEL": "Izberite kanal",
+        "UPDATE": "Posodobi",
+        "BUTTON_TEXT": "Poveži kanal",
+        "DESCRIPTION": "Vaš Slack delovni prostor je zdaj povezan s Starchats. Vendar pa je integracija trenutno neaktivna. Za aktivacijo integracije in povezavo kanala s Starchats, prosimo, kliknite spodnji gumb.\n\n**Opomba:** Če poskušate povezati zasebni kanal, najprej dodajte aplikacijo Starchats v Slack kanal, preden nadaljujete s tem korakom.",
+        "ATTENTION_REQUIRED": "Potrebna pozornost",
+        "EXPIRED": "Vaša integracija Slack je potekla. Če želite še naprej prejemati sporočila na Slack, prosimo, izbrišite integracijo in znova povežite delovno okolje."
       },
-      "UPDATE_ERROR": "There was an error updating the integration, please try again",
-      "UPDATE_SUCCESS": "The channel is connected successfully",
-      "FAILED_TO_FETCH_CHANNELS": "There was an error fetching the channels from Slack, please try again",
-      "HEADER": "Slack"
+      "UPDATE_ERROR": "Pri posodabljanju integracije je prišlo do napake, prosimo poskusite znova",
+      "UPDATE_SUCCESS": "Kanal je uspešno povezan",
+      "FAILED_TO_FETCH_CHANNELS": "Pri pridobivanju kanalov iz Slack je prišlo do napake, prosimo poskusite znova"
     },
     "DYTE": {
-      "CLICK_HERE_TO_JOIN": "Click here to join",
-      "LEAVE_THE_ROOM": "Leave the room",
-      "START_VIDEO_CALL_HELP_TEXT": "Start a new video call with the customer",
-      "JOIN_ERROR": "There was an error joining the call, please try again",
-      "CREATE_ERROR": "There was an error creating a meeting link, please try again"
+      "CLICK_HERE_TO_JOIN": "Kliknite tukaj za pridružitev",
+      "LEAVE_THE_ROOM": "Zapusti sobo",
+      "START_VIDEO_CALL_HELP_TEXT": "Začni nov video klic s stranko",
+      "JOIN_ERROR": "Prišlo je do napake pri pridruževanju klica, prosimo, poskusite znova",
+      "CREATE_ERROR": "Prišlo je do napake pri ustvarjanju povezave za sestanek, prosimo, poskusite znova"
     },
     "OPEN_AI": {
-      "AI_ASSIST": "AI Assist",
-      "WITH_AI": " {option} with AI ",
+      "AI_ASSIST": "Pomoč AI",
+      "WITH_AI": " {option} z AI ",
       "OPTIONS": {
-        "REPLY_SUGGESTION": "Reply Suggestion",
-        "SUMMARIZE": "Summarize",
-        "REPHRASE": "Improve Writing",
-        "FIX_SPELLING_GRAMMAR": "Fix Spelling and Grammar",
-        "SHORTEN": "Shorten",
-        "EXPAND": "Expand",
-        "MAKE_FRIENDLY": "Change message tone to friendly",
-        "MAKE_FORMAL": "Use formal tone",
-        "SIMPLIFY": "Simplify",
+        "REPLY_SUGGESTION": "Predlog odgovora",
+        "SUMMARIZE": "Povzetek",
+        "REPHRASE": "Izboljšaj pisanje",
+        "FIX_SPELLING_GRAMMAR": "Popravi črkovanje in slovnico",
+        "SHORTEN": "Skrajšaj",
+        "EXPAND": "Razširi",
+        "MAKE_FRIENDLY": "Spremeni ton sporočila v prijazen",
+        "MAKE_FORMAL": "Uporabi formalen ton",
+        "SIMPLIFY": "Poenostavi",
         "CONFIDENT": "Use confident tone",
         "PROFESSIONAL": "Use professional tone",
         "CASUAL": "Use casual tone",
         "STRAIGHTFORWARD": "Use straightforward tone"
       },
-      "ASSISTANCE_MODAL": {
-        "DRAFT_TITLE": "Draft content",
-        "GENERATED_TITLE": "Generated content",
-        "AI_WRITING": "AI is writing",
-        "BUTTONS": {
-          "APPLY": "Use this suggestion",
-          "CANCEL": "Cancel"
-        }
-      },
-      "CTA_MODAL": {
-        "TITLE": "Integrate with OpenAI",
-        "DESC": "Bring advanced AI features to your dashboard with OpenAI's GPT models. To begin, enter the API key from your OpenAI account.",
-        "KEY_PLACEHOLDER": "Enter your OpenAI API key",
-        "BUTTONS": {
-          "NEED_HELP": "Need help?",
-          "DISMISS": "Dismiss",
-          "FINISH": "Finish Setup"
-        },
-        "DISMISS_MESSAGE": "You can setup OpenAI integration later Whenever you want.",
-        "SUCCESS_MESSAGE": "OpenAI integration setup successfully"
-      },
-      "TITLE": "Improve With AI",
-      "SUMMARY_TITLE": "Summary with AI",
-      "REPLY_TITLE": "Reply suggestion with AI",
-      "SUBTITLE": "An improved reply will be generated using AI, based on your current draft.",
-      "TONE": {
-        "TITLE": "Tone",
-        "OPTIONS": {
-          "PROFESSIONAL": "Professional",
-          "FRIENDLY": "Friendly"
-        }
-      },
-      "BUTTONS": {
-        "GENERATE": "Generate",
-        "GENERATING": "Generating...",
-        "CANCEL": "Cancel"
-      },
-      "GENERATE_ERROR": "There was an error processing the content, please verify your OpenAI API key and try again",
       "REPLY_OPTIONS": {
         "IMPROVE_REPLY": "Improve reply",
         "IMPROVE_REPLY_SELECTION": "Improve the selection",
@@ -219,152 +191,191 @@
         "SUGGESTION": "Suggest a reply",
         "SUMMARIZE": "Summarize the conversation",
         "ASK_COPILOT": "Ask Copilot"
-      }
+      },
+      "ASSISTANCE_MODAL": {
+        "DRAFT_TITLE": "Osnutek vsebine",
+        "GENERATED_TITLE": "Generirana vsebina",
+        "AI_WRITING": "AI piše",
+        "BUTTONS": {
+          "APPLY": "Uporabi ta predlog",
+          "CANCEL": "Prekliči"
+        }
+      },
+      "CTA_MODAL": {
+        "TITLE": "Integrirajte z OpenAI",
+        "DESC": "Dodajte napredne AI funkcije na svojo nadzorno ploščo z GPT modeli OpenAI. Za začetek vnesite API ključ iz svojega OpenAI računa.",
+        "KEY_PLACEHOLDER": "Vnesite svoj OpenAI API ključ",
+        "BUTTONS": {
+          "NEED_HELP": "Potrebujete pomoč?",
+          "DISMISS": "Zapri",
+          "FINISH": "Dokončaj nastavitev"
+        },
+        "DISMISS_MESSAGE": "Integracijo OpenAI lahko nastavite kadarkoli pozneje.",
+        "SUCCESS_MESSAGE": "Integracija OpenAI je bila uspešno nastavljena"
+      },
+      "TITLE": "Izboljšaj z AI",
+      "SUMMARY_TITLE": "Povzetek z AI",
+      "REPLY_TITLE": "Predlog odgovora z AI",
+      "SUBTITLE": "Izboljšan odgovor bo ustvarjen z uporabo AI, na podlagi vašega trenutnega osnutka.",
+      "TONE": {
+        "TITLE": "Ton",
+        "OPTIONS": {
+          "PROFESSIONAL": "Profesionalno",
+          "FRIENDLY": "Prijazno"
+        }
+      },
+      "BUTTONS": {
+        "GENERATE": "Ustvari",
+        "GENERATING": "Ustvarjam...",
+        "CANCEL": "Prekliči"
+      },
+      "GENERATE_ERROR": "Pri obdelavi vsebine je prišlo do napake, prosimo, preverite svoj OpenAI API ključ in poskusite znova"
     },
     "DELETE": {
-      "BUTTON_TEXT": "Delete",
+      "BUTTON_TEXT": "Izbriši",
       "API": {
-        "SUCCESS_MESSAGE": "Integration deleted successfully"
+        "SUCCESS_MESSAGE": "Integracija je bila uspešno izbrisana"
       }
     },
     "CONNECT": {
-      "BUTTON_TEXT": "Connect"
+      "BUTTON_TEXT": "Poveži"
     },
     "DASHBOARD_APPS": {
-      "TITLE": "Dashboard Apps",
-      "HEADER_BTN_TXT": "Add a new dashboard app",
-      "SIDEBAR_TXT": "<p><b>Dashboard Apps</b></p><p>Dashboard Apps allow organizations to embed an application inside the Starchats dashboard to provide the context for customer support agents. This feature allows you to create an application independently and embed that inside the dashboard to provide user information, their orders, or their previous payment history.</p><p>When you embed your application using the dashboard in Starchats, your application will get the context of the conversation and contact as a window event. Implement a listener for the message event on your page to receive the context.</p><p>To add a new dashboard app, click on the button 'Add a new dashboard app'.</p>",
-      "DESCRIPTION": "Dashboard Apps allow organizations to embed an application inside the dashboard to provide the context for customer support agents. This feature allows you to create an application independently and embed that to provide user information, their orders, or their previous payment history.",
-      "LEARN_MORE": "Learn more about Dashboard Apps",
-      "LIST": {
-        "404": "There are no dashboard apps configured on this account yet",
-        "LOADING": "Fetching dashboard apps...",
-        "TABLE_HEADER": {
-          "NAME": "Name",
-          "ENDPOINT": "Endpoint",
-          "ACTIONS": "Actions"
-        },
-        "EDIT_TOOLTIP": "Edit app",
-        "DELETE_TOOLTIP": "Delete app"
-      },
-      "FORM": {
-        "TITLE_LABEL": "Name",
-        "TITLE_PLACEHOLDER": "Enter a name for your dashboard app",
-        "TITLE_ERROR": "A name for the dashboard app is required",
-        "URL_LABEL": "Endpoint",
-        "URL_PLACEHOLDER": "Enter the endpoint URL where your app is hosted",
-        "URL_ERROR": "A valid URL is required"
-      },
-      "CREATE": {
-        "HEADER": "Add a new dashboard app",
-        "FORM_SUBMIT": "Submit",
-        "FORM_CANCEL": "Cancel",
-        "API_SUCCESS": "Dashboard app configured successfully",
-        "API_ERROR": "We couldn't create an app. Please try again later"
-      },
-      "UPDATE": {
-        "HEADER": "Edit dashboard app",
-        "FORM_SUBMIT": "Update",
-        "FORM_CANCEL": "Cancel",
-        "API_SUCCESS": "Dashboard app updated successfully",
-        "API_ERROR": "We couldn't update the app. Please try again later"
-      },
-      "DELETE": {
-        "CONFIRM_YES": "Yes, delete it",
-        "CONFIRM_NO": "No, keep it",
-        "TITLE": "Confirm deletion",
-        "MESSAGE": "Are you sure to delete the app - {appName}?",
-        "API_SUCCESS": "Dashboard app deleted successfully",
-        "API_ERROR": "We couldn't delete the app. Please try again later"
-      },
+      "TITLE": "Aplikacije nadzorne plošče",
+      "HEADER_BTN_TXT": "Dodaj novo aplikacijo nadzorne plošče",
+      "SIDEBAR_TXT": "<p><b>Aplikacije nadzorne plošče</b></p><p>Aplikacije nadzorne plošče omogočajo organizacijam, da vgradijo aplikacijo znotraj Starchats nadzorne plošče, da zagotovijo kontekst za agente za podporo strankam. Ta funkcija vam omogoča, da neodvisno ustvarite aplikacijo in jo vgradite v nadzorno ploščo za prikaz informacij o uporabniku, njihovih naročilih ali pretekli zgodovini plačil.</p><p>Ko vgradite svojo aplikacijo z uporabo nadzorne plošče v Starchats, bo vaša aplikacija prejela kontekst pogovora in stika kot dogodek okna. Na svoji strani implementirajte poslušalca za dogodek sporočila, da prejmete kontekst.</p><p>Za dodajanje nove aplikacije nadzorne plošče kliknite na gumb 'Dodaj novo aplikacijo nadzorne plošče'.</p>",
+      "DESCRIPTION": "Aplikacije nadzorne plošče omogočajo organizacijam, da vgradijo aplikacijo znotraj nadzorne plošče, da zagotovijo kontekst za agente za podporo strankam. Ta funkcija vam omogoča, da neodvisno ustvarite aplikacijo in jo vgradite za prikaz informacij o uporabniku, njihovih naročilih ali pretekli zgodovini plačil.",
+      "LEARN_MORE": "Izvedite več o aplikacijah nadzorne plošče",
       "COUNT": "{n} dashboard app | {n} dashboard apps",
       "SEARCH_PLACEHOLDER": "Search dashboard apps...",
-      "NO_RESULTS": "No dashboard apps found matching your search"
+      "NO_RESULTS": "No dashboard apps found matching your search",
+      "LIST": {
+        "404": "Na tem računu še ni konfiguriranih aplikacij nadzorne plošče",
+        "LOADING": "Pridobivanje aplikacij nadzorne plošče...",
+        "TABLE_HEADER": {
+          "NAME": "Ime",
+          "ENDPOINT": "Končna točka",
+          "ACTIONS": "Actions"
+        },
+        "EDIT_TOOLTIP": "Uredi aplikacijo",
+        "DELETE_TOOLTIP": "Izbriši aplikacijo"
+      },
+      "FORM": {
+        "TITLE_LABEL": "Ime",
+        "TITLE_PLACEHOLDER": "Vnesite ime za vašo aplikacijo nadzorne plošče",
+        "TITLE_ERROR": "Ime za aplikacijo nadzorne plošče je obvezno",
+        "URL_LABEL": "Končna točka",
+        "URL_PLACEHOLDER": "Vnesite URL končne točke, kjer je gostovana vaša aplikacija",
+        "URL_ERROR": "Zahtevan je veljaven URL"
+      },
+      "CREATE": {
+        "HEADER": "Dodaj novo aplikacijo nadzorne plošče",
+        "FORM_SUBMIT": "Pošlji",
+        "FORM_CANCEL": "Prekliči",
+        "API_SUCCESS": "Aplikacija nadzorne plošče je bila uspešno konfigurirana",
+        "API_ERROR": "Aplikacije nismo mogli ustvariti. Poskusite znova kasneje"
+      },
+      "UPDATE": {
+        "HEADER": "Uredi aplikacijo nadzorne plošče",
+        "FORM_SUBMIT": "Posodobi",
+        "FORM_CANCEL": "Prekliči",
+        "API_SUCCESS": "Aplikacija nadzorne plošče je bila uspešno posodobljena",
+        "API_ERROR": "Aplikacije ni bilo mogoče posodobiti. Poskusite znova kasneje"
+      },
+      "DELETE": {
+        "CONFIRM_YES": "Da, izbriši",
+        "CONFIRM_NO": "Ne, obdrži",
+        "TITLE": "Potrdite brisanje",
+        "MESSAGE": "Ste prepričani, da želite izbrisati aplikacijo {appName}?",
+        "API_SUCCESS": "Aplikacija nadzorne plošče je bila uspešno izbrisana",
+        "API_ERROR": "Aplikacije nismo mogli izbrisati. Poskusite znova kasneje"
+      }
     },
     "LINEAR": {
-      "ADD_OR_LINK_BUTTON": "Create/Link Linear Issue",
-      "LOADING": "Fetching linear issues...",
-      "LOADING_ERROR": "There was an error fetching the linear issues, please try again",
-      "CREATE": "Create",
+      "HEADER": "Linear",
+      "ADD_OR_LINK_BUTTON": "Ustvari/poveži Linear težavo",
+      "LOADING": "Pridobivanje linearnih težav...",
+      "LOADING_ERROR": "Prišlo je do napake pri pridobivanju linearnih težav, prosimo, poskusite znova",
+      "CREATE": "Ustvari",
       "LINK": {
-        "SEARCH": "Search issues",
-        "SELECT": "Select issue",
-        "TITLE": "Link",
-        "EMPTY_LIST": "No linear issues found",
-        "LOADING": "Loading",
-        "ERROR": "There was an error fetching the linear issues, please try again",
-        "LINK_SUCCESS": "Issue linked successfully",
-        "LINK_ERROR": "There was an error linking the issue, please try again",
-        "LINK_TITLE": "Conversation (#{conversationId}) with {name}"
+        "SEARCH": "Išči težave",
+        "SELECT": "Izberite težavo",
+        "TITLE": "Povezava",
+        "EMPTY_LIST": "Ni najdenih linearnih težav",
+        "LOADING": "Nalaganje",
+        "ERROR": "Prišlo je do napake pri pridobivanju linearnih težav, poskusite znova",
+        "LINK_SUCCESS": "Zadeva je bila uspešno povezana",
+        "LINK_ERROR": "Pri povezovanju zadeve je prišlo do napake, prosimo, poskusite znova",
+        "LINK_TITLE": "Pogovor (#{conversationId}) z {name}"
       },
       "ADD_OR_LINK": {
-        "TITLE": "Create/link linear issue",
-        "DESCRIPTION": "Create Linear issues from conversations, or link existing ones for seamless tracking.",
+        "TITLE": "Ustvari/poveži Linear zadevo",
+        "DESCRIPTION": "Ustvarjajte Linear zadeve iz pogovorov ali povežite obstoječe za nemoteno sledenje.",
         "FORM": {
           "TITLE": {
-            "LABEL": "Title",
-            "PLACEHOLDER": "Enter title",
-            "REQUIRED_ERROR": "Title is required"
+            "LABEL": "Naslov",
+            "PLACEHOLDER": "Vnesite naslov",
+            "REQUIRED_ERROR": "Naslov je obvezen"
           },
           "DESCRIPTION": {
-            "LABEL": "Description",
-            "PLACEHOLDER": "Enter description"
+            "LABEL": "Opis",
+            "PLACEHOLDER": "Vnesite opis"
           },
           "TEAM": {
-            "LABEL": "Team",
-            "PLACEHOLDER": "Select team",
-            "SEARCH": "Search team",
-            "REQUIRED_ERROR": "Team is required"
+            "LABEL": "Ekipa",
+            "PLACEHOLDER": "Izberi ekipo",
+            "SEARCH": "Išči ekipo",
+            "REQUIRED_ERROR": "Ekipa je obvezna"
           },
           "ASSIGNEE": {
             "LABEL": "Prejemnik",
-            "PLACEHOLDER": "Select assignee",
-            "SEARCH": "Search assignee"
+            "PLACEHOLDER": "Izberi dodeljenca",
+            "SEARCH": "Išči dodeljenca"
           },
           "PRIORITY": {
             "LABEL": "Prioriteta",
-            "PLACEHOLDER": "Select priority",
-            "SEARCH": "Search priority"
+            "PLACEHOLDER": "Izberi prednost",
+            "SEARCH": "Išči prioriteto"
           },
           "LABEL": {
-            "LABEL": "Label",
-            "PLACEHOLDER": "Select label",
-            "SEARCH": "Search label"
+            "LABEL": "Oznaka",
+            "PLACEHOLDER": "Izberi oznako",
+            "SEARCH": "Išči oznako"
           },
           "STATUS": {
-            "LABEL": "Status",
-            "PLACEHOLDER": "Select status",
-            "SEARCH": "Search status"
+            "LABEL": "Stanje",
+            "PLACEHOLDER": "Izberi status",
+            "SEARCH": "Išči status"
           },
           "PROJECT": {
-            "LABEL": "Project",
-            "PLACEHOLDER": "Select project",
-            "SEARCH": "Search project"
+            "LABEL": "Projekt",
+            "PLACEHOLDER": "Izberite projekt",
+            "SEARCH": "Išči projekt"
           }
         },
-        "CREATE": "Create",
-        "CANCEL": "Cancel",
-        "CREATE_SUCCESS": "Issue created successfully",
-        "CREATE_ERROR": "There was an error creating the issue, please try again",
-        "LOADING_TEAM_ERROR": "There was an error fetching the teams, please try again",
-        "LOADING_TEAM_ENTITIES_ERROR": "There was an error fetching the team entities, please try again"
+        "CREATE": "Ustvari",
+        "CANCEL": "Prekliči",
+        "CREATE_SUCCESS": "Zadeva je bila uspešno ustvarjena",
+        "CREATE_ERROR": "Pri ustvarjanju zadeve je prišlo do napake, prosimo, poskusite znova",
+        "LOADING_TEAM_ERROR": "Pri pridobivanju ekip je prišlo do napake, prosimo, poskusite znova",
+        "LOADING_TEAM_ENTITIES_ERROR": "Pri pridobivanju entitet ekipe je prišlo do napake, prosimo, poskusite znova"
       },
       "ISSUE": {
-        "STATUS": "Status",
+        "STATUS": "Stanje",
         "PRIORITY": "Prioriteta",
         "ASSIGNEE": "Prejemnik",
-        "LABELS": "Labels",
-        "CREATED_AT": "Created at {createdAt}"
+        "LABELS": "Oznake",
+        "CREATED_AT": "Ustvarjeno ob {createdAt}"
       },
       "UNLINK": {
-        "TITLE": "Unlink",
-        "SUCCESS": "Issue unlinked successfully",
-        "ERROR": "There was an error unlinking the issue, please try again"
+        "TITLE": "Prekini povezavo",
+        "SUCCESS": "Zadeva je bila uspešno odvezana",
+        "ERROR": "Prišlo je do napake pri odvzemu povezave z zadevo, prosimo, poskusite znova"
       },
       "NO_LINKED_ISSUES": "No linked issues found",
       "DELETE": {
-        "TITLE": "Are you sure you want to delete the integration?",
-        "MESSAGE": "Are you sure you want to delete the integration?",
+        "TITLE": "Ali ste prepričani, da želite izbrisati integracijo?",
+        "MESSAGE": "Ali ste prepričani, da želite izbrisati integracijo?",
         "CONFIRM": "Da, izbriši",
         "CANCEL": "Prekliči"
       },
@@ -373,24 +384,96 @@
         "AGENT_DESCRIPTION": "Linear workspace is not connected. Request your administrator to connect a workspace to use this integration.",
         "DESCRIPTION": "Linear workspace is not connected. Click the button below to connect your workspace to use this integration.",
         "BUTTON_TEXT": "Connect Linear workspace"
-      },
-      "HEADER": "Linear"
+      }
     },
     "NOTION": {
+      "HEADER": "Notion",
       "DELETE": {
         "TITLE": "Are you sure you want to delete the Notion integration?",
         "MESSAGE": "Deleting this integration will remove access to your Notion workspace and stop all related functionality.",
         "CONFIRM": "Da, izbriši",
         "CANCEL": "Cancel"
-      },
-      "HEADER": "Notion"
-    },
-    "SEARCH_PLACEHOLDER": "Search integrations...",
-    "NO_RESULTS": "No integrations found matching your search"
+      }
+    }
   },
   "COSMOS": {
     "NAME": "Kapitan",
     "HEADER_KNOW_MORE": "Izvedi več",
+    "OVERVIEW": {
+      "HEADER": "Pregled",
+      "WELCOME": {
+        "LABEL": "Cosmos summary",
+        "LOADING": "Generating summary…"
+      },
+      "INBOX_BANNER": {
+        "TEXT": "This assistant isn't connected to any inbox yet, so it won't respond to conversations.",
+        "ACTION": "Connect inbox",
+        "DISMISS": "Dismiss"
+      },
+      "COVERAGE_BANNER": {
+        "TEXT": "{count} FAQ suggestions are ready for review, keeping coverage at {coverage}%. Approve them so your assistant can resolve more on its own.",
+        "ACTION": "Review suggestions",
+        "DISMISS": "Dismiss"
+      },
+      "RANGES": {
+        "LAST_DAYS": "Last {count} days",
+        "THIS_MONTH": "This month",
+        "LAST_MONTH": "Last month"
+      },
+      "METRICS": {
+        "HANDLED": {
+          "LABEL": "Conversations handled",
+          "HINT": "Distinct conversations this assistant replied in."
+        },
+        "AUTO_RESOLUTION": {
+          "LABEL": "Auto-resolution rate",
+          "HINT": "Share of handled conversations closed without a human reply."
+        },
+        "HANDOFF": {
+          "LABEL": "Handoff rate",
+          "HINT": "Share of handled conversations escalated to a human agent."
+        },
+        "HOURS_SAVED": {
+          "LABEL": "Time saved",
+          "HINT": "Estimate: Cosmos replies times ~2 minutes of assumed agent effort per reply. Directional, not measured labor."
+        },
+        "REOPEN": {
+          "LABEL": "Reopen rate",
+          "HINT": "Auto-resolved conversations that were reopened afterwards."
+        },
+        "DEPTH": {
+          "LABEL": "Messages / conversation",
+          "HINT": "Average replies the assistant sends per conversation."
+        }
+      },
+      "DRILLDOWN": {
+        "EMPTY": "No records found for this metric.",
+        "ERROR": "Could not load records. Please try again.",
+        "LOAD_MORE": "Load more",
+        "RESULT_COUNT_CONVERSATION": "{count} conversation | {count} conversations"
+      },
+      "KNOWLEDGE": {
+        "TITLE": "Knowledge coverage",
+        "COVERAGE": "{pct}% approved",
+        "APPROVED": "Approved FAQs",
+        "SUGGESTIONS": "FAQ suggestions",
+        "DOCUMENTS": "Dokumenti"
+      },
+      "LINKS": {
+        "DOCS": {
+          "TITLE": "Cosmos docs",
+          "DESCRIPTION": "Guides and how-tos for Cosmos"
+        },
+        "PLAYGROUND": {
+          "TITLE": "Poligon",
+          "DESCRIPTION": "Test this assistant's replies"
+        },
+        "BILLING": {
+          "TITLE": "Računovodstvo",
+          "DESCRIPTION": "Manage credits and plan"
+        }
+      }
+    },
     "ASSISTANT_SWITCHER": {
       "ASSISTANTS": "Pomočniki",
       "SWITCH_ASSISTANT": "Preklapljanje med pomočniki",
@@ -441,6 +524,18 @@
       "DESCRIPTION": "Uporabi ta poligon za pošiljanje sporočil svojemu pomočniku in preveri, ali odgovarja natančno, hitro in v pričakovanem tonu.",
       "CREDIT_NOTE": "Sporočila, poslana tukaj, se bodo štela v vaše Cosmos kredite."
     },
+    "PAYWALL": {
+      "TITLE": "Nadgradite za uporabo Cosmos AI",
+      "AVAILABLE_ON": "Cosmos ni na voljo v brezplačnem paketu.",
+      "UPGRADE_PROMPT": "Nadgradite svoj paket, da pridobite dostop do naših pomočnikov, copilot in še več.",
+      "UPGRADE_NOW": "Nadgradi zdaj",
+      "CANCEL_ANYTIME": "Paket lahko kadarkoli spremenite ali prekličete"
+    },
+    "ENTERPRISE_PAYWALL": {
+      "AVAILABLE_ON": "Cosmos AI je na voljo samo v Enterprise paketih.",
+      "UPGRADE_PROMPT": "Nadgradite svoj paket, da pridobite dostop do naših pomočnikov, copilot in še več.",
+      "ASK_ADMIN": "Prosimo, obrnite se na svojega skrbnika za nadgradnjo."
+    },
     "BANNER": {
       "RESPONSES": "Uporabili ste več kot 80 % svojega limita odgovorov. Za nadaljevanje uporabe Cosmos AI prosimo nadgradite.",
       "DOCUMENTS": "Dosežen je limit dokumentov. Za nadaljevanje uporabe Cosmos AI nadgradite."
@@ -480,10 +575,6 @@
           "LABEL": "Name",
           "PLACEHOLDER": "Enter assistant name",
           "ERROR": "The name is required"
-        },
-        "TEMPERATURE": {
-          "LABEL": "Response Temperature",
-          "DESCRIPTION": "Adjust how creative or restrictive the assistant's responses should be. Lower values produce more focused and deterministic responses, while higher values allow for more creative and varied outputs."
         },
         "DESCRIPTION": {
           "LABEL": "Description",
@@ -726,6 +817,7 @@
     "DOCUMENTS": {
       "HEADER": "Dokumenti",
       "ADD_NEW": "Ustvari nov dokument",
+      "FAQ_COUNT": "{n} FAQ | {n} FAQs",
       "SELECTED": "{count} izbranih",
       "SELECT_ALL": "Select all ({count})",
       "UNSELECT_ALL": "Unselect all ({count})",
@@ -785,7 +877,27 @@
       },
       "RELATED_RESPONSES": {
         "TITLE": "Povezana pogosta vprašanja",
-        "DESCRIPTION": "Ta pogosta vprašanja so ustvarjena neposredno iz dokumenta."
+        "EMPTY": "No FAQs have been generated from this document yet."
+      },
+      "DETAILS": {
+        "DESCRIPTION": "Review the crawled content and the FAQs generated from this source.",
+        "SOURCE": "Source",
+        "GENERATED_FAQS": "Generated FAQs",
+        "LAST_UPDATED": "Last updated",
+        "NOT_AVAILABLE": "Not available",
+        "CONTENT_TAB": "Crawled content",
+        "PDF_TAB": "PDF details",
+        "CONTENT_TITLE": "Crawled content",
+        "PDF_TITLE": "PDF file",
+        "PDF_DESCRIPTION": "Review the original PDF source.",
+        "CHARACTER_COUNT": "{count} characters extracted",
+        "COPY_CONTENT": "Kopiraj",
+        "COPY_SUCCESS": "Crawled content copied to clipboard",
+        "COPY_ERROR": "Could not copy crawled content",
+        "VIEW_RAW": "View raw",
+        "VIEW_PREVIEW": "View preview",
+        "UNREADABLE_CONTENT": "Readable content could not be extracted from this document. You can view the raw extracted content.",
+        "EMPTY_CONTENT": "No crawled content is available for this document yet."
       },
       "FORM_DESCRIPTION": "Vnesite URL dokumenta, da ga dodate kot vir znanja, in izberite asistenta, s katerim ga želite povezati.",
       "CREATE": {
@@ -825,7 +937,7 @@
         "ERROR_MESSAGE": "Pri brisanju dokumenta je prišlo do napake, prosimo, poskusite znova."
       },
       "OPTIONS": {
-        "VIEW_RELATED_RESPONSES": "Ogled povezanih odgovorov",
+        "VIEW_DETAILS": "Poglej podrobnosti",
         "SYNC_NOW": "Refresh now",
         "RETRY_SYNC": "Retry refresh",
         "DELETE_DOCUMENT": "Izbriši dokument"
@@ -874,6 +986,18 @@
         "CONFIRM": "Da, izbriši",
         "SUCCESS_MESSAGE": "Custom tool deleted successfully",
         "ERROR_MESSAGE": "Failed to delete custom tool"
+      },
+      "PAYWALL": {
+        "TITLE": "Upgrade to use tools with Cosmos",
+        "AVAILABLE_ON": "Cosmos Tools are only available in Business and Enterprise plans. Please upgrade to Business plan to use the feature.",
+        "UPGRADE_PROMPT": "",
+        "UPGRADE_NOW": "Open billing",
+        "CANCEL_ANYTIME": ""
+      },
+      "ENTERPRISE_PAYWALL": {
+        "AVAILABLE_ON": "Cosmos Tools are only available in the paid plans.",
+        "UPGRADE_PROMPT": "Please upgrade to a paid plan to use this feature.",
+        "ASK_ADMIN": "Please reach out to your administrator for the upgrade."
       },
       "TEST": {
         "BUTTON": "Test connection",
@@ -960,7 +1084,6 @@
     },
     "RESPONSES": {
       "HEADER": "Pogosta vprašanja",
-      "PENDING_FAQS": "Pending FAQs",
       "ADD_NEW": "Ustvari nov FAQ",
       "DOCUMENTABLE": {
         "CONVERSATION": "Pogovor #{id}"
@@ -969,12 +1092,10 @@
       "SELECT_ALL": "Select all ({count})",
       "UNSELECT_ALL": "Unselect all ({count})",
       "SEARCH_PLACEHOLDER": "Search FAQs...",
-      "BULK_APPROVE_BUTTON": "Odobri",
-      "BULK_DELETE_BUTTON": "Izbriši",
-      "BULK_APPROVE": {
-        "SUCCESS_MESSAGE": "Pogosta vprašanja so bila uspešno odobrena",
-        "ERROR_MESSAGE": "Pri odobritvi pogostih vprašanj je prišlo do napake, prosimo, poskusite znova."
+      "ERRORS": {
+        "LOAD": "There was an error loading FAQs. Please try again."
       },
+      "BULK_DELETE_BUTTON": "Izbriši",
       "BULK_DELETE": {
         "TITLE": "Izbrisati pogosta vprašanja?",
         "DESCRIPTION": "Ali ste prepričani, da želite izbrisati izbrane pogosta vprašanja? Tega dejanja ni mogoče razveljaviti.",
@@ -989,20 +1110,9 @@
         "SUCCESS_MESSAGE": "Pogosta vprašanja so bila uspešno izbrisana",
         "ERROR_MESSAGE": "Pri brisanju pogostih vprašanj je prišlo do napake, prosimo, poskusite znova."
       },
-      "FILTER": {
-        "ASSISTANT": "Pomočnik: {selected}",
-        "STATUS": "Stanje: {selected}",
-        "ALL_ASSISTANTS": "Vse"
-      },
-      "STATUS": {
-        "TITLE": "Stanje",
-        "PENDING": "V teku",
-        "APPROVED": "Odobreno",
-        "ALL": "Vse"
-      },
-      "PENDING_BANNER": {
-        "TITLE": "Cosmos has found some FAQs your customers were looking for.",
-        "ACTION": "Click here to review"
+      "SUGGESTIONS_BANNER": {
+        "TITLE": "Cosmos grouped recurring customer questions into FAQ suggestions.",
+        "ACTION": "Review suggestions"
       },
       "FORM_DESCRIPTION": "Dodajte vprašanje in njegov ustrezen odgovor v bazo znanja ter izberite asistenta, s katerim naj bo povezano.",
       "CREATE": {
@@ -1035,13 +1145,49 @@
       },
       "EMPTY_STATE": {
         "TITLE": "Ni najdenih pogostih vprašanj",
-        "NO_PENDING_TITLE": "There are no more pending FAQs to review",
         "SUBTITLE": "Pogosta vprašanja pomagajo vašemu asistentu hitro in natančno odgovarjati na vprašanja vaših strank. Lahko se samodejno ustvarijo iz vaše vsebine ali pa jih dodate ročno.",
         "CLEAR_SEARCH": "Clear active filters",
         "FEATURE_SPOTLIGHT": {
           "TITLE": "Cosmos FAQ",
           "NOTE": "Cosmos FAQs detects common customer questions—whether missing from your knowledge base or frequently asked—and generates relevant FAQs to improve support. You can review each suggestion and decide whether to approve or reject it."
         }
+      }
+    },
+    "FAQ_SUGGESTIONS": {
+      "HEADER": "FAQ suggestions",
+      "SEARCH_PLACEHOLDER": "Search suggestions...",
+      "QUEUE_COUNT": "{count} suggestion to review | {count} suggestions to review",
+      "QUEUE_HINT": "Ranked by customer demand",
+      "SOURCE_COUNT": "{count} conversation | {count} conversations",
+      "REVIEW": "Review sources",
+      "APPROVE": "Odobri",
+      "APPROVE_FAQ": "Approve FAQ",
+      "DISMISS": "Dismiss",
+      "SAVE": "Shrani spremembe",
+      "DETAILS": {
+        "TITLE": "Review FAQ suggestion",
+        "DESCRIPTION": "Cosmos grouped {count} conversation into this suggestion. Review the evidence and refine the FAQ before approval. | Cosmos grouped {count} conversations into this suggestion. Review the evidence and refine the FAQ before approval.",
+        "SOURCES": "Source conversations",
+        "SOURCE_PROGRESS": "{visible} of {total}",
+        "NO_SOURCES": "No accessible source conversations were found.",
+        "RETRY": "Retry"
+      },
+      "EMPTY_STATE": {
+        "TITLE": "The review queue is clear",
+        "SUBTITLE": "New FAQ suggestions will appear here when they are ready to review.",
+        "CLEAR_SEARCH": "Clear search"
+      },
+      "SUCCESS": {
+        "APPROVED": "FAQ approved and added to Cosmos's knowledge.",
+        "DISMISSED": "Suggestion dismissed.",
+        "SAVED": "Suggestion updated."
+      },
+      "ERRORS": {
+        "LOAD": "There was an error loading FAQ suggestions. Please try again.",
+        "LOAD_DETAILS": "There was an error loading the source conversations.",
+        "APPROVE": "There was an error approving the FAQ. Please try again.",
+        "DISMISS": "There was an error dismissing the suggestion. Please try again.",
+        "SAVE": "There was an error saving the suggestion. Please try again."
       }
     },
     "INBOXES": {

@@ -103,7 +103,7 @@ const formErrors = computed(() => ({
 
 const hasRequiredTemplateParams = computed(() => {
   if (!selectedTemplate.value) return state.message.trim().length > 0;
-  return templateParserRef.value?.v$?.$invalid === false || true;
+  return templateParserRef.value?.isFormInvalid === false;
 });
 
 const isSubmitDisabled = computed(
@@ -171,7 +171,7 @@ const prepareCampaignDetails = () => {
 
 const handleSubmit = async () => {
   const isFormValid = await v$.value.$validate();
-  if (!isFormValid) return;
+  if (!isFormValid || !hasRequiredTemplateParams.value) return;
 
   emit('submit', prepareCampaignDetails());
   resetState();

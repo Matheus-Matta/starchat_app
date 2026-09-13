@@ -1,81 +1,13 @@
 {
   "MACROS": {
-    "EXECUTE": {
-      "BUTTON_TOOLTIP": "Execute",
-      "PREVIEW": "Preview Macro",
-      "EXECUTED_SUCCESSFULLY": "Macro executed successfully"
-    },
-    "EDIT": {
-      "API": {
-        "ERROR_MESSAGE": "Could not update Macro, Please try again later",
-        "SUCCESS_MESSAGE": "Macro updated successfully"
-      },
-      "TOOLTIP": "Edit macro"
-    },
-    "DESCRIPTION": "A macro is a set of saved actions that help customer service agents easily complete tasks. The agents can define a set of actions like tagging a conversation with a label, sending an email transcript, updating a custom attribute, etc., and they can run these actions in a single click.",
-    "PRIORITY_TYPES": {
-      "LOW": "Low",
-      "URGENT": "Urgent",
-      "MEDIUM": "Medium",
-      "HIGH": "High",
-      "NONE": "None"
-    },
     "HEADER": "Macros",
-    "ERRORS": {
-      "ATLEAST_ONE_ACTION_REQUIRED": "At least one action is required",
-      "ATLEAST_ONE_CONDITION_REQUIRED": "At least one condition is required",
-      "VALUE_MUST_BE_BETWEEN_1_AND_998": "Value must be between 1 and 998",
-      "VALUE_REQUIRED": "Value is required",
-      "ACTION_PARAMETERS_REQUIRED": "Action parameters are required",
-      "FILTER_OPERATOR_REQUIRED": "Filter operator is required",
-      "ATTRIBUTE_KEY_REQUIRED": "Attribute key is required"
-    },
-    "LIST": {
-      "404": "No macros found",
-      "TABLE_HEADER": {
-        "CREATED BY": "Created by",
-        "LAST_UPDATED_BY": "Last updated by",
-        "VISIBILITY": "Visibility",
-        "NAME": "Name"
-      }
-    },
-    "ACTIONS": {
-      "SEND_WEBHOOK_EVENT": "Send Webhook Event",
-      "CHANGE_PRIORITY": "Change Priority",
-      "SNOOZE_CONVERSATION": "Snooze Conversation",
-      "ASSIGN_TEAM": "Assign a Team",
-      "SEND_ATTACHMENT": "Send Attachment",
-      "REMOVE_ASSIGNED_TEAM": "Remove Assigned Team",
-      "RESOLVE_CONVERSATION": "Resolve Conversation",
-      "MUTE_CONVERSATION": "Mute Conversation",
-      "ASSIGN_AGENT": "Assign an Agent",
-      "REMOVE_LABEL": "Remove a Label",
-      "ADD_PRIVATE_NOTE": "Add a Private Note",
-      "SEND_EMAIL_TRANSCRIPT": "Send an Email Transcript",
-      "SEND_MESSAGE": "Send a Message",
-      "ADD_LABEL": "Add a Label"
-    },
-    "HEADER_BTN_TXT_SAVE": "Save macro",
-    "ORDER_INFO": "Macros will run in the order you add your actions. You can rearrange them by dragging them by the handle beside each node.",
-    "VIEW": {
-      "TOOLTIP": "View macro"
-    },
+    "DESCRIPTION": "A macro is a set of saved actions that help customer service agents easily complete tasks. The agents can define a set of actions like tagging a conversation with a label, sending an email transcript, updating a custom attribute, etc., and they can run these actions in a single click.",
     "LEARN_MORE": "Learn more about macros",
     "HEADER_BTN_TXT": "Add a new macro",
-    "DELETE": {
-      "CONFIRM": {
-        "NO": "No",
-        "YES": "Yes, Delete",
-        "MESSAGE": "Are you sure to delete "
-      },
-      "API": {
-        "ERROR_MESSAGE": "There was an error deleting the macro. Please try again later",
-        "SUCCESS_MESSAGE": "Macro deleted successfully"
-      },
-      "TOOLTIP": "Delete macro"
-    },
+    "HEADER_BTN_TXT_SAVE": "Save macro",
     "LOADING": "Fetching macros",
     "ERROR": "Something went wrong. Please try again",
+    "ORDER_INFO": "Macros will run in the order you add your actions. You can rearrange them by dragging them by the handle beside each node.",
     "ADD": {
       "API": {
         "ERROR_MESSAGE": "Unable to create macro, Please try again later",
@@ -91,6 +23,37 @@
           "ERROR": "Name is required for creating a macro"
         }
       }
+    },
+    "LIST": {
+      "404": "No macros found",
+      "TABLE_HEADER": {
+        "CREATED BY": "Created by",
+        "LAST_UPDATED_BY": "Last updated by",
+        "VISIBILITY": "Visibility",
+        "NAME": "Name"
+      }
+    },
+    "DELETE": {
+      "CONFIRM": {
+        "NO": "No",
+        "YES": "Yes, Delete",
+        "MESSAGE": "Are you sure to delete "
+      },
+      "API": {
+        "ERROR_MESSAGE": "There was an error deleting the macro. Please try again later",
+        "SUCCESS_MESSAGE": "Macro deleted successfully"
+      },
+      "TOOLTIP": "Delete macro"
+    },
+    "VIEW": {
+      "TOOLTIP": "View macro"
+    },
+    "EDIT": {
+      "API": {
+        "ERROR_MESSAGE": "Could not update Macro, Please try again later",
+        "SUCCESS_MESSAGE": "Macro updated successfully"
+      },
+      "TOOLTIP": "Edit macro"
     },
     "EDITOR": {
       "END_FLOW": "End Flow",
@@ -111,6 +74,45 @@
       "LOADING": "Fetching macro",
       "START_FLOW": "Start Flow",
       "DELETE_BTN_TOOLTIP": "Delete Action"
+    },
+    "EXECUTE": {
+      "BUTTON_TOOLTIP": "Execute",
+      "PREVIEW": "Preview Macro",
+      "EXECUTED_SUCCESSFULLY": "Macro executed successfully",
+      "EXECUTED_WITHOUT_RESOLVING": "Macro executed. The conversation was not resolved because required attributes are missing."
+    },
+    "ERRORS": {
+      "ATLEAST_ONE_ACTION_REQUIRED": "At least one action is required",
+      "ATLEAST_ONE_CONDITION_REQUIRED": "At least one condition is required",
+      "VALUE_MUST_BE_BETWEEN_1_AND_998": "Value must be between 1 and 998",
+      "VALUE_REQUIRED": "Value is required",
+      "ACTION_PARAMETERS_REQUIRED": "Action parameters are required",
+      "FILTER_OPERATOR_REQUIRED": "Filter operator is required",
+      "ATTRIBUTE_KEY_REQUIRED": "Attribute key is required"
+    },
+    "ACTIONS": {
+      "ASSIGN_TEAM": "Assign a Team",
+      "ASSIGN_AGENT": "Assign an Agent",
+      "ADD_LABEL": "Add a Label",
+      "REMOVE_LABEL": "Remove a Label",
+      "REMOVE_ASSIGNED_TEAM": "Remove Assigned Team",
+      "SEND_EMAIL_TRANSCRIPT": "Send an Email Transcript",
+      "MUTE_CONVERSATION": "Mute Conversation",
+      "SNOOZE_CONVERSATION": "Snooze Conversation",
+      "RESOLVE_CONVERSATION": "Resolve Conversation",
+      "CHANGE_STATUS": "Change Status",
+      "SEND_ATTACHMENT": "Send Attachment",
+      "SEND_MESSAGE": "Send a Message",
+      "CHANGE_PRIORITY": "Change Priority",
+      "ADD_PRIVATE_NOTE": "Add a Private Note",
+      "SEND_WEBHOOK_EVENT": "Send Webhook Event"
+    },
+    "PRIORITY_TYPES": {
+      "LOW": "Low",
+      "URGENT": "Urgent",
+      "MEDIUM": "Medium",
+      "HIGH": "High",
+      "NONE": "None"
     }
   }
 }

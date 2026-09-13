@@ -1,25 +1,27 @@
 {
   "INTEGRATION_SETTINGS": {
     "SHOPIFY": {
+      "HEADER": "Shopify",
       "DELETE": {
-        "TITLE": "Delete Shopify Integration",
-        "MESSAGE": "Are you sure you want to delete the Shopify integration?"
+        "TITLE": "Shopify ინტეგრაციის წაშლა",
+        "MESSAGE": "დარწმუნებული ხართ, რომ გინდათ Shopify ინტეგრაციის წაშლა?"
       },
       "STORE_URL": {
-        "TITLE": "Connect Shopify Store",
-        "LABEL": "Store URL",
+        "TITLE": "Shopify მაღაზიის დაკავშირება",
+        "LABEL": "მაღაზიის URL",
         "PLACEHOLDER": "your-store.myshopify.com",
-        "HELP": "Enter your Shopify store's myshopify.com URL",
-        "CANCEL": "Cancel",
-        "SUBMIT": "Connect Store"
+        "HELP": "შეიყვანეთ თქვენი Shopify მაღაზიის myshopify.com URL",
+        "CANCEL": "გაუქმება",
+        "SUBMIT": "მაღაზიის დაკავშირება"
       },
-      "ERROR": "There was an error connecting to Shopify. Please try again or contact support if the issue persists.",
-      "HEADER": "Shopify"
+      "ERROR": "Shopify-სთან დაკავშირებისას მოხდა შეცდომა. გთხოვთ, სცადეთ თავიდან ან დაუკავშირდით მხარდაჭერას, თუ პრობლემა გაგრძელდება."
     },
-    "HEADER": "Integrations",
-    "DESCRIPTION": "Starchats integrates with multiple tools and services to improve your team's efficiency. Explore the list below to configure your favorite apps.",
-    "LEARN_MORE": "Learn more about integrations",
-    "LOADING": "Fetching integrations",
+    "HEADER": "ინტეგრაციები",
+    "DESCRIPTION": "Starchats ინტეგრირდება მრავალ ინსტრუმენტსა და სერვისთან, რათა გააუმჯობესოს თქვენი გუნდის ეფექტურობა. დაათვალიერეთ ქვემოთ მოცემული სია თქვენი საყვარელი აპების კონფიგურაციისთვის.",
+    "LEARN_MORE": "გაიგეთ მეტი ინტეგრაციებზე",
+    "LOADING": "ინტეგრაციების მიღება",
+    "SEARCH_PLACEHOLDER": "ინტეგრაციების ძიება...",
+    "NO_RESULTS": "ინტეგრაციები ვერ მოიძებნა თქვენი ძიების მიხედვით",
     "COSMOS": {
       "DISABLED": "Cosmos თქვენი ანგარიშისთვის ჩართული არ არის.",
       "CLICK_HERE_TO_CONFIGURE": "დააჭირეთ აქ კონფიგურაციისთვის",
@@ -27,81 +29,14 @@
       "FAILED_TO_LOAD_CONSOLE": "კაპიტანის კონსოლის ჩატვირთვა ვერ მოხერხდა. გთხოვთ, განაახლეთ გვერდი და სცადეთ თავიდან."
     },
     "WEBHOOK": {
-      "SUBSCRIBED_EVENTS": "Subscribed Events",
-      "LEARN_MORE": "Learn more about webhooks",
-      "FORM": {
-        "CANCEL": "Cancel",
-        "DESC": "Webhook events provide you the realtime information about what's happening in your Starchats account. Please enter a valid URL to configure a callback.",
-        "SUBSCRIPTIONS": {
-          "LABEL": "Events",
-          "EVENTS": {
-            "CONVERSATION_CREATED": "Conversation Created",
-            "CONVERSATION_STATUS_CHANGED": "Conversation Status Changed",
-            "CONVERSATION_UPDATED": "Conversation Updated",
-            "MESSAGE_CREATED": "Message created",
-            "MESSAGE_UPDATED": "Message updated",
-            "WEBWIDGET_TRIGGERED": "Live chat widget opened by the user",
-            "CONTACT_CREATED": "Contact created",
-            "CONTACT_UPDATED": "Contact updated",
-            "CONVERSATION_TYPING_ON": "Conversation Typing On",
-            "CONVERSATION_TYPING_OFF": "Conversation Typing Off"
-          }
-        },
-        "END_POINT": {
-          "LABEL": "Webhook URL",
-          "PLACEHOLDER": "Example: {webhookExampleURL}",
-          "ERROR": "Please enter a valid URL"
-        },
-        "EDIT_SUBMIT": "Update webhook",
-        "ADD_SUBMIT": "Create webhook",
-        "NAME": {
-          "LABEL": "ვებჰუკის სახელი",
-          "PLACEHOLDER": "შეიყვანეთ ვებჰუკის სახელი"
-        }
-      },
-      "TITLE": "Webhook",
-      "CONFIGURE": "Configure",
-      "HEADER": "Webhook settings",
-      "HEADER_BTN_TXT": "Add new webhook",
-      "LOADING": "Fetching attached webhooks",
-      "SEARCH_404": "There are no items matching this query",
-      "SIDEBAR_TXT": "<p><b>Webhooks</b> </p> <p>Webhooks are HTTP callbacks which can be defined for every account. They are triggered by events like message creation in Starchats. You can create more than one webhook for this account. <br /><br /> For creating a <b>webhook</b>, click on the <b>Add new webhook</b> button. You can also remove any existing webhook by clicking on the Delete button.</p>",
-      "LIST": {
-        "404": "There are no webhooks configured for this account.",
-        "TITLE": "Manage webhooks",
-        "TABLE_HEADER": {
-          "WEBHOOK_ENDPOINT": "Webhook endpoint",
-          "ACTIONS": "Actions"
-        }
-      },
-      "EDIT": {
-        "BUTTON_TEXT": "Edit",
-        "TITLE": "Edit webhook",
-        "API": {
-          "SUCCESS_MESSAGE": "Webhook configuration updated successfully",
-          "ERROR_MESSAGE": "Could not connect to Woot Server, Please try again later"
-        }
-      },
-      "ADD": {
-        "CANCEL": "Cancel",
-        "TITLE": "Add new webhook",
-        "API": {
-          "SUCCESS_MESSAGE": "Webhook configuration added successfully",
-          "ERROR_MESSAGE": "Could not connect to Woot Server, Please try again later"
-        }
-      },
-      "DELETE": {
-        "BUTTON_TEXT": "Delete",
-        "API": {
-          "SUCCESS_MESSAGE": "Webhook deleted successfully",
-          "ERROR_MESSAGE": "Could not connect to Woot Server, Please try again later"
-        },
-        "CONFIRM": {
-          "TITLE": "Confirm Deletion",
-          "MESSAGE": "Are you sure to delete the webhook? ({webhookURL})",
-          "YES": "Yes, Delete ",
-          "NO": "No, Keep it"
-        }
+      "SUBSCRIBED_EVENTS": "გამოწერილი მოვლენები",
+      "LEARN_MORE": "გაიგეთ მეტი webhook-ების შესახებ",
+      "PAYWALL": {
+        "TITLE": "Webhooks are available on paid plans",
+        "AVAILABLE_ON": "Use webhooks to receive real-time events from your Starchats account.",
+        "UPGRADE_PROMPT": "Upgrade to the Startups, Business, or Enterprise plan to use webhooks.",
+        "UPGRADE_NOW": "Upgrade now",
+        "CANCEL_ANYTIME": "Change or cancel your plan anytime."
       },
       "SECRET": {
         "LABEL": "საიდუმლო",
@@ -113,95 +48,132 @@
       },
       "COUNT": "{n} webhook | {n} webhook-ები",
       "SEARCH_PLACEHOLDER": "ვებჰუქების ძიება...",
-      "NO_RESULTS": "თქვენი ძიების შესაბამისი ვებჰუქები ვერ მოიძებნა"
+      "NO_RESULTS": "თქვენი ძიების შესაბამისი ვებჰუქები ვერ მოიძებნა",
+      "FORM": {
+        "CANCEL": "გაუქმება",
+        "DESC": "Webhook-ის მოვლენები გთავაზობთ რეალურ დროში ინფორმაციას იმის შესახებ, რაც ხდება თქვენს Starchats ანგარიშში. გთხოვთ, შეიყვანოთ ვალიდური URL, რათა დააკონფიგურიროთ callback.",
+        "SUBSCRIPTIONS": {
+          "LABEL": "მოვლენები",
+          "EVENTS": {
+            "CONVERSATION_CREATED": "შეტყობინების შექმნა",
+            "CONVERSATION_STATUS_CHANGED": "შეტყობინების სტატუსი შეიცვალა",
+            "CONVERSATION_UPDATED": "შეტყობინება განახლდა",
+            "MESSAGE_CREATED": "შეტყობინება შექმნილია",
+            "MESSAGE_UPDATED": "შეტყობინება განახლებულია",
+            "WEBWIDGET_TRIGGERED": "მომხმარებელმა გახსნა ცოცხალი ჩეთის ვიჯეტი",
+            "CONTACT_CREATED": "კონტაქტი შექმნილია",
+            "CONTACT_UPDATED": "კონტაქტი განახლებულია",
+            "CONVERSATION_TYPING_ON": "ჩეთის აკრეფის ჩართვა",
+            "CONVERSATION_TYPING_OFF": "ჩეთის აკრეფის გამორთვა",
+            "INBOX_UPDATED": "Inbox updated"
+          }
+        },
+        "NAME": {
+          "LABEL": "ვებჰუკის სახელი",
+          "PLACEHOLDER": "შეიყვანეთ ვებჰუკის სახელი"
+        },
+        "END_POINT": {
+          "LABEL": "Webhook-ის URL",
+          "PLACEHOLDER": "მაგალითი: {webhookExampleURL}",
+          "ERROR": "გთხოვთ, შეიყვანეთ ვალიდური URL"
+        },
+        "EDIT_SUBMIT": "Webhook-ის განახლება",
+        "ADD_SUBMIT": "Webhook-ის შექმნა"
+      },
+      "TITLE": "Webhook",
+      "CONFIGURE": "კონფიგურაცია",
+      "HEADER": "Webhook-ის პარამეტრები",
+      "HEADER_BTN_TXT": "ახალი webhook-ის დამატება",
+      "LOADING": "მიმაგრებული webhook-ების მიღება",
+      "SEARCH_404": "ამ მოთხოვნასთან შესაბამისი ჩანაწერები არ არის",
+      "SIDEBAR_TXT": "<p><b>Webhook-ები</b> </p> <p>Webhook-ები არის HTTP callback-ები, რომლებიც შეიძლება განისაზღვროს თითოეული ანგარიშისთვის. ისინი იწვევიან მოვლენების შედეგად, როგორიცაა შეტყობინების შექმნა Starchats-ში. ამ ანგარიშისთვის შეგიძლიათ შექმნათ ერთი ან მეტი webhook. <br /><br /> ახალი <b>webhook-ის</b> შესაქმნელად დააჭირეთ <b>ახალი webhook-ის დამატება</b> ღილაკს. ასევე შეგიძლიათ წაშალოთ ნებისმიერი არსებული webhook, დააჭირეთ წაშლის ღილაკს.</p>",
+      "LIST": {
+        "404": "ამ ანგარიშისთვის არ არის კონფიგურირებული webhook-ები.",
+        "TITLE": "Webhook-ების მართვა",
+        "TABLE_HEADER": {
+          "WEBHOOK_ENDPOINT": "Webhook-ის მისამართი",
+          "ACTIONS": "მოქმედებები"
+        }
+      },
+      "EDIT": {
+        "BUTTON_TEXT": "რედაქტირება",
+        "TITLE": "ვებჰუკის რედაქტირება",
+        "API": {
+          "SUCCESS_MESSAGE": "Webhook-ის კონფიგურაცია წარმატებით განახლდა",
+          "ERROR_MESSAGE": "Woot სერვერთან დაკავშირება ვერ მოხერხდა, გთხოვთ, სცადეთ მოგვიანებით"
+        }
+      },
+      "ADD": {
+        "CANCEL": "გაუქმება",
+        "TITLE": "ახალი webhook-ის დამატება",
+        "API": {
+          "SUCCESS_MESSAGE": "Webhook-ის კონფიგურაცია წარმატებით დაემატა",
+          "ERROR_MESSAGE": "Woot სერვერთან დაკავშირება ვერ მოხერხდა, გთხოვთ, სცადეთ მოგვიანებით"
+        }
+      },
+      "DELETE": {
+        "BUTTON_TEXT": "წაშლა",
+        "API": {
+          "SUCCESS_MESSAGE": "Webhook წარმატებით წაიშალა",
+          "ERROR_MESSAGE": "Woot სერვერთან დაკავშირება ვერ მოხერხდა, გთხოვთ, სცადეთ მოგვიანებით"
+        },
+        "CONFIRM": {
+          "TITLE": "წაშლის დადასტურება",
+          "MESSAGE": "დარწმუნებული ხართ, რომ გინდათ webhook-ის წაშლა? ({webhookURL})",
+          "YES": "დიახ, წაშლა ",
+          "NO": "არა, შენარჩუნება"
+        }
+      }
     },
     "SLACK": {
-      "DELETE": "Delete",
+      "HEADER": "Slack",
+      "DELETE": "წაშლა",
       "DELETE_CONFIRMATION": {
-        "TITLE": "Delete the integration",
-        "MESSAGE": "Are you sure you want to delete the integration? Doing so will result in the loss of access to conversations on your Slack workspace."
+        "TITLE": "ინტეგრაციის წაშლა",
+        "MESSAGE": "დარწმუნებული ხართ, რომ გინდათ ინტეგრაციის წაშლა? ეს გამოიწვევს წვდომის დაკარგვას თქვენს Slack სამუშაო სივრცეში საუბრებზე."
       },
       "HELP_TEXT": {
         "TITLE": "Using Slack Integration",
         "BODY": "With this integration, all of your incoming conversations will be synced to the ***{selectedChannelName}*** channel in your Slack workspace. You can manage all your customer conversations right within the channel and never miss a message.\n\nHere are the main features of the integration:\n\n**Respond to conversations from within Slack:** To respond to a conversation in the ***{selectedChannelName}*** Slack channel, simply type out your message and send it as a thread. This will create a response back to the customer through Starchats. It's that simple!\n\n **Create private notes:** If you want to create private notes instead of replies, start your message with ***`note:`***. This ensures that your message is kept private and won't be visible to the customer.\n\n**Associate an agent profile:** If the person who replied on Slack has an agent profile in Starchats under the same email, the replies will be associated with that agent profile automatically. This means you can easily track who said what and when. On the other hand, when the replier doesn't have an associated agent profile, the replies will appear from the bot profile to the customer.",
-        "SELECTED": "selected"
+        "SELECTED": "არჩეული"
       },
       "SELECT_CHANNEL": {
-        "OPTION_LABEL": "Select a channel",
-        "UPDATE": "Update",
-        "BUTTON_TEXT": "Connect channel",
-        "DESCRIPTION": "Your Slack workspace is now linked with Starchats. However, the integration is currently inactive. To activate the integration and connect a channel to Starchats, please click the button below.\n\n**Note:** If you are attempting to connect a private channel, add the Starchats app to the Slack channel before proceeding with this step.",
-        "ATTENTION_REQUIRED": "Attention required",
-        "EXPIRED": "Your Slack integration has expired. To continue receiving messages on Slack, please delete the integration and connect your workspace again."
+        "OPTION_LABEL": "არხის არჩევა",
+        "UPDATE": "განახლება",
+        "BUTTON_TEXT": "არხის დაკავშირება",
+        "DESCRIPTION": "თქვენი Slack სამუშაო სივრცე ახლა დაკავშირებულია Starchats-თან. თუმცა, ინტეგრაცია ამჟამად არააქტიურია. ინტეგრაციის გასააქტიურებლად და არხის Starchats-თან დასაკავშირებლად, გთხოვთ დააჭიროთ ქვემოთ მოცემულ ღილაკს.\n\n**შენიშვნა:** თუ ცდილობთ კერძო არხის დაკავშირებას, დაამატეთ Starchats აპლიკაცია Slack არხში ამ ნაბიჯის შესრულებამდე.",
+        "ATTENTION_REQUIRED": "საჭიროა ყურადღება",
+        "EXPIRED": "თქვენი Slack ინტეგრაცია ვადაგასულია. Slack-ზე შეტყობინებების მიღების გაგრძელებისთვის, გთხოვთ წაშალოთ ინტეგრაცია და workspace-ი ხელახლა დაუკავშიროთ."
       },
-      "UPDATE_ERROR": "There was an error updating the integration, please try again",
-      "UPDATE_SUCCESS": "The channel is connected successfully",
-      "FAILED_TO_FETCH_CHANNELS": "There was an error fetching the channels from Slack, please try again",
-      "HEADER": "Slack"
+      "UPDATE_ERROR": "ინტეგრაციის განახლებისას მოხდა შეცდომა, გთხოვთ, სცადეთ თავიდან",
+      "UPDATE_SUCCESS": "არხი წარმატებით დაკავშირებულია",
+      "FAILED_TO_FETCH_CHANNELS": "Slack-იდან არხების მიღებისას მოხდა შეცდომა, გთხოვთ, სცადეთ თავიდან"
     },
     "DYTE": {
-      "CLICK_HERE_TO_JOIN": "Click here to join",
-      "LEAVE_THE_ROOM": "Leave the room",
-      "START_VIDEO_CALL_HELP_TEXT": "Start a new video call with the customer",
-      "JOIN_ERROR": "There was an error joining the call, please try again",
-      "CREATE_ERROR": "There was an error creating a meeting link, please try again"
+      "CLICK_HERE_TO_JOIN": "დაწკაპეთ აქ დასაწერად",
+      "LEAVE_THE_ROOM": "ოთახის დატოვება",
+      "START_VIDEO_CALL_HELP_TEXT": "დაიწყეთ ახალი ვიდეო ზარი მომხმარებელთან",
+      "JOIN_ERROR": "ზარის შეუერთებისას მოხდა შეცდომა, გთხოვთ, სცადეთ თავიდან",
+      "CREATE_ERROR": "შეხვედრის ბმულის შექმნისას მოხდა შეცდომა, გთხოვთ, სცადეთ თავიდან"
     },
     "OPEN_AI": {
-      "AI_ASSIST": "AI Assist",
-      "WITH_AI": " {option} with AI ",
+      "AI_ASSIST": "AI ასისტენტი",
+      "WITH_AI": " {option} AI-თან ერთად ",
       "OPTIONS": {
-        "REPLY_SUGGESTION": "Reply Suggestion",
-        "SUMMARIZE": "Summarize",
-        "REPHRASE": "Improve Writing",
-        "FIX_SPELLING_GRAMMAR": "Fix Spelling and Grammar",
-        "SHORTEN": "Shorten",
-        "EXPAND": "Expand",
-        "MAKE_FRIENDLY": "Change message tone to friendly",
-        "MAKE_FORMAL": "Use formal tone",
-        "SIMPLIFY": "Simplify",
+        "REPLY_SUGGESTION": "პასუხის შეთავაზება",
+        "SUMMARIZE": "შეჯამება",
+        "REPHRASE": "წერის გაუმჯობესება",
+        "FIX_SPELLING_GRAMMAR": "გრამატიკისა და მართლწერის გამოსწორება",
+        "SHORTEN": "შემოკლება",
+        "EXPAND": "გაფართოება",
+        "MAKE_FRIENDLY": "შეტყობინების ტონის შეცვლა მეგობრულზე",
+        "MAKE_FORMAL": "გამოიყენე ფორმალური ტონი",
+        "SIMPLIFY": "გაამარტივე",
         "CONFIDENT": "გამოიყენეთ თავდაჯერებული ტონი",
         "PROFESSIONAL": "გამოიყენეთ პროფესიონალური ტონი",
         "CASUAL": "გამოიყენეთ არაფორმალური ტონი",
         "STRAIGHTFORWARD": "გამოიყენეთ პირდაპირი ტონი"
       },
-      "ASSISTANCE_MODAL": {
-        "DRAFT_TITLE": "Draft content",
-        "GENERATED_TITLE": "Generated content",
-        "AI_WRITING": "AI is writing",
-        "BUTTONS": {
-          "APPLY": "Use this suggestion",
-          "CANCEL": "Cancel"
-        }
-      },
-      "CTA_MODAL": {
-        "TITLE": "Integrate with OpenAI",
-        "DESC": "Bring advanced AI features to your dashboard with OpenAI's GPT models. To begin, enter the API key from your OpenAI account.",
-        "KEY_PLACEHOLDER": "Enter your OpenAI API key",
-        "BUTTONS": {
-          "NEED_HELP": "Need help?",
-          "DISMISS": "Dismiss",
-          "FINISH": "Finish Setup"
-        },
-        "DISMISS_MESSAGE": "You can setup OpenAI integration later Whenever you want.",
-        "SUCCESS_MESSAGE": "OpenAI integration setup successfully"
-      },
-      "TITLE": "Improve With AI",
-      "SUMMARY_TITLE": "Summary with AI",
-      "REPLY_TITLE": "Reply suggestion with AI",
-      "SUBTITLE": "An improved reply will be generated using AI, based on your current draft.",
-      "TONE": {
-        "TITLE": "Tone",
-        "OPTIONS": {
-          "PROFESSIONAL": "Professional",
-          "FRIENDLY": "Friendly"
-        }
-      },
-      "BUTTONS": {
-        "GENERATE": "Generate",
-        "GENERATING": "Generating...",
-        "CANCEL": "Cancel"
-      },
-      "GENERATE_ERROR": "There was an error processing the content, please try again",
       "REPLY_OPTIONS": {
         "IMPROVE_REPLY": "უპრობლემოდ გააუმჯობესეთ პასუხი",
         "IMPROVE_REPLY_SELECTION": "აუმჯობესეთ არჩევანი",
@@ -219,178 +191,289 @@
         "SUGGESTION": "პასუხის შეთავაზება",
         "SUMMARIZE": "შეხვედრის შეჯამება",
         "ASK_COPILOT": "კოპილოტს ჰკითხე"
-      }
+      },
+      "ASSISTANCE_MODAL": {
+        "DRAFT_TITLE": "შავი შინაარსი",
+        "GENERATED_TITLE": "გენერირებული შინაარსი",
+        "AI_WRITING": "AI წერს",
+        "BUTTONS": {
+          "APPLY": "გამოიყენე ეს წინადადება",
+          "CANCEL": "გაუქმება"
+        }
+      },
+      "CTA_MODAL": {
+        "TITLE": "ინტეგრაცია OpenAI-თან",
+        "DESC": "მოიტანეთ მოწინავე AI ფუნქციები თქვენს დაფაზე OpenAI-ის GPT მოდელების დახმარებით. დასაწყებად, შეიყვანეთ API გასაღები თქვენი OpenAI ანგარიშიდან.",
+        "KEY_PLACEHOLDER": "შეიყვანეთ თქვენი OpenAI API გასაღები",
+        "BUTTONS": {
+          "NEED_HELP": "დჭირდებათ დახმარება?",
+          "DISMISS": "გაუქმება",
+          "FINISH": "დასრულება"
+        },
+        "DISMISS_MESSAGE": "შეგიძლიათ OpenAI ინტეგრაცია დააყენოთ მოგვიანებით, როცა გსურთ.",
+        "SUCCESS_MESSAGE": "OpenAI ინტეგრაცია წარმატებით დააყენდა"
+      },
+      "TITLE": "გაუმჯობესება AI-ის დახმარებით",
+      "SUMMARY_TITLE": "შეჯამება AI-ის დახმარებით",
+      "REPLY_TITLE": "პასუხის წინადადება AI-ის დახმარებით",
+      "SUBTITLE": "თქვენი მიმდინარე პროექტის საფუძველზე AI-ის გამოყენებით უკეთესი პასუხი შეიქმნება.",
+      "TONE": {
+        "TITLE": "ტონი",
+        "OPTIONS": {
+          "PROFESSIONAL": "პროფესიონალური",
+          "FRIENDLY": "მეგობრული"
+        }
+      },
+      "BUTTONS": {
+        "GENERATE": "გენერირება",
+        "GENERATING": "გენერირდება...",
+        "CANCEL": "გაუქმება"
+      },
+      "GENERATE_ERROR": "There was an error processing the content, please try again"
     },
     "DELETE": {
-      "BUTTON_TEXT": "Delete",
+      "BUTTON_TEXT": "წაშლა",
       "API": {
-        "SUCCESS_MESSAGE": "Integration deleted successfully"
+        "SUCCESS_MESSAGE": "ინტეგრაცია წარმატებით წაიშალა"
       }
     },
     "CONNECT": {
-      "BUTTON_TEXT": "Connect"
+      "BUTTON_TEXT": "დაკავშირება"
     },
     "DASHBOARD_APPS": {
-      "TITLE": "Dashboard Apps",
-      "HEADER_BTN_TXT": "Add a new dashboard app",
-      "SIDEBAR_TXT": "<p><b>Dashboard Apps</b></p><p>Dashboard Apps allow organizations to embed an application inside the Starchats dashboard to provide the context for customer support agents. This feature allows you to create an application independently and embed that inside the dashboard to provide user information, their orders, or their previous payment history.</p><p>When you embed your application using the dashboard in Starchats, your application will get the context of the conversation and contact as a window event. Implement a listener for the message event on your page to receive the context.</p><p>To add a new dashboard app, click on the button 'Add a new dashboard app'.</p>",
-      "DESCRIPTION": "Dashboard Apps allow organizations to embed an application inside the dashboard to provide the context for customer support agents. This feature allows you to create an application independently and embed that to provide user information, their orders, or their previous payment history.",
-      "LEARN_MORE": "Learn more about Dashboard Apps",
-      "LIST": {
-        "404": "There are no dashboard apps configured on this account yet",
-        "LOADING": "Fetching dashboard apps...",
-        "TABLE_HEADER": {
-          "NAME": "Name",
-          "ENDPOINT": "Endpoint",
-          "ACTIONS": "მოქმედებები"
-        },
-        "EDIT_TOOLTIP": "Edit app",
-        "DELETE_TOOLTIP": "Delete app"
-      },
-      "FORM": {
-        "TITLE_LABEL": "Name",
-        "TITLE_PLACEHOLDER": "Enter a name for your dashboard app",
-        "TITLE_ERROR": "A name for the dashboard app is required",
-        "URL_LABEL": "Endpoint",
-        "URL_PLACEHOLDER": "Enter the endpoint URL where your app is hosted",
-        "URL_ERROR": "A valid URL is required"
-      },
-      "CREATE": {
-        "HEADER": "Add a new dashboard app",
-        "FORM_SUBMIT": "Submit",
-        "FORM_CANCEL": "Cancel",
-        "API_SUCCESS": "Dashboard app configured successfully",
-        "API_ERROR": "We couldn't create an app. Please try again later"
-      },
-      "UPDATE": {
-        "HEADER": "Edit dashboard app",
-        "FORM_SUBMIT": "Update",
-        "FORM_CANCEL": "Cancel",
-        "API_SUCCESS": "Dashboard app updated successfully",
-        "API_ERROR": "We couldn't update the app. Please try again later"
-      },
-      "DELETE": {
-        "CONFIRM_YES": "Yes, delete it",
-        "CONFIRM_NO": "No, keep it",
-        "TITLE": "Confirm deletion",
-        "MESSAGE": "Are you sure to delete the app - {appName}?",
-        "API_SUCCESS": "Dashboard app deleted successfully",
-        "API_ERROR": "We couldn't delete the app. Please try again later"
-      },
+      "TITLE": "დეშბორდის აპლიკაციები",
+      "HEADER_BTN_TXT": "დაამატე ახალი დეშბორდის აპლიკაცია",
+      "SIDEBAR_TXT": "<p><b>დეშბორდის აპლიკაციები</b></p><p>დეშბორდის აპლიკაციები საშუალებას აძლევს ორგანიზაციებს ჩასვან აპლიკაცია Starchats-ის დეშბორდში, რათა უზრუნველყონ კონტექსტი მომხმარებელთა მხარდაჭერის აგენტებისთვის. ეს ფუნქცია საშუალებას გაძლევთ დამოუკიდებლად შექმნათ აპლიკაცია და ჩასვათ იგი დეშბორდში, რათა მიაწოდოთ ინფორმაცია მომხმარებლის შესახებ, მათი შეკვეთები ან წინა გადახდების ისტორია.</p><p>როდესაც ჩასვამთ თქვენს აპლიკაციას Starchats-ის დეშბორდში, თქვენი აპლიკაცია მიიღებს საუბრისა და კონტაქტის კონტექსტს როგორც window event-ს. დააინსტალირეთ message event-ის მოსმენი თქვენს გვერდზე კონტექსტის მისაღებად.</p><p>ახალი დეშბორდის აპლიკაციის დასამატებლად დააჭირეთ ღილაკს „დაამატე ახალი დეშბორდის აპლიკაცია“.</p>",
+      "DESCRIPTION": "დეშბორდის აპლიკაციები საშუალებას აძლევს ორგანიზაციებს ჩასვან აპლიკაცია დეშბორდში, რათა უზრუნველყონ კონტექსტი მომხმარებელთა მხარდაჭერის აგენტებისთვის. ეს ფუნქცია საშუალებას გაძლევთ დამოუკიდებლად შექმნათ აპლიკაცია და ჩასვათ იგი, რათა მიაწოდოთ ინფორმაცია მომხმარებლის შესახებ, მათი შეკვეთები ან წინა გადახდების ისტორია.",
+      "LEARN_MORE": "გაიგეთ მეტი Dashboard აპლიკაციებზე",
       "COUNT": "{n} დაფის აპლიკაცია | {n} დაფის აპლიკაციები",
       "SEARCH_PLACEHOLDER": "დაფის აპლიკაციების ძებნა...",
-      "NO_RESULTS": "თქვენი ძიების შესაბამისი დაფის აპლიკაციები ვერ მოიძებნა"
+      "NO_RESULTS": "თქვენი ძიების შესაბამისი დაფის აპლიკაციები ვერ მოიძებნა",
+      "LIST": {
+        "404": "ამ ანგარიშზე ჯერ არ არის კონფიგურირებული დაფის აპლიკაციები",
+        "LOADING": "დაფის აპლიკაციების მიღება...",
+        "TABLE_HEADER": {
+          "NAME": "სახელი",
+          "ENDPOINT": "საბოლოო წერტილი",
+          "ACTIONS": "მოქმედებები"
+        },
+        "EDIT_TOOLTIP": "აპლიკაციის რედაქტირება",
+        "DELETE_TOOLTIP": "აპლიკაციის წაშლა"
+      },
+      "FORM": {
+        "TITLE_LABEL": "სახელი",
+        "TITLE_PLACEHOLDER": "შეიყვანეთ სახელი თქვენი დაფის აპისთვის",
+        "TITLE_ERROR": "დაფის აპისთვის სახელი აუცილებელია",
+        "URL_LABEL": "საბოლოო წერტილი",
+        "URL_PLACEHOLDER": "შეიყვანეთ URL, სადაც თქვენი აპი ჰოსტინგდება",
+        "URL_ERROR": "საჭიროა ვალიდური URL"
+      },
+      "CREATE": {
+        "HEADER": "დაამატეთ ახალი დაფის აპლიკაცია",
+        "FORM_SUBMIT": "გაგზავნა",
+        "FORM_CANCEL": "გაუქმება",
+        "API_SUCCESS": "დაფის აპლიკაცია წარმატებით კონფიგურირდა",
+        "API_ERROR": "აპლიკაციის შექმნა ვერ მოხერხდა. გთხოვთ, სცადეთ მოგვიანებით"
+      },
+      "UPDATE": {
+        "HEADER": "დაშბორდის აპლიკაციის რედაქტირება",
+        "FORM_SUBMIT": "განახლება",
+        "FORM_CANCEL": "გაუქმება",
+        "API_SUCCESS": "დაშბორდის აპლიკაცია წარმატებით განახლდა",
+        "API_ERROR": "აპლიკაციის განახლება ვერ მოხერხდა. გთხოვთ, სცადეთ მოგვიანებით"
+      },
+      "DELETE": {
+        "CONFIRM_YES": "დიახ, წაშალე",
+        "CONFIRM_NO": "არა, შეინახე",
+        "TITLE": "წაშლის დადასტურება",
+        "MESSAGE": "ნამდვილად გსურთ წაშალოთ აპლიკაცია - {appName}?",
+        "API_SUCCESS": "დეშბორდის აპლიკაცია წარმატებით წაიშალა",
+        "API_ERROR": "აპლიკაციის წაშლა ვერ მოხერხდა. გთხოვთ, სცადეთ მოგვიანებით"
+      }
     },
     "LINEAR": {
-      "ADD_OR_LINK_BUTTON": "Create/Link Linear Issue",
-      "LOADING": "Fetching linear issues...",
-      "LOADING_ERROR": "There was an error fetching the linear issues, please try again",
-      "CREATE": "Create",
+      "HEADER": "Linear",
+      "ADD_OR_LINK_BUTTON": "Linear საკითხის შექმნა/დაკავშირება",
+      "LOADING": "Linear საკითხების მიღება...",
+      "LOADING_ERROR": "ლინერ პრობლემების მიღებისას მოხდა შეცდომა, გთხოვთ, სცადეთ თავიდან",
+      "CREATE": "შექმნა",
       "LINK": {
-        "SEARCH": "Search issues",
-        "SELECT": "Select issue",
-        "TITLE": "Link",
-        "EMPTY_LIST": "No linear issues found",
-        "LOADING": "Loading",
-        "ERROR": "There was an error fetching the linear issues, please try again",
-        "LINK_SUCCESS": "Issue linked successfully",
-        "LINK_ERROR": "There was an error linking the issue, please try again",
-        "LINK_TITLE": "Conversation (#{conversationId}) with {name}"
+        "SEARCH": "პრობლემების ძებნა",
+        "SELECT": "პრობლემის არჩევა",
+        "TITLE": "კავშირი",
+        "EMPTY_LIST": "ლინერ პრობლემები არ მოიძებნა",
+        "LOADING": "იტვირთება",
+        "ERROR": "ლინერ პრობლემების მიღებისას მოხდა შეცდომა, გთხოვთ, სცადეთ თავიდან",
+        "LINK_SUCCESS": "პრობლემა წარმატებით დაკავშირებულია",
+        "LINK_ERROR": "პრობლემის დაკავშირებისას მოხდა შეცდომა, გთხოვთ, სცადეთ თავიდან",
+        "LINK_TITLE": "შეტყობინება (#{conversationId}) {name}-თან"
       },
       "ADD_OR_LINK": {
-        "TITLE": "Create/link linear issue",
-        "DESCRIPTION": "Create Linear issues from conversations, or link existing ones for seamless tracking.",
+        "TITLE": "შექმნა/დაკავშირება linear საკითხთან",
+        "DESCRIPTION": "შექმენით Linear საკითხები საუბრებიდან ან დაუკავშირეთ არსებული, შეუფერხებელი მონიტორინგისთვის.",
         "FORM": {
           "TITLE": {
-            "LABEL": "Title",
-            "PLACEHOLDER": "Enter title",
-            "REQUIRED_ERROR": "Title is required"
+            "LABEL": "სათაური",
+            "PLACEHOLDER": "შეიყვანეთ სათაური",
+            "REQUIRED_ERROR": "სათაური აუცილებელია"
           },
           "DESCRIPTION": {
-            "LABEL": "Description",
-            "PLACEHOLDER": "Enter description"
+            "LABEL": "აღწერა",
+            "PLACEHOLDER": "შეიყვანეთ აღწერა"
           },
           "TEAM": {
-            "LABEL": "Team",
-            "PLACEHOLDER": "Select team",
-            "SEARCH": "Search team",
-            "REQUIRED_ERROR": "Team is required"
+            "LABEL": "გუნდი",
+            "PLACEHOLDER": "აირჩიეთ გუნდი",
+            "SEARCH": "გუნდის ძებნა",
+            "REQUIRED_ERROR": "გუნდი აუცილებელია"
           },
           "ASSIGNEE": {
-            "LABEL": "Assignee",
-            "PLACEHOLDER": "Select assignee",
-            "SEARCH": "Search assignee"
+            "LABEL": "მიმღები",
+            "PLACEHOLDER": "აირჩიეთ პასუხისმგებელი",
+            "SEARCH": "მონიშნულის ძებნა"
           },
           "PRIORITY": {
-            "LABEL": "Priority",
-            "PLACEHOLDER": "Select priority",
-            "SEARCH": "Search priority"
+            "LABEL": "პრიორიტეტი",
+            "PLACEHOLDER": "აირჩიეთ პრიორიტეტი",
+            "SEARCH": "პრიორიტეტის ძებნა"
           },
           "LABEL": {
-            "LABEL": "Label",
-            "PLACEHOLDER": "Select label",
-            "SEARCH": "Search label"
+            "LABEL": "ლეიბლი",
+            "PLACEHOLDER": "აირჩიეთ ლეიბლი",
+            "SEARCH": "ლეიბლის ძებნა"
           },
           "STATUS": {
-            "LABEL": "Status",
-            "PLACEHOLDER": "Select status",
-            "SEARCH": "Search status"
+            "LABEL": "სტატუსი",
+            "PLACEHOLDER": "აირჩიეთ სტატუსი",
+            "SEARCH": "სტატუსის ძიება"
           },
           "PROJECT": {
-            "LABEL": "Project",
-            "PLACEHOLDER": "Select project",
-            "SEARCH": "Search project"
+            "LABEL": "პროექტი",
+            "PLACEHOLDER": "აირჩიეთ პროექტი",
+            "SEARCH": "პროექტის ძიება"
           }
         },
-        "CREATE": "Create",
-        "CANCEL": "Cancel",
-        "CREATE_SUCCESS": "Issue created successfully",
-        "CREATE_ERROR": "There was an error creating the issue, please try again",
-        "LOADING_TEAM_ERROR": "There was an error fetching the teams, please try again",
-        "LOADING_TEAM_ENTITIES_ERROR": "There was an error fetching the team entities, please try again"
+        "CREATE": "შექმნა",
+        "CANCEL": "გაუქმება",
+        "CREATE_SUCCESS": "პრობლემა წარმატებით შეიქმნა",
+        "CREATE_ERROR": "პრობლემის შექმნისას მოხდა შეცდომა, გთხოვთ, სცადეთ თავიდან",
+        "LOADING_TEAM_ERROR": "გუნდების ჩამოტვირთვისას მოხდა შეცდომა, გთხოვთ, სცადეთ თავიდან",
+        "LOADING_TEAM_ENTITIES_ERROR": "გუნდების ერთეულების ჩამოტვირთვისას მოხდა შეცდომა, გთხოვთ, სცადეთ თავიდან"
       },
       "ISSUE": {
-        "STATUS": "Status",
-        "PRIORITY": "Priority",
-        "ASSIGNEE": "Assignee",
-        "LABELS": "Labels",
-        "CREATED_AT": "Created at {createdAt}"
+        "STATUS": "სტატუსი",
+        "PRIORITY": "პრიორიტეტი",
+        "ASSIGNEE": "მიმღები",
+        "LABELS": "ლეიბლები",
+        "CREATED_AT": "შექმნილია {createdAt}-ზე"
       },
       "UNLINK": {
-        "TITLE": "Unlink",
-        "SUCCESS": "Issue unlinked successfully",
-        "ERROR": "There was an error unlinking the issue, please try again"
+        "TITLE": "გაშორება",
+        "SUCCESS": "პრობლემა წარმატებით გაუკავშირდა",
+        "ERROR": "პრობლემის გაუკავშრებისას მოხდა შეცდომა, გთხოვთ, სცადეთ თავიდან"
       },
-      "NO_LINKED_ISSUES": "No linked issues found",
+      "NO_LINKED_ISSUES": "დაკავშირებული საკითხები არ მოიძებნა",
       "DELETE": {
-        "TITLE": "Are you sure you want to delete the integration?",
-        "MESSAGE": "Are you sure you want to delete the integration?",
-        "CONFIRM": "Yes, delete",
-        "CANCEL": "Cancel"
+        "TITLE": "დარწმუნებული ხართ, რომ გინდათ ინტეგრაციის წაშლა?",
+        "MESSAGE": "დარწმუნებული ხართ, რომ გინდათ ინტეგრაციის წაშლა?",
+        "CONFIRM": "დიახ, წაშლა",
+        "CANCEL": "გაუქმება"
       },
       "CTA": {
-        "TITLE": "Connect to Linear",
-        "AGENT_DESCRIPTION": "Linear workspace is not connected. Request your administrator to connect a workspace to use this integration.",
-        "DESCRIPTION": "Linear workspace is not connected. Click the button below to connect your workspace to use this integration.",
-        "BUTTON_TEXT": "Connect Linear workspace"
-      },
-      "HEADER": "Linear"
+        "TITLE": "დაკავშირება Linear-სთან",
+        "AGENT_DESCRIPTION": "Linear სამუშაო სივრცე დაკავშირებული არ არის. მიმართეთ თქვენს ადმინისტრატორს სამუშაო სივრცის დასაკავშირებლად, რათა გამოიყენოთ ეს ინტეგრაცია.",
+        "DESCRIPTION": "Linear სამუშაო სივრცე დაკავშირებული არ არის. დააჭირეთ ქვემოთ მოცემულ ღილაკს, რათა დააკავშიროთ თქვენი სამუშაო სივრცე და გამოიყენოთ ეს ინტეგრაცია.",
+        "BUTTON_TEXT": "Linear სამუშაო სივრცის დაკავშირება"
+      }
     },
     "NOTION": {
+      "HEADER": "Notion",
       "DELETE": {
-        "TITLE": "Are you sure you want to delete the Notion integration?",
-        "MESSAGE": "Deleting this integration will remove access to your Notion workspace and stop all related functionality.",
-        "CONFIRM": "Yes, delete",
-        "CANCEL": "Cancel"
-      },
-      "HEADER": "Notion"
-    },
-    "SEARCH_PLACEHOLDER": "ინტეგრაციების ძიება...",
-    "NO_RESULTS": "ინტეგრაციები ვერ მოიძებნა თქვენი ძიების მიხედვით"
+        "TITLE": "დარწმუნებული ხართ, რომ გინდათ Notion ინტეგრაციის წაშლა?",
+        "MESSAGE": "ამ ინტეგრაციის წაშლა წაშლის წვდომას თქვენს Notion სამუშაო სივრცეზე და შეწყვეტს ყველა დაკავშირებულ ფუნქციონალს.",
+        "CONFIRM": "დიახ, წაშლა",
+        "CANCEL": "გაუქმება"
+      }
+    }
   },
   "COSMOS": {
     "NAME": "კაპიტანი",
     "HEADER_KNOW_MORE": "გაიგე მეტი",
+    "OVERVIEW": {
+      "HEADER": "მიმოხილვა",
+      "WELCOME": {
+        "LABEL": "Cosmos summary",
+        "LOADING": "Generating summary…"
+      },
+      "INBOX_BANNER": {
+        "TEXT": "This assistant isn't connected to any inbox yet, so it won't respond to conversations.",
+        "ACTION": "Connect inbox",
+        "DISMISS": "Dismiss"
+      },
+      "COVERAGE_BANNER": {
+        "TEXT": "{count} FAQ suggestions are ready for review, keeping coverage at {coverage}%. Approve them so your assistant can resolve more on its own.",
+        "ACTION": "Review suggestions",
+        "DISMISS": "Dismiss"
+      },
+      "RANGES": {
+        "LAST_DAYS": "Last {count} days",
+        "THIS_MONTH": "This month",
+        "LAST_MONTH": "Last month"
+      },
+      "METRICS": {
+        "HANDLED": {
+          "LABEL": "Conversations handled",
+          "HINT": "Distinct conversations this assistant replied in."
+        },
+        "AUTO_RESOLUTION": {
+          "LABEL": "Auto-resolution rate",
+          "HINT": "Share of handled conversations closed without a human reply."
+        },
+        "HANDOFF": {
+          "LABEL": "Handoff rate",
+          "HINT": "Share of handled conversations escalated to a human agent."
+        },
+        "HOURS_SAVED": {
+          "LABEL": "Time saved",
+          "HINT": "Estimate: Cosmos replies times ~2 minutes of assumed agent effort per reply. Directional, not measured labor."
+        },
+        "REOPEN": {
+          "LABEL": "Reopen rate",
+          "HINT": "Auto-resolved conversations that were reopened afterwards."
+        },
+        "DEPTH": {
+          "LABEL": "Messages / conversation",
+          "HINT": "Average replies the assistant sends per conversation."
+        }
+      },
+      "DRILLDOWN": {
+        "EMPTY": "No records found for this metric.",
+        "ERROR": "Could not load records. Please try again.",
+        "LOAD_MORE": "Load more",
+        "RESULT_COUNT_CONVERSATION": "{count} conversation | {count} conversations"
+      },
+      "KNOWLEDGE": {
+        "TITLE": "Knowledge coverage",
+        "COVERAGE": "{pct}% approved",
+        "APPROVED": "Approved FAQs",
+        "SUGGESTIONS": "FAQ suggestions",
+        "DOCUMENTS": "დოკუმენტები"
+      },
+      "LINKS": {
+        "DOCS": {
+          "TITLE": "Cosmos docs",
+          "DESCRIPTION": "Guides and how-tos for Cosmos"
+        },
+        "PLAYGROUND": {
+          "TITLE": "სათამაშო მოედანი",
+          "DESCRIPTION": "Test this assistant's replies"
+        },
+        "BILLING": {
+          "TITLE": "გადახდები",
+          "DESCRIPTION": "Manage credits and plan"
+        }
+      }
+    },
     "ASSISTANT_SWITCHER": {
       "ASSISTANTS": "მხარდაჭერები",
       "SWITCH_ASSISTANT": "გაართეთ მხარდაჭერებს შორის",
@@ -441,6 +524,18 @@
       "DESCRIPTION": "გამოიყენეთ ეს სათამაშო მოედანი, რათა გაუგზავნოთ შეტყობინებები თქვენს ასისტენტს და შეამოწმოთ, პასუხობს თუ არა ის ზუსტად, სწრაფად და იმ ტონით, რასაც ელით.",
       "CREDIT_NOTE": "აქ გაგზავნილი შეტყობინებები ჩაითვლება თქვენი Cosmos კრედიტების ფარგლებში."
     },
+    "PAYWALL": {
+      "TITLE": "გააუმჯობესეთ Cosmos AI-ის გამოყენებისთვის",
+      "AVAILABLE_ON": "Cosmos ხელმისაწვდომი არ არის უფასო გეგმაზე.",
+      "UPGRADE_PROMPT": "გააუმჯობესეთ თქვენი გეგმა, რომ მიიღოთ წვდომა ასისტენტებზე, copilote-ზე და სხვა ფუნქციებზე.",
+      "UPGRADE_NOW": "ახლავე განაახლეთ",
+      "CANCEL_ANYTIME": "თქვენ შეგიძლიათ ნებისმიერ დროს შეცვალოთ ან გააუქმოთ თქვენი გეგმა"
+    },
+    "ENTERPRISE_PAYWALL": {
+      "AVAILABLE_ON": "Cosmos AI ხელმისაწვდომია მხოლოდ Enterprise გეგმებში.",
+      "UPGRADE_PROMPT": "განაახლეთ თქვენი გეგმა, რათა მიიღოთ წვდომა ჩვენს ასისტენტებზე, კოპილოტზე და სხვა ფუნქციებზე.",
+      "ASK_ADMIN": "გთხოვთ, მიმართეთ თქვენს ადმინისტრატორს განახლებისთვის."
+    },
     "BANNER": {
       "RESPONSES": "თქვენ გამოიყენეთ თქვენი პასუხების ლიმიტის 80%-ზე მეტი. Cosmos AI-ს გამოყენების გაგრძელებისთვის, გთხოვთ განაახლეთ.",
       "DOCUMENTS": "დოკუმენტების ლიმიტი მიღწეულია. განაახლეთ, რომ გააგრძელოთ Cosmos AI-ის გამოყენება."
@@ -480,10 +575,6 @@
           "LABEL": "სახელი",
           "PLACEHOLDER": "ჩაწერეთ ასისტენტის სახელი",
           "ERROR": "სახელი აუცილებელია"
-        },
-        "TEMPERATURE": {
-          "LABEL": "პასუხის ტემპერატურა",
-          "DESCRIPTION": "დაარეგულირეთ, თუ რამდენად კრეატიული ან შეზღუდული უნდა იყოს ასისტენტის პასუხები. დაბალი მნიშვნელობები იძლევა უფრო ფოკუსირებულ და დეტერმინისტულ პასუხებს, ხოლო მაღალი მნიშვნელობები საშუალებას აძლევს უფრო კრეატიულ და მრავალფეროვან პასუხებს."
         },
         "DESCRIPTION": {
           "LABEL": "აღწერა",
@@ -726,6 +817,7 @@
     "DOCUMENTS": {
       "HEADER": "დოკუმენტები",
       "ADD_NEW": "ახალი დოკუმენტის შექმნა",
+      "FAQ_COUNT": "{n} FAQ | {n} FAQs",
       "SELECTED": "{count} არჩეული",
       "SELECT_ALL": "ყველას არჩევა ({count})",
       "UNSELECT_ALL": "ყველას არჩევის გაუქმება ({count})",
@@ -785,7 +877,27 @@
       },
       "RELATED_RESPONSES": {
         "TITLE": "მიმართებული ხშირად დასმული კითხვები",
-        "DESCRIPTION": "ეს ხშირად დასმული კითხვები პირდაპირ დოკუმენტიდან არის გენერირებული."
+        "EMPTY": "No FAQs have been generated from this document yet."
+      },
+      "DETAILS": {
+        "DESCRIPTION": "Review the crawled content and the FAQs generated from this source.",
+        "SOURCE": "Source",
+        "GENERATED_FAQS": "Generated FAQs",
+        "LAST_UPDATED": "Last updated",
+        "NOT_AVAILABLE": "მიუწვდომელია",
+        "CONTENT_TAB": "Crawled content",
+        "PDF_TAB": "PDF details",
+        "CONTENT_TITLE": "Crawled content",
+        "PDF_TITLE": "PDF file",
+        "PDF_DESCRIPTION": "Review the original PDF source.",
+        "CHARACTER_COUNT": "{count} characters extracted",
+        "COPY_CONTENT": "კოპირება",
+        "COPY_SUCCESS": "Crawled content copied to clipboard",
+        "COPY_ERROR": "Could not copy crawled content",
+        "VIEW_RAW": "View raw",
+        "VIEW_PREVIEW": "View preview",
+        "UNREADABLE_CONTENT": "Readable content could not be extracted from this document. You can view the raw extracted content.",
+        "EMPTY_CONTENT": "No crawled content is available for this document yet."
       },
       "FORM_DESCRIPTION": "შეიყვანეთ დოკუმენტის URL, რომ დაამატოთ იგი ცოდნის წყაროდ და აირჩიეთ ასისტენტი, რომელთანაც დაკავშირება გსურთ.",
       "CREATE": {
@@ -825,7 +937,7 @@
         "ERROR_MESSAGE": "დოკუმენტის წაშლისას მოხდა შეცდომა, გთხოვთ, სცადეთ თავიდან."
       },
       "OPTIONS": {
-        "VIEW_RELATED_RESPONSES": "იხილეთ დაკავშირებული პასუხები",
+        "VIEW_DETAILS": "View details",
         "SYNC_NOW": "Refresh now",
         "RETRY_SYNC": "Retry refresh",
         "DELETE_DOCUMENT": "დოკუმენტის წაშლა"
@@ -874,6 +986,18 @@
         "CONFIRM": "დიახ, წაშლა",
         "SUCCESS_MESSAGE": "კასტომური ხელსაწყო წარმატებით წაიშალა",
         "ERROR_MESSAGE": "კასტომური ხელსაწყოს წაშლა ვერ მოხერხდა"
+      },
+      "PAYWALL": {
+        "TITLE": "Upgrade to use tools with Cosmos",
+        "AVAILABLE_ON": "Cosmos Tools are only available in Business and Enterprise plans. Please upgrade to Business plan to use the feature.",
+        "UPGRADE_PROMPT": "",
+        "UPGRADE_NOW": "Open billing",
+        "CANCEL_ANYTIME": ""
+      },
+      "ENTERPRISE_PAYWALL": {
+        "AVAILABLE_ON": "Cosmos Tools are only available in the paid plans.",
+        "UPGRADE_PROMPT": "Please upgrade to a paid plan to use this feature.",
+        "ASK_ADMIN": "Please reach out to your administrator for the upgrade."
       },
       "TEST": {
         "BUTTON": "Test connection",
@@ -960,7 +1084,6 @@
     },
     "RESPONSES": {
       "HEADER": "ხშირად დასმული კითხვები",
-      "PENDING_FAQS": "მოლოდინში FAQ-ები",
       "ADD_NEW": "ახალი FAQ-ის შექმნა",
       "DOCUMENTABLE": {
         "CONVERSATION": "შეტყობინება #{id}"
@@ -969,12 +1092,10 @@
       "SELECT_ALL": "ყველას არჩევა ({count})",
       "UNSELECT_ALL": "ყველას არჩევის გაუქმება ({count})",
       "SEARCH_PLACEHOLDER": "ძიება ხშირად დასმულ კითხვებში...",
-      "BULK_APPROVE_BUTTON": "დამტკიცება",
-      "BULK_DELETE_BUTTON": "წაშლა",
-      "BULK_APPROVE": {
-        "SUCCESS_MESSAGE": "ხშირად დასმული კითხვები წარმატებით დამტკიცდა",
-        "ERROR_MESSAGE": "ხშირად დასმული კითხვების დამტკიცებისას მოხდა შეცდომა, გთხოვთ, სცადეთ თავიდან."
+      "ERRORS": {
+        "LOAD": "There was an error loading FAQs. Please try again."
       },
+      "BULK_DELETE_BUTTON": "წაშლა",
       "BULK_DELETE": {
         "TITLE": "ხშირად დასმული კითხვების წაშლა?",
         "DESCRIPTION": "დარწმუნებული ხართ, რომ გინდათ არჩეული ხშირად დასმული კითხვების წაშლა? ეს მოქმედება არ არის გაუქმებადი.",
@@ -989,20 +1110,9 @@
         "SUCCESS_MESSAGE": "FAQ წარმატებით წაიშალა",
         "ERROR_MESSAGE": "FAQ-ის წაშლისას მოხდა შეცდომა, გთხოვთ, სცადეთ თავიდან."
       },
-      "FILTER": {
-        "ASSISTANT": "დამხმარე: {selected}",
-        "STATUS": "სტატუსი: {selected}",
-        "ALL_ASSISTANTS": "ყველა"
-      },
-      "STATUS": {
-        "TITLE": "სტატუსი",
-        "PENDING": "მიმდინარე",
-        "APPROVED": "დამტკიცებული",
-        "ALL": "ყველა"
-      },
-      "PENDING_BANNER": {
-        "TITLE": "Cosmos-მა იპოვა რამდენიმე FAQ, რომელსაც თქვენი მომხმარებლები ეძებდნენ.",
-        "ACTION": "დააჭირეთ აქ გადახედვისთვის"
+      "SUGGESTIONS_BANNER": {
+        "TITLE": "Cosmos grouped recurring customer questions into FAQ suggestions.",
+        "ACTION": "Review suggestions"
       },
       "FORM_DESCRIPTION": "დაამატეთ კითხვა და მისი შესაბამისი პასუხი ცოდნის ბაზაში და აირჩიეთ ასისტენტი, რომელთანაც უნდა იყოს დაკავშირებული.",
       "CREATE": {
@@ -1035,13 +1145,49 @@
       },
       "EMPTY_STATE": {
         "TITLE": "არ მოიძებნა ხშირად დასმული კითხვები",
-        "NO_PENDING_TITLE": "მიმდინარე კითხვები განხილვისთვის აღარ არის",
         "SUBTITLE": "ხშირად დასმული კითხვები ეხმარება თქვენს ასისტენტს სწრაფ და ზუსტ პასუხებს გასცეს მომხმარებელთა შეკითხვებს. ისინი შეიძლება ავტომატურად შეიქმნას თქვენი კონტენტიდან ან ხელით დაემატოს.",
         "CLEAR_SEARCH": "აქტიური ფილტრების გასუფთავება",
         "FEATURE_SPOTLIGHT": {
           "TITLE": "კაპიტანის ხშირად დასმული კითხვები",
           "NOTE": "Cosmos FAQs ამოიცნობს ხშირ მომხმარებლის კითხვებს — იქნება ისინი თქვენი ცოდნის ბაზაში არარსებული ან ხშირად დასმული — და ქმნის შესაბამის ხშირად დასმულ კითხვებს მხარდაჭერის გაუმჯობესებისთვის. შეგიძლიათ შეამოწმოთ თითოეული წინადადება და გადაწყვიტოთ მისი დამტკიცება თუ უარყოფა."
         }
+      }
+    },
+    "FAQ_SUGGESTIONS": {
+      "HEADER": "FAQ suggestions",
+      "SEARCH_PLACEHOLDER": "Search suggestions...",
+      "QUEUE_COUNT": "{count} suggestion to review | {count} suggestions to review",
+      "QUEUE_HINT": "Ranked by customer demand",
+      "SOURCE_COUNT": "{count} conversation | {count} conversations",
+      "REVIEW": "Review sources",
+      "APPROVE": "მიღება",
+      "APPROVE_FAQ": "Approve FAQ",
+      "DISMISS": "Dismiss",
+      "SAVE": "ცვლილებების შენახვა",
+      "DETAILS": {
+        "TITLE": "Review FAQ suggestion",
+        "DESCRIPTION": "Cosmos grouped {count} conversation into this suggestion. Review the evidence and refine the FAQ before approval. | Cosmos grouped {count} conversations into this suggestion. Review the evidence and refine the FAQ before approval.",
+        "SOURCES": "Source conversations",
+        "SOURCE_PROGRESS": "{visible} of {total}",
+        "NO_SOURCES": "No accessible source conversations were found.",
+        "RETRY": "Retry"
+      },
+      "EMPTY_STATE": {
+        "TITLE": "The review queue is clear",
+        "SUBTITLE": "New FAQ suggestions will appear here when they are ready to review.",
+        "CLEAR_SEARCH": "Clear search"
+      },
+      "SUCCESS": {
+        "APPROVED": "FAQ approved and added to Cosmos's knowledge.",
+        "DISMISSED": "Suggestion dismissed.",
+        "SAVED": "Suggestion updated."
+      },
+      "ERRORS": {
+        "LOAD": "There was an error loading FAQ suggestions. Please try again.",
+        "LOAD_DETAILS": "There was an error loading the source conversations.",
+        "APPROVE": "There was an error approving the FAQ. Please try again.",
+        "DISMISS": "There was an error dismissing the suggestion. Please try again.",
+        "SAVE": "There was an error saving the suggestion. Please try again."
       }
     },
     "INBOXES": {

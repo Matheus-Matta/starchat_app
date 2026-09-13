@@ -48,15 +48,18 @@ import protocolComments from './modules/protocolComments';
 import reports from './modules/reports';
 import sla from './modules/sla';
 import slaReports from './modules/SLAReports';
+import sidebarSortPreferences from './modules/sidebarSortPreferences';
 import summaryReports from './modules/summaryReports';
 import teamMembers from './modules/teamMembers';
 import teams from './modules/teams';
 import userNotificationSettings from './modules/userNotificationSettings';
 import webhooks from './modules/webhooks';
 import monitoringReports from './modules/monitoringReports';
+import cosmosAgentSessions from './cosmos/agentSessions';
 import cosmosAssistants from './cosmos/assistant';
 import cosmosDocuments from './cosmos/document';
 import cosmosResponses from './cosmos/response';
+import cosmosFaqSuggestions from './cosmos/faqSuggestions';
 import cosmosInboxes from './cosmos/inboxes';
 import cosmosBulkActions from './cosmos/bulkActions';
 import copilotThreads from './cosmos/copilotThreads';
@@ -121,14 +124,17 @@ export default createStore({
     monitoringReports,
     sla,
     slaReports,
+    sidebarSortPreferences,
     summaryReports,
     teamMembers,
     teams,
     userNotificationSettings,
     webhooks,
+    cosmosAgentSessions,
     cosmosAssistants,
     cosmosDocuments,
     cosmosResponses,
+    cosmosFaqSuggestions,
     cosmosInboxes,
     cosmosBulkActions,
     copilotThreads,

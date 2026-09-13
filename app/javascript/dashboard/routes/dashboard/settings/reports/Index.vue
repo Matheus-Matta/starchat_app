@@ -319,5 +319,10 @@ onMounted(() => {
     </template>
   </div>
 
-  <ReportContainer :group-by="groupBy" />
+  <ReportContainer
+    :group-by="groupBy"
+    :from="from"
+    :to="to"
+    :business-hours="businessHours"
+  />
 </template>

@@ -59,6 +59,11 @@ export const mutations = {
     }
   },
 
+  [types.SET_CONTACT_ATTACHMENTS]: ($state, { id, data }) => {
+    if (!$state.records[id]) $state.records[id] = {};
+    $state.records[id].attachments = data;
+  },
+
   [types.EDIT_CONTACT]: ($state, data) => {
     if ($state.records[data.id]) {
       Object.assign($state.records[data.id], data);

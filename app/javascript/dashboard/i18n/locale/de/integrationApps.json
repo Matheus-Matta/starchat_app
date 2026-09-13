@@ -3,6 +3,9 @@
     "FETCHING": "Integrationen werden abgerufen",
     "NO_HOOK_CONFIGURED": "Es wurden keine {integrationId} Integrationen in diesem Konto konfiguriert.",
     "HEADER": "Anwendungen",
+    "COUNT": "{n} integration | {n} integrations",
+    "SEARCH_PLACEHOLDER": "Search...",
+    "NO_RESULTS": "No results found matching your search",
     "STATUS": {
       "ENABLED": "Aktiviert",
       "DISABLED": "Deaktiviert"
@@ -31,10 +34,10 @@
     "LIST": {
       "FETCHING": "Hooks werden abgerufen",
       "INBOX": "Posteingang",
+      "ACTIONS": "Aktionen",
       "DELETE": {
         "BUTTON_TEXT": "Löschen"
-      },
-      "ACTIONS": "Aktionen"
+      }
     },
     "ADD": {
       "FORM": {
@@ -43,6 +46,7 @@
           "PLACEHOLDER": "Posteingang auswählen"
         },
         "SUBMIT": "Erstellen",
+        "VALIDATING_OPENAI": "Wird mit OpenAI überprüft ...",
         "CANCEL": "Abbrechen"
       },
       "API": {
@@ -58,9 +62,6 @@
     },
     "SIDEBAR_DESCRIPTION": {
       "DIALOGFLOW": "Dialogflow is a natural language processing platform for building conversational interfaces. Integrating it with {installationName} lets bots handle queries first and transfer them to agents when needed. It helps qualify leads and reduce agent workload by answering FAQs. To add Dialogflow, create a Service Account in Google Console and share the credentials. Refer to the docs for details"
-    },
-    "COUNT": "{n} integration | {n} integrations",
-    "SEARCH_PLACEHOLDER": "Search...",
-    "NO_RESULTS": "No results found matching your search"
+    }
   }
 }

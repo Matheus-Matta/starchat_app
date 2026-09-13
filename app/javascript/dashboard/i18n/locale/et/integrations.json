@@ -1,25 +1,27 @@
 {
   "INTEGRATION_SETTINGS": {
     "SHOPIFY": {
+      "HEADER": "Shopify",
       "DELETE": {
-        "TITLE": "Delete Shopify Integration",
-        "MESSAGE": "Are you sure you want to delete the Shopify integration?"
+        "TITLE": "Kustuta Shopify integratsioon",
+        "MESSAGE": "Kas oled kindel, et soovid Shopify integratsiooni kustutada?"
       },
       "STORE_URL": {
-        "TITLE": "Connect Shopify Store",
-        "LABEL": "Store URL",
+        "TITLE": "Ühenda Shopify pood",
+        "LABEL": "Poekeskkonna URL",
         "PLACEHOLDER": "your-store.myshopify.com",
-        "HELP": "Enter your Shopify store's myshopify.com URL",
-        "CANCEL": "Cancel",
-        "SUBMIT": "Connect Store"
+        "HELP": "Sisesta oma Shopify poe myshopify.com URL",
+        "CANCEL": "Tühista",
+        "SUBMIT": "Ühenda pood"
       },
-      "ERROR": "There was an error connecting to Shopify. Please try again or contact support if the issue persists.",
-      "HEADER": "Shopify"
+      "ERROR": "Shopifyga ühendamisel tekkis viga. Palun proovi uuesti või võta ühendust klienditoega, kui probleem püsib."
     },
-    "HEADER": "Integrations",
-    "DESCRIPTION": "Starchats integrates with multiple tools and services to improve your team's efficiency. Explore the list below to configure your favorite apps.",
-    "LEARN_MORE": "Learn more about integrations",
-    "LOADING": "Fetching integrations",
+    "HEADER": "Integratsioonid",
+    "DESCRIPTION": "Starchats integreerub mitmete tööriistade ja teenustega, et parandada teie meeskonna efektiivsust. Uuri allolevat nimekirja, et seadistada oma lemmikrakendused.",
+    "LEARN_MORE": "Lisateave integratsioonide kohta",
+    "LOADING": "Laaditakse integratsioone",
+    "SEARCH_PLACEHOLDER": "Search integrations...",
+    "NO_RESULTS": "No integrations found matching your search",
     "COSMOS": {
       "DISABLED": "Cosmos ei ole teie kontol aktiveeritud.",
       "CLICK_HERE_TO_CONFIGURE": "Klõpsake siin seadistamiseks",
@@ -27,81 +29,14 @@
       "FAILED_TO_LOAD_CONSOLE": "Cosmos Console’i laadimine ebaõnnestus. Palun värskenda lehte ja proovi uuesti."
     },
     "WEBHOOK": {
-      "SUBSCRIBED_EVENTS": "Subscribed Events",
-      "LEARN_MORE": "Learn more about webhooks",
-      "FORM": {
-        "CANCEL": "Cancel",
-        "DESC": "Webhook events provide you the realtime information about what's happening in your Starchats account. Please enter a valid URL to configure a callback.",
-        "SUBSCRIPTIONS": {
-          "LABEL": "Events",
-          "EVENTS": {
-            "CONVERSATION_CREATED": "Conversation Created",
-            "CONVERSATION_STATUS_CHANGED": "Conversation Status Changed",
-            "CONVERSATION_UPDATED": "Conversation Updated",
-            "MESSAGE_CREATED": "Message created",
-            "MESSAGE_UPDATED": "Message updated",
-            "WEBWIDGET_TRIGGERED": "Live chat widget opened by the user",
-            "CONTACT_CREATED": "Contact created",
-            "CONTACT_UPDATED": "Contact updated",
-            "CONVERSATION_TYPING_ON": "Conversation Typing On",
-            "CONVERSATION_TYPING_OFF": "Conversation Typing Off"
-          }
-        },
-        "NAME": {
-          "LABEL": "Webhook Name",
-          "PLACEHOLDER": "Enter the name of the webhook"
-        },
-        "END_POINT": {
-          "LABEL": "Webhook URL",
-          "PLACEHOLDER": "Example: {webhookExampleURL}",
-          "ERROR": "Please enter a valid URL"
-        },
-        "EDIT_SUBMIT": "Update webhook",
-        "ADD_SUBMIT": "Create webhook"
-      },
-      "TITLE": "Webhook",
-      "CONFIGURE": "Configure",
-      "HEADER": "Webhook settings",
-      "HEADER_BTN_TXT": "Add new webhook",
-      "LOADING": "Fetching attached webhooks",
-      "SEARCH_404": "There are no items matching this query",
-      "SIDEBAR_TXT": "<p><b>Webhooks</b> </p> <p>Webhooks are HTTP callbacks which can be defined for every account. They are triggered by events like message creation in Starchats. You can create more than one webhook for this account. <br /><br /> For creating a <b>webhook</b>, click on the <b>Add new webhook</b> button. You can also remove any existing webhook by clicking on the Delete button.</p>",
-      "LIST": {
-        "404": "There are no webhooks configured for this account.",
-        "TITLE": "Manage webhooks",
-        "TABLE_HEADER": {
-          "WEBHOOK_ENDPOINT": "Webhook endpoint",
-          "ACTIONS": "Actions"
-        }
-      },
-      "EDIT": {
-        "BUTTON_TEXT": "Edit",
-        "TITLE": "Edit webhook",
-        "API": {
-          "SUCCESS_MESSAGE": "Webhook configuration updated successfully",
-          "ERROR_MESSAGE": "Could not connect to Woot Server, Please try again later"
-        }
-      },
-      "ADD": {
-        "CANCEL": "Cancel",
-        "TITLE": "Add new webhook",
-        "API": {
-          "SUCCESS_MESSAGE": "Webhook configuration added successfully",
-          "ERROR_MESSAGE": "Could not connect to Woot Server, Please try again later"
-        }
-      },
-      "DELETE": {
-        "BUTTON_TEXT": "Delete",
-        "API": {
-          "SUCCESS_MESSAGE": "Webhook deleted successfully",
-          "ERROR_MESSAGE": "Could not connect to Woot Server, Please try again later"
-        },
-        "CONFIRM": {
-          "TITLE": "Confirm Deletion",
-          "MESSAGE": "Are you sure to delete the webhook? ({webhookURL})",
-          "YES": "Yes, Delete ",
-          "NO": "No, Keep it"
-        }
+      "SUBSCRIBED_EVENTS": "Tellitud sündmused",
+      "LEARN_MORE": "Lisateave veebikonksude kohta",
+      "PAYWALL": {
+        "TITLE": "Webhooks are available on paid plans",
+        "AVAILABLE_ON": "Use webhooks to receive real-time events from your Starchats account.",
+        "UPGRADE_PROMPT": "Upgrade to the Startups, Business, or Enterprise plan to use webhooks.",
+        "UPGRADE_NOW": "Upgrade now",
+        "CANCEL_ANYTIME": "Change or cancel your plan anytime."
       },
       "SECRET": {
         "LABEL": "Secret",
@@ -113,95 +48,132 @@
       },
       "COUNT": "{n} webhook | {n} webhooks",
       "SEARCH_PLACEHOLDER": "Search webhooks...",
-      "NO_RESULTS": "No webhooks found matching your search"
+      "NO_RESULTS": "No webhooks found matching your search",
+      "FORM": {
+        "CANCEL": "Tühista",
+        "DESC": "Webhooki sündmused annavad teile reaalajas teavet selle kohta, mis teie Starchats kontol toimub. Palun sisestage kehtiv URL, et seadistada tagasikutsumine.",
+        "SUBSCRIPTIONS": {
+          "LABEL": "Sündmused",
+          "EVENTS": {
+            "CONVERSATION_CREATED": "Vestlus loodud",
+            "CONVERSATION_STATUS_CHANGED": "Vestluse olek muudetud",
+            "CONVERSATION_UPDATED": "Vestlus uuendatud",
+            "MESSAGE_CREATED": "Sõnum loodud",
+            "MESSAGE_UPDATED": "Sõnum uuendatud",
+            "WEBWIDGET_TRIGGERED": "Kasutaja avas reaalajas vestluse vidina",
+            "CONTACT_CREATED": "Kontakt loodud",
+            "CONTACT_UPDATED": "Kontakt uuendatud",
+            "CONVERSATION_TYPING_ON": "Vestluses kirjutamise alustamine",
+            "CONVERSATION_TYPING_OFF": "Vestluses kirjutamise lõpetamine",
+            "INBOX_UPDATED": "Inbox updated"
+          }
+        },
+        "NAME": {
+          "LABEL": "Webhook Name",
+          "PLACEHOLDER": "Enter the name of the webhook"
+        },
+        "END_POINT": {
+          "LABEL": "Webhooki URL",
+          "PLACEHOLDER": "Näide: {webhookExampleURL}",
+          "ERROR": "Palun sisesta kehtiv URL"
+        },
+        "EDIT_SUBMIT": "Uuenda webhooki",
+        "ADD_SUBMIT": "Loo webhook"
+      },
+      "TITLE": "Veebikonks",
+      "CONFIGURE": "Seadista",
+      "HEADER": "Webhooki sätted",
+      "HEADER_BTN_TXT": "Lisa uus webhook",
+      "LOADING": "Laaditakse seotud webhooke",
+      "SEARCH_404": "Ühtegi selle päringuga sobivat elementi ei leitud",
+      "SIDEBAR_TXT": "<p><b>Webhookid</b> </p> <p>Webhookid on HTTP tagasikutsed, mida saab määratleda iga konto jaoks. Neid käivitavad sündmused, nagu sõnumi loomine Starchatsis. Selle konto jaoks saab luua rohkem kui ühe webhooki. <br /><br /> Uue <b>webhooki</b> loomiseks klõpsake nuppu <b>Lisa uus webhook</b>. Olemasoleva webhooki saate kustutada, klõpsates nuppu Kustuta.</p>",
+      "LIST": {
+        "404": "Selle konto jaoks pole ühtegi webhooki seadistatud.",
+        "TITLE": "Halda webhooke",
+        "TABLE_HEADER": {
+          "WEBHOOK_ENDPOINT": "Veebikonksu lõpp-punkt",
+          "ACTIONS": "Tegevused"
+        }
+      },
+      "EDIT": {
+        "BUTTON_TEXT": "Muuda",
+        "TITLE": "Muuda webhooki",
+        "API": {
+          "SUCCESS_MESSAGE": "Webhooki seadistus uuendatud edukalt",
+          "ERROR_MESSAGE": "Ei õnnestunud ühenduda Woot serveriga, palun proovi hiljem uuesti"
+        }
+      },
+      "ADD": {
+        "CANCEL": "Tühista",
+        "TITLE": "Lisa uus webhook",
+        "API": {
+          "SUCCESS_MESSAGE": "Webhooki seadistus lisatud edukalt",
+          "ERROR_MESSAGE": "Ei õnnestunud ühenduda Woot serveriga, palun proovi hiljem uuesti"
+        }
+      },
+      "DELETE": {
+        "BUTTON_TEXT": "Kustuta",
+        "API": {
+          "SUCCESS_MESSAGE": "Webhook edukalt kustutatud",
+          "ERROR_MESSAGE": "Ei õnnestunud ühenduda Woot serveriga, palun proovi hiljem uuesti"
+        },
+        "CONFIRM": {
+          "TITLE": "Kustutamise kinnitamine",
+          "MESSAGE": "Kas oled kindel, et soovid veebikonksu kustutada? ({webhookURL})",
+          "YES": "Jah, kustuta ",
+          "NO": "Ei, säilita see"
+        }
+      }
     },
     "SLACK": {
-      "DELETE": "Delete",
+      "HEADER": "Slack",
+      "DELETE": "Kustuta",
       "DELETE_CONFIRMATION": {
-        "TITLE": "Delete the integration",
-        "MESSAGE": "Are you sure you want to delete the integration? Doing so will result in the loss of access to conversations on your Slack workspace."
+        "TITLE": "Kustuta integratsioon",
+        "MESSAGE": "Kas oled kindel, et soovid integratsiooni kustutada? Seda tehes kaotad ligipääsu vestlustele oma Slack töölaual."
       },
       "HELP_TEXT": {
-        "TITLE": "How to use the Slack Integration?",
-        "BODY": "With this integration, all of your incoming conversations will be synced to the ***{selectedChannelName}*** channel in your Slack workspace. You can manage all your customer conversations right within the channel and never miss a message.\n\nHere are the main features of the integration:\n\n**Respond to conversations from within Slack:** To respond to a conversation in the ***{selectedChannelName}*** Slack channel, simply type out your message and send it as a thread. This will create a response back to the customer through Starchats. It's that simple!\n\n **Create private notes:** If you want to create private notes instead of replies, start your message with ***`note:`***. This ensures that your message is kept private and won't be visible to the customer.\n\n**Associate an agent profile:** If the person who replied on Slack has an agent profile in Starchats under the same email, the replies will be associated with that agent profile automatically. This means you can easily track who said what and when. On the other hand, when the replier doesn't have an associated agent profile, the replies will appear from the bot profile to the customer.",
-        "SELECTED": "selected"
+        "TITLE": "Kuidas kasutada Slack integratsiooni?",
+        "BODY": "Selle integratsiooni abil sünkroonitakse kõik teie saabuvad vestlused Slacki tööruumi kanali ***{selectedChannelName}*** alla. Saate hallata kõiki kliendivestlusi otse selles kanalis ega jää kunagi sõnumist ilma.\n\nPeamised integratsiooni funktsioonid on järgmised:\n\n**Vastake vestlustele otse Slackis:** Vestlusele vastamiseks kanalis ***{selectedChannelName}*** tippige lihtsalt oma sõnum ja saatke see lõimena. See saadab vastuse kliendile Starchatsi kaudu. Nii lihtne see ongi!\n\n**Looge privaatmärkmeid:** Kui soovite vastuste asemel luua privaatseid märkmeid, alustage oma sõnumit ***`note:`***-ga. See tagab, et teie sõnum jääb privaatseks ega ole kliendi jaoks nähtav.\n\n**Seostage agendi profiil:** Kui Slackis vastanud isikul on Starchatsis sama e-posti aadressiga agendi profiil, seostatakse vastused automaatselt selle profiiliga. Nii saate hõlpsasti jälgida, kes mida ja millal ütles. Kui vastajal puudub seotud agendi profiil, kuvatakse vastused kliendile boti profiililt.",
+        "SELECTED": "valitud"
       },
       "SELECT_CHANNEL": {
-        "OPTION_LABEL": "Select a channel",
-        "UPDATE": "Update",
-        "BUTTON_TEXT": "Connect channel",
-        "DESCRIPTION": "Your Slack workspace is now linked with Starchats. However, the integration is currently inactive. To activate the integration and connect a channel to Starchats, please click the button below.\n\n**Note:** If you are attempting to connect a private channel, add the Starchats app to the Slack channel before proceeding with this step.",
-        "ATTENTION_REQUIRED": "Attention required",
-        "EXPIRED": "Your Slack integration has expired. To continue receiving messages on Slack, please delete the integration and connect your workspace again."
+        "OPTION_LABEL": "Vali kanal",
+        "UPDATE": "Uuenda",
+        "BUTTON_TEXT": "Ühenda kanal",
+        "DESCRIPTION": "Sinu Slack töölaua ühendus on nüüd Starchatsiga loodud. Kuid integratsioon on hetkel inaktiivne. Integratsiooni aktiveerimiseks ja kanali ühendamiseks Starchatsiga palun klõpsa alloleval nupul.\n\n**Märkus:** Kui üritad ühendada privaatset kanalit, lisa Starchats rakendus Slacki kanalile enne selle sammu jätkamist.",
+        "ATTENTION_REQUIRED": "Nõuab tähelepanu",
+        "EXPIRED": "Sinu Slack integratsioon on aegunud. Et jätkata sõnumite vastuvõtmist Slackis, palun kustuta integratsioon ja ühenda oma töölaua uuesti."
       },
-      "UPDATE_ERROR": "There was an error updating the integration, please try again",
-      "UPDATE_SUCCESS": "The channel is connected successfully",
-      "FAILED_TO_FETCH_CHANNELS": "There was an error fetching the channels from Slack, please try again",
-      "HEADER": "Slack"
+      "UPDATE_ERROR": "Integratsiooni uuendamisel tekkis viga, palun proovi uuesti",
+      "UPDATE_SUCCESS": "Kanal on edukalt ühendatud",
+      "FAILED_TO_FETCH_CHANNELS": "Slackist kanalite toomisel tekkis viga, palun proovi uuesti"
     },
     "DYTE": {
-      "CLICK_HERE_TO_JOIN": "Click here to join",
-      "LEAVE_THE_ROOM": "Leave the room",
-      "START_VIDEO_CALL_HELP_TEXT": "Start a new video call with the customer",
-      "JOIN_ERROR": "There was an error joining the call, please try again",
-      "CREATE_ERROR": "There was an error creating a meeting link, please try again"
+      "CLICK_HERE_TO_JOIN": "Klõpsa siia, et liituda",
+      "LEAVE_THE_ROOM": "Lahku toast",
+      "START_VIDEO_CALL_HELP_TEXT": "Alusta uut videokõnet kliendiga",
+      "JOIN_ERROR": "Kõnega liitumisel tekkis viga, palun proovi uuesti",
+      "CREATE_ERROR": "Koosoleku lingi loomisel tekkis viga, palun proovi uuesti"
     },
     "OPEN_AI": {
-      "AI_ASSIST": "AI Assist",
-      "WITH_AI": " {option} with AI ",
+      "AI_ASSIST": "Tehisintellekti abi",
+      "WITH_AI": " {option} tehisintellektiga ",
       "OPTIONS": {
-        "REPLY_SUGGESTION": "Reply Suggestion",
-        "SUMMARIZE": "Summarize",
-        "REPHRASE": "Improve Writing",
-        "FIX_SPELLING_GRAMMAR": "Fix Spelling and Grammar",
-        "SHORTEN": "Shorten",
-        "EXPAND": "Expand",
-        "MAKE_FRIENDLY": "Change message tone to friendly",
-        "MAKE_FORMAL": "Use formal tone",
-        "SIMPLIFY": "Simplify",
+        "REPLY_SUGGESTION": "Vastuse soovitus",
+        "SUMMARIZE": "Kokkuvõtte tegemine",
+        "REPHRASE": "Kirjutise parandamine",
+        "FIX_SPELLING_GRAMMAR": "Paranda õigekiri ja grammatika",
+        "SHORTEN": "Lühenda",
+        "EXPAND": "Pikenda",
+        "MAKE_FRIENDLY": "Muuda sõnumi toon sõbralikuks",
+        "MAKE_FORMAL": "Kasuta ametlikku tooni",
+        "SIMPLIFY": "Lihtsusta",
         "CONFIDENT": "Use confident tone",
         "PROFESSIONAL": "Use professional tone",
         "CASUAL": "Use casual tone",
         "STRAIGHTFORWARD": "Use straightforward tone"
       },
-      "ASSISTANCE_MODAL": {
-        "DRAFT_TITLE": "Draft content",
-        "GENERATED_TITLE": "Generated content",
-        "AI_WRITING": "AI is writing",
-        "BUTTONS": {
-          "APPLY": "Use this suggestion",
-          "CANCEL": "Cancel"
-        }
-      },
-      "CTA_MODAL": {
-        "TITLE": "Integrate with OpenAI",
-        "DESC": "Bring advanced AI features to your dashboard with OpenAI's GPT models. To begin, enter the API key from your OpenAI account.",
-        "KEY_PLACEHOLDER": "Enter your OpenAI API key",
-        "BUTTONS": {
-          "NEED_HELP": "Need help?",
-          "DISMISS": "Dismiss",
-          "FINISH": "Finish Setup"
-        },
-        "DISMISS_MESSAGE": "You can setup OpenAI integration later Whenever you want.",
-        "SUCCESS_MESSAGE": "OpenAI integration setup successfully"
-      },
-      "TITLE": "Improve With AI",
-      "SUMMARY_TITLE": "Summary with AI",
-      "REPLY_TITLE": "Reply suggestion with AI",
-      "SUBTITLE": "An improved reply will be generated using AI, based on your current draft.",
-      "TONE": {
-        "TITLE": "Tone",
-        "OPTIONS": {
-          "PROFESSIONAL": "Professional",
-          "FRIENDLY": "Friendly"
-        }
-      },
-      "BUTTONS": {
-        "GENERATE": "Generate",
-        "GENERATING": "Generating...",
-        "CANCEL": "Cancel"
-      },
-      "GENERATE_ERROR": "There was an error processing the content, please verify your OpenAI API key and try again",
       "REPLY_OPTIONS": {
         "IMPROVE_REPLY": "Improve reply",
         "IMPROVE_REPLY_SELECTION": "Improve the selection",
@@ -219,178 +191,289 @@
         "SUGGESTION": "Suggest a reply",
         "SUMMARIZE": "Summarize the conversation",
         "ASK_COPILOT": "Ask Copilot"
-      }
+      },
+      "ASSISTANCE_MODAL": {
+        "DRAFT_TITLE": "Mustandi sisu",
+        "GENERATED_TITLE": "Genereeritud sisu",
+        "AI_WRITING": "Tehisintellekt kirjutab",
+        "BUTTONS": {
+          "APPLY": "Kasuta seda soovitust",
+          "CANCEL": "Tühista"
+        }
+      },
+      "CTA_MODAL": {
+        "TITLE": "Integreeru OpenAI-ga",
+        "DESC": "Too oma juhtpaneelile täiustatud tehisintellekti funktsioonid OpenAI GPT mudelite abil. Alustamiseks sisesta oma OpenAI konto API võti.",
+        "KEY_PLACEHOLDER": "Sisesta oma OpenAI API võti",
+        "BUTTONS": {
+          "NEED_HELP": "Vajad abi?",
+          "DISMISS": "Sulge",
+          "FINISH": "Lõpeta seadistamine"
+        },
+        "DISMISS_MESSAGE": "Saad OpenAI integratsiooni seadistada hiljem, millal iganes soovid.",
+        "SUCCESS_MESSAGE": "OpenAI integratsiooni seadistamine õnnestus"
+      },
+      "TITLE": "Paranda tehisintellektiga",
+      "SUMMARY_TITLE": "Kokkuvõte tehisintellektiga",
+      "REPLY_TITLE": "Vastuse soovitus tehisintellektiga",
+      "SUBTITLE": "Parem vastus genereeritakse tehisintellekti abil, lähtudes teie praegusest mustandist.",
+      "TONE": {
+        "TITLE": "Toon",
+        "OPTIONS": {
+          "PROFESSIONAL": "Professionaalne",
+          "FRIENDLY": "Sõbralik"
+        }
+      },
+      "BUTTONS": {
+        "GENERATE": "Genereeri",
+        "GENERATING": "Genereeritakse...",
+        "CANCEL": "Tühista"
+      },
+      "GENERATE_ERROR": "Sisu töötlemisel tekkis viga, palun kontrolli oma OpenAI API võtit ja proovi uuesti"
     },
     "DELETE": {
-      "BUTTON_TEXT": "Delete",
+      "BUTTON_TEXT": "Kustuta",
       "API": {
-        "SUCCESS_MESSAGE": "Integration deleted successfully"
+        "SUCCESS_MESSAGE": "Integratsioon edukalt kustutatud"
       }
     },
     "CONNECT": {
-      "BUTTON_TEXT": "Connect"
+      "BUTTON_TEXT": "Ühenda"
     },
     "DASHBOARD_APPS": {
-      "TITLE": "Dashboard Apps",
-      "HEADER_BTN_TXT": "Add a new dashboard app",
-      "SIDEBAR_TXT": "<p><b>Dashboard Apps</b></p><p>Dashboard Apps allow organizations to embed an application inside the Starchats dashboard to provide the context for customer support agents. This feature allows you to create an application independently and embed that inside the dashboard to provide user information, their orders, or their previous payment history.</p><p>When you embed your application using the dashboard in Starchats, your application will get the context of the conversation and contact as a window event. Implement a listener for the message event on your page to receive the context.</p><p>To add a new dashboard app, click on the button 'Add a new dashboard app'.</p>",
-      "DESCRIPTION": "Dashboard Apps allow organizations to embed an application inside the dashboard to provide the context for customer support agents. This feature allows you to create an application independently and embed that to provide user information, their orders, or their previous payment history.",
-      "LEARN_MORE": "Learn more about Dashboard Apps",
-      "LIST": {
-        "404": "There are no dashboard apps configured on this account yet",
-        "LOADING": "Fetching dashboard apps...",
-        "TABLE_HEADER": {
-          "NAME": "Name",
-          "ENDPOINT": "Endpoint",
-          "ACTIONS": "Actions"
-        },
-        "EDIT_TOOLTIP": "Edit app",
-        "DELETE_TOOLTIP": "Delete app"
-      },
-      "FORM": {
-        "TITLE_LABEL": "Name",
-        "TITLE_PLACEHOLDER": "Enter a name for your dashboard app",
-        "TITLE_ERROR": "A name for the dashboard app is required",
-        "URL_LABEL": "Endpoint",
-        "URL_PLACEHOLDER": "Enter the endpoint URL where your app is hosted",
-        "URL_ERROR": "A valid URL is required"
-      },
-      "CREATE": {
-        "HEADER": "Add a new dashboard app",
-        "FORM_SUBMIT": "Submit",
-        "FORM_CANCEL": "Cancel",
-        "API_SUCCESS": "Dashboard app configured successfully",
-        "API_ERROR": "We couldn't create an app. Please try again later"
-      },
-      "UPDATE": {
-        "HEADER": "Edit dashboard app",
-        "FORM_SUBMIT": "Update",
-        "FORM_CANCEL": "Cancel",
-        "API_SUCCESS": "Dashboard app updated successfully",
-        "API_ERROR": "We couldn't update the app. Please try again later"
-      },
-      "DELETE": {
-        "CONFIRM_YES": "Yes, delete it",
-        "CONFIRM_NO": "No, keep it",
-        "TITLE": "Confirm deletion",
-        "MESSAGE": "Are you sure to delete the app - {appName}?",
-        "API_SUCCESS": "Dashboard app deleted successfully",
-        "API_ERROR": "We couldn't delete the app. Please try again later"
-      },
+      "TITLE": "Töölaudade rakendused",
+      "HEADER_BTN_TXT": "Lisa uus töölauda rakendus",
+      "SIDEBAR_TXT": "<p><b>Töölauda rakendused</b></p><p>Töölauda rakendused võimaldavad organisatsioonidel manustada rakenduse Starchats töölauda, et pakkuda klienditoe agentidele konteksti. See funktsioon võimaldab teil luua rakenduse iseseisvalt ja manustada selle töölauda, et kuvada kasutajaandmeid, nende tellimusi või varasemaid makseajalugu.</p><p>Kui manustate oma rakenduse Starchats töölauda, saab teie rakendus vestluse ja kontakti konteksti aknasündmusena. Rakendusel tuleb lehel rakendada sõnumisündmuse kuulaja, et konteksti vastu võtta.</p><p>Uue töölauda rakenduse lisamiseks klõpsake nuppu 'Lisa uus töölauda rakendus'.</p>",
+      "DESCRIPTION": "Töölauda rakendused võimaldavad organisatsioonidel manustada rakenduse töölauda, et pakkuda klienditoe agentidele konteksti. See funktsioon võimaldab teil luua rakenduse iseseisvalt ja manustada selle, et kuvada kasutajaandmeid, nende tellimusi või varasemaid makseajalugu.",
+      "LEARN_MORE": "Lisateave Dashboardi rakenduste kohta",
       "COUNT": "{n} dashboard app | {n} dashboard apps",
       "SEARCH_PLACEHOLDER": "Search dashboard apps...",
-      "NO_RESULTS": "No dashboard apps found matching your search"
+      "NO_RESULTS": "No dashboard apps found matching your search",
+      "LIST": {
+        "404": "Sellel kontol pole veel ühtegi töölauda rakendust seadistatud",
+        "LOADING": "Laaditakse töölauda rakendusi...",
+        "TABLE_HEADER": {
+          "NAME": "Nimi",
+          "ENDPOINT": "Lõpp-punkt",
+          "ACTIONS": "Actions"
+        },
+        "EDIT_TOOLTIP": "Muuda rakendust",
+        "DELETE_TOOLTIP": "Kustuta rakendus"
+      },
+      "FORM": {
+        "TITLE_LABEL": "Nimi",
+        "TITLE_PLACEHOLDER": "Sisesta oma töölauda rakenduse nimi",
+        "TITLE_ERROR": "Töölauda rakenduse nimi on kohustuslik",
+        "URL_LABEL": "Lõpp-punkt",
+        "URL_PLACEHOLDER": "Sisesta lõpp-punkti URL, kus su rakendus asub",
+        "URL_ERROR": "Kehtiv URL on kohustuslik"
+      },
+      "CREATE": {
+        "HEADER": "Lisa uus töölauda rakendus",
+        "FORM_SUBMIT": "Esita",
+        "FORM_CANCEL": "Tühista",
+        "API_SUCCESS": "Töölauda rakendus seadistatud edukalt",
+        "API_ERROR": "Rakendust ei õnnestunud luua. Palun proovi hiljem uuesti"
+      },
+      "UPDATE": {
+        "HEADER": "Muuda töölauda rakendust",
+        "FORM_SUBMIT": "Uuenda",
+        "FORM_CANCEL": "Tühista",
+        "API_SUCCESS": "Töölauda rakendus uuendatud edukalt",
+        "API_ERROR": "Rakendust ei õnnestunud uuendada. Palun proovi hiljem uuesti"
+      },
+      "DELETE": {
+        "CONFIRM_YES": "Jah, kustuta see",
+        "CONFIRM_NO": "Ei, säilita see",
+        "TITLE": "Kustutamise kinnitamine",
+        "MESSAGE": "Kas oled kindel, et soovid rakenduse {appName} kustutada?",
+        "API_SUCCESS": "Töölauda rakendus kustutatud edukalt",
+        "API_ERROR": "Rakendust ei õnnestunud kustutada. Palun proovi hiljem uuesti"
+      }
     },
     "LINEAR": {
-      "ADD_OR_LINK_BUTTON": "Create/Link Linear Issue",
-      "LOADING": "Fetching linear issues...",
-      "LOADING_ERROR": "There was an error fetching the linear issues, please try again",
-      "CREATE": "Create",
+      "HEADER": "Linear",
+      "ADD_OR_LINK_BUTTON": "Loo/Ühenda Linear probleem",
+      "LOADING": "Laaditakse Linear probleeme...",
+      "LOADING_ERROR": "Linear probleemide toomisel tekkis viga, palun proovi uuesti",
+      "CREATE": "Loo",
       "LINK": {
-        "SEARCH": "Search issues",
-        "SELECT": "Select issue",
-        "TITLE": "Link",
-        "EMPTY_LIST": "No linear issues found",
-        "LOADING": "Loading",
-        "ERROR": "There was an error fetching the linear issues, please try again",
-        "LINK_SUCCESS": "Issue linked successfully",
-        "LINK_ERROR": "There was an error linking the issue, please try again",
-        "LINK_TITLE": "Conversation (#{conversationId}) with {name}"
+        "SEARCH": "Otsi probleeme",
+        "SELECT": "Vali probleem",
+        "TITLE": "Ühenda",
+        "EMPTY_LIST": "Linear probleeme ei leitud",
+        "LOADING": "Laadimine",
+        "ERROR": "Linear probleemide toomisel tekkis viga, palun proovi uuesti",
+        "LINK_SUCCESS": "Probleem edukalt ühendatud",
+        "LINK_ERROR": "Probleemi ühendamisel tekkis viga, palun proovi uuesti",
+        "LINK_TITLE": "Vestlus (#{conversationId}) kasutajaga {name}"
       },
       "ADD_OR_LINK": {
-        "TITLE": "Create/link linear issue",
-        "DESCRIPTION": "Create Linear issues from conversations, or link existing ones for seamless tracking.",
+        "TITLE": "Loo/ühenda Linear probleem",
+        "DESCRIPTION": "Loo Linear probleeme vestlustest või ühenda olemasolevad sujuvaks jälgimiseks.",
         "FORM": {
           "TITLE": {
-            "LABEL": "Title",
-            "PLACEHOLDER": "Enter title",
-            "REQUIRED_ERROR": "Title is required"
+            "LABEL": "Pealkiri",
+            "PLACEHOLDER": "Sisesta pealkiri",
+            "REQUIRED_ERROR": "Pealkiri on kohustuslik"
           },
           "DESCRIPTION": {
-            "LABEL": "Description",
-            "PLACEHOLDER": "Enter description"
+            "LABEL": "Kirjeldus",
+            "PLACEHOLDER": "Sisesta kirjeldus"
           },
           "TEAM": {
-            "LABEL": "Team",
-            "PLACEHOLDER": "Select team",
-            "SEARCH": "Search team",
-            "REQUIRED_ERROR": "Team is required"
+            "LABEL": "Meeskond",
+            "PLACEHOLDER": "Vali meeskond",
+            "SEARCH": "Otsi meeskonda",
+            "REQUIRED_ERROR": "Meeskond on kohustuslik"
           },
           "ASSIGNEE": {
-            "LABEL": "Assignee",
-            "PLACEHOLDER": "Select assignee",
-            "SEARCH": "Search assignee"
+            "LABEL": "Vastutaja",
+            "PLACEHOLDER": "Vali vastutaja",
+            "SEARCH": "Otsi vastutajat"
           },
           "PRIORITY": {
-            "LABEL": "Priority",
-            "PLACEHOLDER": "Select priority",
-            "SEARCH": "Search priority"
+            "LABEL": "Prioriteet",
+            "PLACEHOLDER": "Vali prioriteet",
+            "SEARCH": "Otsi prioriteeti"
           },
           "LABEL": {
-            "LABEL": "Label",
-            "PLACEHOLDER": "Select label",
-            "SEARCH": "Search label"
+            "LABEL": "Silt",
+            "PLACEHOLDER": "Vali silt",
+            "SEARCH": "Otsi silti"
           },
           "STATUS": {
-            "LABEL": "Status",
-            "PLACEHOLDER": "Select status",
-            "SEARCH": "Search status"
+            "LABEL": "Staatus",
+            "PLACEHOLDER": "Vali olek",
+            "SEARCH": "Otsi olekut"
           },
           "PROJECT": {
-            "LABEL": "Project",
-            "PLACEHOLDER": "Select project",
-            "SEARCH": "Search project"
+            "LABEL": "Projekt",
+            "PLACEHOLDER": "Vali projekt",
+            "SEARCH": "Otsi projekti"
           }
         },
-        "CREATE": "Create",
-        "CANCEL": "Cancel",
-        "CREATE_SUCCESS": "Issue created successfully",
-        "CREATE_ERROR": "There was an error creating the issue, please try again",
-        "LOADING_TEAM_ERROR": "There was an error fetching the teams, please try again",
-        "LOADING_TEAM_ENTITIES_ERROR": "There was an error fetching the team entities, please try again"
+        "CREATE": "Loo",
+        "CANCEL": "Tühista",
+        "CREATE_SUCCESS": "Probleem edukalt loodud",
+        "CREATE_ERROR": "Probleemi loomisel tekkis viga, palun proovi uuesti",
+        "LOADING_TEAM_ERROR": "Meeskondade toomisel tekkis viga, palun proovi uuesti",
+        "LOADING_TEAM_ENTITIES_ERROR": "Meeskonna üksuste toomisel tekkis viga, palun proovi uuesti"
       },
       "ISSUE": {
-        "STATUS": "Status",
-        "PRIORITY": "Priority",
-        "ASSIGNEE": "Assignee",
-        "LABELS": "Labels",
-        "CREATED_AT": "Created at {createdAt}"
+        "STATUS": "Staatus",
+        "PRIORITY": "Prioriteet",
+        "ASSIGNEE": "Vastutaja",
+        "LABELS": "Sildid",
+        "CREATED_AT": "Loodud {createdAt}"
       },
       "UNLINK": {
-        "TITLE": "Unlink",
-        "SUCCESS": "Issue unlinked successfully",
-        "ERROR": "There was an error unlinking the issue, please try again"
+        "TITLE": "Ühenda lahti",
+        "SUCCESS": "Probleem edukalt lahti ühendatud",
+        "ERROR": "Probleemi lahtiühendamisel tekkis viga, palun proovi uuesti"
       },
-      "NO_LINKED_ISSUES": "No linked issues found",
+      "NO_LINKED_ISSUES": "Seotud probleeme ei leitud",
       "DELETE": {
-        "TITLE": "Are you sure you want to delete the integration?",
-        "MESSAGE": "Are you sure you want to delete the integration?",
-        "CONFIRM": "Yes, delete",
-        "CANCEL": "Cancel"
+        "TITLE": "Kas olete kindel, et soovite integratsiooni kustutada?",
+        "MESSAGE": "Kas olete kindel, et soovite integratsiooni kustutada?",
+        "CONFIRM": "Jah, kustuta",
+        "CANCEL": "Tühista"
       },
       "CTA": {
-        "TITLE": "Connect to Linear",
-        "AGENT_DESCRIPTION": "Linear workspace is not connected. Request your administrator to connect a workspace to use this integration.",
-        "DESCRIPTION": "Linear workspace is not connected. Click the button below to connect your workspace to use this integration.",
-        "BUTTON_TEXT": "Connect Linear workspace"
-      },
-      "HEADER": "Linear"
+        "TITLE": "Ühenda Lineariga",
+        "AGENT_DESCRIPTION": "Linear töökeskkond pole ühendatud. Palu administraatoril töökeskkond ühendada, et seda integratsiooni kasutada.",
+        "DESCRIPTION": "Linear töökeskkond pole ühendatud. Ühenda oma töökeskkond selle integratsiooni kasutamiseks, vajutades allolevat nuppu.",
+        "BUTTON_TEXT": "Ühenda Linear workspace"
+      }
     },
     "NOTION": {
+      "HEADER": "Notion",
       "DELETE": {
-        "TITLE": "Are you sure you want to delete the Notion integration?",
-        "MESSAGE": "Deleting this integration will remove access to your Notion workspace and stop all related functionality.",
-        "CONFIRM": "Yes, delete",
-        "CANCEL": "Cancel"
-      },
-      "HEADER": "Notion"
-    },
-    "SEARCH_PLACEHOLDER": "Search integrations...",
-    "NO_RESULTS": "No integrations found matching your search"
+        "TITLE": "Kas oled kindel, et soovid Notioni integratsiooni kustutada?",
+        "MESSAGE": "Integratsiooni kustutamine eemaldab juurdepääsu sinu Notioni workspace'ile ja peatab kõik seotud funktsioonid.",
+        "CONFIRM": "Jah, kustuta",
+        "CANCEL": "Tühista"
+      }
+    }
   },
   "COSMOS": {
     "NAME": "Kapten",
     "HEADER_KNOW_MORE": "Lisateave",
+    "OVERVIEW": {
+      "HEADER": "Ülevaade",
+      "WELCOME": {
+        "LABEL": "Cosmos summary",
+        "LOADING": "Generating summary…"
+      },
+      "INBOX_BANNER": {
+        "TEXT": "This assistant isn't connected to any inbox yet, so it won't respond to conversations.",
+        "ACTION": "Connect inbox",
+        "DISMISS": "Dismiss"
+      },
+      "COVERAGE_BANNER": {
+        "TEXT": "{count} FAQ suggestions are ready for review, keeping coverage at {coverage}%. Approve them so your assistant can resolve more on its own.",
+        "ACTION": "Review suggestions",
+        "DISMISS": "Dismiss"
+      },
+      "RANGES": {
+        "LAST_DAYS": "Last {count} days",
+        "THIS_MONTH": "Käesolev kuu",
+        "LAST_MONTH": "Eelmine kuu"
+      },
+      "METRICS": {
+        "HANDLED": {
+          "LABEL": "Conversations handled",
+          "HINT": "Distinct conversations this assistant replied in."
+        },
+        "AUTO_RESOLUTION": {
+          "LABEL": "Auto-resolution rate",
+          "HINT": "Share of handled conversations closed without a human reply."
+        },
+        "HANDOFF": {
+          "LABEL": "Handoff rate",
+          "HINT": "Share of handled conversations escalated to a human agent."
+        },
+        "HOURS_SAVED": {
+          "LABEL": "Time saved",
+          "HINT": "Estimate: Cosmos replies times ~2 minutes of assumed agent effort per reply. Directional, not measured labor."
+        },
+        "REOPEN": {
+          "LABEL": "Reopen rate",
+          "HINT": "Auto-resolved conversations that were reopened afterwards."
+        },
+        "DEPTH": {
+          "LABEL": "Messages / conversation",
+          "HINT": "Average replies the assistant sends per conversation."
+        }
+      },
+      "DRILLDOWN": {
+        "EMPTY": "No records found for this metric.",
+        "ERROR": "Could not load records. Please try again.",
+        "LOAD_MORE": "Load more",
+        "RESULT_COUNT_CONVERSATION": "{count} conversation | {count} conversations"
+      },
+      "KNOWLEDGE": {
+        "TITLE": "Knowledge coverage",
+        "COVERAGE": "{pct}% approved",
+        "APPROVED": "Approved FAQs",
+        "SUGGESTIONS": "FAQ suggestions",
+        "DOCUMENTS": "Dokumendid"
+      },
+      "LINKS": {
+        "DOCS": {
+          "TITLE": "Cosmos docs",
+          "DESCRIPTION": "Guides and how-tos for Cosmos"
+        },
+        "PLAYGROUND": {
+          "TITLE": "Mänguväljak",
+          "DESCRIPTION": "Test this assistant's replies"
+        },
+        "BILLING": {
+          "TITLE": "Arveldamine",
+          "DESCRIPTION": "Manage credits and plan"
+        }
+      }
+    },
     "ASSISTANT_SWITCHER": {
       "ASSISTANTS": "Abilised",
       "SWITCH_ASSISTANT": "Vaheta assistentide vahel",
@@ -439,7 +522,19 @@
       "MESSAGE_PLACEHOLDER": "Sisesta oma sõnum...",
       "HEADER": "Mänguväljak",
       "DESCRIPTION": "Kasuta seda mänguväljakut, et saata assistendile sõnumeid ja kontrollida, kas ta vastab täpselt, kiiresti ja soovitud tooniga.",
-      "CREDIT_NOTE": "Siin saadetud sõnumid arvestatakse Cosmos krediitide hulka."
+      "CREDIT_NOTE": "Siin saadetud sõnumid arvestatakse Cosmosi krediitide hulka."
+    },
+    "PAYWALL": {
+      "TITLE": "Uuenda, et kasutada Cosmos AI-d",
+      "AVAILABLE_ON": "Cosmos ei ole tasuta plaanis saadaval.",
+      "UPGRADE_PROMPT": "Uuendage oma plaani, et saada ligipääs meie assistentidele, copiloti ja muule.",
+      "UPGRADE_NOW": "Uuenda kohe",
+      "CANCEL_ANYTIME": "Saate oma plaani igal ajal muuta või tühistada"
+    },
+    "ENTERPRISE_PAYWALL": {
+      "AVAILABLE_ON": "Cosmos AI on saadaval ainult ettevõtte plaanides.",
+      "UPGRADE_PROMPT": "Uuendage oma plaani, et saada ligipääs meie assistentidele, copiloti ja muule.",
+      "ASK_ADMIN": "Palun pöörduge uuenduse saamiseks oma administraatori poole."
     },
     "BANNER": {
       "RESPONSES": "Olete kasutanud üle 80% oma vastuste piirist. Cosmos AI kasutamise jätkamiseks palun uuendage.",
@@ -480,10 +575,6 @@
           "LABEL": "Nimi",
           "PLACEHOLDER": "Sisesta assistendi nimi",
           "ERROR": "Nimi on kohustuslik"
-        },
-        "TEMPERATURE": {
-          "LABEL": "Vastuse loovus",
-          "DESCRIPTION": "Reguleeri, kui loomingulised või piiratud peaksid assistendi vastused olema. Madalam väärtus annab täpsemaid ja ennustatavamaid vastuseid, kõrgem väärtus võimaldab loomingulisemaid ja mitmekesisemaid tulemusi."
         },
         "DESCRIPTION": {
           "LABEL": "Kirjeldus",
@@ -726,6 +817,7 @@
     "DOCUMENTS": {
       "HEADER": "Dokumendid",
       "ADD_NEW": "Loo uus dokument",
+      "FAQ_COUNT": "{n} FAQ | {n} FAQs",
       "SELECTED": "{count} valitud",
       "SELECT_ALL": "Select all ({count})",
       "UNSELECT_ALL": "Unselect all ({count})",
@@ -785,7 +877,27 @@
       },
       "RELATED_RESPONSES": {
         "TITLE": "Seotud KKK-d",
-        "DESCRIPTION": "Need KKK-d on loodud otse dokumendist."
+        "EMPTY": "No FAQs have been generated from this document yet."
+      },
+      "DETAILS": {
+        "DESCRIPTION": "Review the crawled content and the FAQs generated from this source.",
+        "SOURCE": "Source",
+        "GENERATED_FAQS": "Generated FAQs",
+        "LAST_UPDATED": "Last updated",
+        "NOT_AVAILABLE": "Pole saadaval",
+        "CONTENT_TAB": "Crawled content",
+        "PDF_TAB": "PDF details",
+        "CONTENT_TITLE": "Crawled content",
+        "PDF_TITLE": "PDF file",
+        "PDF_DESCRIPTION": "Review the original PDF source.",
+        "CHARACTER_COUNT": "{count} characters extracted",
+        "COPY_CONTENT": "Kopeeri",
+        "COPY_SUCCESS": "Crawled content copied to clipboard",
+        "COPY_ERROR": "Could not copy crawled content",
+        "VIEW_RAW": "View raw",
+        "VIEW_PREVIEW": "View preview",
+        "UNREADABLE_CONTENT": "Readable content could not be extracted from this document. You can view the raw extracted content.",
+        "EMPTY_CONTENT": "No crawled content is available for this document yet."
       },
       "FORM_DESCRIPTION": "Sisesta dokumendi URL, et lisada see teadmiste allikana ja vali abiline, kellega see seostada.",
       "CREATE": {
@@ -825,7 +937,7 @@
         "ERROR_MESSAGE": "Dokumendi kustutamisel tekkis viga, palun proovi uuesti."
       },
       "OPTIONS": {
-        "VIEW_RELATED_RESPONSES": "Vaata seotud vastuseid",
+        "VIEW_DETAILS": "Vaata üksikasju",
         "SYNC_NOW": "Refresh now",
         "RETRY_SYNC": "Retry refresh",
         "DELETE_DOCUMENT": "Kustuta dokument"
@@ -837,7 +949,7 @@
         "FILTERED_SUBTITLE": "Try changing the source, status, or search term.",
         "FEATURE_SPOTLIGHT": {
           "TITLE": "Cosmos Document",
-          "NOTE": "Dokument Cosmos on abimehe teadmiste allikas. Ühendades oma abikeskuse või juhendid, saab Cosmos sisu analüüsida ja pakkuda täpseid vastuseid kliendipäringutele."
+          "NOTE": "Dokument Cosmosis on abimehe teadmiste allikas. Ühendades oma abikeskuse või juhendid, saab Cosmos sisu analüüsida ja pakkuda täpseid vastuseid kliendipäringutele."
         }
       }
     },
@@ -874,6 +986,18 @@
         "CONFIRM": "Yes, delete",
         "SUCCESS_MESSAGE": "Custom tool deleted successfully",
         "ERROR_MESSAGE": "Failed to delete custom tool"
+      },
+      "PAYWALL": {
+        "TITLE": "Upgrade to use tools with Cosmos",
+        "AVAILABLE_ON": "Cosmos Tools are only available in Business and Enterprise plans. Please upgrade to Business plan to use the feature.",
+        "UPGRADE_PROMPT": "",
+        "UPGRADE_NOW": "Open billing",
+        "CANCEL_ANYTIME": ""
+      },
+      "ENTERPRISE_PAYWALL": {
+        "AVAILABLE_ON": "Cosmos Tools are only available in the paid plans.",
+        "UPGRADE_PROMPT": "Please upgrade to a paid plan to use this feature.",
+        "ASK_ADMIN": "Please reach out to your administrator for the upgrade."
       },
       "TEST": {
         "BUTTON": "Test connection",
@@ -960,7 +1084,6 @@
     },
     "RESPONSES": {
       "HEADER": "KKK-d",
-      "PENDING_FAQS": "Pending FAQs",
       "ADD_NEW": "Loo uus KKK",
       "DOCUMENTABLE": {
         "CONVERSATION": "Vestlus #{id}"
@@ -969,12 +1092,10 @@
       "SELECT_ALL": "Select all ({count})",
       "UNSELECT_ALL": "Unselect all ({count})",
       "SEARCH_PLACEHOLDER": "Search FAQs...",
-      "BULK_APPROVE_BUTTON": "Kinnita",
-      "BULK_DELETE_BUTTON": "Kustuta",
-      "BULK_APPROVE": {
-        "SUCCESS_MESSAGE": "KKK-d kinnitati edukalt",
-        "ERROR_MESSAGE": "KKK-de kinnitamisel tekkis viga, palun proovige uuesti."
+      "ERRORS": {
+        "LOAD": "There was an error loading FAQs. Please try again."
       },
+      "BULK_DELETE_BUTTON": "Kustuta",
       "BULK_DELETE": {
         "TITLE": "Kustutada KKK-d?",
         "DESCRIPTION": "Kas olete kindel, et soovite valitud KKK-d kustutada? Seda toimingut ei saa tagasi võtta.",
@@ -989,20 +1110,9 @@
         "SUCCESS_MESSAGE": "KKK kustutati edukalt",
         "ERROR_MESSAGE": "KKK kustutamisel tekkis viga, palun proovige uuesti."
       },
-      "FILTER": {
-        "ASSISTANT": "Assistent: {selected}",
-        "STATUS": "Staatus: {selected}",
-        "ALL_ASSISTANTS": "Kõik"
-      },
-      "STATUS": {
-        "TITLE": "Staatus",
-        "PENDING": "Ootel",
-        "APPROVED": "Kinnitatud",
-        "ALL": "Kõik"
-      },
-      "PENDING_BANNER": {
-        "TITLE": "Cosmos has found some FAQs your customers were looking for.",
-        "ACTION": "Click here to review"
+      "SUGGESTIONS_BANNER": {
+        "TITLE": "Cosmos grouped recurring customer questions into FAQ suggestions.",
+        "ACTION": "Review suggestions"
       },
       "FORM_DESCRIPTION": "Lisage küsimus ja sellele vastav vastus teadmistebaasi ning valige assistent, kellega see peaks olema seotud.",
       "CREATE": {
@@ -1035,13 +1145,49 @@
       },
       "EMPTY_STATE": {
         "TITLE": "KKK-sid ei leitud",
-        "NO_PENDING_TITLE": "There are no more pending FAQs to review",
         "SUBTITLE": "KKK-d aitavad teie assistendil pakkuda klientide küsimustele kiireid ja täpseid vastuseid. Neid saab automaatselt teie sisu põhjal genereerida või käsitsi lisada.",
         "CLEAR_SEARCH": "Clear active filters",
         "FEATURE_SPOTLIGHT": {
           "TITLE": "Cosmos KKK",
           "NOTE": "Cosmos KKK tuvastab levinud kliendiküsimused—nii need, mis puuduvad teadmistebaasist kui ka korduma kippuvad—ja loob asjakohased KKK-d toe parandamiseks. Saad iga ettepaneku üle vaadata ja otsustada, kas see kinnitada või tagasi lükata."
         }
+      }
+    },
+    "FAQ_SUGGESTIONS": {
+      "HEADER": "FAQ suggestions",
+      "SEARCH_PLACEHOLDER": "Search suggestions...",
+      "QUEUE_COUNT": "{count} suggestion to review | {count} suggestions to review",
+      "QUEUE_HINT": "Ranked by customer demand",
+      "SOURCE_COUNT": "{count} conversation | {count} conversations",
+      "REVIEW": "Review sources",
+      "APPROVE": "Kinnita",
+      "APPROVE_FAQ": "Approve FAQ",
+      "DISMISS": "Dismiss",
+      "SAVE": "Salvesta muudatused",
+      "DETAILS": {
+        "TITLE": "Review FAQ suggestion",
+        "DESCRIPTION": "Cosmos grouped {count} conversation into this suggestion. Review the evidence and refine the FAQ before approval. | Cosmos grouped {count} conversations into this suggestion. Review the evidence and refine the FAQ before approval.",
+        "SOURCES": "Source conversations",
+        "SOURCE_PROGRESS": "{visible} of {total}",
+        "NO_SOURCES": "No accessible source conversations were found.",
+        "RETRY": "Retry"
+      },
+      "EMPTY_STATE": {
+        "TITLE": "The review queue is clear",
+        "SUBTITLE": "New FAQ suggestions will appear here when they are ready to review.",
+        "CLEAR_SEARCH": "Clear search"
+      },
+      "SUCCESS": {
+        "APPROVED": "FAQ approved and added to Cosmos's knowledge.",
+        "DISMISSED": "Suggestion dismissed.",
+        "SAVED": "Suggestion updated."
+      },
+      "ERRORS": {
+        "LOAD": "There was an error loading FAQ suggestions. Please try again.",
+        "LOAD_DETAILS": "There was an error loading the source conversations.",
+        "APPROVE": "There was an error approving the FAQ. Please try again.",
+        "DISMISS": "There was an error dismissing the suggestion. Please try again.",
+        "SAVE": "There was an error saving the suggestion. Please try again."
       }
     },
     "INBOXES": {

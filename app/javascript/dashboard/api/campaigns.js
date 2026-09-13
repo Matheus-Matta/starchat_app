@@ -1,4 +1,5 @@
 /* global axios */
+
 import ApiClient from './ApiClient';
 
 class CampaignsAPI extends ApiClient {
@@ -27,6 +28,16 @@ class CampaignsAPI extends ApiClient {
     // Forwards the full payload: ids / identifiers / phones / emails,
     // plus optional create_missing and phone_names for phone imports.
     return axios.post(`${this.url}/match_contacts`, payload);
+  }
+
+  analyticsMetrics(id) {
+    return axios.get(`${this.url}/${id}/analytics/metrics`);
+  }
+
+  analyticsContacts(id, { status, page } = {}) {
+    return axios.get(`${this.url}/${id}/analytics/contacts`, {
+      params: { status, page },
+    });
   }
 }
 

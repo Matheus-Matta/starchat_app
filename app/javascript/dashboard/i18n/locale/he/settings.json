@@ -36,28 +36,28 @@
         }
       },
       "INTERFACE_SECTION": {
-        "TITLE": "Interface",
-        "NOTE": "Customize the look and feel of your Starchats dashboard.",
+        "TITLE": "ממשק",
+        "NOTE": "התאם אישית את המראה והתחושה של לוח המחוונים שלך ב-Starchats.",
         "FONT_SIZE": {
-          "TITLE": "Font size",
-          "NOTE": "Adjust the text size across the dashboard based on your preference.",
-          "UPDATE_SUCCESS": "Your font settings have been updated successfully",
-          "UPDATE_ERROR": "There is an error while updating the font settings, please try again",
+          "TITLE": "גודל גופן",
+          "NOTE": "התאם את גודל הטקסט ברחבי לוח המחוונים בהתבסס על ההעדפה שלך.",
+          "UPDATE_SUCCESS": "הגדרות הגופן שלך עודכנו בהצלחה",
+          "UPDATE_ERROR": "אירעה שגיאה בעדכון הגדרות הגופן, אנא נסה שוב",
           "OPTIONS": {
-            "SMALLER": "Smaller",
-            "SMALL": "Small",
+            "SMALLER": "קטן יותר",
+            "SMALL": "קטן",
             "DEFAULT": "ברירת מחדל",
-            "LARGE": "Large",
-            "LARGER": "Larger",
-            "EXTRA_LARGE": "Extra Large"
+            "LARGE": "גדול",
+            "LARGER": "גדול יותר",
+            "EXTRA_LARGE": "גדול במיוחד"
           }
         },
         "LANGUAGE": {
-          "TITLE": "Preferred Language",
-          "NOTE": "Choose the language you want to use.",
-          "UPDATE_SUCCESS": "Your Language settings have been updated successfully",
-          "UPDATE_ERROR": "There is an error while updating the language settings, please try again",
-          "USE_ACCOUNT_DEFAULT": "Use account default"
+          "TITLE": "שפה מועדפת",
+          "NOTE": "בחר את השפה שבה ברצונך להשתמש.",
+          "UPDATE_SUCCESS": "הגדרות השפה שלך עודכנו בהצלחה",
+          "UPDATE_ERROR": "אירעה שגיאה בעדכון הגדרות השפה, אנא נסה שוב",
+          "USE_ACCOUNT_DEFAULT": "השתמש בברירת המחדל של החשבון"
         }
       },
       "MESSAGE_SIGNATURE_SECTION": {
@@ -81,37 +81,54 @@
         "NOTE": "עדכון הסיסמה שלך יאפס את הכניסות שלך במספר מכשירים.",
         "BTN_TEXT": "שנה סיסמא"
       },
+      "SECURITY_SECTION": {
+        "TITLE": "אבטחה",
+        "NOTE": "נהל תכונות אבטחה נוספות עבור חשבונך.",
+        "MFA_BUTTON": "Manage Two-Factor Authentication"
+      },
+      "SESSIONS_SECTION": {
+        "TITLE": "Active Sessions",
+        "NOTE": "These are the devices currently logged in to your account.",
+        "CURRENT": "Current session",
+        "REVOKE": "Revoke",
+        "REVOKE_SUCCESS": "Session revoked successfully",
+        "REVOKE_ERROR": "Unable to revoke session. Please try again.",
+        "FETCH_ERROR": "Unable to fetch sessions. Please try again.",
+        "LAST_ACTIVE": "Last active",
+        "UNKNOWN_DEVICE": "Unknown device"
+      },
       "ACCESS_TOKEN": {
         "TITLE": "אסימון",
         "NOTE": "משמש לחיבורי API",
+        "PAID_PLAN_NOTE": "API access tokens are available on paid plans.",
         "COPY": "עותק",
-        "RESET": "Reset",
-        "CONFIRM_RESET": "Are you sure?",
-        "CONFIRM_HINT": "Click again to confirm",
-        "RESET_SUCCESS": "Access token regenerated successfully",
-        "RESET_ERROR": "Unable to regenerate access token. Please try again"
+        "RESET": "איפוס",
+        "CONFIRM_RESET": "האם אתה בטוח?",
+        "CONFIRM_HINT": "לחץ שוב כדי לאשר",
+        "RESET_SUCCESS": "אסימון הגישה נוצר מחדש בהצלחה",
+        "RESET_ERROR": "לא ניתן ליצור מחדש את אסימון הגישה. אנא נסה שוב"
       },
       "AUDIO_NOTIFICATIONS_SECTION": {
-        "TITLE": "Audio Alerts",
-        "NOTE": "Enable audio alerts in dashboard for new messages and conversations.",
-        "PLAY": "Play sound",
+        "TITLE": "התראות שמע",
+        "NOTE": "הפעל התראות שמע בלוח המחוונים עבור הודעות ושיחות חדשות.",
+        "PLAY": "הפעל צליל",
         "ALERT_TYPES": {
           "NONE": "כלום",
           "MINE": "הוקצה",
           "ALL": "הכל",
-          "ASSIGNED": "My assigned conversations",
-          "UNASSIGNED": "Unassigned conversations",
-          "NOTME": "Open conversations assigned to others"
+          "ASSIGNED": "השיחות שהוקצו לי",
+          "UNASSIGNED": "שיחות לא משויכות",
+          "NOTME": "שיחות פתוחות שהוקצו לאחרים"
         },
         "ALERT_COMBINATIONS": {
-          "NONE": "You haven't selected any options, you won't receive any audio alerts.",
-          "ASSIGNED": "You'll receive alerts for conversations assigned to you.",
-          "UNASSIGNED": "You'll receive alerts for any unassigned conversations.",
-          "NOTME": "You'll receive alerts for conversations assigned to others.",
-          "ASSIGNED+UNASSIGNED": "You'll receive alerts for your assigned conversations and any unattended ones.",
-          "ASSIGNED+NOTME": "You'll receive alerts for conversations assigned to you and to others, but not for unassigned ones.",
-          "NOTME+UNASSIGNED": "You'll receive alerts for unattended conversations and those assigned to others.",
-          "ASSIGNED+NOTME+UNASSIGNED": "You'll receive alerts for all conversations."
+          "NONE": "לא בחרת אפשרויות, לא תקבל התראות שמע.",
+          "ASSIGNED": "תקבל התראות עבור שיחות שהוקצו לך.",
+          "UNASSIGNED": "תקבל התראות עבור כל שיחה לא משויכת.",
+          "NOTME": "תקבל התראות עבור שיחות שהוקצו לאחרים.",
+          "ASSIGNED+UNASSIGNED": "תקבל התראות עבור השיחות שהוקצו לך ועבור כל שיחה ללא מענה.",
+          "ASSIGNED+NOTME": "תקבל התראות עבור שיחות שהוקצו לך ולאחרים, אך לא עבור שיחות לא משויכות.",
+          "NOTME+UNASSIGNED": "תקבל התראות עבור שיחות ללא מענה ועבור אלה שהוקצו לאחרים.",
+          "ASSIGNED+NOTME+UNASSIGNED": "תקבל התראות עבור כל השיחות."
         },
         "ALERT_TYPE": {
           "TITLE": "אירועי התראה לשיחות",
@@ -127,7 +144,7 @@
           "CONDITION_ONE": "שלח התראות קוליות רק במידה והדפדפן לא פעיל",
           "CONDITION_TWO": "שלח התראות כל 30 שניות עד שכל ההודעות המשוייכות נקראו"
         },
-        "SOUND_PERMISSION_ERROR": "Autoplay is disabled in your browser. To hear alerts automatically, enable sound permission in your browser settings or interact with the page.",
+        "SOUND_PERMISSION_ERROR": "ההפעלה האוטומטית מושבתת בדפדפן שלך. כדי לשמוע התראות באופן אוטומטי, אפשר הרשאת צליל בהגדרות הדפדפן שלך או צור אינטראקציה עם הדף.",
         "READ_MORE": "קרא עוד"
       },
       "EMAIL_NOTIFICATIONS_SECTION": {
@@ -140,22 +157,22 @@
         "PARTICIPATING_CONVERSATION_NEW_MESSAGE": "שלח הודעות דחיפה כאשר נוצרת הודעה חדשה בשיחה המיועדת עבורי",
         "SLA_MISSED_FIRST_RESPONSE": "שלח התראות בדוא\"ל כאשר שיחה לא עומדת בהסכם תנאי השירות (SLA) של התגובה הראשונה",
         "SLA_MISSED_NEXT_RESPONSE": "שלח התראות בדוא\"ל כאשר שיחה לא עומדת ב-הסכם תנאי השירות (SLA) של התגובה הבאה",
-        "SLA_MISSED_RESOLUTION": "Send email notifications when a conversation misses resolution SLA"
+        "SLA_MISSED_RESOLUTION": "שלח התראות דוא\"ל כאשר שיחה מחמיצה SLA סגירה"
       },
       "NOTIFICATIONS": {
         "TITLE": "העדפות התראות",
         "TYPE_TITLE": "סוג התראה",
         "EMAIL": "אימייל",
-        "PUSH": "Push notification",
+        "PUSH": "התראת דחיפה (Push)",
         "TYPES": {
           "CONVERSATION_CREATED": "שיחה חדשה נוצרה",
           "CONVERSATION_ASSIGNED": "שיחה הוקצתה לך",
           "CONVERSATION_MENTION": "הוזכרת בשיחה",
-          "ASSIGNED_CONVERSATION_NEW_MESSAGE": "A new message is created in an assigned conversation",
-          "PARTICIPATING_CONVERSATION_NEW_MESSAGE": "A new message is created in a participating conversation",
-          "SLA_MISSED_FIRST_RESPONSE": "A conversation misses first response SLA",
-          "SLA_MISSED_NEXT_RESPONSE": "A conversation misses next response SLA",
-          "SLA_MISSED_RESOLUTION": "A conversation misses resolution SLA"
+          "ASSIGNED_CONVERSATION_NEW_MESSAGE": "נוצרה הודעה חדשה בשיחה שהוקצתה",
+          "PARTICIPATING_CONVERSATION_NEW_MESSAGE": "נוצרה הודעה חדשה בשיחה שבה אתה משתתף",
+          "SLA_MISSED_FIRST_RESPONSE": "שיחה מחמיצה SLA תגובה ראשונה",
+          "SLA_MISSED_NEXT_RESPONSE": "שיחה מחמיצה SLA תגובה הבאה",
+          "SLA_MISSED_RESOLUTION": "שיחה מחמיצה SLA סגירה"
         },
         "BROWSER_PERMISSION": "Enable push notifications for your browser so you’re able to receive them"
       },
@@ -173,9 +190,9 @@
         "PARTICIPATING_CONVERSATION_NEW_MESSAGE": "שלח הודעות דחיפה כאשר נוצרת הודעה חדשה בשיחה המיועדת עבורי",
         "HAS_ENABLED_PUSH": "הודעות דחיפה בדפדפן זה הופעלו.",
         "REQUEST_PUSH": "אפשר הודעות דחיפה",
-        "SLA_MISSED_FIRST_RESPONSE": "Send push notifications when a conversation misses first response SLA",
-        "SLA_MISSED_NEXT_RESPONSE": "Send push notifications when a conversation misses next response SLA",
-        "SLA_MISSED_RESOLUTION": "Send push notifications when a conversation misses resolution SLA"
+        "SLA_MISSED_FIRST_RESPONSE": "שלח התראות דחיפה כאשר שיחה מחמיצה SLA תגובה ראשונה",
+        "SLA_MISSED_NEXT_RESPONSE": "שלח התראות דחיפה כאשר שיחה מחמיצה SLA תגובה הבאה",
+        "SLA_MISSED_RESOLUTION": "שלח התראות דחיפה כאשר שיחה מחמיצה SLA סגירה"
       },
       "PROFILE_IMAGE": {
         "LABEL": "תמונת פרופיל"
@@ -199,7 +216,7 @@
         },
         "SET_AVAILABILITY_SUCCESS": "זמינות הוגדרה בהצלחה",
         "SET_AVAILABILITY_ERROR": "לא ניתן להגדיר זמינות, אנא נסה שנית",
-        "IMPERSONATING_ERROR": "Cannot change availability while impersonating a user"
+        "IMPERSONATING_ERROR": "לא ניתן לשנות זמינות בעת התחזות למשתמש"
       },
       "EMAIL": {
         "LABEL": "כתובת הדוא\"ל שלך",
@@ -220,39 +237,35 @@
         "LABEL": "תאשר סיסמא חדשה",
         "ERROR": "אשר את הסיסמה צריכה להתאים לסיסמה",
         "PLACEHOLDER": "אנא הזן מחדש את הסיסמה החדשה שלך"
-      },
-      "SECURITY_SECTION": {
-        "TITLE": "אבטחה",
-        "NOTE": "נהל תכונות אבטחה נוספות עבור חשבונך.",
-        "MFA_BUTTON": "Manage Two-Factor Authentication"
       }
     }
   },
   "SIDEBAR_ITEMS": {
     "CHANGE_AVAILABILITY_STATUS": "שינוי",
-    "CHANGE_ACCOUNTS": "Switch account",
-    "SWITCH_ACCOUNT": "Switch account",
-    "CONTACT_SUPPORT": "Contact support",
+    "CHANGE_ACCOUNTS": "החלף חשבון",
+    "SWITCH_ACCOUNT": "החלף חשבון",
+    "CONTACT_SUPPORT": "צור קשר עם התמיכה",
     "SELECTOR_SUBTITLE": "בחר חשבון מהרשימה הבאה",
-    "PROFILE_SETTINGS": "Profile settings",
-    "KEYBOARD_SHORTCUTS": "Keyboard shortcuts",
-    "APPEARANCE": "Change appearance",
-    "SUPER_ADMIN_CONSOLE": "SuperAdmin console",
-    "DOCS": "Read documentation",
-    "LOGOUT": "Log out",
-    "CHANGELOG": "Changelog",
-    "YEAR_IN_REVIEW": "Year in Review"
+    "PROFILE_SETTINGS": "הגדרות פרופיל",
+    "YEAR_IN_REVIEW": "Year in Review",
+    "KEYBOARD_SHORTCUTS": "קיצורי מקלדת",
+    "APPEARANCE": "שנה מראה",
+    "SUPER_ADMIN_CONSOLE": "קונסולת מנהל-על",
+    "DOCS": "קרא תיעוד",
+    "CHANGELOG": "יומן שינויים",
+    "LOGOUT": "התנתק"
   },
   "APP_GLOBAL": {
     "TRIAL_MESSAGE": "שנותרו ימי ניסיון.",
     "TRAIL_BUTTON": "קנה עכשיו",
     "DELETED_USER": "משתמש מחוק",
-    "EMAIL_VERIFICATION_PENDING": "It seems that you haven't verified your email address yet. Please check your inbox for the verification email.",
-    "RESEND_VERIFICATION_MAIL": "Resend verification email",
-    "EMAIL_VERIFICATION_SENT": "Verification email has been sent. Please check your inbox.",
+    "EMAIL_VERIFICATION_PENDING": "נראה שעדיין לא אימתת את כתובת הדוא\"ל שלך. אנא בדוק את תיבת הדואר הנכנס שלך עבור דוא\"ל האימות.",
+    "RESEND_VERIFICATION_MAIL": "שלח מחדש דוא\"ל אימות",
+    "EMAIL_VERIFICATION_SENT": "דוא\"ל האימות נשלח. אנא בדוק את תיבת הדואר הנכנס שלך.",
     "ACCOUNT_SUSPENDED": {
       "TITLE": "חשבון מושעה",
-      "MESSAGE": "החשבון שלך מושעה. אנא פנה לצוות התמיכה לקבלת מידע נוסף."
+      "MESSAGE": "החשבון שלך מושעה. אנא פנה לצוות התמיכה לקבלת מידע נוסף.",
+      "MANAGE_BILLING": "Manage billing"
     },
     "NO_ACCOUNTS": {
       "TITLE": "לא נמצא חשבון",
@@ -284,8 +297,8 @@
       "SUBMIT": "שלח"
     },
     "MEDIA": {
-      "IMAGE_UNAVAILABLE": "This image is no longer available.",
-      "LOADING_FAILED": "Loading failed"
+      "IMAGE_UNAVAILABLE": "תמונה זו אינה זמינה עוד.",
+      "LOADING_FAILED": "טעינה נכשלה"
     }
   },
   "CONFIRM_EMAIL": "מאמת...",
@@ -295,12 +308,12 @@
     }
   },
   "SIDEBAR": {
-    "NO_ITEMS": "No items",
+    "NO_ITEMS": "אין פריטים",
     "CURRENTLY_VIEWING_ACCOUNT": "צופה כרגע:",
     "SWITCH": "החלף",
-    "INBOX_VIEW": "Inbox View",
+    "INBOX_VIEW": "תצוגת תיבת דואר נכנס",
     "CONVERSATIONS": "שיחות",
-    "INBOX": "My Inbox",
+    "INBOX": "תיבת הדואר הנכנס שלי",
     "ALL_CONVERSATIONS": "כל השיחות",
     "MENTIONED_CONVERSATIONS": "אִזְכּוּרים",
     "PARTICIPATING_CONVERSATIONS": "משתתף",
@@ -309,18 +322,29 @@
     "SETTINGS": "הגדרות",
     "CONTACTS": "איש קשר",
     "ACTIVE": "פעיל",
+    "COMPANIES": "Companies",
+    "ALL_COMPANIES": "All Companies",
     "COSMOS": "קפטן",
+    "CALLS": "Calls",
     "COSMOS_ASSISTANTS": "עוזרים",
+    "COSMOS_OVERVIEW": "סקירה כללית",
     "COSMOS_DOCUMENTS": "מסמכים",
     "COSMOS_RESPONSES": "שאלות נפוצות",
+    "COSMOS_TOOLS": "כלים",
+    "COSMOS_SCENARIOS": "תרחישים",
+    "COSMOS_PLAYGROUND": "מגרש משחקים",
+    "COSMOS_INBOXES": "תיבות דואר נכנס",
+    "COSMOS_SETTINGS": "הגדרות",
     "HOME": "בית",
     "AGENTS": "סוכנים",
     "AGENT_BOTS": "בוטים",
-    "AUDIT_LOGS": "Audit Logs",
+    "AUDIT_LOGS": "יומני ביקורת",
     "INBOXES": "תיבות דואר נכנס",
+    "WHATSAPP_TEMPLATES": "Templates",
     "NOTIFICATIONS": "התראות",
     "CANNED_RESPONSES": "תגובות מוכנות",
     "INTEGRATIONS": "אינטגרציות",
+    "DATA": "Data",
     "PROFILE_SETTINGS": "הגדרות פרופיל",
     "ACCOUNT_SETTINGS": "הגדרות חשבון",
     "APPLICATIONS": "יישומים",
@@ -339,7 +363,7 @@
     "NEW_INBOX": "תיבת דואר נכנס חדשה",
     "REPORTS_CONVERSATION": "שיחות",
     "CSAT": "CSAT",
-    "LIVE_CHAT": "Live Chat",
+    "LIVE_CHAT": "צ'אט חי",
     "SMS": "SMS",
     "WHATSAPP": "WhatsApp",
     "CAMPAIGNS": "קמפיין",
@@ -351,49 +375,229 @@
     "REPORTS_LABEL": "תוויות",
     "REPORTS_INBOX": "תיבת הדואר הנכנס",
     "REPORTS_TEAM": "צוות",
+    "AGENT_ASSIGNMENT": "הקצאת סוכן",
     "SET_AVAILABILITY_TITLE": "הגדר את עצמך בתור",
     "SET_YOUR_AVAILABILITY": "הגדר את הזמינות שלך",
     "SLA": "SLA",
-    "CUSTOM_ROLES": "Custom Roles",
+    "CUSTOM_ROLES": "תפקידים מותאמים אישית",
     "BETA": "בטא",
     "REPORTS_OVERVIEW": "סקירה כללית",
-    "REAUTHORIZE": "Your inbox connection has expired, please reconnect\n to continue receiving and sending messages",
+    "REAUTHORIZE": "חיבור תיבת הדואר הנכנס שלך פג, אנא התחבר מחדש\n כדי להמשיך לקבל ולשלוח הודעות",
     "HELP_CENTER": {
-      "TITLE": "Help Center",
-      "ARTICLES": "Articles",
+      "TITLE": "מרכז עזרה",
+      "ARTICLES": "מאמרים",
       "CATEGORIES": "קטגוריות",
       "LOCALES": "מקומיים",
       "SETTINGS": "הגדרות"
     },
-    "CHANNELS": "Channels",
+    "CHANNELS": "ערוצים",
     "SET_AUTO_OFFLINE": {
       "TEXT": "סמן באופן לא מקוון באופן אוטומטי",
       "INFO_TEXT": "תן למערכת לסמן אותך באופן אוטומטי במצב לא מקוון כשאתה לא משתמש באפליקציה או בלוח המחוונים.",
-      "INFO_SHORT": "Automatically mark offline when you aren't using the app."
+      "INFO_SHORT": "סמן אוטומטית כלא מקוון כאשר אינך משתמש באפליקציה."
+    },
+    "SORT_TOOLTIP": "מיין",
+    "SORT_BY": "מיין לפי",
+    "SORT_GROUPS": {
+      "CREATED": "Sort by date of creation",
+      "ALPHABETICAL": "Sort in alphabetical order",
+      "UNREAD_COUNT": "Sort by unread count"
+    },
+    "SORT_OPTIONS": {
+      "CREATED_DESC": "Newest first",
+      "CREATED_ASC": "Oldest first",
+      "ALPHABETICAL_ASC": "Ascending (A - Z)",
+      "ALPHABETICAL_DESC": "Descending (Z - A)",
+      "UNREAD_COUNT_DESC": "Highest first",
+      "UNREAD_COUNT_ASC": "Lowest first"
     },
     "DOCS": "קרא מסמכים",
-    "AGENT_ASSIGNMENT": "Agent Assignment",
-    "COMPANIES": "Companies",
-    "ALL_COMPANIES": "All Companies",
-    "COSMOS_TOOLS": "כלים",
-    "COSMOS_SCENARIOS": "תרחישים",
-    "COSMOS_PLAYGROUND": "מגרש משחקים",
-    "COSMOS_INBOXES": "תיבות דואר נכנס",
-    "COSMOS_SETTINGS": "הגדרות",
     "SECURITY": "אבטחה",
     "COSMOS_AI": "קפטן",
     "CONVERSATION_WORKFLOW": "Conversation Workflow"
   },
+  "DATA_IMPORTS": {
+    "HEADER": "Data",
+    "DESCRIPTION": "Bring your existing contacts and past conversations into this account from another support tool. Each import runs in the background, so you can keep working while it finishes, track its progress, and review anything that was skipped along the way.",
+    "LOADING": "Fetching imports",
+    "DEFAULT_IMPORT_NAME": "Intercom import",
+    "DEFAULT_IMPORT_NAMES": {
+      "INTERCOM": "Intercom import",
+      "FRESHDESK": "Freshdesk import"
+    },
+    "TABS": {
+      "IMPORT": "ייבוא",
+      "EXPORT": "ייצא"
+    },
+    "TYPES": {
+      "CONTACTS": "איש קשר",
+      "CONVERSATIONS": "שיחות",
+      "MESSAGES": "הודעות"
+    },
+    "DRAWER": {
+      "TITLE": "New import",
+      "SOURCE": "Source",
+      "NAME": "Import name",
+      "NAME_PLACEHOLDER": "July support migration",
+      "ACCESS_KEY": "Intercom access key",
+      "ACCESS_KEY_PLACEHOLDER": "Paste your Intercom access key",
+      "INTERCOM_ACCESS_KEY": "Intercom access key",
+      "INTERCOM_ACCESS_KEY_PLACEHOLDER": "Paste your Intercom access key",
+      "FRESHDESK_API_KEY": "Freshdesk API key",
+      "FRESHDESK_API_KEY_PLACEHOLDER": "Paste your Freshdesk API key",
+      "FRESHDESK_DOMAIN": "Freshdesk domain",
+      "FRESHDESK_DOMAIN_PLACEHOLDER": "acme.freshdesk.com",
+      "DATA_TYPES": "Data to import",
+      "VALIDATING": "Validating access key...",
+      "VALID_KEY": "Access key validated.",
+      "INVALID_KEY": "Could not validate this access key.",
+      "ACTIVE_IMPORT": "Wait for the active import to finish before starting another one.",
+      "CANCEL": "ביטול",
+      "IMPORT": "ייבוא"
+    },
+    "EXPORT": {
+      "TITLE": "Exports are on the way",
+      "DESCRIPTION": "Export your contacts and conversations out of this account. This workflow is coming soon.",
+      "COMING_SOON": "Coming soon"
+    },
+    "TABLE": {
+      "TITLE": "Recent imports",
+      "EMPTY": "No imports yet",
+      "EMPTY_DESCRIPTION": "Start an import to bring your existing customer history into this account.",
+      "NEW_IMPORT": "ייבוא",
+      "COUNT": "{count} imports",
+      "UNNAMED": "Untitled import",
+      "IMPORTED_COUNT": "{count} imported",
+      "VIEW": "View import",
+      "NAME": "שם",
+      "TYPE": "סוג",
+      "STATUS": "מצב",
+      "IMPORTED": "Imported",
+      "CREATED": "נוצר",
+      "RETRY": "נסה שוב",
+      "ABANDON": "Abandon"
+    },
+    "DETAIL": {
+      "BACK": "Back to imports",
+      "ERRORS": "Errors",
+      "SKIP_LOGS": "Skip logs",
+      "SOURCE": "Source",
+      "IMPORT_TYPES": "Import types",
+      "CREATED": "נוצר",
+      "DURATION": "משך",
+      "INITIATED_BY": "Started by",
+      "PROGRESS": "Import progress",
+      "PROGRESS_WITH_TOTAL": "{imported} of {total} imported",
+      "PROGRESS_WITHOUT_TOTAL": "{imported} imported",
+      "PROGRESS_OF_TOTAL": "of {total} imported",
+      "PROGRESS_IMPORTED": "imported",
+      "LAST_UPDATED_TOOLTIP": "Last updated {time}",
+      "NO_SKIP_LOGS": "No skipped or failed records recorded.",
+      "DOWNLOAD_SKIP_LOGS": "Download CSV",
+      "DOWNLOAD_ERROR_LOGS": "Download CSV",
+      "ALL_SKIP_LOGS": "הכל",
+      "KIND": "Kind",
+      "NO_ERRORS": "No errors recorded.",
+      "ERROR_CODE": "Code",
+      "SOURCE_OBJECT": "Source object",
+      "MESSAGE": "הודעה"
+    },
+    "MONITOR": {
+      "LIVE": "Live updates every {seconds}s",
+      "LAST_UPDATED": "Last updated {time}",
+      "REFRESH": "רענן",
+      "REFRESHING": "Refreshing",
+      "STAGES": {
+        "unknown": "Waiting for update",
+        "queued": "Queued",
+        "contacts": "Importing contacts",
+        "conversations": "Importing conversations",
+        "finalizing": "Finalizing import",
+        "completed": "הושלם",
+        "completed_with_errors": "Completed with errors",
+        "failed": "נכשל",
+        "abandoned": "Abandoned"
+      }
+    },
+    "ALERTS": {
+      "IMPORT_STARTED": "Import has started.",
+      "IMPORT_RETRIED": "Import has been queued to resume.",
+      "IMPORT_RETRY_FAILED": "Could not retry the import.",
+      "IMPORT_ABANDONED": "Import has been abandoned.",
+      "IMPORT_FAILED": "Could not start the import."
+    }
+  },
+  "COSMOS_SETTINGS": {
+    "TITLE": "Cosmos Settings",
+    "DESCRIPTION": "Configure your AI models and features for Cosmos. Cosmos follows a credit based billing, you will be charged credits for every action Cosmos takes based on the model selected.",
+    "LOADING": "Loading Cosmos configuration...",
+    "LINK_TEXT": "Learn more about Cosmos Credits",
+    "NOT_ENABLED": "Cosmos is not enabled for your account. Please upgrade your plan to access Cosmos features.",
+    "MODEL_CONFIG": {
+      "TITLE": "Model Configuration",
+      "DESCRIPTION": "Select AI models for different features.",
+      "SELECT_MODEL": "Select model",
+      "CREDITS_PER_MESSAGE": "{credits} credit/message",
+      "COMING_SOON": "Coming soon",
+      "EDITOR": {
+        "TITLE": "Editor Features",
+        "DESCRIPTION": "Powers smart compose, grammar corrections, tone adjustments, and content enhancement in your message editor."
+      },
+      "ASSISTANT": {
+        "TITLE": "עוזר",
+        "DESCRIPTION": "Handles automated responses, conversation summaries, and intelligent reply suggestions for customer interactions."
+      },
+      "COPILOT": {
+        "TITLE": "Co-pilot",
+        "DESCRIPTION": "Provides real-time contextual suggestions, knowledge base recommendations, and proactive insights during conversations."
+      }
+    },
+    "FEATURES": {
+      "TITLE": "מאפיינים",
+      "DESCRIPTION": "Enable or disable AI-powered features.",
+      "AUDIO_TRANSCRIPTION": {
+        "TITLE": "Audio Transcription",
+        "DESCRIPTION": "Automatically convert voice messages and call recordings into searchable text transcripts.",
+        "MODEL_TITLE": "Audio Transcription Model",
+        "MODEL_DESCRIPTION": "Select the AI model to use for converting audio messages into text transcripts"
+      },
+      "HELP_CENTER_SEARCH": {
+        "TITLE": "Help Center Search Indexing",
+        "DESCRIPTION": "Use AI for context aware search inside your help center articles."
+      },
+      "LABEL_SUGGESTION": {
+        "TITLE": "Label Suggestion",
+        "DESCRIPTION": "Automatically suggest relevant labels and tags for conversations based on content analysis and context.",
+        "MODEL_TITLE": "Label Suggestion Model",
+        "MODEL_DESCRIPTION": "Select the AI model to use for analyzing conversations and suggesting appropriate labels"
+      }
+    },
+    "API": {
+      "SUCCESS": "Cosmos settings updated successfully.",
+      "ERROR": "Failed to update Cosmos settings. Please try again."
+    }
+  },
   "BILLING_SETTINGS": {
     "TITLE": "חיוב",
-    "DESCRIPTION": "Manage your subscription here, upgrade your plan and get more for your team.",
+    "DESCRIPTION": "נהל את המנוי שלך כאן, שדרג את התוכנית שלך וקבל יותר עבור הצוות שלך.",
     "CURRENT_PLAN": {
       "TITLE": "תוכנית נוכחית",
       "PLAN_NOTE": "אתה רשום כעת לתוכנית **{plan}** עם רישיונות **{quantity}**",
-      "SEAT_COUNT": "Number of seats",
-      "RENEWS_ON": "Renews on"
+      "SEAT_COUNT": "מספר מושבים",
+      "RENEWS_ON": "מתחדש ב-",
+      "CURRENCY": "Currency"
     },
-    "VIEW_PRICING": "View Pricing",
+    "CURRENCY": {
+      "SELECT": {
+        "TITLE": "Choose your billing currency",
+        "DESCRIPTION": "Select the currency you'd like to be billed in. This can't be changed once your subscription is created."
+      },
+      "OPTIONS": {
+        "USD": "US Dollar (USD)",
+        "BRL": "Brazilian Real (BRL)"
+      }
+    },
+    "VIEW_PRICING": "הצג תמחור",
     "MANAGE_SUBSCRIPTION": {
       "TITLE": "נהל את המנוי שלך",
       "DESCRIPTION": "הצג את החשבוניות הקודמות שלך, ערוך את פרטי החיוב שלך או בטל את המנוי שלך.",
@@ -427,6 +631,7 @@
       "PURCHASE": "Purchase Credits",
       "LOADING": "Loading options...",
       "FETCH_ERROR": "Failed to load credit options. Please try again.",
+      "RETRY": "נסה שוב",
       "PURCHASE_ERROR": "Failed to process purchase. Please try again.",
       "PURCHASE_SUCCESS": "Successfully added {credits} credits to your account",
       "CONFIRM": {
@@ -436,364 +641,6 @@
         "GO_BACK": "חזור",
         "CONFIRM_PURCHASE": "Confirm Purchase"
       }
-    }
-  },
-  "CREATE_ACCOUNT": {
-    "NO_ACCOUNT_WARNING": "אה הו! לא הצלחנו למצוא חשבונות Starchats. נא ליצור חשבון חדש כדי להמשיך.",
-    "NEW_ACCOUNT": "חשבון חדש",
-    "SELECTOR_SUBTITLE": "צור חשבון חדש",
-    "API": {
-      "SUCCESS_MESSAGE": "החשבון נוצר בהצלחה",
-      "EXIST_MESSAGE": "החשבון כבר קיים",
-      "ERROR_MESSAGE": "לא ניתן להתחבר לשרת Woot, נסה שוב מאוחר יותר"
-    },
-    "FORM": {
-      "NAME": {
-        "LABEL": "שם החברה",
-        "PLACEHOLDER": "וויין אנטרפרייז"
-      },
-      "SUBMIT": "שלח",
-      "CANCEL": "ביטול"
-    }
-  },
-  "KEYBOARD_SHORTCUTS": {
-    "TOGGLE_MODAL": "הצג את כל קיצורי הדרך",
-    "TITLE": {
-      "OPEN_CONVERSATION": "שיחה פתוחה",
-      "RESOLVE_AND_NEXT": "פתור ועבור להבא",
-      "NAVIGATE_DROPDOWN": "נווט בפריטים הנפתחים",
-      "RESOLVE_CONVERSATION": "פתור שיחה",
-      "GO_TO_CONVERSATION_DASHBOARD": "עבור ללוח המחוונים לשיחה",
-      "ADD_ATTACHMENT": "הוסף קובץ מצורף",
-      "GO_TO_CONTACTS_DASHBOARD": "עבור ללוח המחוונים של אנשי קשר",
-      "TOGGLE_SIDEBAR": "החלפת סרגל צד",
-      "GO_TO_REPORTS_SIDEBAR": "עבור לסרגל הצד של דוחות",
-      "MOVE_TO_NEXT_TAB": "עבור ללשונית הבאה ברשימת השיחות",
-      "GO_TO_SETTINGS": "לך להגדרות",
-      "SWITCH_TO_PRIVATE_NOTE": "עבור להערה פרטית",
-      "SWITCH_TO_REPLY": "עבור לתשובה",
-      "TOGGLE_SNOOZE_DROPDOWN": "החלפת תפריט נודניק"
-    }
-  },
-  "ASSIGNMENT_POLICY": {
-    "INDEX": {
-      "HEADER": {
-        "TITLE": "Agent assignment",
-        "DESCRIPTION": "Define policies to effectively manage workload and route conversations based on the needs of inboxes and agents. Learn more here"
-      },
-      "ASSIGNMENT_POLICY": {
-        "TITLE": "Assignment policy",
-        "DESCRIPTION": "Manage how conversations get assigned in inboxes.",
-        "FEATURES": [
-          "Assign by conversations evenly or by available capacity",
-          "Add fair distribution rules to avoid overloading any agent",
-          "Add inboxes to a policy - one policy per inbox"
-        ]
-      },
-      "AGENT_CAPACITY_POLICY": {
-        "TITLE": "Agent capacity policy",
-        "DESCRIPTION": "Manage workload for agents.",
-        "FEATURES": [
-          "Define maximum conversations per inbox",
-          "Create exceptions based on labels and time",
-          "Add agents to a policy - one policy per agent"
-        ]
-      }
-    },
-    "AGENT_ASSIGNMENT_POLICY": {
-      "INDEX": {
-        "HEADER": {
-          "TITLE": "Assignment policy",
-          "CREATE_POLICY": "New policy"
-        },
-        "CARD": {
-          "ORDER": "Order",
-          "PRIORITY": "Priority",
-          "ACTIVE": "פעיל",
-          "INACTIVE": "Inactive",
-          "POPOVER": "Added inboxes",
-          "EDIT": "ערוך"
-        },
-        "NO_RECORDS_FOUND": "No assignment policies found"
-      },
-      "CREATE": {
-        "HEADER": {
-          "TITLE": "Create assignment policy"
-        },
-        "CREATE_BUTTON": "Create policy",
-        "API": {
-          "SUCCESS_MESSAGE": "Assignment policy created successfully",
-          "ERROR_MESSAGE": "Failed to create assignment policy",
-          "INBOX_LINKED": "Inbox has been linked to the policy"
-        }
-      },
-      "EDIT": {
-        "HEADER": {
-          "TITLE": "Edit assignment policy"
-        },
-        "EDIT_BUTTON": "Update policy",
-        "CONFIRM_ADD_INBOX_DIALOG": {
-          "TITLE": "Add inbox",
-          "DESCRIPTION": "{inboxName} inbox is already linked to another policy. Are you sure you want to link it to this policy? It will be unlinked from the other policy.",
-          "CONFIRM_BUTTON_LABEL": "Continue",
-          "CANCEL_BUTTON_LABEL": "ביטול"
-        },
-        "API": {
-          "SUCCESS_MESSAGE": "Assignment policy updated successfully",
-          "ERROR_MESSAGE": "Failed to update assignment policy"
-        },
-        "INBOX_API": {
-          "ADD": {
-            "SUCCESS_MESSAGE": "Inbox added to policy successfully",
-            "ERROR_MESSAGE": "Failed to add inbox to policy"
-          },
-          "REMOVE": {
-            "SUCCESS_MESSAGE": "Inbox removed from policy successfully",
-            "ERROR_MESSAGE": "Failed to remove inbox from policy"
-          }
-        },
-        "INBOX_LINK_PROMPT": {
-          "TITLE": "Link inbox to policy",
-          "DESCRIPTION": "Would you like to link this inbox to the assignment policy?",
-          "LINK_BUTTON": "Link inbox",
-          "CANCEL_BUTTON": "Skip"
-        }
-      },
-      "FORM": {
-        "NAME": {
-          "LABEL": "Policy name:",
-          "PLACEHOLDER": "Enter policy name"
-        },
-        "DESCRIPTION": {
-          "LABEL": "תיאור:",
-          "PLACEHOLDER": "Enter description"
-        },
-        "STATUS": {
-          "LABEL": "מצב:",
-          "PLACEHOLDER": "Select status",
-          "ACTIVE": "Policy is active",
-          "INACTIVE": "Policy is inactive"
-        },
-        "ASSIGNMENT_ORDER": {
-          "LABEL": "Assignment order",
-          "ROUND_ROBIN": {
-            "LABEL": "Round robin",
-            "DESCRIPTION": "Assign conversations evenly among agents."
-          },
-          "BALANCED": {
-            "LABEL": "Balanced",
-            "DESCRIPTION": "Assign conversations based on available capacity.",
-            "PREMIUM_MESSAGE": "Upgrade to access balanced assignment and agent capacity management.",
-            "PREMIUM_BADGE": "Premium"
-          }
-        },
-        "ASSIGNMENT_PRIORITY": {
-          "LABEL": "Assignment priority",
-          "EARLIEST_CREATED": {
-            "LABEL": "Earliest created",
-            "DESCRIPTION": "The conversation that was created first gets assigned first."
-          },
-          "LONGEST_WAITING": {
-            "LABEL": "Longest waiting",
-            "DESCRIPTION": "The conversation waiting the longest gets assigned first."
-          }
-        },
-        "FAIR_DISTRIBUTION": {
-          "LABEL": "Fair distribution policy",
-          "DESCRIPTION": "Set the maximum number of conversations that can be assigned per agent within a time window to avoid overloading any one agent. This required field defaults to 100 conversations per hour.",
-          "INPUT_MAX": "Assign max",
-          "DURATION": "Conversations per agent in every"
-        },
-        "INBOXES": {
-          "LABEL": "Added inboxes",
-          "DESCRIPTION": "Add inboxes for which this policy will be applicable.",
-          "ADD_BUTTON": "Add inbox",
-          "DROPDOWN": {
-            "SEARCH_PLACEHOLDER": "Search and select inboxes to add",
-            "ADD_BUTTON": "הוסף"
-          },
-          "EMPTY_STATE": "No inboxes added to this policy, add an inbox to get started",
-          "API": {
-            "SUCCESS_MESSAGE": "Inbox successfully added to policy",
-            "ERROR_MESSAGE": "Failed to add inbox to policy"
-          }
-        }
-      },
-      "DELETE_POLICY": {
-        "SUCCESS_MESSAGE": "Assignment policy deleted successfully",
-        "ERROR_MESSAGE": "Failed to delete assignment policy"
-      }
-    },
-    "AGENT_CAPACITY_POLICY": {
-      "INDEX": {
-        "HEADER": {
-          "TITLE": "Agent capacity",
-          "CREATE_POLICY": "New policy"
-        },
-        "CARD": {
-          "POPOVER": "Added agents",
-          "EDIT": "ערוך"
-        },
-        "NO_RECORDS_FOUND": "No agent capacity policies found"
-      },
-      "CREATE": {
-        "HEADER": {
-          "TITLE": "Create agent capacity policy"
-        },
-        "CREATE_BUTTON": "Create policy",
-        "API": {
-          "SUCCESS_MESSAGE": "Agent capacity policy created successfully",
-          "ERROR_MESSAGE": "Failed to create agent capacity policy"
-        }
-      },
-      "EDIT": {
-        "HEADER": {
-          "TITLE": "Edit agent capacity policy"
-        },
-        "EDIT_BUTTON": "Update policy",
-        "CONFIRM_ADD_AGENT_DIALOG": {
-          "TITLE": "Add agent",
-          "DESCRIPTION": "{agentName} is already linked to another policy. Are you sure you want to link it to this policy? It will be unlinked from the other policy.",
-          "CONFIRM_BUTTON_LABEL": "Continue",
-          "CANCEL_BUTTON_LABEL": "ביטול"
-        },
-        "API": {
-          "SUCCESS_MESSAGE": "Agent capacity policy updated successfully",
-          "ERROR_MESSAGE": "Failed to update agent capacity policy"
-        },
-        "AGENT_API": {
-          "ADD": {
-            "SUCCESS_MESSAGE": "Agent added to policy successfully",
-            "ERROR_MESSAGE": "Failed to add agent to policy"
-          },
-          "REMOVE": {
-            "SUCCESS_MESSAGE": "Agent removed from policy successfully",
-            "ERROR_MESSAGE": "Failed to remove agent from policy"
-          }
-        },
-        "INBOX_LIMIT_API": {
-          "ADD": {
-            "SUCCESS_MESSAGE": "Inbox limit added successfully",
-            "ERROR_MESSAGE": "Failed to add inbox limit"
-          },
-          "UPDATE": {
-            "SUCCESS_MESSAGE": "Inbox limit updated successfully",
-            "ERROR_MESSAGE": "Failed to update inbox limit"
-          },
-          "DELETE": {
-            "SUCCESS_MESSAGE": "Inbox limit deleted successfully",
-            "ERROR_MESSAGE": "Failed to delete inbox limit"
-          }
-        }
-      },
-      "FORM": {
-        "NAME": {
-          "LABEL": "Policy name:",
-          "PLACEHOLDER": "Enter policy name"
-        },
-        "DESCRIPTION": {
-          "LABEL": "תיאור:",
-          "PLACEHOLDER": "Enter description"
-        },
-        "INBOX_CAPACITY_LIMIT": {
-          "LABEL": "Inbox capacity limits",
-          "ADD_BUTTON": "Add inbox",
-          "FIELD": {
-            "SELECT_INBOX": "Select inbox",
-            "MAX_CONVERSATIONS": "Max conversations",
-            "SET_LIMIT": "Set limit"
-          },
-          "EMPTY_STATE": "No inbox limit set"
-        },
-        "EXCLUSION_RULES": {
-          "LABEL": "Exclusion rules",
-          "DESCRIPTION": "Conversations that satisfy the following conditions would not count towards agent capacity",
-          "TAGS": {
-            "LABEL": "Exclude conversations tagged with specific labels",
-            "ADD_TAG": "add tag",
-            "DROPDOWN": {
-              "SEARCH_PLACEHOLDER": "Search and select tags to add"
-            },
-            "EMPTY_STATE": "No tags added to this policy."
-          },
-          "DURATION": {
-            "LABEL": "Exclude conversations older than a specified duration",
-            "PLACEHOLDER": "Set time"
-          }
-        },
-        "USERS": {
-          "LABEL": "Assigned agents",
-          "DESCRIPTION": "Add agents for which this policy will be applicable.",
-          "ADD_BUTTON": "Add agent",
-          "DROPDOWN": {
-            "SEARCH_PLACEHOLDER": "Search and select agents to add",
-            "ADD_BUTTON": "הוסף"
-          },
-          "EMPTY_STATE": "No agents added",
-          "API": {
-            "SUCCESS_MESSAGE": "Agent successfully added to policy",
-            "ERROR_MESSAGE": "Failed to add agent to policy"
-          }
-        }
-      },
-      "DELETE_POLICY": {
-        "SUCCESS_MESSAGE": "Agent capacity policy deleted successfully",
-        "ERROR_MESSAGE": "Failed to delete agent capacity policy"
-      }
-    },
-    "DELETE_POLICY": {
-      "TITLE": "Delete policy",
-      "DESCRIPTION": "Are you sure you want to delete this policy? This action cannot be undone.",
-      "CONFIRM_BUTTON_LABEL": "מחק",
-      "CANCEL_BUTTON_LABEL": "ביטול"
-    }
-  },
-  "COSMOS_SETTINGS": {
-    "TITLE": "Cosmos Settings",
-    "DESCRIPTION": "Configure your AI models and features for Cosmos. Cosmos follows a credit based billing, you will be charged credits for every action Cosmos takes based on the model selected.",
-    "LOADING": "Loading Cosmos configuration...",
-    "LINK_TEXT": "Learn more about Cosmos Credits",
-    "NOT_ENABLED": "Cosmos is not enabled for your account. Please upgrade your plan to access Cosmos features.",
-    "MODEL_CONFIG": {
-      "TITLE": "Model Configuration",
-      "DESCRIPTION": "Select AI models for different features.",
-      "SELECT_MODEL": "Select model",
-      "CREDITS_PER_MESSAGE": "{credits} credit/message",
-      "COMING_SOON": "Coming soon",
-      "EDITOR": {
-        "TITLE": "Editor Features",
-        "DESCRIPTION": "Powers smart compose, grammar corrections, tone adjustments, and content enhancement in your message editor."
-      },
-      "ASSISTANT": {
-        "TITLE": "עוזר",
-        "DESCRIPTION": "Handles automated responses, conversation summaries, and intelligent reply suggestions for customer interactions."
-      },
-      "COPILOT": {
-        "TITLE": "Co-pilot",
-        "DESCRIPTION": "Provides real-time contextual suggestions, knowledge base recommendations, and proactive insights during conversations."
-      }
-    },
-    "FEATURES": {
-      "TITLE": "מאפיינים",
-      "DESCRIPTION": "Enable or disable AI-powered features.",
-      "AUDIO_TRANSCRIPTION": {
-        "TITLE": "Audio Transcription",
-        "DESCRIPTION": "Automatically convert voice messages and call recordings into searchable text transcripts."
-      },
-      "HELP_CENTER_SEARCH": {
-        "TITLE": "Help Center Search Indexing",
-        "DESCRIPTION": "Use AI for context aware search inside your help center articles."
-      },
-      "LABEL_SUGGESTION": {
-        "TITLE": "Label Suggestion",
-        "DESCRIPTION": "Automatically suggest relevant labels and tags for conversations based on content analysis and context.",
-        "MODEL_TITLE": "Label Suggestion Model",
-        "MODEL_DESCRIPTION": "Select the AI model to use for analyzing conversations and suggesting appropriate labels"
-      }
-    },
-    "API": {
-      "SUCCESS": "Cosmos settings updated successfully.",
-      "ERROR": "Failed to update Cosmos settings. Please try again."
     }
   },
   "SECURITY_SETTINGS": {
@@ -846,6 +693,18 @@
         "CERTIFICATE_ERROR": "אישור נדרש",
         "IDP_ENTITY_ID_ERROR": "מזהה ישות של ספק הזהויות נדרש"
       },
+      "ENTERPRISE_PAYWALL": {
+        "AVAILABLE_ON": "תכונת SAML SSO זמינה רק בתוכניות Enterprise.",
+        "UPGRADE_PROMPT": "Upgrade to an Enterprise plan to access SAML single sign-on and other advanced security features.",
+        "ASK_ADMIN": "אנא פנה למנהל המערכת שלך לצורך השדרוג."
+      },
+      "PAYWALL": {
+        "TITLE": "שדרג כדי להפעיל SAML SSO",
+        "AVAILABLE_ON": "תכונת SAML SSO זמינה רק בתוכניות Enterprise.",
+        "UPGRADE_PROMPT": "Upgrade your plan to get access to SAML single sign-on and other advanced features.",
+        "UPGRADE_NOW": "שדרג עכשיו",
+        "CANCEL_ANYTIME": "תוכל לשנות או לבטל את התוכנית שלך בכל עת"
+      },
       "ATTRIBUTE_MAPPING": {
         "TITLE": "הגדרת תכונת SAML",
         "DESCRIPTION": "יש להגדיר את מיפויי התכונות הבאים בספק הזהויות שלך"
@@ -893,7 +752,333 @@
           "YES": "כן",
           "NO": "לא"
         }
+      },
+      "PAYWALL": {
+        "TITLE": "Upgrade to use required attributes",
+        "AVAILABLE_ON": "The required conversation attributes feature is available on the Business and Enterprise plans.",
+        "UPGRADE_PROMPT": "Upgrade your plan to prompt agents to fill required attributes before conversation resolution.",
+        "UPGRADE_NOW": "שדרג עכשיו",
+        "CANCEL_ANYTIME": "תוכל לשנות או לבטל את התוכנית שלך בכל עת"
+      },
+      "ENTERPRISE_PAYWALL": {
+        "AVAILABLE_ON": "The required conversation attributes feature is available on the paid plans.",
+        "UPGRADE_PROMPT": "Upgrade to a paid plan to enforce required attributes before conversation resolution.",
+        "ASK_ADMIN": "אנא פנה למנהל המערכת שלך לצורך השדרוג."
       }
+    }
+  },
+  "CREATE_ACCOUNT": {
+    "NO_ACCOUNT_WARNING": "אה הו! לא הצלחנו למצוא חשבונות Starchats. נא ליצור חשבון חדש כדי להמשיך.",
+    "NEW_ACCOUNT": "חשבון חדש",
+    "SELECTOR_SUBTITLE": "צור חשבון חדש",
+    "API": {
+      "SUCCESS_MESSAGE": "החשבון נוצר בהצלחה",
+      "EXIST_MESSAGE": "החשבון כבר קיים",
+      "ERROR_MESSAGE": "לא ניתן להתחבר לשרת Woot, נסה שוב מאוחר יותר"
+    },
+    "FORM": {
+      "NAME": {
+        "LABEL": "שם החברה",
+        "PLACEHOLDER": "וויין אנטרפרייז"
+      },
+      "SUBMIT": "שלח",
+      "CANCEL": "ביטול"
+    }
+  },
+  "KEYBOARD_SHORTCUTS": {
+    "TOGGLE_MODAL": "הצג את כל קיצורי הדרך",
+    "TITLE": {
+      "OPEN_CONVERSATION": "שיחה פתוחה",
+      "RESOLVE_AND_NEXT": "פתור ועבור להבא",
+      "NAVIGATE_DROPDOWN": "נווט בפריטים הנפתחים",
+      "RESOLVE_CONVERSATION": "פתור שיחה",
+      "GO_TO_CONVERSATION_DASHBOARD": "עבור ללוח המחוונים לשיחה",
+      "ADD_ATTACHMENT": "הוסף קובץ מצורף",
+      "GO_TO_CONTACTS_DASHBOARD": "עבור ללוח המחוונים של אנשי קשר",
+      "TOGGLE_SIDEBAR": "החלפת סרגל צד",
+      "GO_TO_REPORTS_SIDEBAR": "עבור לסרגל הצד של דוחות",
+      "MOVE_TO_NEXT_TAB": "עבור ללשונית הבאה ברשימת השיחות",
+      "GO_TO_SETTINGS": "לך להגדרות",
+      "SWITCH_TO_PRIVATE_NOTE": "עבור להערה פרטית",
+      "SWITCH_TO_REPLY": "עבור לתשובה",
+      "TOGGLE_SNOOZE_DROPDOWN": "החלפת תפריט נודניק"
+    }
+  },
+  "ASSIGNMENT_POLICY": {
+    "INDEX": {
+      "HEADER": {
+        "TITLE": "הקצאת סוכן",
+        "DESCRIPTION": "הגדר מדיניות לניהול יעיל של עומס העבודה וניתוב שיחות בהתבסס על הצרכים של תיבות הדואר הנכנס והסוכנים. למד עוד כאן"
+      },
+      "ASSIGNMENT_POLICY": {
+        "TITLE": "מדיניות הקצאה",
+        "DESCRIPTION": "נהל כיצד שיחות מוקצות בתיבות דואר נכנס.",
+        "FEATURES": [
+          "הקצה לפי שיחות באופן שווה או לפי קיבולת זמינה",
+          "הוסף כללי הפצה הוגנת כדי למנוע עומס יתר על סוכן כלשהו",
+          "Add inboxes to a policy - one policy per inbox"
+        ]
+      },
+      "AGENT_CAPACITY_POLICY": {
+        "TITLE": "מדיניות קיבולת סוכן",
+        "DESCRIPTION": "נהל את עומס העבודה עבור סוכנים.",
+        "FEATURES": [
+          "הגדר מספר שיחות מרבי לכל תיבת דואר נכנס",
+          "צור חריגים על בסיס תוויות וזמן",
+          "Add agents to a policy - one policy per agent"
+        ]
+      }
+    },
+    "AGENT_ASSIGNMENT_POLICY": {
+      "INDEX": {
+        "HEADER": {
+          "TITLE": "מדיניות הקצאה",
+          "CREATE_POLICY": "מדיניות חדשה"
+        },
+        "CARD": {
+          "ORDER": "סדר",
+          "PRIORITY": "עדיפות",
+          "ACTIVE": "פעיל",
+          "INACTIVE": "לא פעיל",
+          "POPOVER": "תיבות דואר נכנס שנוספו",
+          "EDIT": "ערוך"
+        },
+        "NO_RECORDS_FOUND": "לא נמצאו מדיניות הקצאה"
+      },
+      "CREATE": {
+        "HEADER": {
+          "TITLE": "צור מדיניות הקצאה"
+        },
+        "CREATE_BUTTON": "צור מדיניות",
+        "API": {
+          "SUCCESS_MESSAGE": "מדיניות ההקצאה נוצרה בהצלחה",
+          "ERROR_MESSAGE": "יצירת מדיניות ההקצאה נכשלה",
+          "INBOX_LINKED": "Inbox has been linked to the policy"
+        }
+      },
+      "EDIT": {
+        "HEADER": {
+          "TITLE": "ערוך מדיניות הקצאה"
+        },
+        "EDIT_BUTTON": "עדכן מדיניות",
+        "CONFIRM_ADD_INBOX_DIALOG": {
+          "TITLE": "הוסף תיבת דואר נכנס",
+          "DESCRIPTION": "תיבת הדואר הנכנס {inboxName} כבר מקושרת למדיניות אחרת. האם אתה בטוח שברצונך לקשר אותה למדיניות זו? היא תנותק מהמדיניות האחרת.",
+          "CONFIRM_BUTTON_LABEL": "המשך",
+          "CANCEL_BUTTON_LABEL": "ביטול"
+        },
+        "INBOX_LINK_PROMPT": {
+          "TITLE": "Link inbox to policy",
+          "DESCRIPTION": "Would you like to link this inbox to the assignment policy?",
+          "LINK_BUTTON": "Link inbox",
+          "CANCEL_BUTTON": "Skip"
+        },
+        "API": {
+          "SUCCESS_MESSAGE": "מדיניות ההקצאה עודכנה בהצלחה",
+          "ERROR_MESSAGE": "עדכון מדיניות ההקצאה נכשל"
+        },
+        "INBOX_API": {
+          "ADD": {
+            "SUCCESS_MESSAGE": "תיבת הדואר הנכנס נוספה למדיניות בהצלחה",
+            "ERROR_MESSAGE": "הוספת תיבת הדואר הנכנס למדיניות נכשלה"
+          },
+          "REMOVE": {
+            "SUCCESS_MESSAGE": "תיבת הדואר הנכנס הוסרה מהמדיניות בהצלחה",
+            "ERROR_MESSAGE": "הסרת תיבת הדואר הנכנס מהמדיניות נכשלה"
+          }
+        }
+      },
+      "FORM": {
+        "NAME": {
+          "LABEL": "שם מדיניות:",
+          "PLACEHOLDER": "הזן שם מדיניות"
+        },
+        "DESCRIPTION": {
+          "LABEL": "תיאור:",
+          "PLACEHOLDER": "הזן תיאור"
+        },
+        "STATUS": {
+          "LABEL": "מצב:",
+          "PLACEHOLDER": "בחר סטטוס",
+          "ACTIVE": "המדיניות פעילה",
+          "INACTIVE": "המדיניות לא פעילה"
+        },
+        "ASSIGNMENT_ORDER": {
+          "LABEL": "סדר הקצאה",
+          "ROUND_ROBIN": {
+            "LABEL": "Round robin (סבב)",
+            "DESCRIPTION": "הקצה שיחות באופן שווה בין הסוכנים."
+          },
+          "BALANCED": {
+            "LABEL": "מאוזן",
+            "DESCRIPTION": "הקצה שיחות על בסיס קיבולת זמינה.",
+            "PREMIUM_MESSAGE": "Upgrade to access balanced assignment and agent capacity management.",
+            "PREMIUM_BADGE": "Premium"
+          }
+        },
+        "ASSIGNMENT_PRIORITY": {
+          "LABEL": "עדיפות הקצאה",
+          "EARLIEST_CREATED": {
+            "LABEL": "נוצר מוקדם ביותר",
+            "DESCRIPTION": "השיחה שנוצרה ראשונה מוקצית ראשונה."
+          },
+          "LONGEST_WAITING": {
+            "LABEL": "המתנה הארוכה ביותר",
+            "DESCRIPTION": "השיחה הממתינה הכי הרבה זמן מוקצית ראשונה."
+          }
+        },
+        "FAIR_DISTRIBUTION": {
+          "LABEL": "מדיניות הפצה הוגנת",
+          "DESCRIPTION": "הגדר את המספר המרבי של שיחות שניתן להקצות לכל סוכן בתוך חלון זמן כדי למנוע עומס יתר על סוכן כלשהו. שדה חובה זה מוגדר כברירת מחדל ל-100 שיחות לשעה.",
+          "INPUT_MAX": "הקצה מקסימום",
+          "DURATION": "שיחות לכל סוכן בכל"
+        },
+        "EXCLUDE_OLDER_THAN": {
+          "LABEL": "Skip stale conversations",
+          "DESCRIPTION": "Skip unassigned conversations older than this. Defaults to 7 days; clear to disable."
+        },
+        "INBOXES": {
+          "LABEL": "תיבות דואר נכנס שנוספו",
+          "DESCRIPTION": "הוסף תיבות דואר נכנס שעבורן מדיניות זו תחול.",
+          "ADD_BUTTON": "הוסף תיבת דואר נכנס",
+          "DROPDOWN": {
+            "SEARCH_PLACEHOLDER": "חפש ובחר תיבות דואר נכנס להוספה",
+            "ADD_BUTTON": "הוסף"
+          },
+          "EMPTY_STATE": "לא נוספו תיבות דואר נכנס למדיניות זו, הוסף תיבת דואר נכנס כדי להתחיל",
+          "API": {
+            "SUCCESS_MESSAGE": "תיבת הדואר הנכנס נוספה בהצלחה למדיניות",
+            "ERROR_MESSAGE": "הוספת תיבת הדואר הנכנס למדיניות נכשלה"
+          }
+        }
+      },
+      "DELETE_POLICY": {
+        "SUCCESS_MESSAGE": "מדיניות ההקצאה נמחקה בהצלחה",
+        "ERROR_MESSAGE": "מחיקת מדיניות ההקצאה נכשלה"
+      }
+    },
+    "AGENT_CAPACITY_POLICY": {
+      "INDEX": {
+        "HEADER": {
+          "TITLE": "קיבולת סוכן",
+          "CREATE_POLICY": "מדיניות חדשה"
+        },
+        "CARD": {
+          "POPOVER": "סוכנים שנוספו",
+          "EDIT": "ערוך"
+        },
+        "NO_RECORDS_FOUND": "לא נמצאו מדיניות קיבולת סוכן"
+      },
+      "CREATE": {
+        "HEADER": {
+          "TITLE": "צור מדיניות קיבולת סוכן"
+        },
+        "CREATE_BUTTON": "צור מדיניות",
+        "API": {
+          "SUCCESS_MESSAGE": "מדיניות קיבולת הסוכן נוצרה בהצלחה",
+          "ERROR_MESSAGE": "יצירת מדיניות קיבולת הסוכן נכשלה"
+        }
+      },
+      "EDIT": {
+        "HEADER": {
+          "TITLE": "ערוך מדיניות קיבולת סוכן"
+        },
+        "EDIT_BUTTON": "עדכן מדיניות",
+        "CONFIRM_ADD_AGENT_DIALOG": {
+          "TITLE": "הוסף סוכן",
+          "DESCRIPTION": "{agentName} כבר מקושר למדיניות אחרת. האם אתה בטוח שברצונך לקשר אותו למדיניות זו? הוא ינותק מהמדיניות האחרת.",
+          "CONFIRM_BUTTON_LABEL": "המשך",
+          "CANCEL_BUTTON_LABEL": "ביטול"
+        },
+        "API": {
+          "SUCCESS_MESSAGE": "מדיניות קיבולת הסוכן עודכנה בהצלחה",
+          "ERROR_MESSAGE": "עדכון מדיניות קיבולת הסוכן נכשל"
+        },
+        "AGENT_API": {
+          "ADD": {
+            "SUCCESS_MESSAGE": "הסוכן נוסף למדיניות בהצלחה",
+            "ERROR_MESSAGE": "הוספת הסוכן למדיניות נכשלה"
+          },
+          "REMOVE": {
+            "SUCCESS_MESSAGE": "הסוכן הוסר מהמדיניות בהצלחה",
+            "ERROR_MESSAGE": "הסרת הסוכן מהמדיניות נכשלה"
+          }
+        },
+        "INBOX_LIMIT_API": {
+          "ADD": {
+            "SUCCESS_MESSAGE": "Inbox limit added successfully",
+            "ERROR_MESSAGE": "Failed to add inbox limit"
+          },
+          "UPDATE": {
+            "SUCCESS_MESSAGE": "Inbox limit updated successfully",
+            "ERROR_MESSAGE": "Failed to update inbox limit"
+          },
+          "DELETE": {
+            "SUCCESS_MESSAGE": "Inbox limit deleted successfully",
+            "ERROR_MESSAGE": "Failed to delete inbox limit"
+          }
+        }
+      },
+      "FORM": {
+        "NAME": {
+          "LABEL": "שם מדיניות:",
+          "PLACEHOLDER": "הזן שם מדיניות"
+        },
+        "DESCRIPTION": {
+          "LABEL": "תיאור:",
+          "PLACEHOLDER": "הזן תיאור"
+        },
+        "INBOX_CAPACITY_LIMIT": {
+          "LABEL": "מגבלות קיבולת תיבת דואר נכנס",
+          "ADD_BUTTON": "הוסף תיבת דואר נכנס",
+          "FIELD": {
+            "SELECT_INBOX": "בחר תיבת דואר נכנס",
+            "MAX_CONVERSATIONS": "מקסימום שיחות",
+            "SET_LIMIT": "הגדר מגבלה"
+          },
+          "EMPTY_STATE": "לא הוגדרה מגבלת תיבת דואר נכנס"
+        },
+        "EXCLUSION_RULES": {
+          "LABEL": "כללי חריגה",
+          "DESCRIPTION": "שיחות העומדות בתנאים הבאים לא ייכללו בחישוב קיבולת הסוכן",
+          "TAGS": {
+            "LABEL": "אל תכלול שיחות מתויגות בתוויות ספציפיות",
+            "ADD_TAG": "הוסף תג",
+            "DROPDOWN": {
+              "SEARCH_PLACEHOLDER": "חפש ובחר תגים להוספה"
+            },
+            "EMPTY_STATE": "לא נוספו תגים למדיניות זו."
+          },
+          "DURATION": {
+            "LABEL": "אל תכלול שיחות ישנות יותר ממשך זמן מוגדר",
+            "PLACEHOLDER": "הגדר זמן"
+          }
+        },
+        "USERS": {
+          "LABEL": "סוכנים שהוקצו",
+          "DESCRIPTION": "הוסף סוכנים שעבורם מדיניות זו תחול.",
+          "ADD_BUTTON": "הוסף סוכן",
+          "DROPDOWN": {
+            "SEARCH_PLACEHOLDER": "חפש ובחר סוכנים להוספה",
+            "ADD_BUTTON": "הוסף"
+          },
+          "EMPTY_STATE": "לא נוספו סוכנים",
+          "API": {
+            "SUCCESS_MESSAGE": "הסוכן נוסף בהצלחה למדיניות",
+            "ERROR_MESSAGE": "הוספת הסוכן למדיניות נכשלה"
+          }
+        }
+      },
+      "DELETE_POLICY": {
+        "SUCCESS_MESSAGE": "מדיניות קיבולת הסוכן נמחקה בהצלחה",
+        "ERROR_MESSAGE": "מחיקת מדיניות קיבולת הסוכן נכשלה"
+      }
+    },
+    "DELETE_POLICY": {
+      "TITLE": "מחק מדיניות",
+      "DESCRIPTION": "האם אתה בטוח שברצונך למחוק מדיניות זו? לא ניתן לבטל פעולה זו.",
+      "CONFIRM_BUTTON_LABEL": "מחק",
+      "CANCEL_BUTTON_LABEL": "ביטול"
     }
   }
 }
