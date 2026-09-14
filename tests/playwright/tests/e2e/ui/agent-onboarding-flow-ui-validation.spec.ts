@@ -28,7 +28,7 @@ test.describe('Agent Onboarding - UI', () => {
 
     const learnLink = agentPage.getLearnLink();
     await expect(learnLink).toBeVisible();
-    await expect(learnLink).toHaveAttribute('href', 'https://chwt.app/hc/agents');
+    await expect(learnLink).toHaveAttribute('href', 'https://starchats.com.br/hc/agents');
 
     await expect(agentPage.getAddAgentButton()).toBeVisible();
     await agentPage.openAddAgentModal();

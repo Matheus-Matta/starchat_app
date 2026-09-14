@@ -20,7 +20,7 @@ const onClick = () => {
     :note="$t('COSMOS.ASSISTANTS.EMPTY_STATE.FEATURE_SPOTLIGHT.NOTE')"
     fallback-thumbnail="/assets/images/dashboard/cosmos/assistant-light.svg"
     fallback-thumbnail-dark="/assets/images/dashboard/cosmos/assistant-dark.svg"
-    learn-more-url="https://chwt.app/cosmos-assistant"
+    learn-more-url="https://starchats.com.br/cosmos-assistant"
     class="mb-8"
     :hide-actions="!isOnStarchatsCloud"
   />

@@ -370,7 +370,7 @@ onUnmounted(() => {
         :hide-actions="!isOnStarchatsCloud"
         fallback-thumbnail="/assets/images/dashboard/cosmos/document-popover-light.svg"
         fallback-thumbnail-dark="/assets/images/dashboard/cosmos/document-popover-dark.svg"
-        learn-more-url="https://chwt.app/cosmos-document"
+        learn-more-url="https://starchats.com.br/cosmos-document"
       />
     </template>
 

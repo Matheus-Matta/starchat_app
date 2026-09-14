@@ -18,7 +18,7 @@ const onClick = () => {
     :note="$t('COSMOS.CUSTOM_TOOLS.EMPTY_STATE.FEATURE_SPOTLIGHT.NOTE')"
     fallback-thumbnail="/assets/images/dashboard/cosmos/assistant-light.svg"
     fallback-thumbnail-dark="/assets/images/dashboard/cosmos/assistant-dark.svg"
-    learn-more-url="https://chwt.app/hc/cosmos-tools"
+    learn-more-url="https://starchats.com.br/hc/cosmos-tools"
     class="mb-8"
     :hide-actions="!isOnStarchatsCloud"
   />

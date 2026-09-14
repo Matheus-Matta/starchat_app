@@ -265,6 +265,23 @@ comparison keeps the fork's date-only parsing fix and matches the backend.
 - `db/schema.rb` was hand-merged: our version (higher) plus the union of foreign keys. It
   loads, but regenerate it from migrations against a clean database before deploying.
 
+## Help links point at starchats.com.br
+
+Every `chwt.app` short link upstream ships (help-centre URLs in `config/features.yml` and
+`app/javascript/dashboard/helper/featureHelper.js`, the Cosmos empty-state `learn-more-url`s,
+the WhatsApp migration/token guides, the pgvector and Azure setup notes) was rewritten to
+`https://starchats.com.br/<same path>`. Upstream reintroduces `chwt.app` on every touched
+file, so re-run `grep -rn 'chwt\.app'` after each port and rewrite the domain again.
+
+Two of those paths are opaque upstream short links whose targets do not exist under this
+domain and need real URLs before they are useful: `/zM7G2yU` (WhatsApp business management
+token guide) and `/g2-review` (sample campaign copy). `/pricing` and the two `billing` keys in
+`featureHelper.js` are dead — billing is removed from this fork — but the map is only ever
+read by key, so they are inert.
+
+`lib/tasks/asset_clean.rake:1` is the one deliberate exception: it cites the upstream article
+the task was copied from, so it keeps the original `chwt.app` URL.
+
 ## Billing / plans / ChatwootHub removal
 
 All of it is gone from the backend: telemetry, instance registration, the support widget,

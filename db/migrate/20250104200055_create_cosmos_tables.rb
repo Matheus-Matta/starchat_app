@@ -27,7 +27,7 @@ class CreateCosmosTables < ActiveRecord::Migration[7.0]
     begin
       enable_extension 'vector'
     rescue ActiveRecord::StatementInvalid
-      raise StandardError, "Failed to enable 'vector' extension. Read more at https://chwt.app/v4/migration"
+      raise StandardError, "Failed to enable 'vector' extension. Read more at https://starchats.com.br/v4/migration"
     end
   end
 

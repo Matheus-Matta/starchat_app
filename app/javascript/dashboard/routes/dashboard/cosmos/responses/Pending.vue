@@ -261,7 +261,7 @@ onMounted(() => {
         :hide-actions="!isOnStarchatsCloud"
         fallback-thumbnail="/assets/images/dashboard/cosmos/faqs-popover-light.svg"
         fallback-thumbnail-dark="/assets/images/dashboard/cosmos/faqs-popover-dark.svg"
-        learn-more-url="https://chwt.app/cosmos-faq"
+        learn-more-url="https://starchats.com.br/cosmos-faq"
       />
     </template>
 

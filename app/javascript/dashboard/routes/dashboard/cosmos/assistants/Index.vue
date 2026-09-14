@@ -61,7 +61,7 @@ const handleAfterCreate = newAssistant => {
         :hide-actions="!isOnStarchatsCloud"
         fallback-thumbnail="/assets/images/dashboard/cosmos/assistant-popover-light.svg"
         fallback-thumbnail-dark="/assets/images/dashboard/cosmos/assistant-popover-dark.svg"
-        learn-more-url="https://chwt.app/cosmos-assistant"
+        learn-more-url="https://starchats.com.br/cosmos-assistant"
       />
     </template>
     <template #emptyState>
