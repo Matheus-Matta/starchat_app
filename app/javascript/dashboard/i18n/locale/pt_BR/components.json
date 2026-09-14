@@ -1,7 +1,7 @@
 {
   "PAGINATION_FOOTER": {
-    "SHOWING": "Exibindo {startItem} - {endItem} de {totalItems} itens",
-    "CURRENT_PAGE_INFO": "{currentPage} de {totalPages} páginas"
+    "SHOWING": "Exibindo {startItem} - {endItem} de {totalItems} item | Exibindo {startItem} - {endItem} de {totalItems} itens",
+    "CURRENT_PAGE_INFO": "{currentPage} de {totalPages} página | {currentPage} de {totalPages} páginas"
   },
   "COMBOBOX": {
     "PLACEHOLDER": "Selecione uma opção...",
@@ -42,7 +42,7 @@
   },
   "FEATURE_SPOTLIGHT": {
     "LEARN_MORE": "Saiba mais",
-    "WATCH_VIDEO": "Watch video"
+    "WATCH_VIDEO": "Assistir ao vídeo"
   },
   "DURATION_INPUT": {
     "MINUTES": "Minutos",
@@ -54,16 +54,16 @@
     "COMING_SOON": "Em breve!"
   },
   "SLASH_COMMANDS": {
-    "HEADING_1": "Heading 1",
-    "HEADING_2": "Heading 2",
-    "HEADING_3": "Heading 3",
-    "BOLD": "Bold",
-    "ITALIC": "Italic",
-    "STRIKETHROUGH": "Strikethrough",
-    "CODE": "Code",
-    "BULLET_LIST": "Bullet List",
-    "ORDERED_LIST": "Ordered List",
-    "TABLE": "Table",
+    "HEADING_1": "Título 1",
+    "HEADING_2": "Título 2",
+    "HEADING_3": "Título 3",
+    "BOLD": "Negrito",
+    "ITALIC": "Itálico",
+    "STRIKETHROUGH": "Tachado",
+    "CODE": "Código",
+    "BULLET_LIST": "Lista com marcadores",
+    "ORDERED_LIST": "Lista numerada",
+    "TABLE": "Tabela",
     "IMAGE": "Imagem",
     "VIDEO": "Vídeo",
     "DIVIDER": "Divisor"

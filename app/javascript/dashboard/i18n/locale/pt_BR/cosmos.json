@@ -26,11 +26,82 @@
           "LABEL": "Nome",
           "PLACEHOLDER": "Digite um nome para este documento"
         }
+      },
+      "SELECT_ALL": "Selecionar todos ({count})",
+      "UNSELECT_ALL": "Desmarcar todos ({count})",
+      "SELECTED": "{count} selecionados",
+      "BULK_DELETE_BUTTON": "Excluir selecionados",
+      "BULK_SYNC_BUTTON": "Atualizar",
+      "BULK_SYNC": {
+        "SUCCESS_MESSAGE_ONE": "Atualização agendada para 1 documento",
+        "SUCCESS_MESSAGE": "Atualização agendada para {count} documentos",
+        "ZERO_MESSAGE": "Nenhum documento marcado para atualização.",
+        "ERROR_MESSAGE": "Houve um erro ao agendar a atualização. Tente novamente."
+      },
+      "OPTIONS": {
+        "VIEW_RELATED_RESPONSES": "Ver respostas relacionadas",
+        "SYNC_NOW": "Atualizar agora",
+        "RETRY_SYNC": "Tentar atualizar novamente",
+        "DELETE_DOCUMENT": "Excluir documento"
+      },
+      "SYNC_ERRORS": {
+        "NOT_FOUND": "Página não encontrada",
+        "ACCESS_DENIED": "Acesso negado",
+        "TIMEOUT": "A página demorou demais para responder",
+        "CONTENT_EMPTY": "A página retornou conteúdo vazio",
+        "FETCH_FAILED": "Não foi possível acessar a página",
+        "SYNC_ERROR": "Erro inesperado",
+        "DEFAULT": "Erro de sincronização"
+      },
+      "SYNC_STATUS": {
+        "SYNCED": "atualizado {time}",
+        "SYNCING": "atualizando...",
+        "STALE_SYNC": "atualização travada",
+        "FAILED": "Falha na sincronização",
+        "NEVER_SYNCED": "ainda não atualizado"
+      },
+      "FILTERS": {
+        "SOURCE": {
+          "ALL": "Todas as origens",
+          "WEB": "Páginas da web",
+          "PDF": "PDFs"
+        },
+        "STATUS": {
+          "ANY": "Qualquer status",
+          "UPDATED": "Atualizado",
+          "NEEDS_UPDATE": "Precisa atualizar",
+          "UPDATING": "Atualizando",
+          "FAILED": "Falhou"
+        },
+        "SORT": {
+          "RECENTLY_UPDATED": "Atualizados recentemente",
+          "RECENTLY_CREATED": "Criados recentemente"
+        },
+        "SEARCH_PLACEHOLDER": "Buscar..."
       }
     },
     "FORM": {
       "CANCEL": "Cancelar",
       "CREATE": "Criar"
+    },
+    "CUSTOM_TOOLS": {
+      "ADD_NEW": "Adicionar ferramenta",
+      "SOFT_LIMIT_WARNING": "Você está se aproximando do limite de ferramentas personalizadas da sua conta.",
+      "EMPTY_STATE": {
+        "TITLE": "Ainda não há ferramentas personalizadas",
+        "SUBTITLE": "Crie sua primeira ferramenta personalizada para ampliar os recursos do Cosmos AI.",
+        "FEATURE_SPOTLIGHT": {
+          "TITLE": "Ferramentas personalizadas",
+          "NOTE": "Conecte o Cosmos AI a serviços externos e APIs com ferramentas personalizadas."
+        }
+      }
+    },
+    "ASSISTANTS": {
+      "FORM": {
+        "FEATURES": {
+          "ALLOW_CONTACT_ATTRIBUTES": "Permitir acesso aos atributos do contato"
+        }
+      }
     }
   }
 }

@@ -214,7 +214,8 @@
       "SETTINGS": "Configurações",
       "AI_ASSIST": "Assistente IA",
       "APPEARANCE": "Tema",
-      "SNOOZE_NOTIFICATION": "Adiar Notificação"
+      "SNOOZE_NOTIFICATION": "Adiar Notificação",
+      "EXECUTE_MACRO": "Executar macro"
     },
     "COMMANDS": {
       "GO_TO_MY_INBOX": "Ir para Minha Caixa de Entrada",
@@ -272,7 +273,8 @@
       "LIGHT_MODE": "Claro",
       "DARK_MODE": "Escuro",
       "SYSTEM_MODE": "Sistema",
-      "SNOOZE_NOTIFICATION": "Adiar Notificação"
+      "SNOOZE_NOTIFICATION": "Adiar Notificação",
+      "EXECUTE_A_MACRO": "Executar uma macro"
     },
     "SNOOZE_PLACEHOLDER": "Digite um horário, por exemplo: amanhã, 2 horas, próxima sexta-feira, 15 de jan..."
   },

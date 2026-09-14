@@ -140,7 +140,9 @@
         "RT": "RT {status}",
         "MISSED": "perdidas",
         "DUE": "venceu"
-      }
+      },
+      "PROTOCOL_COPIED": "Protocolo copiado",
+      "COPY_PROTOCOL": "Copiar protocolo"
     },
     "RESOLVE_DROPDOWN": {
       "MARK_PENDING": "Deixar pendente",
@@ -285,7 +287,8 @@
         "REMOVE_PREVIEW": "Remover o encadeamento de e-mails citado",
         "COLLAPSE": "Recolher a prévia",
         "EXPAND": "Expandir a prévia"
-      }
+      },
+      "TIP_FORMAT_ICON": "Mostrar o editor de texto formatado"
     },
     "VISIBLE_TO_AGENTS": "Mensagem Privada: Apenas visível para você e seu time",
     "CHANGE_STATUS": "Estado da conversa mudou",
@@ -343,7 +346,10 @@
           "outdated_information": "Informação desatualizada",
           "other": "Outro"
         }
-      }
+      },
+      "TRANSCRIBE_AUDIO": "Transcrever áudio",
+      "TRANSCRIBE_AUDIO_STARTED": "Transcrevendo áudio…",
+      "TRANSCRIBE_AUDIO_ERROR": "Não foi possível iniciar a transcrição do áudio. Tente novamente."
     },
     "SIDEBAR": {
       "CONTACT": "Contatos",
@@ -362,7 +368,47 @@
       "MUTE": "Silenciar microfone",
       "UNMUTE": "Desilenciar microfone",
       "VIEW_CHAT_HISTORY": "Ver histórico da conversa",
-      "GO_TO_CONVERSATION": "Ir para a conversa"
+      "GO_TO_CONVERSATION": "Ir para a conversa",
+      "UNKNOWN_CALLER": "Chamador desconhecido",
+      "CUSTOMER_SUPPORT": "Atendimento ao cliente"
+    },
+    "REFERRAL": {
+      "AD_LABEL": "Anúncio",
+      "POST_LABEL": "Publicação",
+      "VIEW_AD": "Ver anúncio",
+      "WELCOME_MESSAGE_LABEL": "Mensagem pré-preenchida: ",
+      "REPLIED_BELOW": "O cliente respondeu abaixo"
+    },
+    "WHATSAPP_REFERRAL": {
+      "AD": "Anúncio"
+    },
+    "PICKER": {
+      "VARIABLE": {
+        "SEARCH_PLACEHOLDER": "Buscar variáveis",
+        "DESCRIPTION": "Descrição",
+        "VALUE": "Valor",
+        "NO_VALUE": "Sem valor para esta conversa"
+      },
+      "EMOJI": {
+        "SEARCH_PLACEHOLDER": "Buscar emojis",
+        "EMPTY_STATE": "Digite para buscar emojis"
+      },
+      "MACRO": {
+        "SEARCH_PLACEHOLDER": "Buscar macros",
+        "ACTION_COUNT": "1 ação | {count} ações"
+      },
+      "MENTION": {
+        "SEARCH_PLACEHOLDER": "Buscar agentes e times",
+        "FILTER": {
+          "ALL": "Todos"
+        },
+        "AVAILABILITY": "Disponibilidade",
+        "ROLE": "Função",
+        "AUTO_ASSIGN": "Atribuição automática",
+        "ENABLED": "Habilitada",
+        "DISABLED": "Desabilitada",
+        "YOU_ARE_A_MEMBER": "Você é membro deste time"
+      }
     }
   },
   "EMAIL_TRANSCRIPT": {
@@ -381,7 +427,12 @@
         "PLACEHOLDER": "Digite um endereço de e-mail",
         "ERROR": "Por favor, insira um endereço de e-mail válido"
       }
-    }
+    },
+    "TITLE_ALL": "Enviar a transcrição de todas as conversas",
+    "DESC_ALL": "Envie todas as conversas deste contato como uma única transcrição para o endereço de e-mail informado",
+    "SCOPE_CURRENT": "Esta conversa",
+    "SCOPE_ALL": "Todas as conversas",
+    "DOWNLOAD_TRANSCRIPT": "Baixar"
   },
   "ONBOARDING": {
     "TITLE": "Olá, 👋. Bem-vindo ao {installationName}!",
@@ -429,7 +480,8 @@
       "MACROS": "Macros",
       "LINEAR_ISSUES": "Problemas do Linear vinculados",
       "SHOPIFY_ORDERS": "Pedidos do Shopify",
-      "SHARED_FILES": "Anexos"
+      "SHARED_FILES": "Anexos",
+      "PROTOCOL": "Protocolo SAC"
     },
     "SHARED_FILES": {
       "EMPTY": "Nenhum anexo ainda",
@@ -460,7 +512,9 @@
         "FULFILLED": "Concluído",
         "PARTIALLY_FULFILLED": "Parcialmente Concluído",
         "UNFULFILLED": "Não concluído"
-      }
+      },
+      "RECONNECT_REQUIRED": "O token do Shopify expirou. Reconecte sua loja em",
+      "RECONNECT_LINK": "Configurações de integrações"
     }
   },
   "CONVERSATION_CUSTOM_ATTRIBUTES": {

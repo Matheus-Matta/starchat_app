@@ -172,7 +172,9 @@
           "PARTICIPATING_CONVERSATION_NEW_MESSAGE": "Uma nova mensagem foi criada em uma conversa que você participa",
           "SLA_MISSED_FIRST_RESPONSE": "Uma conversa perde o SLA de primeira resposta",
           "SLA_MISSED_NEXT_RESPONSE": "Uma conversa perde o SLA da próxima resposta",
-          "SLA_MISSED_RESOLUTION": "Uma conversa perde o SLA de resolução"
+          "SLA_MISSED_RESOLUTION": "Uma conversa perde o SLA de resolução",
+          "INBOX_CONNECTION_UPDATE": "Conexão da caixa de entrada atualizada",
+          "INCOMING_CALL": "Chamada recebida na caixa de entrada"
         },
         "BROWSER_PERMISSION": "Ative notificações push em seu navegador para poder recebê-las"
       },
@@ -212,7 +214,8 @@
         "STATUS": {
           "ONLINE": "Online",
           "BUSY": "Ocupado",
-          "OFFLINE": "Offline"
+          "OFFLINE": "Offline",
+          "INVISIBLE": "Invisível"
         },
         "SET_AVAILABILITY_SUCCESS": "Disponibilidade foi definida com sucesso",
         "SET_AVAILABILITY_ERROR": "Não foi possível definir a disponibilidade, por favor tente novamente",
@@ -414,7 +417,12 @@
     "DOCS": "Ler documentos",
     "SECURITY": "Segurança",
     "COSMOS_AI": "Capitão",
-    "CONVERSATION_WORKFLOW": "Fluxo de Conversa"
+    "CONVERSATION_WORKFLOW": "Fluxo de Conversa",
+    "REPORTS_WHATSAPP_TEMPLATES": "Modelos do WhatsApp",
+    "REPORTS_MONITORING": "Monitoramento",
+    "CONVERSATION_FLOWS": "Fluxos de conversa",
+    "PROTOCOL_POLICIES": "Protocolos",
+    "REPORTS_STATUS": "Status"
   },
   "DATA_IMPORTS": {
     "HEADER": "Dados",
@@ -652,13 +660,13 @@
       "TITLE": "SAML SSO",
       "NOTE": "Configure o login único via SAML para sua conta. Os usuários se autenticarão por meio do seu provedor de identidade em vez de usar e-mail e senha.",
       "ACS_URL": {
-        "LABEL": "ACS URL",
+        "LABEL": "URL do ACS",
         "TOOLTIP": "URL do Assertion Consumer Service - Configure esta URL no seu IdP como o destino para as respostas SAML"
       },
       "SSO_URL": {
-        "LABEL": "SSO URL",
+        "LABEL": "URL do SSO",
         "HELP": "A URL para onde as solicitações de autenticação SAML serão enviadas",
-        "PLACEHOLDER": "https://sso.example.com/saml/sso"
+        "PLACEHOLDER": "https://sso.exemplo.com.br/saml/sso"
       },
       "CERTIFICATE": {
         "LABEL": "Certificado de assinatura no formato PEM",
@@ -671,14 +679,14 @@
       },
       "COPY_SUCCESS": "Código copiado para área de transferência com sucesso",
       "SP_ENTITY_ID": {
-        "LABEL": "SP Entity ID",
+        "LABEL": "Entity ID do SP",
         "HELP": "Identificador exclusivo desta aplicação como provedor de serviço (gerado automaticamente).",
         "TOOLTIP": "Identificador exclusivo do Starchats como Provedor de Serviço - configure-o nas configurações do seu IdP"
       },
       "IDP_ENTITY_ID": {
         "LABEL": "ID da Entidade do Provedor de Identidade",
         "HELP": "Identificador exclusivo do seu provedor de identidade (geralmente encontrado na configuração do IdP)",
-        "PLACEHOLDER": "https://sso.example.com/saml"
+        "PLACEHOLDER": "https://sso.exemplo.com.br/saml"
       },
       "UPDATE_BUTTON": "Atualizar configurações de SAML",
       "API": {
@@ -841,7 +849,8 @@
           "ACTIVE": "Ativo",
           "INACTIVE": "Inativa",
           "POPOVER": "Caixas de entrada adicionadas",
-          "EDIT": "Alterar"
+          "EDIT": "Alterar",
+          "DELETE": "Excluir"
         },
         "NO_RECORDS_FOUND": "Nenhuma política de atribuição encontrada"
       },
@@ -914,6 +923,10 @@
             "DESCRIPTION": "Atribuir conversas com base na capacidade disponível.",
             "PREMIUM_MESSAGE": "Atualize o plano para acessar a atribuição equilibrada e o gerenciamento de capacidade dos agentes.",
             "PREMIUM_BADGE": "Premium"
+          },
+          "EQUAL_DISTRIBUTION": {
+            "LABEL": "Distribuição igualitária",
+            "DESCRIPTION": "Atribui ao agente com menor carga na janela de tempo."
           }
         },
         "ASSIGNMENT_PRIORITY": {
@@ -925,7 +938,8 @@
           "LONGEST_WAITING": {
             "LABEL": "Maior tempo de espera",
             "DESCRIPTION": "A conversa que está aguardando há mais tempo é atribuída primeiro."
-          }
+          },
+          "DESCRIPTION": "Escolha qual conversa da fila é atribuída primeiro."
         },
         "FAIR_DISTRIBUTION": {
           "LABEL": "Política de distribuição justa",
@@ -949,6 +963,27 @@
           "API": {
             "SUCCESS_MESSAGE": "Caixa de entrada adicionada à política com sucesso",
             "ERROR_MESSAGE": "Falha ao adicionar a caixa de entrada à política"
+          },
+          "AUTO_ASSIGNMENT_NOTICE": "Esta política só tem efeito em caixas de entrada com atribuição automática de agentes habilitada. Você pode habilitá-la nas configurações de cada caixa de entrada."
+        },
+        "OPERATION_MODE": {
+          "LABEL": "Modo de operação",
+          "ROUND_ROBIN": {
+            "LABEL": "Rodízio",
+            "DESCRIPTION": "Distribui as conversas sequencialmente entre os agentes, em rodízio. Escolha qual conversa da fila é atribuída primeiro."
+          },
+          "EQUAL_DISTRIBUTION": {
+            "LABEL": "Distribuição igualitária",
+            "DESCRIPTION": "Atribui ao agente com menor carga na janela de tempo configurada. Use 0 para balanceamento puro (todas as conversas abertas contam).",
+            "CONFIG_DESCRIPTION": "Configure como a carga é medida. Definir a janela como 0 ativa o modo balanceado puro (todas as conversas abertas).",
+            "WINDOW_HOURS_LABEL": "Janela de tempo (horas)",
+            "WINDOW_HOURS_HINT": "As conversas dentro desta janela contam para a carga. Use 0 para contar todas as conversas abertas (modo balanceado).",
+            "THRESHOLD_LABEL": "Limite de desequilíbrio (%)",
+            "THRESHOLD_HINT": "Diferença mínima de carga (%) entre agentes para usar a distribuição igualitária. Abaixo desse valor, o rodízio é usado."
+          },
+          "CUSTOM": {
+            "LABEL": "Personalizado",
+            "DESCRIPTION": "Configure todas as regras manualmente: ordem de atribuição, prioridade das conversas e limites de distribuição justa por janela de tempo."
           }
         }
       },
@@ -1080,5 +1115,60 @@
       "CONFIRM_BUTTON_LABEL": "Excluir",
       "CANCEL_BUTTON_LABEL": "Cancelar"
     }
+  },
+  "CONVERSATION_FLOWS": {
+    "TITLE": "Fluxos de conversa",
+    "SUBTITLE": "Crie fluxos de inatividade reutilizáveis e vincule-os a diferentes caixas de entrada.",
+    "NEW_FLOW": "Novo fluxo",
+    "NO_RECORDS_FOUND": "Nenhum fluxo de conversa encontrado. Crie um para começar.",
+    "FORM": {
+      "FLOW_NAME": "Nome do fluxo",
+      "FLOW_NAME_PLACEHOLDER": "ex.: Fluxo de atendimento WhatsApp",
+      "ENABLED": "Fluxo ativo",
+      "REENGAGEMENT_SECTION": "Mensagem de reengajamento",
+      "REENGAGEMENT_SECTION_DESC": "Envie uma mensagem ao cliente enquanto não houver resposta.",
+      "REENGAGEMENT_MESSAGE_LABEL": "Mensagem de reengajamento",
+      "REENGAGEMENT_MESSAGE_PLACEHOLDER": "ex.: Olá! Você ainda está aí? Podemos ajudar!",
+      "REENGAGEMENT_INTERVAL_LABEL": "Intervalo entre mensagens",
+      "REENGAGEMENT_INTERVAL_MIN_ERROR": "O intervalo mínimo é de 5 minutos (limite do agendador).",
+      "RESOLUTION_SECTION": "Resolução automática",
+      "RESOLUTION_SECTION_DESC": "Resolve a conversa automaticamente após um período de inatividade.",
+      "DURATION_LABEL": "Tempo de inatividade para resolver",
+      "MESSAGE_LABEL": "Mensagem ao resolver (opcional)",
+      "MESSAGE_PLACEHOLDER": "Encerramos esta conversa por inatividade.",
+      "IGNORE_WAITING": "Ignorar conversas aguardando atendimento",
+      "LABELS_SECTION": "Etiquetas automáticas",
+      "LABELS_SECTION_DESC": "Aplique uma etiqueta conforme quem não respondeu.",
+      "NO_CLIENT_LABEL": "Etiqueta: cliente não respondeu",
+      "NO_AGENT_LABEL": "Etiqueta: agente não respondeu",
+      "LABEL_PLACEHOLDER": "Selecione a etiqueta",
+      "SUBMIT_CREATE": "Criar fluxo",
+      "SUBMIT_EDIT": "Salvar alterações",
+      "CANCEL": "Cancelar"
+    },
+    "CREATE": {
+      "SUCCESS": "Fluxo criado com sucesso.",
+      "ERROR": "Erro ao criar o fluxo. Tente novamente."
+    },
+    "UPDATE": {
+      "SUCCESS": "Fluxo atualizado com sucesso.",
+      "ERROR": "Erro ao atualizar o fluxo. Tente novamente."
+    },
+    "DELETE": {
+      "TITLE": "Excluir fluxo",
+      "CONFIRM_MESSAGE": "Tem certeza de que deseja excluir este fluxo? As caixas de entrada vinculadas perderão este fluxo.",
+      "SUCCESS": "Fluxo excluído com sucesso.",
+      "ERROR": "Erro ao excluir o fluxo. Tente novamente.",
+      "CONFIRM": "Excluir",
+      "CANCEL": "Cancelar"
+    },
+    "STATUS_ACTIVE": "Ativo",
+    "STATUS_INACTIVE": "Inativo",
+    "META_REENGAGEMENT": "Reengajamento",
+    "META_RESOLVE": "Resolução",
+    "META_INBOX_SINGLE": "caixa de entrada",
+    "META_INBOX_PLURAL": "caixas de entrada",
+    "EDIT_TOOLTIP": "Editar fluxo",
+    "DELETE_TOOLTIP": "Excluir fluxo"
   }
 }

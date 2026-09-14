@@ -859,7 +859,7 @@
       },
       "SLUG": {
         "LABEL": "Slug",
-        "PLACEHOLDER": "user-guide",
+        "PLACEHOLDER": "guia-do-usuario",
         "ERROR": "Slug é obrigatório",
         "FORMAT_ERROR": "Por favor, insira um slug válido, por exemplo: guia do usuário"
       }
@@ -899,7 +899,13 @@
         "BRAND_COLOR": {
           "LABEL": "Cor da Marca"
         },
-        "SAVE_CHANGES": "Salvar Alterações"
+        "SAVE_CHANGES": "Salvar Alterações",
+        "LIVE_CHAT_WIDGET": {
+          "HELP_TEXT": "Selecione o widget de chat ao vivo que aparecerá na sua central de ajuda",
+          "NONE_OPTION": "Nenhum widget",
+          "LABEL": "Widget de chat ao vivo",
+          "PLACEHOLDER": "Selecione o widget de chat ao vivo"
+        }
       },
       "CONFIGURATION_FORM": {
         "CUSTOM_DOMAIN": {
@@ -1005,7 +1011,7 @@
         "PLAUSIBLE": {
           "TITLE": "Plausible",
           "DESCRIPTION": "Acompanhe o tráfego da sua central de ajuda com o Plausible Analytics, que prioriza a privacidade.",
-          "PLACEHOLDER": "example.com",
+          "PLACEHOLDER": "exemplo.com.br",
           "HELP": "Insira o domínio configurado nas definições do seu site no Plausible. Deixe em branco para desativar.",
           "INVALID": "Insira um domínio válido, por exemplo example.com."
         },

@@ -307,9 +307,17 @@ Separately, the upstream `en` pluralisation of `PAGINATION_FOOTER.SHOWING`,
 conflict resolution while four locales kept both arms and `COMPANIES_LAYOUT.PAGINATION_FOOTER.SHOWING`
 in `en` kept its own -- the two-arm form is restored.
 
-**pt_BR is 926 strings short of `en`** (`inboxMgmt` 205, `integrations` 175, `settings` 95,
-`mfa` 76 of 95, `cosmos` 45 of 59). Those keys fall back to English at runtime; they are not a
-regression from this port, but MFA and Cosmos are effectively untranslated.
+**pt_BR is complete.** It was 926 strings short of `en` (`inboxMgmt` 205, `integrations` 175,
+`settings` 95, `mfa` 76 of 95, `cosmos` 45 of 59), all falling back to English at runtime. Every
+one is now translated. The 209 values that still read the same as `en` are deliberate -- brand and
+product names, protocol names (IMAP, SMTP, STARTTLS), words Portuguese borrows unchanged (Status,
+Slug, Portal, Endpoint, Link, Feedback, Interface, Script, Macros), sample placeholders, and format
+strings like `( Total )` or `{used}/{total}`.
+
+The `script/port` dump/apply pair used for that pass lives in the scratchpad, not the repo. Its shape
+is worth repeating for the next locale: diff `en` against the target for keys that are missing *or*
+byte-identical while containing a Latin letter, translate the flat key->string map, then merge it back
+while asserting that every `{placeholder}` and every `a | b` plural arm survives the round trip.
 
 ## Billing / plans / ChatwootHub removal
 

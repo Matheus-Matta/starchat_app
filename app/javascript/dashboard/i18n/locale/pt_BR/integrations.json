@@ -9,7 +9,7 @@
       "STORE_URL": {
         "TITLE": "Conectar Loja Shopify",
         "LABEL": "URL da Loja",
-        "PLACEHOLDER": "your-store.myshopify.com",
+        "PLACEHOLDER": "sua-loja.myshopify.com",
         "HELP": "Insira a URL meushopify.com da sua loja Shopify",
         "CANCEL": "Cancelar",
         "SUBMIT": "Conectar Loja"
@@ -65,7 +65,8 @@
             "CONTACT_UPDATED": "Contato atualizado",
             "CONVERSATION_TYPING_ON": "Status de Digitação ativado",
             "CONVERSATION_TYPING_OFF": "Status de Digitação desativado",
-            "INBOX_UPDATED": "Caixa de entrada atualizada"
+            "INBOX_UPDATED": "Caixa de entrada atualizada",
+            "CONVERSATION_SLA_BREACHED": "SLA da conversa violado"
           }
         },
         "NAME": {
@@ -300,7 +301,7 @@
       "LINK": {
         "SEARCH": "Pesquisar issues",
         "SELECT": "Selecionar problema",
-        "TITLE": "Link",
+        "TITLE": "Vincular",
         "EMPTY_LIST": "Nenhum problema linear encontrado",
         "LOADING": "Carregando",
         "ERROR": "Houve um erro ao buscar as questões lineares, por favor, tente novamente",
@@ -435,15 +436,18 @@
         },
         "HOURS_SAVED": {
           "LABEL": "Tempo economizado",
-          "HINT": "Estimativa: cada resposta do Cosmos equivale a aproximadamente 2 minutos do tempo que um atendente levaria para responder. Este é um valor estimado, não uma medição do tempo real de trabalho."
+          "HINT": "Estimativa: cada resposta do Cosmos equivale a aproximadamente 2 minutos do tempo que um atendente levaria para responder. Este é um valor estimado, não uma medição do tempo real de trabalho.",
+          "NOTE": "Com base em dois minutos economizados por resposta pública do Cosmos."
         },
         "REOPEN": {
           "LABEL": "Taxa de reabertura",
-          "HINT": "Conversas resolvidas automaticamente que foram reabertas posteriormente."
+          "HINT": "Conversas resolvidas automaticamente que foram reabertas posteriormente.",
+          "NOTE": "Quanto menor, mais resoluções permaneceram resolvidas."
         },
         "DEPTH": {
           "LABEL": "Mensagens por conversa",
-          "HINT": "Média de respostas que o assistente envia por conversa."
+          "HINT": "Média de respostas que o assistente envia por conversa.",
+          "NOTE": "Um número menor pode indicar respostas mais rápidas, mas perguntas complexas podem exigir mais respostas."
         }
       },
       "DRILLDOWN": {
@@ -471,6 +475,95 @@
         "BILLING": {
           "TITLE": "Faturamento",
           "DESCRIPTION": "Gerenciar créditos e plano"
+        }
+      },
+      "V2": {
+        "EMPTY": "Nenhum dado disponível para este período.",
+        "SUMMARY": {
+          "GREETING": "Olá, {name}!",
+          "DEFAULT_NAME": "tudo bem",
+          "EMPTY": "O resumo de desempenho do Cosmos aparecerá aqui quando houver atividade suficiente.",
+          "PREVIOUS": "Ponto anterior do resumo",
+          "NEXT": "Próximo ponto do resumo"
+        },
+        "UNITS": {
+          "DAYS": "{value}d",
+          "HOURS": "{value}h",
+          "MINUTES": "{value} min"
+        },
+        "METRICS": {
+          "TIME_SAVED": {
+            "LABEL": "Economia de esforço e tempo dos agentes"
+          },
+          "DURABLE": {
+            "LABEL": "Resoluções do Cosmos que continuaram fechadas",
+            "HINT": "A proporção de conversas resolvidas pelo Cosmos que continuavam fechadas sete dias depois.",
+            "NOTE": "Só entram resoluções antigas o bastante para serem observadas por sete dias."
+          },
+          "MEDIAN_RESOLUTION": {
+            "LABEL": "Tempo mediano de resolução",
+            "HINT": "O tempo típico entre a conversa chegar ao Cosmos e ser resolvida.",
+            "NOTE": "Quanto menor, mais cedo os clientes foram atendidos."
+          },
+          "DEPTH": {
+            "LABEL": "Mensagens por conversa"
+          },
+          "OF_TOTAL": "de {total}"
+        },
+        "RESOLUTION_FLOW": {
+          "ARIA_LABEL": "Fluxo das conversas atendidas pelo Cosmos e os desfechos do time",
+          "NODES": {
+            "HANDLED": "Atendidas",
+            "RESOLVED_BY_COSMOS": "Resolvidas pelo Cosmos",
+            "HANDED_OFF": "Transferidas",
+            "CLOSED_WITH_TEAM": "Encerradas com o time",
+            "REOPENED": "Reabertas em 7 dias",
+            "STAYED_CLOSED": "Continuaram fechadas",
+            "OTHER_REASONS": "Outros motivos"
+          }
+        },
+        "HANDOFF_REASONS": {
+          "TITLE": "Motivos de transferência",
+          "CUSTOMER_REQUEST": "Solicitado pelo cliente",
+          "MISSING_KNOWLEDGE": "Falta de conhecimento",
+          "UNSUPPORTED_REQUEST": "Solicitação não suportada",
+          "POLICY_RESTRICTION": "Restrição de política",
+          "TOOL_FAILURE": "Falha em ferramenta",
+          "PENDING_CLARIFICATION": "Aguardando esclarecimento do cliente",
+          "PERCENTAGE": "({value}%)",
+          "USAGE_LIMIT": "Limite de uso",
+          "UNCLASSIFIED": "Não classificado"
+        },
+        "RESOLUTION_TREND": {
+          "TITLE": "Tendência de resolução",
+          "CONVERSATION_COUNT": "Total de conversas",
+          "RESOLUTION_RATE": "Taxa de resolução",
+          "CURRENT_PERIOD": "Período atual",
+          "PREVIOUS_PERIOD": "Período anterior",
+          "HANDLED": "Atendidas",
+          "RESOLVED": "Resolvidas pelo Cosmos",
+          "ARIA_LABEL": "Conversas atendidas e resolvidas pelo Cosmos por período do relatório",
+          "RATE_ARIA_LABEL": "Taxas de resolução do Cosmos, atual e anterior"
+        },
+        "CSAT": {
+          "TITLE": "CSAT do Cosmos",
+          "AUTONOMOUS": "Conversas resolvidas pelo Cosmos",
+          "AUTONOMOUS_HINT": "A nota média dos clientes nas conversas que o Cosmos resolveu sem ajuda do seu time.",
+          "ASSISTED": "Conversas com apoio do Cosmos",
+          "ASSISTED_HINT": "A nota média dos clientes quando o Cosmos ajudou antes de o seu time resolver a conversa.",
+          "VS_HUMANS": "{value} em relação aos humanos"
+        },
+        "USAGE": {
+          "TITLE": "Uso",
+          "CREDITS": "Créditos",
+          "DOCUMENTS": "Documentos",
+          "USED": "({percentage}% utilizado)",
+          "VALUE": "{used}/{total}",
+          "REFRESH": "Atualizar uso",
+          "BUY_MORE": "Comprar mais créditos"
+        },
+        "KNOWLEDGE": {
+          "REVIEW": "Revisar FAQs"
         }
       }
     },
@@ -608,6 +701,83 @@
           "ALLOW_MEMORIES": "Capture os principais detalhes como memórias de interações do cliente.",
           "ALLOW_CITATIONS": "Incluir fonte de citações nas respostas",
           "ALLOW_CONTACT_ATTRIBUTES": "Permitir acesso às informações do contato"
+        },
+        "INACTIVITY_RESOLUTION": {
+          "TITLE": "Quando os clientes param de responder",
+          "DESCRIPTION": "Escolha como o Cosmos trata a conversa.",
+          "MODE_LABEL": "Ação quando o cliente para de responder",
+          "REVIEW_AFTER": "Revisar após",
+          "RESOLVE_AFTER": "Resolver após",
+          "ALWAYS_WARNING": "O Cosmos resolverá todas as conversas após o tempo selecionado, sem revisá-las. Algumas conversas que ainda precisam de ajuda podem ser encerradas.",
+          "PENDING_INFO": "A conversa permanece pendente até o cliente responder.",
+          "RESOLUTION_MESSAGE": {
+            "TITLE": "Enviar uma mensagem ao resolver",
+            "DESCRIPTION": "O Cosmos envia esta mensagem de encerramento antes de resolver a conversa."
+          },
+          "MODES": {
+            "DISABLED": {
+              "LABEL": "Aguardar o cliente",
+              "DESCRIPTION": "O Cosmos não resolve a conversa. Ele ainda pode transferi-la se o cliente pedir."
+            },
+            "LEGACY": {
+              "LABEL": "Sempre resolver",
+              "DESCRIPTION": "O Cosmos resolve todas as conversas após o tempo selecionado."
+            },
+            "EVALUATED": {
+              "LABEL": "Deixar o Cosmos avaliar (recomendado)",
+              "DESCRIPTION": "O Cosmos decide se resolve a conversa ou a transfere."
+            }
+          },
+          "DURATION_HOURS_ARIA_LABEL": "Horas antes da ação",
+          "DURATION_MINUTES_ARIA_LABEL": "Minutos antes da ação",
+          "DURATION_HOURS_SHORT": "{count} h",
+          "DURATION_MINUTES_SHORT": "{count} min"
+        },
+        "AUDIENCE": {
+          "EVERYONE": {
+            "LABEL": "Todos",
+            "DESC": "O Cosmos responde a todas as conversas das caixas de entrada conectadas."
+          },
+          "SPECIFIC": {
+            "LABEL": "Público específico",
+            "DESC": "O Cosmos responde apenas aos clientes que atendem às condições abaixo."
+          },
+          "ADD_CONDITION": "Adicionar condição",
+          "ADD_GROUP": "Adicionar grupo de condições",
+          "EMPTY_TITLE": "Ainda não há condições",
+          "EMPTY_BODY": "Adicione uma condição para direcionar clientes específicos, ou um grupo de condições para combinar condições com lógica e/ou.",
+          "EMPTY_ERROR": "Adicione pelo menos uma condição para um público específico.",
+          "MATCH_PREFIX": "Atender",
+          "MATCH_SUFFIX": "das condições a seguir",
+          "MATCH_ALL": "todas",
+          "MATCH_ANY": "qualquer uma",
+          "GROUP_CONTACT": "Atributos do contato",
+          "GROUP_CONVERSATION": "Conversa",
+          "GROUP_CUSTOM": "Atributos personalizados",
+          "BROWSER_LANGUAGE": "Idioma do navegador",
+          "CONVERSATION_LANGUAGE": "Idioma da primeira mensagem",
+          "LOGGED_IN": "Usuário autenticado",
+          "LOGGED_IN_TRUE": "Sim",
+          "LOGGED_IN_FALSE": "Não"
+        },
+        "SCHEDULE": {
+          "ALWAYS": {
+            "LABEL": "A qualquer momento",
+            "DESC": "O Cosmos responde a todas as conversas, independentemente do horário."
+          },
+          "BUSINESS_HOURS": {
+            "LABEL": "Durante o horário comercial",
+            "DESC": "O Cosmos responde apenas dentro do horário comercial de cada caixa de entrada."
+          },
+          "OUTSIDE_BUSINESS_HOURS": {
+            "LABEL": "Fora do horário comercial",
+            "DESC": "O Cosmos responde apenas quando cada caixa de entrada está fechada."
+          },
+          "HINT": "Caixas de entrada sem horário comercial configurado são sempre cobertas."
+        },
+        "TEMPERATURE": {
+          "LABEL": "Temperatura das respostas",
+          "DESCRIPTION": "Ajuste o quanto as respostas do assistente devem ser criativas ou restritas. Valores mais baixos produzem respostas mais objetivas e previsíveis; valores mais altos permitem resultados mais criativos e variados."
         }
       },
       "EDIT": {
@@ -624,7 +794,8 @@
         },
         "SYSTEM_SETTINGS": {
           "TITLE": "Configurações do sistema",
-          "DESCRIPTION": "Personalize o que o assistente diz quando termina uma conversa ou transfere para um humano."
+          "DESCRIPTION": "Personalize o que o assistente diz quando termina uma conversa ou transfere para um humano.",
+          "DESCRIPTION_V2": "Defina o que o Cosmos faz quando os clientes param de responder e configure a mensagem de transferência."
         },
         "CONTROL_ITEMS": {
           "TITLE": "As Coisas Divertidas",
@@ -637,6 +808,10 @@
             "RESPONSE_GUIDELINES": {
               "TITLE": "Diretrizes de resposta",
               "DESCRIPTION": "O jeito e a estrutura das respostas do seu assistente — tranquilo e amigável? Curto e ágil? Detalhado e formal?"
+            },
+            "SCENARIOS": {
+              "TITLE": "Cenários",
+              "DESCRIPTION": "Dê contexto ao seu assistente — como “o que fazer quando um usuário fica travado” ou “como agir em um pedido de reembolso”."
             }
           }
         },
@@ -644,6 +819,17 @@
           "TITLE": "Excluir Assistente",
           "DESCRIPTION": "Esta ação é permanente. Excluir este assistente irá removê-lo de todas as caixas de entrada conectadas e apagará permanentemente todo o conhecimento gerado.",
           "BUTTON_TEXT": "Excluir {assistantName}"
+        },
+        "AUDIENCE": {
+          "TITLE": "Público",
+          "DESCRIPTION": "Escolha se este assistente responde a todos ou apenas a um público específico."
+        },
+        "SCHEDULE": {
+          "TITLE": "Agenda",
+          "DESCRIPTION": "Escolha quando o Cosmos responde. Fora desse período, as conversas vão para o seu time."
+        },
+        "BREADCRUMB": {
+          "ASSISTANT": "Assistente"
         }
       },
       "OPTIONS": {
@@ -702,6 +888,9 @@
             "SUCCESS": "Proteções removidas com sucesso",
             "ERROR": "Ocorreu um erro ao excluir as proteções, por favor, tente novamente."
           }
+        },
+        "BREADCRUMB": {
+          "TITLE": "Limites de atuação"
         }
       },
       "RESPONSE_GUIDELINES": {
@@ -747,6 +936,9 @@
             "SUCCESS": "Diretrizes de resposta removidas com sucesso",
             "ERROR": "Houve um erro ao excluir as diretrizes de resposta, por favor, tente novamente."
           }
+        },
+        "BREADCRUMB": {
+          "TITLE": "Diretrizes de resposta"
         }
       },
       "SCENARIOS": {
@@ -811,6 +1003,9 @@
             "SUCCESS": "Cenários excluídos com sucesso",
             "ERROR": "Ocorreu um erro ao excluir os cenários, por favor tente novamente."
           }
+        },
+        "BREADCRUMB": {
+          "TITLE": "Cenários"
         }
       }
     },
@@ -855,7 +1050,8 @@
         },
         "SORT": {
           "RECENTLY_UPDATED": "Atualizado recentemente",
-          "RECENTLY_CREATED": "Criado recentemente"
+          "RECENTLY_CREATED": "Criado recentemente",
+          "MOST_USED": "Mais usados em conversas"
         },
         "SEARCH_PLACEHOLDER": "Pesquisar..."
       },
@@ -897,7 +1093,8 @@
         "VIEW_RAW": "Ver conteúdo bruto",
         "VIEW_PREVIEW": "Ver pré-visualização",
         "UNREADABLE_CONTENT": "Não foi possível extrair um conteúdo legível deste documento. Você pode visualizar o conteúdo bruto extraído.",
-        "EMPTY_CONTENT": "Ainda não há conteúdo coletado disponível para este documento."
+        "EMPTY_CONTENT": "Ainda não há conteúdo coletado disponível para este documento.",
+        "USED_IN_CONVERSATIONS": "Usado em conversas"
       },
       "FORM_DESCRIPTION": "Digite o URL do documento para adicioná-lo como fonte de conhecimento e escolha o assistente para associá-lo.",
       "CREATE": {
@@ -909,7 +1106,8 @@
         "TYPE": {
           "LABEL": "Tipo do documento",
           "URL": "URL:",
-          "PDF": "Arquivo PDF"
+          "PDF": "Arquivo PDF",
+          "FILE": "Arquivo PDF"
         },
         "URL": {
           "LABEL": "URL:",
@@ -927,6 +1125,18 @@
         "NAME": {
           "LABEL": "Nome do documento (opcional)",
           "PLACEHOLDER": "Insira um nome para o documento"
+        },
+        "ASSISTANT": {
+          "LABEL": "Assistente",
+          "PLACEHOLDER": "Selecione o assistente",
+          "ERROR": "O campo assistente é obrigatório"
+        },
+        "FILE": {
+          "LABEL": "Arquivo PDF",
+          "CHOOSE_FILE": "Escolher arquivo PDF",
+          "HELP_TEXT": "Tamanho máximo do arquivo: 10 MB",
+          "INVALID_TYPE": "Selecione um arquivo PDF válido",
+          "TOO_LARGE": "O arquivo excede o limite de 10 MB"
         }
       },
       "DELETE": {
@@ -940,7 +1150,8 @@
         "VIEW_DETAILS": "Ver detalhes",
         "SYNC_NOW": "Atualizar agora",
         "RETRY_SYNC": "Tentar atualizar novamente",
-        "DELETE_DOCUMENT": "Excluir Documento"
+        "DELETE_DOCUMENT": "Excluir Documento",
+        "VIEW_RELATED_RESPONSES": "Ver respostas relacionadas"
       },
       "EMPTY_STATE": {
         "TITLE": "Nenhum documento disponível",
@@ -951,7 +1162,9 @@
           "TITLE": "Documento do Capitão",
           "NOTE": "Um documento no Capitão serve como um recurso de conhecimento para o assistente. Ao conectar sua central de ajuda ou guias, o Capitão pode analisar o conteúdo e fornecer respostas precisas para as dúvidas dos clientes."
         }
-      }
+      },
+      "USED_IN_CONVERSATIONS": "Usado em {n} conversa | Usado em {n} conversas",
+      "NO_USED_CONVERSATIONS": "Nenhuma conversa encontrada para este documento."
     },
     "CUSTOM_TOOLS": {
       "HEADER": "Ferramentas",
@@ -1047,7 +1260,8 @@
         },
         "PARAMETERS": {
           "LABEL": "Parâmetros",
-          "HELP_TEXT": "Defina os parâmetros que serão extraídos das consultas dos usuários"
+          "HELP_TEXT": "Defina os parâmetros que serão extraídos das consultas dos usuários",
+          "HELP": "Parâmetros"
         },
         "ADD_PARAMETER": "Adicionar Parâmetro",
         "PARAM_NAME": {
@@ -1130,6 +1344,11 @@
           "LABEL": "Responder",
           "PLACEHOLDER": "Digite a resposta aqui",
           "ERROR": "Por favor, forneça uma resposta válida."
+        },
+        "ASSISTANT": {
+          "LABEL": "Assistente",
+          "PLACEHOLDER": "Selecione um assistente",
+          "ERROR": "Selecione um assistente."
         }
       },
       "EDIT": {
@@ -1150,7 +1369,30 @@
         "FEATURE_SPOTLIGHT": {
           "TITLE": "FAQ do Capitão",
           "NOTE": "As FAQs do Capitão identificam as perguntas mais comuns dos clientes — tanto as que ainda não existem na sua base de conhecimento quanto as mais recorrentes — e gera FAQs relevantes para melhorar o atendimento. Você pode revisar cada sugestão e decidir se aprova ou rejeita."
-        }
+        },
+        "NO_PENDING_TITLE": "Nenhuma FAQ pendente"
+      },
+      "NO_USED_CONVERSATIONS": "Nenhuma conversa encontrada para esta FAQ.",
+      "BULK_APPROVE_BUTTON": "Aprovar",
+      "BULK_APPROVE": {
+        "SUCCESS_MESSAGE": "FAQs aprovadas com sucesso",
+        "ERROR_MESSAGE": "Houve um erro ao aprovar as FAQs. Tente novamente."
+      },
+      "PENDING_BANNER": {
+        "TITLE": "Você tem {count} sugestões de FAQ pendentes",
+        "ACTION": "Revisar agora"
+      },
+      "PENDING_FAQS": "FAQs pendentes",
+      "FILTER": {
+        "ASSISTANT": "Assistente: {selected}",
+        "STATUS": "Status: {selected}",
+        "ALL_ASSISTANTS": "Todos"
+      },
+      "STATUS": {
+        "TITLE": "Status",
+        "PENDING": "Pendente",
+        "APPROVED": "Aprovada",
+        "ALL": "Todas"
       }
     },
     "FAQ_SUGGESTIONS": {
@@ -1220,6 +1462,10 @@
         "TITLE": "Caixa de entrada não conectada",
         "SUBTITLE": "Conectar uma caixa de entrada permite ao assistente lidar com perguntas iniciais de seus clientes antes de transferi-las para você."
       }
-    }
+    },
+    "TITLE": "Cosmos",
+    "DESCRIPTION": "Assistente com IA para atendimento ao cliente",
+    "BUTTON_TXT": "Configurar o Cosmos",
+    "UPGRADE": "Faça upgrade para desbloquear os recursos do Cosmos"
   }
 }

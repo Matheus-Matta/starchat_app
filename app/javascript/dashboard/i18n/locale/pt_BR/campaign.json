@@ -154,7 +154,8 @@
         "CAMPAIGN_DETAILS": {
           "SENT_FROM": "Enviado de",
           "ON": "ativado"
-        }
+        },
+        "ANALYTICS": "Ver métricas"
       },
       "CREATE": {
         "TITLE": "Criar campanha do WhatsApp",
@@ -200,6 +201,100 @@
             "SUCCESS_MESSAGE": "Campanha do WhatsApp criada com sucesso",
             "ERROR_MESSAGE": "Houve um erro. Por favor, tente novamente."
           }
+        }
+      },
+      "ANALYTICS": {
+        "LOADING": "Carregando métricas...",
+        "EMPTY": "Nenhum registro de entrega encontrado.",
+        "EMPTY_FILTER": "Nenhum registro de entrega com status {status} foi encontrado.",
+        "DELIVERIES_ERROR": "Não foi possível carregar os registros de entrega. Atualize a página para tentar novamente.",
+        "EMPTY_STATE": {
+          "ERROR": {
+            "TITLE": "Não foi possível carregar as métricas",
+            "DESCRIPTION": "Atualize a página para tentar novamente."
+          },
+          "PENDING": {
+            "TITLE": "Os dados de entrega aparecerão assim que o envio começar",
+            "DESCRIPTION": "Ainda não há registros de entrega para esta campanha."
+          },
+          "UNAVAILABLE": {
+            "TITLE": "As métricas não estão disponíveis para esta campanha",
+            "DESCRIPTION": "Nenhum dado de entrega foi registrado para esta campanha. Isso acontece com campanhas enviadas antes de as métricas de campanha existirem."
+          }
+        },
+        "PROCESSING_BANNER": {
+          "DEFAULT": "Esta campanha ainda está em processamento. As métricas serão atualizadas automaticamente.",
+          "BOTH": "Esta campanha ainda está em processamento. {queued} mensagens estão na fila e {awaitingUpdate} aguardam atualização de entrega do WhatsApp.",
+          "BOTH_SINGLE": "Esta campanha ainda está em processamento. {queued} mensagem está na fila e {awaitingUpdate} aguarda atualização de entrega do WhatsApp.",
+          "BOTH_QUEUED_SINGLE": "Esta campanha ainda está em processamento. {queued} mensagem está na fila e {awaitingUpdate} aguardam atualização de entrega do WhatsApp.",
+          "BOTH_AWAITING_SINGLE": "Esta campanha ainda está em processamento. {queued} mensagens estão na fila e {awaitingUpdate} aguarda atualização de entrega do WhatsApp.",
+          "QUEUED": "Esta campanha ainda está em processamento. {count} mensagem está na fila. | Esta campanha ainda está em processamento. {count} mensagens estão na fila.",
+          "AWAITING_UPDATE": "Esta campanha ainda está em processamento. {count} mensagem aguarda atualização de entrega do WhatsApp. | Esta campanha ainda está em processamento. {count} mensagens aguardam atualização de entrega do WhatsApp.",
+          "COMPLETING": "Esta campanha está sendo finalizada. As métricas serão atualizadas automaticamente."
+        },
+        "RATE": "{value}% do público",
+        "SENT_ON": "Enviada em {date}",
+        "PAGE_INFO": "Exibindo {startItem} - {endItem} de {totalItems} contato | Exibindo {startItem} - {endItem} de {totalItems} contatos",
+        "BREADCRUMB": {
+          "CAMPAIGNS": "Campanhas",
+          "WHATSAPP": "WhatsApp"
+        },
+        "FILTERS": {
+          "ALL": "Todos"
+        },
+        "METRICS": {
+          "AUDIENCE": {
+            "LABEL": "Público",
+            "HINT": "Contatos incluídos nesta campanha."
+          },
+          "SENT": {
+            "LABEL": "Enviadas ao WhatsApp",
+            "HINT": "Mensagens aceitas pelo WhatsApp para entrega."
+          },
+          "DELIVERED": {
+            "LABEL": "Entregues",
+            "HINT": "Mensagens que chegaram ao aparelho do contato. As lidas estão incluídas."
+          },
+          "READ": {
+            "LABEL": "Lidas",
+            "HINT": "Mensagens abertas pelo contato."
+          },
+          "FAILED": {
+            "LABEL": "Falharam",
+            "HINT": "Mensagens que o WhatsApp não conseguiu entregar."
+          },
+          "SKIPPED": {
+            "LABEL": "Ignoradas",
+            "HINT": "Contatos ignorados antes do envio, normalmente por número de telefone ausente ou inválido."
+          }
+        },
+        "STATUS": {
+          "QUEUED": "Na fila",
+          "SENT": "Aguardando atualização de entrega",
+          "DELIVERED": "Entregue",
+          "READ": "Lida",
+          "FAILED": "Falhou",
+          "SKIPPED": "Ignorada"
+        },
+        "BREAKDOWN": {
+          "TITLE": "Detalhamento das entregas",
+          "DELIVERY_RATE": "{value}% entregues",
+          "LEGEND": {
+            "READ": "Lidas",
+            "DELIVERED": "Entregues",
+            "FAILED": "Falharam",
+            "SKIPPED": "Ignoradas",
+            "PENDING": "Na fila ou aguardando atualização"
+          }
+        },
+        "TABLE": {
+          "TITLE": "Entregas",
+          "CONTACT": "Contato",
+          "STATUS": "Status",
+          "MESSAGE": "Mensagem",
+          "MESSAGE_NOT_GENERATED": "Não gerada",
+          "REASON": "Motivo",
+          "ERROR_CODE": "Código {code}"
         }
       }
     },

@@ -17,7 +17,8 @@
     "MORE_INBOXES": "+{n}",
     "FILTERS": {
       "ALL_INBOXES": "Todas as caixas de entrada",
-      "ALL_LANGUAGES": "Todos os idiomas"
+      "ALL_LANGUAGES": "Todos os idiomas",
+      "ALL_TYPES": "Todos os tipos"
     },
     "TYPES": {
       "TEXT": "Texto",
@@ -42,6 +43,13 @@
       "LANGUAGE": "Idioma",
       "INBOXES": "Caixas de Entrada",
       "LAST_SYNC_ATTEMPT": "Última tentativa de sincronização"
+    },
+    "SYNC_TEMPLATES": "Sincronizar modelos",
+    "SYNC_SUCCESS": "A sincronização de modelos começou para todas as caixas de entrada do WhatsApp. As atualizações podem levar alguns minutos.",
+    "PARTIAL_SYNC_ERROR": "A sincronização de modelos começou para algumas caixas de entrada do WhatsApp, mas outras não puderam ser sincronizadas.",
+    "SYNC_ERROR": "Não foi possível iniciar a sincronização de modelos. Tente novamente.",
+    "STATUSES": {
+      "UNSUBMITTED": "Não enviado para aprovação do WhatsApp"
     }
   }
 }

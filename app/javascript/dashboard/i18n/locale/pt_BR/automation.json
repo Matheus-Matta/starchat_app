@@ -84,7 +84,8 @@
         "NAME": "Nome",
         "ACTIVE": "Ativo",
         "CREATED_ON": "Criado em",
-        "ACTIONS": "Ações"
+        "ACTIONS": "Ações",
+        "DESCRIPTION": "Descrição"
       },
       "404": "Nenhuma regra de automação encontrada",
       "404_DELAYED": "Ainda não há regras executadas após um período de espera",
@@ -143,7 +144,8 @@
       "TEAM_MESSAGE_INPUT_PLACEHOLDER": "Escreva sua mensagem aqui",
       "TEAM_DROPDOWN_PLACEHOLDER": "Selecione times",
       "EMAIL_INPUT_PLACEHOLDER": "Insira o e-mail",
-      "URL_INPUT_PLACEHOLDER": "Insira a URL"
+      "URL_INPUT_PLACEHOLDER": "Insira a URL",
+      "INSERT_CONTACT_EMAIL": "Usar o e-mail do contato"
     },
     "TOGGLE": {
       "ACTIVATION_TITLE": "Ativar regra de automação",

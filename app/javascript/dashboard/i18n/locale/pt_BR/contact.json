@@ -59,7 +59,9 @@
       "CONTACT_LABELS": "Etiquetas de contato",
       "PREVIOUS_CONVERSATIONS": "Conversas anteriores",
       "NO_RECORDS_FOUND": "Nenhum atributo encontrado"
-    }
+    },
+    "CALL_UNDER_DEVELOPMENT": "As chamadas ainda estão em desenvolvimento",
+    "PROTOCOL": "Protocolo"
   },
   "EDIT_CONTACT": {
     "BUTTON_LABEL": "Editar Contato",
@@ -335,7 +337,14 @@
           "DESCRIPTION": "Exporte rapidamente um arquivo CSV com detalhes completos dos seus contatos",
           "CONFIRM": "Exportar",
           "SUCCESS_MESSAGE": "Exportando. Você será notificado por e-mail quando o arquivo estiver pronto para ser baixado.",
-          "ERROR_MESSAGE": "Ocorreu um erro, por favor tente novamente"
+          "ERROR_MESSAGE": "Ocorreu um erro, por favor tente novamente",
+          "FORMAT_CSV_LABEL": "CSV",
+          "FORMAT_CSV_DESC": "Compatível com Excel, Google Planilhas e outros programas",
+          "FORMAT_XLSX_LABEL": "XLSX (Excel)",
+          "FORMAT_XLSX_DESC": "Arquivo nativo do Excel, com formatação",
+          "DOWNLOAD": "Baixar",
+          "SEND_EMAIL": "Enviar por e-mail",
+          "DOWNLOAD_SUCCESS_MESSAGE": "O download foi iniciado."
         },
         "SORT_BY": {
           "LABEL": "Classificar por",
@@ -379,7 +388,7 @@
       }
     },
     "PAGINATION_FOOTER": {
-      "SHOWING": "Exibindo {startItem} - {endItem} de {totalItems} contatos"
+      "SHOWING": "Exibindo {startItem} - {endItem} de {totalItems} contato | Exibindo {startItem} - {endItem} de {totalItems} contatos"
     },
     "FILTER": {
       "NAME": "Nome",
@@ -410,7 +419,8 @@
       "ACTIVE_FILTERS": {
         "MORE_FILTERS": "+ {count} mais filtros",
         "CLEAR_FILTERS": "Limpar filtros"
-      }
+      },
+      "INBOX": "Caixa de entrada"
     },
     "CARD": {
       "OF": "de",
@@ -443,6 +453,13 @@
           },
           "COMPANY_NAME": {
             "PLACEHOLDER": "Digite o nome da empresa"
+          },
+          "INBOX": {
+            "PLACEHOLDER": "Selecione a caixa de entrada"
+          },
+          "RESPONSIBLE_AGENT": {
+            "PLACEHOLDER": "Selecione o agente responsável",
+            "CLEAR_OPTION": "Sem agente responsável"
           }
         },
         "UPDATE_BUTTON": "Atualizar contato",
@@ -503,7 +520,8 @@
           "SUCCESS_MESSAGE": "Avatar excluído com sucesso",
           "ERROR_MESSAGE": "Não foi possível excluir o avatar. Por favor, tente novamente mais tarde."
         }
-      }
+      },
+      "RESPONSIBLE_AGENT": "Agente responsável"
     },
     "SIDEBAR": {
       "TABS": {
@@ -514,7 +532,21 @@
         "MERGE": "Mesclar"
       },
       "HISTORY": {
-        "EMPTY_STATE": "Não há conversas anteriores associadas a este contato"
+        "EMPTY_STATE": "Não há conversas anteriores associadas a este contato",
+        "BULK_TRANSCRIPT": {
+          "BUTTON": "Exportar tudo",
+          "TITLE": "Exportar todas as conversas",
+          "DESC": "Exporte a transcrição de todas as {count} conversa(s) deste contato em um único arquivo.",
+          "SEND_TO_CONTACT": "Enviar para o contato",
+          "SEND_TO_OTHER": "Enviar para outro endereço de e-mail",
+          "EMAIL_PLACEHOLDER": "Digite o endereço de e-mail",
+          "EMAIL_ERROR": "Digite um endereço de e-mail válido",
+          "DOWNLOAD": "Baixar (.txt)",
+          "CANCEL": "Cancelar",
+          "SEND": "Enviar",
+          "SEND_SUCCESS": "Transcrição enviada com sucesso",
+          "SEND_ERROR": "Não foi possível enviar a transcrição. Tente novamente."
+        }
       },
       "ATTRIBUTES": {
         "SEARCH_PLACEHOLDER": "Pesquisar atributos",

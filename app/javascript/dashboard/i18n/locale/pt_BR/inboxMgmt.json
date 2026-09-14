@@ -29,6 +29,12 @@
       "FINISH": {
         "TITLE": "Então!",
         "BODY": "Está tudo pronto para começar!"
+      },
+      "QRCODE": {
+        "TITLE": "Escaneie o QR Code",
+        "BODY": "Use o WhatsApp para escanear o QR Code.",
+        "WAITING": "Aguardando o QR Code...",
+        "ALT": "QR Code para conexão do WhatsApp"
       }
     },
     "ADD": {
@@ -254,7 +260,11 @@
           "WHATSAPP_CLOUD_DESC": "Configuração rápida via Meta",
           "WHATSAPP_CLOUD_MANUAL_SETUP_DESC": "Configuração manual com credenciais da Cloud API",
           "TWILIO_DESC": "Conectar através de credenciais Twilio",
-          "360_DIALOG": "360Dialog"
+          "360_DIALOG": "360Dialog",
+          "EVOLUTION": "Evolution",
+          "YCLOUD": "YCloud",
+          "YCLOUD_DESC": "Conecte sua própria conta YCloud e seu número de WhatsApp",
+          "EVOLUTION_DESC": "Conecte seu WhatsApp com QR Code"
         },
         "SELECT_PROVIDER": {
           "TITLE": "Selecione seu provedor de API",
@@ -341,6 +351,20 @@
           "ERROR_MESSAGE": "Não foi possível salvar o canal do WhatsApp",
           "MANUAL_RESTRICTION_WARNING": "O WhatsApp Embedded Signup está temporariamente indisponível devido a um problema na API da Meta, e não por uma falha no Starchats. A configuração manual funciona apenas para números que já estão conectados à WhatsApp Cloud API. Números que utilizam a coexistência com o aplicativo WhatsApp Business ainda não são compatíveis com esse fluxo. Estamos trabalhando em conjunto com a Meta para resolver o problema o mais rápido possível. Agradecemos pela sua paciência.",
           "STATUS_LINK": "Ver atualizações de status"
+        },
+        "YCLOUD": {
+          "TITLE": "Conectar a YCloud",
+          "DESCRIPTION": "Use a chave de API e os identificadores de WhatsApp da sua conta YCloud. Configure a URL de webhook abaixo na YCloud e cole aqui o segredo de assinatura.",
+          "INBOX_NAME": "Nome da caixa de entrada",
+          "PHONE_NUMBER": "Número de telefone do WhatsApp (E.164)",
+          "WABA_ID": "ID da conta do WhatsApp Business",
+          "API_KEY": "Chave de API da YCloud",
+          "WEBHOOK_SECRET": "Segredo de assinatura do webhook",
+          "WEBHOOK_URL": "URL de webhook da YCloud",
+          "WEBHOOK_INSTRUCTION": "Inscreva esta URL em whatsapp.inbound_message.received, whatsapp.message.updated e whatsapp.smb.message.echoes.",
+          "SUBMIT": "Criar canal YCloud",
+          "REQUIRED_FIELDS": "Preencha todos os campos de conexão da YCloud.",
+          "ERROR_MESSAGE": "Não foi possível conectar o canal YCloud."
         }
       },
       "VOICE": {
@@ -458,9 +482,9 @@
         "TITLE": "Canal do Telegram",
         "DESC": "Integre com o canal do Telegram e comece a apoiar seus clientes.",
         "BOT_TOKEN": {
-          "LABEL": "Bot Token",
+          "LABEL": "Token do bot",
           "SUBTITLE": "Configure o token do bot que obteve do Telegram BotFather.",
-          "PLACEHOLDER": "Bot Token"
+          "PLACEHOLDER": "Token do bot"
         },
         "SUBMIT_BUTTON": "Criar canal do Telegram",
         "API": {
@@ -542,7 +566,7 @@
         "DESCRIPTION": "Selecione um provedor de e-mail da lista abaixo. Se você não ver seu provedor de e-mail na lista, você pode selecionar a outra opção de provedor e fornecer as credenciais IMAP e SMTP."
       },
       "MICROSOFT": {
-        "TITLE": "Microsoft Email",
+        "TITLE": "E-mail Microsoft",
         "DESCRIPTION": "Clique no botão Entrar com a Microsoft para começar. Você será redirecionado para o login do e-mail. Após aceitar as permissões solicitadas, você será redirecionado de volta para a etapa de criação da caixa de entrada.",
         "EMAIL_PLACEHOLDER": "Digite o endereço de e-mail",
         "SIGN_IN": "Entre com uma conta Microsoft",
@@ -554,6 +578,97 @@
         "SIGN_IN": "Entrar com o Google",
         "EMAIL_PLACEHOLDER": "Digite o endereço de e-mail",
         "ERROR_MESSAGE": "Houve um erro ao conectar com o Google, por favor, tente novamente"
+      },
+      "EVOLUTION_QR": {
+        "PAIRING_CODE": "Código de pareamento",
+        "GET_QRCODE": "Obter QR Code",
+        "INSTRUCTIONS": {
+          "ITEM_1": "Abra o WhatsApp no celular. Dispositivos conectados. Conectar um dispositivo.",
+          "ITEM_2": "Escaneie o QR exibido abaixo.",
+          "ITEM_3": "Assim que conectar, você seguirá para a próxima etapa."
+        },
+        "STATE": {
+          "WAITING": "Aguardando o QR Code",
+          "CONNECTING": "Conectando...",
+          "OPEN": "Aberto",
+          "CLOSE": "Fechado",
+          "CONNECTED": "Conectado",
+          "DISCONNECTED": "Desconectado"
+        }
+      },
+      "EVOLUTION": {
+        "TITLE": "Saúde da conta",
+        "DESC": "Crie uma caixa de entrada de WhatsApp usando sua instância Evolution. Informe os dados da instância abaixo e pareie o aparelho escaneando o QR Code.",
+        "WARNING_TITLE": "Antes de continuar",
+        "WARNING_TEXT": "O uso do WhatsApp deve seguir as políticas da Meta/WhatsApp. Leia as regras abaixo para evitar restrições ou banimento da conta.",
+        "WARNING_LINK_TEXT": "Ler a Política do WhatsApp Business",
+        "WARNING_LINK_URL": "https://www.whatsapp.com/legal/business-policy/",
+        "HINT_CONNECT_TO_SHOW_QR": "Clique em conectar para exibir o QR Code",
+        "FIELDS": {
+          "INBOX_NAME": {
+            "LABEL": "Nome da caixa de entrada",
+            "PLACEHOLDER": "ex.: WhatsApp Suporte",
+            "ERROR": "Digite um nome de caixa de entrada válido"
+          },
+          "INSTANCE_NAME": {
+            "LABEL": "Nome da instância Evolution",
+            "HELP_TEXT": "Nome usado para identificar esta conexão na Evolution."
+          }
+        },
+        "STATES": {
+          "RESTART": "Reiniciar",
+          "OPEN": "Conectar",
+          "CLOSE": "Desconectar",
+          "CONNECTING": "Conectando...",
+          "DISCONNECTED": "Desconectar",
+          "CONNECTED": "Você está conectado!"
+        },
+        "ACTIONS": {
+          "CREATE_INBOX": "Criar canal Evolution",
+          "GENERATE_QR": "Gerar QR Code",
+          "SUBSCRIBE_LIVE": "Exibir QR/status ao vivo",
+          "STOP_LIVE": "Parar exibição ao vivo"
+        },
+        "QR": {
+          "PANEL_TITLE": "QR de pareamento",
+          "WAITING": "Aguardando o QR Code…",
+          "INSTRUCTION": "Abra o WhatsApp > Dispositivos conectados > Conectar um dispositivo e escaneie o QR para conectar:",
+          "INSTRUCTION_WITH_INBOX": "Abra o WhatsApp > Dispositivos conectados > Conectar um dispositivo e escaneie o QR para conectar a “{inboxName}”.",
+          "STATE_LABEL": "Estado da conexão"
+        },
+        "API": {
+          "ERROR_MESSAGE": "Não foi possível criar a caixa de entrada Evolution. Verifique suas credenciais e tente novamente."
+        },
+        "MIGRATE": {
+          "BUTTON": "Migrar para o WhatsApp oficial",
+          "TITLE": "Migrar para o WhatsApp oficial",
+          "WARNING": "Isto desconectará a sessão atual da Evolution/WhatsApp Web e mudará esta caixa de entrada para a plataforma oficial do WhatsApp Business (Meta Cloud API). Conversas, contatos e mensagens serão mantidos. Informe suas credenciais oficiais da WhatsApp Cloud API para continuar.",
+          "CONFIRM_BUTTON": "Migrar caixa de entrada",
+          "SUCCESS": "Caixa de entrada migrada para o WhatsApp oficial com sucesso.",
+          "NEEDS_REAUTH": "A migração foi concluída, mas o canal oficial do WhatsApp precisa ser reautorizado. A sessão anterior da Evolution foi mantida como alternativa até que isso seja resolvido.",
+          "ERROR": "Não foi possível migrar esta caixa de entrada para o WhatsApp oficial. Verifique as credenciais e tente novamente."
+        },
+        "SETTINGS": {
+          "TITLE": "Configurações da instância",
+          "REJECT_CALL": "Rejeitar chamadas",
+          "REJECT_CALL_HELP": "Rejeita automaticamente as chamadas recebidas.",
+          "IGNORE_GROUPS": "Ignorar grupos",
+          "IGNORE_GROUPS_HELP": "Ignora mensagens vindas de grupos.",
+          "ALWAYS_ONLINE": "Sempre online",
+          "ALWAYS_ONLINE_HELP": "Mantém o status como online.",
+          "READ_MESSAGES": "Ler mensagens",
+          "READ_MESSAGES_HELP": "Marca as mensagens como lidas automaticamente.",
+          "READ_STATUS": "Ler status",
+          "READ_STATUS_HELP": "Marca as atualizações de status como vistas.",
+          "SEND_AGENT_NAME": "Enviar nome do agente",
+          "SEND_AGENT_NAME_HELP": "Se habilitado, o nome do agente será adicionado à mensagem.",
+          "SYNC_FULL_HISTORY": "Sincronizar histórico completo",
+          "SYNC_FULL_HISTORY_HELP": "Sincroniza todo o histórico ao conectar.",
+          "REJECT_CALL_MESSAGE": "Mensagem de rejeição",
+          "REJECT_CALL_MESSAGE_PLACEHOLDER": "Ex.: Não aceitamos chamadas...",
+          "SYNC_CONTACT_NAME": "Sincronizar nome do contato",
+          "SYNC_CONTACT_NAME_HELP": "Atualiza automaticamente o nome do contato com o nome de exibição do WhatsApp (pushName) recebido nas mensagens."
+        }
       }
     },
     "DETAILS": {
@@ -564,7 +679,8 @@
       "ERROR_FB_UNAUTHORIZED_HELP": "A tradução é:\n\nPor favor, certifique-se de que você tem acesso à página do Facebook com controle total. Você pode ler mais sobre as funções do Facebook <a href=\" https://www.facebook.com/help/187316341316631\">aqui</a>.",
       "CREATING_CHANNEL": "Criando sua caixa de entrada...",
       "TITLE": "Configurar detalhes da Caixa de Entrada",
-      "DESC": ""
+      "DESC": "",
+      "ERROR_CHANNEL_CREATION": "Não foi possível criar a caixa de entrada. Tente novamente."
     },
     "AGENTS": {
       "BUTTON_TEXT": "Adicionar agentes",
@@ -662,7 +778,9 @@
       "ACCOUNT_HEALTH": "Saúde da conta",
       "CSAT": "CSAT",
       "VOICE": "Voz",
-      "CALLS": "Chamadas"
+      "CALLS": "Chamadas",
+      "EVOLUTION": "Evolution",
+      "INACTIVITY_POLICY": "Política de inatividade"
     },
     "VOICE_CONFIGURATION": {
       "ENABLE_VOICE": {
@@ -718,7 +836,8 @@
       "SECTIONS": {
         "PHONE_NUMBER": "Número de telefone",
         "HEALTH_AND_CAPACITY": "Saúde e capacidade",
-        "BUSINESS_ACCOUNT": "Conta empresarial"
+        "BUSINESS_ACCOUNT": "Conta empresarial",
+        "BUSINESS_PROFILE": "Perfil comercial"
       },
       "FIELDS": {
         "DISPLAY_PHONE_NUMBER": {
@@ -739,7 +858,16 @@
         },
         "DISPLAY_NAME_STATUS": {
           "LABEL": "Status do nome de exibição",
-          "TOOLTIP": "Verifique o status do nome de exibição do WhatsApp"
+          "TOOLTIP": "Verifique o status do nome de exibição do WhatsApp",
+          "DESCRIPTIONS": {
+            "APPROVED": "O nome de exibição foi aprovado e pode aparecer no topo das conversas do WhatsApp. Um nome salvo pelo destinatário pode aparecer no lugar dele.",
+            "AVAILABLE_WITHOUT_REVIEW": "O nome de exibição está salvo no seu perfil do WhatsApp, mas os destinatários podem ver o número de telefone até a Meta revisar e aprovar. A Meta inicia essa revisão quando sua empresa atinge um limite de mensagens maior.",
+            "PENDING_REVIEW": "A Meta está revisando o nome de exibição. Nenhuma ação é necessária, a menos que a Meta peça mais informações.",
+            "REJECTED": "A Meta não aprovou o nome de exibição. Revise as diretrizes de nome de exibição e altere o nome ou recorra na Meta.",
+            "DECLINED": "A Meta não aprovou o nome de exibição. Revise as diretrizes de nome de exibição e altere o nome ou recorra na Meta.",
+            "EXPIRED": "O certificado do número de telefone expirou, então este número não pode ser registrado para uso via API.",
+            "UNKNOWN": "A Meta não retornou um status de revisão do nome de exibição."
+          }
         },
         "LAST_ONBOARDED_TIME": {
           "LABEL": "Última configuração",
@@ -755,7 +883,8 @@
         },
         "MESSAGING_LIMIT_TIER": {
           "LABEL": "Nível de limite de mensagens",
-          "TOOLTIP": "Número de clientes com os quais este número de telefone pode iniciar conversas em um período de 24 horas"
+          "TOOLTIP": "Número de clientes com os quais este número de telefone pode iniciar conversas em um período de 24 horas",
+          "DESCRIPTION": "Este limite é compartilhado por todos os números de WhatsApp do portfólio comercial."
         },
         "ACCOUNT_MODE": {
           "LABEL": "Modo da conta",
@@ -784,6 +913,22 @@
         "BUSINESS_PORTFOLIO_ID": {
           "LABEL": "ID do portfólio comercial",
           "TOOLTIP": "Identificador da Meta para o portfólio comercial que é proprietário da conta do WhatsApp Business"
+        },
+        "PROFILE_DESCRIPTION": {
+          "LABEL": "Descrição",
+          "TOOLTIP": "Descrição exibida aos clientes no perfil comercial do WhatsApp"
+        },
+        "PROFILE_ADDRESS": {
+          "LABEL": "Endereço",
+          "TOOLTIP": "Endereço comercial exibido no perfil comercial do WhatsApp"
+        },
+        "PROFILE_EMAIL": {
+          "LABEL": "E-mail",
+          "TOOLTIP": "E-mail de contato exibido no perfil comercial do WhatsApp"
+        },
+        "PROFILE_WEBSITES": {
+          "LABEL": "Sites",
+          "TOOLTIP": "Links de site exibidos no perfil comercial do WhatsApp"
         }
       },
       "VALUES": {
@@ -796,7 +941,8 @@
           "TIER_10K": "10 mil clientes a cada 24h",
           "TIER_100K": "100 mil clientes a cada 24h",
           "TIER_UNLIMITED": "Clientes ilimitados a cada 24h",
-          "UNKNOWN": "Classificação não disponível"
+          "UNKNOWN": "Classificação não disponível",
+          "TIER_50": "50 conversas/dia"
         },
         "STATUSES": {
           "APPROVED": "Aceito",
@@ -834,6 +980,9 @@
         "EXPECTED_URL": "URL esperada",
         "COPY_URL": "Copiar URL do webhook",
         "COPY_SUCCESS": "URL do webhook copiada para a área de transferência"
+      },
+      "BUSINESS_PROFILE": {
+        "PREVIEW_LABEL": "Perfil comercial do WhatsApp"
       }
     },
     "SETTINGS": "Configurações",
@@ -910,7 +1059,7 @@
       "WHATSAPP_BUSINESS_MANAGEMENT_TOKEN_UPDATE_SUCCESS": "Token de gerenciamento de negócios do WhatsApp atualizado com sucesso.",
       "WHATSAPP_BUSINESS_MANAGEMENT_TOKEN_UPDATE_ERROR": "Não foi possível atualizar o token de gerenciamento de negócios. Verifique se ele possui a permissão WhatsApp Business Management e acesso à conta do WhatsApp Business e tente novamente.",
       "WHATSAPP_BUSINESS_MANAGEMENT_TOKEN_GUIDE_LINK": "Saiba como gerar um token de gerenciamento do WhatsApp Business",
-      "WHATSAPP_EMBEDDED_SIGNUP_TITLE": "WhatsApp Embedded Signup",
+      "WHATSAPP_EMBEDDED_SIGNUP_TITLE": "Cadastro integrado do WhatsApp",
       "WHATSAPP_EMBEDDED_SIGNUP_SUBHEADER": "Esta caixa de entrada está conectada por meio do WhatsApp Embedded Signup.",
       "WHATSAPP_EMBEDDED_SIGNUP_DESCRIPTION": "Você pode reconfigurar esta caixa de entrada para atualizar suas configurações do WhatsApp Business.",
       "WHATSAPP_RECONFIGURE_BUTTON": "Reconfigurar",
@@ -1008,7 +1157,8 @@
         "LABEL": "Ativar chamadas de voz",
         "DESCRIPTION": "Permita que os atendentes iniciem e recebam chamadas de voz do WhatsApp nesta caixa de entrada. Disponível apenas para canais do WhatsApp Cloud configurados por meio do WhatsApp Embedded Signup e com permissão de chamadas concedida pela Meta."
       },
-      "UPDATE_PRE_CHAT_FORM_SETTINGS": "Atualizar configurações do Formulário Pre Chat"
+      "UPDATE_PRE_CHAT_FORM_SETTINGS": "Atualizar configurações do Formulário Pre Chat",
+      "INBOX_UPDATE_TITLE_GENERAL": "Geral"
     },
     "HELP_CENTER": {
       "LABEL": "Centro de Ajuda",
@@ -1021,7 +1171,17 @@
     "AUTO_ASSIGNMENT": {
       "MAX_ASSIGNMENT_LIMIT": "Limite de atribuição automática",
       "MAX_ASSIGNMENT_LIMIT_RANGE_ERROR": "Por favor, insira um valor maior que 0",
-      "MAX_ASSIGNMENT_LIMIT_SUB_TEXT": "Limitar o número máximo de conversas desta caixa de entrada que pode ser atribuído automaticamente a um agente"
+      "MAX_ASSIGNMENT_LIMIT_SUB_TEXT": "Limitar o número máximo de conversas desta caixa de entrada que pode ser atribuído automaticamente a um agente",
+      "EQUAL_DISTRIBUTION": {
+        "TITLE": "Distribuição igualitária",
+        "SUB_TITLE": "Distribuição inteligente: prioriza agentes com menor carga de trabalho. Quando as cargas são parecidas, o rodízio é mantido.",
+        "ENABLED_LABEL": "Habilitar distribuição igualitária",
+        "ENABLED_SUB_TEXT": "Quando habilitado, novas conversas são atribuídas ao agente com menos conversas abertas dentro da janela de tempo configurada.",
+        "WINDOW_HOURS_LABEL": "Janela de tempo (horas)",
+        "WINDOW_HOURS_SUB_TEXT": "Apenas as conversas abertas neste período contam na comparação de carga. Use 0 para contar todas as conversas abertas.",
+        "THRESHOLD_LABEL": "Limite de desequilíbrio (%)",
+        "THRESHOLD_SUB_TEXT": "Se a diferença entre o agente mais carregado e o menos carregado ultrapassar esta porcentagem, a distribuição igualitária é ativada. Caso contrário, usa-se o rodízio."
+      }
     },
     "ASSIGNMENT": {
       "TITLE": "Atribuição de conversa",
@@ -1373,7 +1533,86 @@
       "API": "Canal da API",
       "INSTAGRAM": "Instagram",
       "TIKTOK": "TikTok",
-      "VOICE": "Voz"
+      "VOICE": "Voz",
+      "EVOLUTION": "Evolution"
+    },
+    "ANTI_SPAM": {
+      "TITLE": "Antispam",
+      "DESCRIPTION": "Configure regras para bloquear mensagens repetidas do mesmo agente.",
+      "ACTIVE": "Habilitar antispam",
+      "MAX_MESSAGES": "Máximo de mensagens idênticas",
+      "TIME_WINDOW": "Janela de tempo (minutos)",
+      "BLOCK_DURATION": "Duração do bloqueio (minutos)",
+      "HELP_TEXT": "Se um agente enviar a mesma mensagem mais vezes do que o permitido dentro da janela de tempo, a mensagem será bloqueada."
+    },
+    "INACTIVITY_POLICY": {
+      "TITLE": "Política de inatividade",
+      "SUBTITLE": "Configure a resolução automática de conversas inativas para esta caixa de entrada. Estas definições substituem a configuração global da conta.",
+      "ENABLE_OVERRIDE": "Habilitar política personalizada",
+      "DURATION_LABEL": "Tempo até a resolução automática (minutos)",
+      "DURATION_NOTE": "Deixe em branco para herdar das configurações da conta.",
+      "DURATION_PLACEHOLDER": "ex.: 1440 (24 horas)",
+      "MESSAGE_LABEL": "Mensagem de resolução automática",
+      "MESSAGE_PLACEHOLDER": "Mensagem enviada antes de resolver a conversa (opcional)",
+      "LABEL_LABEL": "Etiqueta aplicada na resolução automática",
+      "LABEL_PLACEHOLDER": "ex.: inativa",
+      "IGNORE_WAITING_LABEL": "Ignorar conversas aguardando resposta do cliente (waiting_since)",
+      "INHERITANCE_NOTE": "Se ficar em branco, a política de inatividade global da conta será aplicada a esta caixa de entrada.",
+      "SAVE": "Salvar",
+      "CLEAR": "Limpar (usar as configurações da conta)",
+      "SAVE_SUCCESS": "Política de inatividade atualizada com sucesso.",
+      "FLOW_SECTION_TITLE": "Fluxo de conversa",
+      "FLOW_SECTION_DESC": "Vincule um fluxo de conversa para usar mensagens de reengajamento e etiquetas duplas. Substitui as configurações desta tela.",
+      "FLOW_ENABLED": "Usar fluxo de conversa",
+      "FLOW_SELECT_LABEL": "Fluxo vinculado",
+      "FLOW_SELECT_PLACEHOLDER": "Selecione o fluxo",
+      "FLOW_NONE": "Sem fluxo",
+      "FLOW_SAVE_SUCCESS": "Fluxo vinculado atualizado com sucesso.",
+      "FLOW_MANAGE_LINK": "Gerenciar fluxos"
+    },
+    "SENDER_CONFIG": {
+      "TITLE": "Configuração do remetente",
+      "DESCRIPTION": "Configure as opções de remetente desta caixa de entrada.",
+      "SEND_AGENT_NAME": "Enviar nome do agente",
+      "SEND_AGENT_NAME_HELP": "Se habilitado, o nome do agente será adicionado à mensagem."
+    },
+    "GENERAL": {
+      "NEXT": "Avançar",
+      "WEBSOCKET": {
+        "LABEL": "WebSocket:",
+        "CONNECTED": "conectado",
+        "DISCONNECTED": "desconectado",
+        "UNAVAILABLE": "WebSocket indisponível",
+        "ERROR": "Falha no WebSocket"
+      }
+    }
+  },
+  "EMAIL_PROVIDERS": {
+    "GOOGLE": {
+      "TITLE": "Google",
+      "DESCRIPTION": "Conecte usando o Google Workspace ou o Gmail"
+    },
+    "MICROSOFT": {
+      "TITLE": "Microsoft",
+      "DESCRIPTION": "Conecte usando o Microsoft 365 ou o Outlook"
+    },
+    "OTHER_PROVIDERS": {
+      "TITLE": "Outros provedores",
+      "DESCRIPTION": "Configure manualmente usando SMTP/IMAP"
+    }
+  },
+  "SETTINGS_POPUP": {
+    "FORWARD_EMAIL_NOT_CONFIGURED": "O endereço de encaminhamento de e-mail não está configurado"
+  },
+  "ADD": {
+    "EMAIL_PROVIDER": {
+      "TITLE": "Escolha seu provedor de e-mail",
+      "DESCRIPTION": "Selecione como deseja conectar sua caixa de entrada de e-mail"
+    },
+    "EMAIL_CHANNEL": {
+      "FORWARDING_ADDRESS_LABEL": "Endereço de encaminhamento",
+      "CONFIGURE_SMTP_IMAP_LINK": "Configurar SMTP/IMAP",
+      "CONFIGURE_SMTP_IMAP_TEXT": "Ou configure manualmente usando"
     }
   }
 }

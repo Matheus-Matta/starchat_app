@@ -52,13 +52,15 @@
         "NAME": "Tempo de Primeira Resposta",
         "DESC": "(Média)",
         "INFO_TEXT": "Número total de conversas utilizadas para computação:",
-        "TOOLTIP_TEXT": "O Tempo de Primeira Resposta é de {metricValue} (com base em {conversationCount} conversas)"
+        "TOOLTIP_TEXT": "O Tempo de Primeira Resposta é de {metricValue} (com base em {conversationCount} conversas)",
+        "TOOLTIP_DESCRIPTION": "Com base em {count} conversa | Com base em {count} conversas"
       },
       "RESOLUTION_TIME": {
         "NAME": "Tempo de Resolução",
         "DESC": "(Média)",
         "INFO_TEXT": "Número total de conversas utilizadas para computação:",
-        "TOOLTIP_TEXT": "O Tempo de Resolução é de {metricValue} (com base em {conversationCount} conversas)"
+        "TOOLTIP_TEXT": "O Tempo de Resolução é de {metricValue} (com base em {conversationCount} conversas)",
+        "TOOLTIP_DESCRIPTION": "Com base em {count} conversa | Com base em {count} conversas"
       },
       "RESOLUTION_COUNT": {
         "NAME": "Contagem de Resolução",
@@ -75,7 +77,9 @@
       "REPLY_TIME": {
         "NAME": "Tempo de espera do cliente",
         "TOOLTIP_TEXT": "O Tempo de Espera é {metricValue} (com base em {conversationCount} respostas)",
-        "DESC": ""
+        "DESC": "",
+        "TOOLTIP_LABEL": "Tempo de espera",
+        "TOOLTIP_DESCRIPTION": "Com base em {count} resposta | Com base em {count} respostas"
       }
     },
     "DATE_RANGE_OPTIONS": {
@@ -185,7 +189,7 @@
     },
     "PAGINATION": {
       "RESULTS": "Exibindo {start} — {end} de {total} resultados",
-      "PER_PAGE_TEMPLATE": "{size} / page"
+      "PER_PAGE_TEMPLATE": "{size} / página"
     },
     "DOWNLOAD_CONVERSATION_REPORTS": "Baixar relatórios de conversas"
   },
@@ -636,7 +640,8 @@
       "ONLINE": "Disponível",
       "BUSY": "Ocupado",
       "OFFLINE": "Desconectado"
-    }
+    },
+    "HEATMAP_ARIA_LABEL": "{metric} por dia e hora"
   },
   "DAYS_OF_WEEK": {
     "SUNDAY": "Domingo",
@@ -777,8 +782,8 @@
     "SUMMARY": {
       "TITLE": "Visão geral da operação",
       "TOTAL_INBOXES": "Total de caixas de entrada",
-      "TOTAL_INBOXES_SHORT": "total",
-      "TOTAL_AGENTS_SHORT": "total",
+      "TOTAL_INBOXES_SHORT": "no total",
+      "TOTAL_AGENTS_SHORT": "no total",
       "ONLINE_INBOXES": "Caixas online",
       "WARNING_INBOXES": "Caixas com atenção",
       "OFFLINE_INBOXES": "Caixas offline",
@@ -829,11 +834,11 @@
     "FILTERS": {
       "INBOX": "Caixa WhatsApp",
       "INBOX_PLACEHOLDER": "Selecione a caixa",
-      "TEMPLATE": "Template",
+      "TEMPLATE": "Modelo",
       "TEMPLATE_PLACEHOLDER": "Todos os templates"
     },
     "TABLE": {
-      "TEMPLATE": "Template",
+      "TEMPLATE": "Modelo",
       "LANGUAGE": "Idioma",
       "TOTAL": "Total",
       "SENT": "Enviados",

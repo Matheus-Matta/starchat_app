@@ -33,14 +33,24 @@
       "ASSIGN_SUCCESFUL": "Rótulos atribuídos com sucesso.",
       "ASSIGN_FAILED": "Falha ao atribuir etiquetas. Por favor, tente novamente.",
       "REMOVE_SUCCESFUL": "Etiquetas removidas com sucesso.",
-      "REMOVE_FAILED": "Falha ao remover etiquetas. Por favor, tente novamente."
+      "REMOVE_FAILED": "Falha ao remover etiquetas. Por favor, tente novamente.",
+      "NO_LABELS_FOUND": "Nenhuma etiqueta encontrada para"
     },
     "TEAMS": {
       "NONE": "Nenhum",
       "ASSIGN_TEAM_CONFIRMATION_LABEL": "Tem certeza de que deseja atribuir {n} conversa ao time {teamName}? | Tem certeza de que deseja atribuir {n} conversas ao time {teamName}?",
       "UNASSIGN_TEAM_CONFIRMATION_LABEL": "Tem certeza de que deseja remover a atribuição de {n} conversa? | Tem certeza de que deseja remover a atribuição de {n} conversas?",
       "ASSIGN_SUCCESFUL": "Times atribuídos com sucesso.",
-      "ASSIGN_FAILED": "Falha ao atribuir time. Por favor, tente novamente."
-    }
+      "ASSIGN_FAILED": "Falha ao atribuir time. Por favor, tente novamente.",
+      "TEAM_SELECT_LABEL": "Selecione o time",
+      "NO_TEAMS_AVAILABLE": "Ainda não há times cadastrados nesta conta.",
+      "ASSIGN_SELECTED_TEAMS": "Atribuir ao time selecionado."
+    },
+    "AGENT_LIST_LOADING": "Carregando agentes",
+    "ASSIGN_CONFIRMATION_LABEL": "Tem certeza de que deseja atribuir {conversationCount} {conversationLabel} para",
+    "ASSIGN_LABEL": "Atribuir",
+    "AGENT_SELECT_LABEL": "Selecione o agente",
+    "GO_BACK_LABEL": "Voltar",
+    "UNASSIGN_CONFIRMATION_LABEL": "Tem certeza de que deseja remover a atribuição de {conversationCount} {conversationLabel}?"
   }
 }

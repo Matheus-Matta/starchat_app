@@ -103,7 +103,8 @@
       "CHANGE_PRIORITY": "Alterar Prioridade",
       "ADD_PRIVATE_NOTE": "Adicionar uma Nota Privada",
       "SEND_WEBHOOK_EVENT": "Enviar evento de Webhook",
-      "REMOVE_ASSIGNED_AGENT": "Remove Assigned Agent"
+      "REMOVE_ASSIGNED_AGENT": "Remove Assigned Agent",
+      "CHANGE_STATUS": "Alterar status"
     },
     "PRIORITY_TYPES": {
       "NONE": "Nenhuma",
