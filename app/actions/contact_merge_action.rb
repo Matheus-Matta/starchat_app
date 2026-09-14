@@ -48,7 +48,7 @@ class ContactMergeAction
   end
 
   def merge_calls
-    # overridden in enterprise/app/actions/enterprise/contact_merge_action.rb
+    # overridden in starchat/app/actions/starchat/contact_merge_action.rb
   end
 
   def merge_and_remove_mergee_contact

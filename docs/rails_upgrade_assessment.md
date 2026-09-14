@@ -44,7 +44,7 @@ Applying the published one-year bug-fix and two-year security windows to each se
 | Application jobs | 86 files | Active Job and transaction timing changes need representative integration tests. |
 | Controllers | 185 files | Routing, redirects, query parsing, cookies, and response serialization need smoke coverage. |
 | Specs | 796 total, including 234 Enterprise specs | The existing suite is substantial, but upgrade-specific contract tests are still needed. |
-| Enterprise overlay | 427 files under `enterprise/app` | Eight of the known Rails 8 enum changes are in Enterprise code. |
+| Starchat overlay | 349 files under `starchat/app` | Eight of the known Rails 8 enum changes are in Enterprise code. |
 | Asset stacks | Vite plus Sprockets-backed Super Admin assets | Rails 8 new-app defaults must not be applied mechanically. |
 | File storage | Local/S3/GCS plus the Rails Azure service | Rails 8.1 removes the built-in Azure service. |
 
