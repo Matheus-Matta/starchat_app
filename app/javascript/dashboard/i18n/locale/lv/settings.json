@@ -768,7 +768,7 @@
     }
   },
   "CREATE_ACCOUNT": {
-    "NO_ACCOUNT_WARNING": "Ak, vai! Mēs nevarējām atrast nevienu starchats kontu. Lūdzu, izveidojiet jaunu kontu, lai turpinātu.",
+    "NO_ACCOUNT_WARNING": "Ak, vai! Mēs nevarējām atrast nevienu Starchats kontu. Lūdzu, izveidojiet jaunu kontu, lai turpinātu.",
     "NEW_ACCOUNT": "Jauns Konts",
     "SELECTOR_SUBTITLE": "Izveidot jaunu kontu",
     "API": {

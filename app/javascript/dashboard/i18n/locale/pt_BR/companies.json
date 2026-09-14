@@ -21,7 +21,7 @@
     "SEARCH_PLACEHOLDER": "Buscar empresas...",
     "LOADING": "Carregando empresas...",
     "UNNAMED": "Empresa sem nome",
-    "CONTACTS_COUNT": "{count} contatos",
+    "CONTACTS_COUNT": "{n} contato | {n} contatos",
     "EMPTY_STATE": {
       "TITLE": "Nenhuma empresa encontrada"
     },
@@ -172,7 +172,7 @@
   },
   "COMPANIES_LAYOUT": {
     "PAGINATION_FOOTER": {
-      "SHOWING": "Exibindo {startItem} - {endItem} de {totalItems} empresas"
+      "SHOWING": "Exibindo {startItem} - {endItem} de {totalItems} empresa | Exibindo {startItem} - {endItem} de {totalItems} empresas"
     }
   }
 }

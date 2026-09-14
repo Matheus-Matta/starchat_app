@@ -70,7 +70,7 @@
         "TEXT": "Priority: Highest first"
       },
       "priority_asc": {
-        "TEXT": ""
+        "TEXT": "Priorita: najnižšia ako prvá"
       },
       "waiting_since_asc": {
         "TEXT": "Pending Response: Longest first"

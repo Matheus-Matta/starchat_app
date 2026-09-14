@@ -526,7 +526,7 @@
     "ARTICLES_PAGE": {
       "ARTICLE_CARD": {
         "CARD": {
-          "VIEWS": "Visualização {count} de {count} visualizações",
+          "VIEWS": "{count} visualização | {count} visualizações",
           "DROPDOWN_MENU": {
             "PUBLISH": "Publicar",
             "DRAFT": "Rascunho",

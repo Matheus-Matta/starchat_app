@@ -44,7 +44,7 @@
         },
         "CONFIRM": {
           "TITLE": "Confirm Deletion",
-          "MESSAGE": "Are you sure to delete ",
+          "MESSAGE": "确定要删除该 Webhook 吗？({webhookURL})",
           "YES": "Yes, Delete ",
           "NO": "No, Keep it"
         }
@@ -942,7 +942,7 @@
         "ALL": "所有"
       },
       "PENDING_BANNER": {
-        "TITLE": "Cosmos has found some FAQs your customers were looking for.",
+        "TITLE": "您有 {count} 条待处理的常见问题建议",
         "ACTION": "Click here to review"
       },
       "FORM_DESCRIPTION": "将问题及其对应的答案添加到知识库，并选择应关联的助手。",

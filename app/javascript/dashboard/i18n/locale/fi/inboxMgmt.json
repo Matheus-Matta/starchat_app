@@ -16,7 +16,7 @@
     "CREATE_FLOW": {
       "CHANNEL": {
         "TITLE": "Valitse kanava",
-        "BODY": "Valitse keskusteluväylä, jonka haluat integroida Chatwotin kanssa."
+        "BODY": "Valitse keskusteluväylä, jonka haluat integroida Starchatsin kanssa."
       },
       "INBOX": {
         "TITLE": "Luo saapet-kansio",

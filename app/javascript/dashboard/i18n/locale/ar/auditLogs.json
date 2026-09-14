@@ -32,7 +32,7 @@
       "EDIT": {
         "SELF": "{agentName} غير {attributes} الخاصة به إلى {values}",
         "OTHER": "{agentName} غير {attributes} لـ {user} إلى {values}",
-        "DELETED": "{agentName} غير {attributes} لـ %{user} إلى {values}"
+        "DELETED": "{agentName} غير {attributes} لمستخدم محذوف إلى {values}"
       }
     },
     "INBOX": {

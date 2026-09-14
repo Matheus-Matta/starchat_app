@@ -10,7 +10,7 @@
     },
     "COMPANY_NAME": {
       "LABEL": "Nome da empresa",
-      "PLACEHOLDER": "Enter your company name. eg: Starchat Demos",
+      "PLACEHOLDER": "Enter your company name. eg: Starchats Demos",
       "ERROR": "Company name is too short"
     },
     "FULL_NAME": {
@@ -41,7 +41,7 @@
     },
     "API": {
       "SUCCESS_MESSAGE": "Registro Bem Sucedido",
-      "ERROR_MESSAGE": "Não foi possível conectar ao servidor Starchat, por favor tente novamente mais tarde"
+      "ERROR_MESSAGE": "Não foi possível conectar ao servidor Starchats, por favor tente novamente mais tarde"
     },
     "SUBMIT": "Criar conta",
     "HAVE_AN_ACCOUNT": "Já tem uma conta?",

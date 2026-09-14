@@ -282,6 +282,35 @@ read by key, so they are inert.
 `lib/tasks/asset_clean.rake:1` is the one deliberate exception: it cites the upstream article
 the task was copied from, so it keeps the original `chwt.app` URL.
 
+## The i18n sweep left three kinds of residue
+
+The `chatwoot` -> `starchats` rename only rewrote Latin-script occurrences, so a full audit of
+`app/javascript/{dashboard,widget,survey}/i18n` and `config/locales` turned up:
+
+- **Transliterated brand names the sweep could not see.** `Чатвут` (ru), `צ'אטווט` (he),
+  `czatwootem` (pl), `Chatwood` (nl, lt), `Chatwot` (fi), `چت ووت` (fa), `சாட்வூட்` (ta),
+  `ചാറ്റ് വൂട്ട്` (ml), `聊天室` used as the brand (zh, zh_CN), plus a leaked third-party brand
+  (`Wiseteam`, pt). All rewritten to the Latin `Starchats`, keeping the case suffix where the
+  language attaches one (`Starchats-உடன்`, `Starchats-ന്റെ`). Re-grep for these after each port.
+- **`Starchat` singular vs `Starchats`.** 141 occurrences across 58 locales; `en` itself has 51
+  `Starchats` against 2 singular, so the plural is canonical. Normalised with a
+  `Starchat(?![A-Za-z])` boundary, which deliberately spares the `{latestStarchatVersion}`
+  interpolation name.
+- **`SLA.LIST.EMPTY.TITLE_1` / `TITLE_2` were a false positive of the enterprise rename.**
+  Upstream ships `Enterprise P0` / `Enterprise P1` as example SLA policy names for
+  enterprise-tier *customers*; `7dd6e24e73` turned them into `Starchat P0`, leaving `DESC_1`
+  right below still reading "Issues raised by enterprise customers". Restored in all 49 locales
+  that carried the renamed value. Any future `enterprise` sweep must skip this key.
+
+Separately, the upstream `en` pluralisation of `PAGINATION_FOOTER.SHOWING`,
+`PAGINATION_FOOTER.CURRENT_PAGE_INFO` and `CONTACTS_LAYOUT.PAGINATION_FOOTER.SHOWING` was lost in
+conflict resolution while four locales kept both arms and `COMPANIES_LAYOUT.PAGINATION_FOOTER.SHOWING`
+in `en` kept its own -- the two-arm form is restored.
+
+**pt_BR is 926 strings short of `en`** (`inboxMgmt` 205, `integrations` 175, `settings` 95,
+`mfa` 76 of 95, `cosmos` 45 of 59). Those keys fall back to English at runtime; they are not a
+regression from this port, but MFA and Cosmos are effectively untranslated.
+
 ## Billing / plans / ChatwootHub removal
 
 All of it is gone from the backend: telemetry, instance registration, the support widget,
