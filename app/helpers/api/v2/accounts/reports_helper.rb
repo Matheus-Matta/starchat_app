@@ -36,10 +36,19 @@ module Api::V2::Accounts::ReportsHelper
   end
 
   def generate_conversations_summary_report
-    total_rows = [[total_row_label] + conversations_summary_metrics(build_params(type: :account))]
+    summary_params = build_params(
+      type: :account,
+      agent_ids: params[:agent_ids],
+      team_ids: params[:team_ids],
+      inbox_ids: params[:inbox_ids],
+      status: params[:status].presence,
+      timezone_offset: params[:timezone_offset]
+    )
+    total_rows = [[total_row_label] + conversations_summary_metrics(summary_params)]
 
     daily_rows = daily_date_ranges.map do |day|
-      [format_report_date(day[:date])] + conversations_summary_metrics(build_params_for_day(type: :account, day: day))
+      daily_params = summary_params.merge(since: day[:since], until: day[:until])
+      [format_report_date(day[:date])] + conversations_summary_metrics(daily_params)
     end
 
     total_rows + daily_rows

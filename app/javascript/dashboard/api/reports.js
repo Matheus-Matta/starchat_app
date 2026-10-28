@@ -131,9 +131,26 @@ class ReportsAPI extends ApiClient {
     });
   }
 
-  getConversationsSummaryReports({ from: since, to: until, businessHours }) {
+  getConversationsSummaryReports({
+    from: since,
+    to: until,
+    businessHours,
+    agentIds,
+    teamIds,
+    inboxIds,
+    status,
+  }) {
     return axios.get(`${this.url}/conversations_summary`, {
-      params: { since, until, business_hours: businessHours },
+      params: {
+        since,
+        until,
+        business_hours: businessHours,
+        agent_ids: agentIds,
+        team_ids: teamIds,
+        inbox_ids: inboxIds,
+        status: status || undefined,
+        timezone_offset: getTimeOffset(),
+      },
     });
   }
 

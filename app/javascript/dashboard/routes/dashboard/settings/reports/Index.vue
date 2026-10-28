@@ -207,10 +207,8 @@ const downloadConversationReports = (format = 'csv') => {
     businessHours: businessHours.value,
   });
   store.dispatch('downloadConversationsSummaryReports', {
-    from: from.value,
-    to: to.value,
+    ...getRequestPayload(),
     fileName,
-    businessHours: businessHours.value,
     format,
   });
 };
