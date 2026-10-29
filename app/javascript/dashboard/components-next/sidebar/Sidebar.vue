@@ -657,6 +657,48 @@ const menuItems = computed(() => {
       ],
     },
     {
+      name: 'Catalog',
+      label: t('SIDEBAR.CATALOG'),
+      icon: 'i-lucide-package',
+      children: [
+        {
+          name: 'Catalog Products',
+          label: t('SIDEBAR.CATALOG_PRODUCTS'),
+          to: accountScopedRoute('catalog_products_index'),
+          activeOn: [
+            'catalog_products_index',
+            'catalog_product_new',
+            'catalog_product_edit',
+          ],
+        },
+        {
+          name: 'Catalog Services',
+          label: t('SIDEBAR.CATALOG_SERVICES'),
+          to: accountScopedRoute('catalog_services_index'),
+        },
+        {
+          name: 'Catalog Categories',
+          label: t('SIDEBAR.CATALOG_CATEGORIES'),
+          to: accountScopedRoute('catalog_categories_index'),
+        },
+        {
+          name: 'Catalog Brands',
+          label: t('SIDEBAR.CATALOG_BRANDS'),
+          to: accountScopedRoute('catalog_brands_index'),
+        },
+        {
+          name: 'Catalog Rules',
+          label: t('SIDEBAR.CATALOG_RULES'),
+          to: accountScopedRoute('catalog_rules_index'),
+        },
+        {
+          name: 'Catalog Imports',
+          label: t('SIDEBAR.CATALOG_IMPORTS'),
+          to: accountScopedRoute('catalog_imports_index'),
+        },
+      ],
+    },
+    {
       name: 'Reports',
       label: t('SIDEBAR.REPORTS'),
       icon: 'i-lucide-chart-spline',

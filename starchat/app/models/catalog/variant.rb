@@ -1,0 +1,63 @@
+# The unit that is sold and stocked: SKU, price and stock. Variation options
+# ({ "Color" => "Blue", "Size" => "M" }) describe it within its product.
+# == Schema Information
+#
+# Table name: catalog_variants
+#
+#  id                :bigint           not null, primary key
+#  active            :boolean          default(TRUE), not null
+#  is_default        :boolean          default(FALSE), not null
+#  name              :string
+#  options           :jsonb            not null
+#  position          :integer          default(0), not null
+#  price             :decimal(14, 2)   default(0.0), not null
+#  promotional_price :decimal(14, 2)
+#  sku               :string           not null
+#  stock_quantity    :decimal(14, 3)   default(0.0), not null
+#  created_at        :datetime         not null
+#  updated_at        :datetime         not null
+#  account_id        :bigint           not null
+#  product_id        :bigint           not null
+#
+# Indexes
+#
+#  index_catalog_variants_on_account_id_and_sku  (account_id,sku) UNIQUE
+#  index_catalog_variants_on_product_id          (product_id)
+#  index_catalog_variants_one_default            (product_id) UNIQUE WHERE is_default
+#
+class Catalog::Variant < ApplicationRecord
+  self.table_name = 'catalog_variants'
+
+  belongs_to :account
+  belongs_to :product, class_name: 'Catalog::Product', inverse_of: :variants
+  has_many :kit_components, class_name: 'Catalog::KitComponent', dependent: :restrict_with_error, inverse_of: :variant
+  has_one_attached :image
+
+  validates :sku, presence: true, uniqueness: { scope: :account_id }
+  validates :price, numericality: { greater_than_or_equal_to: 0 }
+  validates :promotional_price, numericality: { greater_than_or_equal_to: 0 }, allow_nil: true
+  validates :stock_quantity, numericality: true
+  validate :options_are_flat_strings
+
+  before_validation :inherit_account_from_product
+  before_validation { self.sku = sku&.strip }
+
+  def display_name
+    name.present? ? "#{product.name} - #{name}" : product.name
+  end
+
+  def effective_price
+    promotional_price || price
+  end
+
+  private
+
+  def inherit_account_from_product
+    self.account_id ||= product&.account_id
+  end
+
+  def options_are_flat_strings
+    valid = options.is_a?(Hash) && options.all? { |key, value| key.is_a?(String) && value.is_a?(String) }
+    errors.add(:options, :invalid) unless valid
+  end
+end

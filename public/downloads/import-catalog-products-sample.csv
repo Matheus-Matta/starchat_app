@@ -1,0 +1,6 @@
+reference,name,type,category,brand,unit,sale_method,description,track_stock,active,sku,variant_name,options,price,promotional_price,stock_quantity,variant_active,image_urls,kit_components
+CAM-01,Basic T-shirt,variable,Clothing > T-shirts,Acme,UN,unit,100% cotton t-shirt,true,true,CAM-01-M-AZ,M / Blue,Size=M;Color=Blue,59.90,49.90,12,true,https://example.com/cam-blue.jpg,
+CAM-01,Basic T-shirt,variable,Clothing > T-shirts,Acme,UN,unit,100% cotton t-shirt,true,true,CAM-01-G-AZ,G / Blue,Size=G;Color=Blue,59.90,,8,true,,
+SOFA-3L,Three-seat sofa,simple,Furniture > Living room,Acme,UN,unit,Three-seat fabric sofa,true,true,SOFA-3L,,,2499.00,,3,true,https://example.com/sofa.jpg,
+MONT-01,Furniture assembly,service,Services,,UN,unit,Assembly at the customer's home,false,true,MONT-01,,,150.00,,0,true,,
+KIT-SALA,Living room kit,kit,Furniture > Living room,Acme,UN,unit,Sofa plus two t-shirts,true,true,KIT-SALA,,,2599.00,,0,true,,SOFA-3L:1;CAM-01-M-AZ:2

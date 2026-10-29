@@ -286,3 +286,7 @@
   display_name: Delayed Automations
   enabled: false
   column: feature_flags_ext_1
+- name: catalog
+  display_name: Catalog
+  enabled: false
+  column: feature_flags_ext_1

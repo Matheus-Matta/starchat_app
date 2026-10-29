@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.1].define(version: 2026_10_29_000001) do
+ActiveRecord::Schema[7.1].define(version: 2026_10_29_170954) do
   # These extensions should be enabled to support this database
   enable_extension "pg_stat_statements"
   enable_extension "pg_trgm"
@@ -418,6 +418,114 @@ ActiveRecord::Schema[7.1].define(version: 2026_10_29_000001) do
     t.text "content"
     t.datetime "created_at", precision: nil, null: false
     t.datetime "updated_at", precision: nil, null: false
+  end
+
+  create_table "catalog_brands", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.string "name", null: false
+    t.boolean "active", default: true, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index "account_id, lower((name)::text)", name: "index_catalog_brands_uniqueness", unique: true
+  end
+
+  create_table "catalog_categories", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "parent_id"
+    t.string "name", null: false
+    t.text "description"
+    t.integer "position", default: 0, null: false
+    t.boolean "active", default: true, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index "account_id, COALESCE(parent_id, (0)::bigint), lower((name)::text)", name: "index_catalog_categories_uniqueness", unique: true
+    t.index ["parent_id"], name: "index_catalog_categories_on_parent_id"
+  end
+
+  create_table "catalog_kit_components", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "kit_id", null: false
+    t.bigint "variant_id", null: false
+    t.decimal "quantity", precision: 14, scale: 3, default: "1.0", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["kit_id", "variant_id"], name: "index_catalog_kit_components_on_kit_id_and_variant_id", unique: true
+    t.index ["variant_id"], name: "index_catalog_kit_components_on_variant_id"
+  end
+
+  create_table "catalog_products", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "category_id"
+    t.bigint "brand_id"
+    t.string "product_type", default: "simple", null: false
+    t.string "sale_method", default: "unit", null: false
+    t.string "unit", default: "UN", null: false
+    t.string "name", null: false
+    t.string "reference"
+    t.text "description"
+    t.boolean "track_stock", default: true, null: false
+    t.boolean "active", default: true, null: false
+    t.jsonb "metafields", default: {}, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id", "active", "product_type"], name: "idx_on_account_id_active_product_type_317b764cfb"
+    t.index ["account_id", "reference"], name: "index_catalog_products_on_account_id_and_reference", unique: true, where: "(reference IS NOT NULL)"
+    t.index ["brand_id"], name: "index_catalog_products_on_brand_id"
+    t.index ["category_id"], name: "index_catalog_products_on_category_id"
+    t.index ["name"], name: "index_catalog_products_on_name", opclass: :gin_trgm_ops, using: :gin
+  end
+
+  create_table "catalog_rule_categories", force: :cascade do |t|
+    t.bigint "rule_id", null: false
+    t.bigint "category_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["category_id"], name: "index_catalog_rule_categories_on_category_id"
+    t.index ["rule_id", "category_id"], name: "index_catalog_rule_categories_on_rule_id_and_category_id", unique: true
+  end
+
+  create_table "catalog_rule_products", force: :cascade do |t|
+    t.bigint "rule_id", null: false
+    t.bigint "product_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["product_id"], name: "index_catalog_rule_products_on_product_id"
+    t.index ["rule_id", "product_id"], name: "index_catalog_rule_products_on_rule_id_and_product_id", unique: true
+  end
+
+  create_table "catalog_rules", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "suggested_product_id", null: false
+    t.string "kind", null: false
+    t.string "scope", default: "category", null: false
+    t.integer "position", default: 10, null: false
+    t.decimal "price_min", precision: 14, scale: 2
+    t.decimal "price_max", precision: 14, scale: 2
+    t.decimal "price", precision: 14, scale: 2
+    t.boolean "active", default: true, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id"], name: "index_catalog_rules_on_account_id"
+    t.index ["suggested_product_id"], name: "index_catalog_rules_on_suggested_product_id"
+  end
+
+  create_table "catalog_variants", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "product_id", null: false
+    t.string "name"
+    t.string "sku", null: false
+    t.jsonb "options", default: {}, null: false
+    t.boolean "is_default", default: false, null: false
+    t.integer "position", default: 0, null: false
+    t.decimal "price", precision: 14, scale: 2, default: "0.0", null: false
+    t.decimal "promotional_price", precision: 14, scale: 2
+    t.decimal "stock_quantity", precision: 14, scale: 3, default: "0.0", null: false
+    t.boolean "active", default: true, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id", "sku"], name: "index_catalog_variants_on_account_id_and_sku", unique: true
+    t.index ["product_id"], name: "index_catalog_variants_on_product_id"
+    t.index ["product_id"], name: "index_catalog_variants_one_default", unique: true, where: "is_default"
   end
 
   create_table "categories", force: :cascade do |t|

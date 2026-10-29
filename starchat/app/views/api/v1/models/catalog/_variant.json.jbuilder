@@ -1,0 +1,11 @@
+json.id variant.id
+json.sku variant.sku
+json.name variant.name
+json.display_name variant.display_name
+json.options variant.options
+json.price variant.price
+json.promotional_price variant.promotional_price
+json.stock_quantity variant.stock_quantity
+json.active variant.active
+json.is_default variant.is_default
+json.position variant.position

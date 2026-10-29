@@ -61,6 +61,20 @@ Rails.application.routes.draw do
           resources :agents, only: [:index, :create, :update, :destroy] do
             post :bulk_create, on: :collection
           end
+          namespace :catalog do
+            resources :products, only: [:index, :show, :create, :update, :destroy] do
+              post :bulk_upsert, on: :collection
+              member do
+                get :suggestions
+                post :images, action: :attach_images
+                delete 'images/:image_id', action: :destroy_image, as: :image
+              end
+            end
+            resources :categories, only: [:index, :create, :update, :destroy]
+            resources :brands, only: [:index, :create, :update, :destroy]
+            resources :rules, only: [:index, :create, :update, :destroy]
+            resources :imports, only: [:index, :create]
+          end
           namespace :cosmos do
             resources :assistants do
               member do

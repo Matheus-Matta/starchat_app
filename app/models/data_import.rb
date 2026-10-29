@@ -36,8 +36,8 @@ class DataImport < ApplicationRecord
   ACTIVE_INTERCOM_IMPORT_RUN_ID_KEY = 'active_intercom_import_run_id'.freeze
   IMPORT_STALLED_AFTER = 15.minutes
   INTERCOM_STALLED_AFTER = IMPORT_STALLED_AFTER
-  # 'companies' is this fork's own import type; upstream only ships 'contacts'.
-  LEGACY_DATA_TYPES = %w[contacts companies].freeze
+  # 'companies' and 'catalog_products' are this fork's own import types; upstream only ships 'contacts'.
+  LEGACY_DATA_TYPES = %w[contacts companies catalog_products].freeze
   INTEGRATION_DATA_TYPES = %w[freshdesk intercom].freeze
   IMPORT_TYPES = %w[contacts conversations].freeze
 

@@ -165,7 +165,8 @@ RSpec.describe Account do
         feature_api_and_webhooks: 1 << 5,
         feature_whatsapp_reconfigure: 1 << 6,
         feature_whatsapp_embedded_signup_inbox_creation: 1 << 7,
-        feature_delayed_automations: 1 << 8
+        feature_delayed_automations: 1 << 8,
+        feature_catalog: 1 << 9
       )
       expect(described_class.flag_mapping['feature_flags_ext_1'][:feature_whatsapp_manual_transfer]).to eq(8)
       expect(described_class.flag_mapping['feature_flags_ext_1'][:feature_data_import]).to eq(16)

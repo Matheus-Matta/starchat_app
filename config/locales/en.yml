@@ -74,6 +74,11 @@ en:
       cannot_revoke_current: You cannot revoke the current session.
 
   errors:
+    catalog:
+      disabled: 'The catalog is not enabled for this account'
+      bulk_limit: 'Send at most %{limit} products per request'
+      import:
+        invalid_file: 'Upload a CSV, XLSX or XLS file'
     account:
       not_authorized: You are not authorized to access this account
       email_limit_exceeded: The daily email limit for this account has been reached

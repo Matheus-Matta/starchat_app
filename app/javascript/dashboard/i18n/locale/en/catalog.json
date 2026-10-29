@@ -1,0 +1,211 @@
+{
+  "CATALOG": {
+    "PAGINATION": "Showing {startItem} – {endItem} of {totalItems} item | Showing {startItem} – {endItem} of {totalItems} items",
+    "COMMON": {
+      "SAVE": "Save",
+      "CANCEL": "Cancel",
+      "DELETE": "Delete",
+      "EDIT": "Edit",
+      "ACTIVE": "Active",
+      "INACTIVE": "Inactive",
+      "SAVE_SUCCESS": "Saved successfully.",
+      "DELETE_SUCCESS": "Deleted successfully.",
+      "ERROR": "Something went wrong. Please try again.",
+      "DELETE_CONFIRM_TITLE": "Delete {name}?",
+      "DELETE_CONFIRM_DESCRIPTION": "This action cannot be undone.",
+      "NOT_TRACKED": "—"
+    },
+    "PRODUCTS": {
+      "TITLE": "Products",
+      "SERVICES_TITLE": "Services",
+      "DESCRIPTION": "Products that Cosmos and your agents can offer to customers.",
+      "SERVICES_DESCRIPTION": "Services offered on their own or alongside products, such as assembly or extended warranty.",
+      "SEARCH": "Search by name, reference or SKU",
+      "NEW": "New product",
+      "NEW_SERVICE": "New service",
+      "EMPTY": "No products yet. Create one or import a spreadsheet.",
+      "SERVICES_EMPTY": "No services yet.",
+      "TABLE": {
+        "PRODUCT": "Product",
+        "CATEGORY": "Category",
+        "PRICE": "Price",
+        "STOCK": "Stock",
+        "STATUS": "Status"
+      }
+    },
+    "PRODUCT_FORM": {
+      "NEW_TITLE": "New product",
+      "NEW_SERVICE_TITLE": "New service",
+      "BACK": "Back",
+      "SECTIONS": {
+        "DETAILS": "Details",
+        "PRICING": "Price and stock",
+        "VARIANTS": "Variants",
+        "KIT": "Kit components",
+        "IMAGES": "Images",
+        "SUGGESTIONS": "Offered alongside"
+      },
+      "FIELDS": {
+        "NAME": "Name",
+        "REFERENCE": "Reference",
+        "TYPE": "Type",
+        "CATEGORY": "Category",
+        "BRAND": "Brand",
+        "UNIT": "Unit",
+        "SALE_METHOD": "Sold by",
+        "DESCRIPTION": "Description",
+        "TRACK_STOCK": "Track stock",
+        "ACTIVE": "Active",
+        "SKU": "SKU",
+        "VARIANT_NAME": "Variant",
+        "OPTIONS": "Options",
+        "OPTIONS_PLACEHOLDER": "Color=Blue; Size=M",
+        "PRICE": "Price",
+        "PROMOTIONAL_PRICE": "Promotional price",
+        "STOCK": "Stock",
+        "DEFAULT": "Default",
+        "QUANTITY": "Quantity"
+      },
+      "TYPES": {
+        "simple": "Simple",
+        "variable": "With variants",
+        "kit": "Kit / combo",
+        "service": "Service"
+      },
+      "SALE_METHODS": {
+        "unit": "Unit",
+        "weight": "Weight",
+        "fraction": "Fraction"
+      },
+      "NO_CATEGORY": "No category",
+      "NO_BRAND": "No brand",
+      "ADD_VARIANT": "Add variant",
+      "REMOVE_VARIANT": "Remove variant",
+      "COMPONENT_SEARCH": "Search a product to add to the kit",
+      "COMPONENT_EMPTY": "No matching products",
+      "COMPONENTS_EMPTY": "Add the products that make up this kit.",
+      "REMOVE_COMPONENT": "Remove component",
+      "UPLOAD_IMAGES": "Upload images",
+      "IMAGES_AFTER_SAVE": "Save the product to add images.",
+      "DELETE_IMAGE": "Delete image",
+      "SUGGESTIONS_DESCRIPTION": "Services, essential items and add-ons that the rules offer with this product.",
+      "SUGGESTIONS_EMPTY": "No rule offers anything with this product yet.",
+      "MANAGE_RULES": "Manage rules"
+    },
+    "RULE_KINDS": {
+      "service": "Service",
+      "essential": "Essential item",
+      "addon": "Add-on"
+    },
+    "CATEGORIES": {
+      "TITLE": "Categories",
+      "DESCRIPTION": "Organize products and target rules by category. Rules reach subcategories too.",
+      "NEW": "New category",
+      "EMPTY": "No categories yet.",
+      "TABLE": {
+        "NAME": "Name",
+        "PRODUCTS": "Products",
+        "STATUS": "Status"
+      },
+      "FORM": {
+        "CREATE_TITLE": "New category",
+        "EDIT_TITLE": "Edit category",
+        "NAME": "Name",
+        "PARENT": "Parent category",
+        "NO_PARENT": "None (top level)",
+        "POSITION": "Position",
+        "DESCRIPTION": "Description",
+        "ACTIVE": "Active"
+      }
+    },
+    "BRANDS": {
+      "TITLE": "Brands",
+      "DESCRIPTION": "Brands of the products in your catalog.",
+      "NEW": "New brand",
+      "EMPTY": "No brands yet.",
+      "TABLE": {
+        "NAME": "Name",
+        "STATUS": "Status"
+      },
+      "FORM": {
+        "CREATE_TITLE": "New brand",
+        "EDIT_TITLE": "Edit brand",
+        "NAME": "Name",
+        "ACTIVE": "Active"
+      }
+    },
+    "RULES": {
+      "TITLE": "Rules",
+      "DESCRIPTION": "Choose what to offer alongside products: services, essential items and add-ons. For each offered item, the first active rule that matches wins.",
+      "NEW": "New rule",
+      "EMPTY": "No rules yet.",
+      "TABLE": {
+        "KIND": "Kind",
+        "OFFERED": "Offers",
+        "APPLIES_TO": "Applies to",
+        "PRICE": "Price",
+        "POSITION": "Order",
+        "STATUS": "Status"
+      },
+      "APPLIES": {
+        "CATEGORIES": "Categories: {names}",
+        "ANY_CATEGORY": "Any category",
+        "PRODUCTS": "Products: {names}",
+        "PRICE_FROM": "from {value}",
+        "PRICE_UP_TO": "up to {value}"
+      },
+      "OWN_PRICE": "Item price",
+      "FORM": {
+        "CREATE_TITLE": "New rule",
+        "EDIT_TITLE": "Edit rule",
+        "KIND": "Kind",
+        "OFFERED_PRODUCT": "Offered item",
+        "SEARCH_PRODUCT": "Search by name, reference or SKU",
+        "NO_PRODUCTS_FOUND": "No matching items",
+        "SCOPE": "Applies to",
+        "SCOPES": {
+          "category": "Categories and price range",
+          "product": "Chosen products"
+        },
+        "CATEGORIES": "Categories",
+        "SELECT_CATEGORIES": "Select categories",
+        "PRODUCTS": "Products",
+        "ADD_PRODUCT": "Add a product",
+        "REMOVE_PRODUCT": "Remove product",
+        "PRICE_MIN": "Product price from",
+        "PRICE_MAX": "Product price up to",
+        "PRICE": "Price of the offered item",
+        "PRICE_HINT": "Leave empty to use the item's own price.",
+        "POSITION": "Order",
+        "POSITION_HINT": "Lower runs first when two rules offer the same item.",
+        "ACTIVE": "Active"
+      }
+    },
+    "IMPORTS": {
+      "TITLE": "Imports",
+      "DESCRIPTION": "Create and update products in bulk from a spreadsheet. Each row is a variant; rows with the same reference make one product.",
+      "UPLOAD": "Upload spreadsheet",
+      "DOWNLOAD_TEMPLATE": "Download template",
+      "REFRESH": "Refresh",
+      "UPLOAD_SUCCESS": "Spreadsheet received. The import runs in the background.",
+      "EMPTY": "No imports yet.",
+      "TABLE": {
+        "DATE": "Date",
+        "FILE": "File",
+        "STATUS": "Status",
+        "RECORDS": "Rows imported",
+        "ERRORS": "Errors"
+      },
+      "RECORDS": "{processed} of {total}",
+      "ERRORS_FILE": "Download rows with errors",
+      "STATUSES": {
+        "pending": "Pending",
+        "processing": "Processing",
+        "completed": "Completed",
+        "failed": "Failed",
+        "completed_with_errors": "Completed with errors",
+        "abandoned": "Abandoned"
+      }
+    }
+  }
+}

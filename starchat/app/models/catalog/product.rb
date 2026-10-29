@@ -1,0 +1,110 @@
+# What the item is: name, type, category. What is sold and stocked is the variant;
+# every product has at least one, and a simple product has just the default one.
+# == Schema Information
+#
+# Table name: catalog_products
+#
+#  id           :bigint           not null, primary key
+#  active       :boolean          default(TRUE), not null
+#  description  :text
+#  metafields   :jsonb            not null
+#  name         :string           not null
+#  product_type :string           default("simple"), not null
+#  reference    :string
+#  sale_method  :string           default("unit"), not null
+#  track_stock  :boolean          default(TRUE), not null
+#  unit         :string           default("UN"), not null
+#  created_at   :datetime         not null
+#  updated_at   :datetime         not null
+#  account_id   :bigint           not null
+#  brand_id     :bigint
+#  category_id  :bigint
+#
+# Indexes
+#
+#  idx_on_account_id_active_product_type_317b764cfb    (account_id,active,product_type)
+#  index_catalog_products_on_account_id_and_reference  (account_id,reference) UNIQUE WHERE (reference IS NOT NULL)
+#  index_catalog_products_on_brand_id                  (brand_id)
+#  index_catalog_products_on_category_id               (category_id)
+#  index_catalog_products_on_name                      (name) USING gin
+#
+class Catalog::Product < ApplicationRecord
+  self.table_name = 'catalog_products'
+
+  PRODUCT_TYPES = %w[simple variable kit service].freeze
+  SALE_METHODS = %w[unit weight fraction].freeze
+  UNITS = %w[UN KG G L ML M M2 CX PCT PAR].freeze
+
+  belongs_to :account
+  belongs_to :category, class_name: 'Catalog::Category', optional: true, inverse_of: :products
+  belongs_to :brand, class_name: 'Catalog::Brand', optional: true, inverse_of: :products
+  has_many :variants, -> { order(:position, :id) }, class_name: 'Catalog::Variant', dependent: :destroy, inverse_of: :product
+  has_one :default_variant, -> { where(is_default: true) }, class_name: 'Catalog::Variant', dependent: nil, inverse_of: :product
+  has_many :kit_components, class_name: 'Catalog::KitComponent', foreign_key: :kit_id, dependent: :destroy, inverse_of: :kit
+  has_many :suggestion_rules, class_name: 'Catalog::Rule', foreign_key: :suggested_product_id, dependent: :destroy,
+                              inverse_of: :suggested_product
+  has_many :rule_products, class_name: 'Catalog::RuleProduct', dependent: :delete_all
+  has_many_attached :images
+
+  accepts_nested_attributes_for :variants, allow_destroy: true
+  accepts_nested_attributes_for :kit_components, allow_destroy: true
+
+  validates :name, presence: true
+  validates :product_type, inclusion: { in: PRODUCT_TYPES }
+  validates :sale_method, inclusion: { in: SALE_METHODS }
+  validates :unit, inclusion: { in: UNITS }
+  validates :reference, uniqueness: { scope: :account_id }, allow_nil: true
+  validate :validate_default_variant
+  validate :related_records_belong_to_account
+
+  before_validation :normalize_reference
+  before_validation :assign_default_variant
+
+  scope :ordered, -> { order(:name) }
+  scope :services, -> { where(product_type: 'service') }
+  scope :goods, -> { where.not(product_type: 'service') }
+  scope :search, lambda { |query|
+    pattern = "%#{sanitize_sql_like(query)}%"
+    where('catalog_products.name ILIKE :pattern OR catalog_products.reference ILIKE :pattern OR EXISTS (' \
+          'SELECT 1 FROM catalog_variants v WHERE v.product_id = catalog_products.id AND v.sku ILIKE :pattern)', pattern: pattern)
+  }
+
+  PRODUCT_TYPES.each { |type| define_method(:"#{type}?") { product_type == type } }
+
+  # Kits take stock from their components and services never hold any.
+  def keeps_stock?
+    track_stock && !kit? && !service?
+  end
+
+  def stock_quantity
+    return variants.select(&:active).sum(&:stock_quantity) if keeps_stock?
+    return unless kit? && track_stock
+
+    kit_components.map { |component| (component.variant.stock_quantity / component.quantity).floor }.min
+  end
+
+  private
+
+  def normalize_reference
+    self.reference = reference.presence&.strip
+  end
+
+  def assign_default_variant
+    live_variants = variants.reject(&:marked_for_destruction?)
+    return if live_variants.empty? || live_variants.any?(&:is_default)
+
+    live_variants.first.is_default = true
+  end
+
+  def validate_default_variant
+    live_variants = variants.reject(&:marked_for_destruction?)
+    return errors.add(:variants, :blank) if live_variants.empty?
+
+    errors.add(:variants, :invalid) if live_variants.count(&:is_default) != 1
+  end
+
+  def related_records_belong_to_account
+    errors.add(:category, :invalid) if category && category.account_id != account_id
+    errors.add(:brand, :invalid) if brand && brand.account_id != account_id
+  end
+end

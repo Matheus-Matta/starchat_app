@@ -51,6 +51,7 @@ export const FEATURE_FLAGS = {
   COSMOS_DOCUMENT_AUTO_SYNC: 'cosmos_document_auto_sync',
   SAML: 'saml',
   COMPANIES: 'companies',
+  CATALOG: 'catalog',
   ADVANCED_SEARCH: 'advanced_search',
   CONVERSATION_REQUIRED_ATTRIBUTES: 'conversation_required_attributes',
   CONVERSATION_UNREAD_COUNTS: 'conversation_unread_counts',
