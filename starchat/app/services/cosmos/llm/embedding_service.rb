@@ -1,9 +1,8 @@
 class Cosmos::Llm::EmbeddingService < Llm::BaseOpenAiService
   class EmbeddingsError < StandardError; end
 
-  def initialize(account_id: nil)
-    Llm::Config.initialize!
-    @account_id = account_id
+  def initialize(account:)
+    @account = account
     @embedding_model = self.class.embedding_model
   end
 
@@ -15,7 +14,9 @@ class Cosmos::Llm::EmbeddingService < Llm::BaseOpenAiService
     return [] if content.blank?
 
     instrument_embedding_call(instrumentation_params(content, model)) do
-      RubyLLM.embed(content, model: model).vectors
+      embedding = RubyLLM.embed(content, model: model, context: Llm::Config.context_for(@account))
+      Llm::UsageTracker.record(account: @account, feature: 'embedding', model: model, input_tokens: embedding.input_tokens)
+      embedding.vectors
     end
   rescue RubyLLM::Error => e
     Rails.logger.error "Embedding API Error: #{e.message}"
@@ -30,7 +31,7 @@ class Cosmos::Llm::EmbeddingService < Llm::BaseOpenAiService
       model: model,
       input: content,
       feature_name: 'embedding',
-      account_id: @account_id
+      account_id: @account.id
     }
   end
 end

@@ -16,6 +16,7 @@
 class ArticleEmbedding < ApplicationRecord
   belongs_to :article
   has_neighbors :embedding, normalize: true
+  delegate :account, to: :article
 
   after_commit :update_response_embedding
 

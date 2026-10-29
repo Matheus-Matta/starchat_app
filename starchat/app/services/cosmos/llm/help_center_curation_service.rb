@@ -137,10 +137,6 @@ class Cosmos::Llm::HelpCenterCurationService < Cosmos::BaseTaskService
     'help_center_curation'
   end
 
-  def llm_credential
-    @llm_credential ||= system_llm_credential
-  end
-
   def cosmos_tasks_enabled?
     true
   end

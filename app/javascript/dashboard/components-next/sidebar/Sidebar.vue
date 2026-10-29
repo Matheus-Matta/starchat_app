@@ -784,12 +784,12 @@ const menuItems = computed(() => {
           icon: 'i-lucide-briefcase',
           to: accountScopedRoute('general_settings_index'),
         },
-        // {
-        //   name: 'Settings Cosmos',
-        //   label: t('SIDEBAR.COSMOS_AI'),
-        //   icon: 'i-woot-cosmos',
-        //   to: accountScopedRoute('cosmos_settings_index'),
-        // },
+        {
+          name: 'Settings Cosmos',
+          label: t('SIDEBAR.COSMOS_AI'),
+          icon: 'i-woot-cosmos',
+          to: accountScopedRoute('cosmos_settings_index'),
+        },
         {
           name: 'Settings Agents',
           label: t('SIDEBAR.AGENTS'),

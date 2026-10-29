@@ -1,0 +1,37 @@
+<div class="flex w-full flex-col gap-4">
+  <% field.months.each do |month| %>
+    <section>
+      <h3 class="mb-2 text-xs font-medium text-n-slate-11"><%= month[:label] %></h3>
+      <% if month[:rows].present? %>
+        <div class="w-full overflow-x-auto">
+          <table class="min-w-full divide-y divide-n-weak text-left text-sm">
+            <thead>
+              <tr class="text-n-slate-11">
+                <th class="px-3 py-2 font-medium"><%= t('super_admin.llm_usage.source') %></th>
+                <th class="px-3 py-2 font-medium"><%= t('super_admin.llm_usage.model') %></th>
+                <th class="px-3 py-2 text-right font-medium"><%= t('super_admin.llm_usage.calls') %></th>
+                <th class="px-3 py-2 text-right font-medium"><%= t('super_admin.llm_usage.input_tokens') %></th>
+                <th class="px-3 py-2 text-right font-medium"><%= t('super_admin.llm_usage.cached_tokens') %></th>
+                <th class="px-3 py-2 text-right font-medium"><%= t('super_admin.llm_usage.output_tokens') %></th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-n-weak">
+              <% month[:rows].each do |row| %>
+                <tr class="text-n-slate-12">
+                  <td class="whitespace-nowrap px-3 py-2"><%= row[:source] %></td>
+                  <td class="whitespace-nowrap px-3 py-2"><%= row[:model] %></td>
+                  <td class="whitespace-nowrap px-3 py-2 text-right"><%= number_with_delimiter(row[:calls]) %></td>
+                  <td class="whitespace-nowrap px-3 py-2 text-right"><%= number_with_delimiter(row[:input_tokens]) %></td>
+                  <td class="whitespace-nowrap px-3 py-2 text-right"><%= number_with_delimiter(row[:cached_tokens]) %></td>
+                  <td class="whitespace-nowrap px-3 py-2 text-right"><%= number_with_delimiter(row[:output_tokens]) %></td>
+                </tr>
+              <% end %>
+            </tbody>
+          </table>
+        </div>
+      <% else %>
+        <p class="text-sm text-n-slate-11"><%= t('super_admin.llm_usage.empty') %></p>
+      <% end %>
+    </section>
+  <% end %>
+</div>

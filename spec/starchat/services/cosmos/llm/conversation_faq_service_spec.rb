@@ -22,6 +22,7 @@ RSpec.describe Cosmos::Llm::ConversationFaqService do
     create(:installation_config, name: 'COSMOS_OPEN_AI_API_KEY', value: 'test-key')
     allow(Cosmos::Llm::EmbeddingService).to receive(:new).and_return(embedding_service)
     allow(RubyLLM).to receive(:chat).and_return(mock_chat)
+    allow(mock_chat).to receive(:after_message).and_return(mock_chat)
     allow(mock_chat).to receive(:with_temperature).and_return(mock_chat)
     allow(mock_chat).to receive(:with_params).and_return(mock_chat)
     allow(mock_chat).to receive(:with_instructions).and_return(mock_chat)
@@ -36,7 +37,7 @@ RSpec.describe Cosmos::Llm::ConversationFaqService do
 
       it 'uses the conversation FAQ generation feature model' do
         expect(RubyLLM).to receive(:chat).with(
-          model: Llm::Models.default_model_for('conversation_faq_generation')
+          hash_including(model: Llm::Models.default_model_for('conversation_faq_generation'))
         ).and_return(mock_chat)
 
         described_class.new(cosmos_assistant, conversation).generate_suggestions
@@ -46,7 +47,7 @@ RSpec.describe Cosmos::Llm::ConversationFaqService do
         create(:installation_config, name: 'COSMOS_OPEN_AI_MODEL', value: 'gpt-4.1-mini')
 
         expect(RubyLLM).to receive(:chat).with(
-          model: Llm::Models.default_model_for('conversation_faq_generation')
+          hash_including(model: Llm::Models.default_model_for('conversation_faq_generation'))
         ).and_return(mock_chat)
 
         described_class.new(cosmos_assistant, conversation).generate_suggestions
@@ -56,7 +57,7 @@ RSpec.describe Cosmos::Llm::ConversationFaqService do
         create(:installation_config, name: 'COSMOS_OPEN_AI_MODEL', value: 'gpt-4.1')
         conversation.account.update!(cosmos_models: { 'conversation_faq_generation' => 'gpt-4.1-mini' })
 
-        expect(RubyLLM).to receive(:chat).with(model: 'gpt-4.1-mini').and_return(mock_chat)
+        expect(RubyLLM).to receive(:chat).with(hash_including(model: 'gpt-4.1-mini')).and_return(mock_chat)
 
         described_class.new(cosmos_assistant, conversation).generate_suggestions
       end
@@ -196,7 +197,7 @@ RSpec.describe Cosmos::Llm::ConversationFaqService do
 
       it 'uses the conversation FAQ matching feature model' do
         expect(RubyLLM).to receive(:chat).with(
-          model: Llm::Models.default_model_for('conversation_faq_matching')
+          hash_including(model: Llm::Models.default_model_for('conversation_faq_matching'))
         ).at_least(:once).and_return(mock_chat)
 
         service.generate_suggestions
@@ -205,7 +206,7 @@ RSpec.describe Cosmos::Llm::ConversationFaqService do
       it 'uses the account model override for conversation FAQ matching' do
         conversation.account.update!(cosmos_models: { 'conversation_faq_matching' => 'gpt-5-mini' })
 
-        expect(RubyLLM).to receive(:chat).with(model: 'gpt-5-mini').at_least(:once).and_return(mock_chat)
+        expect(RubyLLM).to receive(:chat).with(hash_including(model: 'gpt-5-mini')).at_least(:once).and_return(mock_chat)
 
         service.generate_suggestions
       end

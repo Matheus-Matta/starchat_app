@@ -5,7 +5,7 @@ class Cosmos::Llm::AssistantFalsePromiseService < Llm::BaseAiService
   include Cosmos::Llm::AssistantResponseInspectionHelpers
 
   def initialize(assistant:, conversation:)
-    super()
+    super(account: conversation.account)
     @assistant = assistant
     @conversation = conversation
     @temperature = 0.0

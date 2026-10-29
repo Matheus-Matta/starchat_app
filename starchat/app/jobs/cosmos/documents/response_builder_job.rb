@@ -27,7 +27,7 @@ class Cosmos::Documents::ResponseBuilderJob < ApplicationJob
 
   def generate_standard_faqs(document)
     language = document.account.locale_english_name
-    Cosmos::Llm::FaqGeneratorService.new(document.content.to_s, language).generate
+    Cosmos::Llm::FaqGeneratorService.new(document.content.to_s, language, account: document.account).generate
   end
 
   def build_paginated_service(document, options)

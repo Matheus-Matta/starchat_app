@@ -25,14 +25,14 @@ RSpec.describe Cosmos::Llm::EmbeddingService, type: :service do
 
   describe '#get_embedding' do
     let(:account) { create(:account) }
-    let(:embedding_response) { double('embedding_response', vectors: [0.1, 0.2]) } # rubocop:disable RSpec/VerifiedDoubles
+    let(:embedding_response) { double('embedding_response', vectors: [0.1, 0.2], input_tokens: 2) } # rubocop:disable RSpec/VerifiedDoubles
 
     it 'sends the installation embedding model to RubyLLM' do
       configure_embedding_model('custom-embedding-model')
 
-      expect(RubyLLM).to receive(:embed).with('search text', model: 'custom-embedding-model').and_return(embedding_response)
+      expect(RubyLLM).to receive(:embed).with('search text', hash_including(model: 'custom-embedding-model')).and_return(embedding_response)
 
-      expect(described_class.new(account_id: account.id).get_embedding('search text')).to eq([0.1, 0.2])
+      expect(described_class.new(account: account).get_embedding('search text')).to eq([0.1, 0.2])
     end
   end
 end

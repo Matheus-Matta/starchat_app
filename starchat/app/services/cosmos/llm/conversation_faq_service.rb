@@ -23,7 +23,7 @@ class Cosmos::Llm::ConversationFaqService < Llm::BaseAiService
     @assistant = assistant
     @conversation = conversation
     @content = Cosmos::Llm::ConversationFaqContentService.new(assistant, conversation).generate
-    @embedding_service = Cosmos::Llm::EmbeddingService.new(account_id: conversation.account_id)
+    @embedding_service = Cosmos::Llm::EmbeddingService.new(account: conversation.account)
   end
 
   def generate_suggestions

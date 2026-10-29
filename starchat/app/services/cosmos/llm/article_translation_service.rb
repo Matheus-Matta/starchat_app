@@ -29,10 +29,6 @@ class Cosmos::Llm::ArticleTranslationService < Cosmos::BaseTaskService
     'article_translation'
   end
 
-  def llm_credential
-    @llm_credential ||= system_llm_credential
-  end
-
   def translation_model
     @translation_model ||= InstallationConfig.find_by(name: 'COSMOS_OPEN_AI_MODEL')&.value.presence || GPT_MODEL
   end

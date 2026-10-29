@@ -1,6 +1,6 @@
 class Cosmos::Llm::FaqGeneratorService < Llm::BaseOpenAiService
-  def initialize(content, language = 'english')
-    super()
+  def initialize(content, language = 'english', account:)
+    super(account: account)
     @language = language
     @content = content
   end

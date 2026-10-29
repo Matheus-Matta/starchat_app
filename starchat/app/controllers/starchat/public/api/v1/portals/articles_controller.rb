@@ -5,7 +5,7 @@ module Starchat::Public::Api::V1::Portals::ArticlesController
     return super unless @portal.account.feature_enabled?('help_center_embedding_search')
     return super if list_params[:query].blank?
 
-    @articles = @articles.vector_search(list_params)
+    @articles = @articles.vector_search(list_params, account: @portal.account)
   rescue StandardError => e
     # Embedding search needs a working OpenAI configuration. If the key is missing,
     # invalid, or the provider is unreachable, fall back to the built-in text search

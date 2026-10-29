@@ -132,6 +132,13 @@ class Cosmos::Assistant::AgentRunnerService
   def runner
     @runner ||= begin
       configured_runner = Agents::Runner.with_agents(*build_and_wire_agents)
+      llm_context = Llm::Config.context_for(@assistant.account)
+      tracked_chats = Set.new
+      # A handoff re-emits chat_created for the same chat, so track each chat only once.
+      configured_runner.on_chat_created do |chat, *|
+        chat.with_context(llm_context)
+        Llm::UsageTracker.track_chat(chat, account: @assistant.account, feature: 'assistant') if tracked_chats.add?(chat)
+      end
       configured_runner = add_usage_metadata_callback(configured_runner)
       configured_runner = add_callbacks_to_runner(configured_runner) if @callbacks.any?
       install_instrumentation(configured_runner)

@@ -46,8 +46,8 @@ class Cosmos::AssistantResponse < ApplicationRecord
 
   enum status: { approved: 1 }
 
-  def self.search(query)
-    embedding = Cosmos::Llm::EmbeddingService.new.get_embedding(query)
+  def self.search(query, account:)
+    embedding = Cosmos::Llm::EmbeddingService.new(account: account).get_embedding(query)
     nearest_neighbors(:embedding, embedding, distance: 'cosine').limit(5)
   end
 

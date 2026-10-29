@@ -98,7 +98,12 @@ class Integrations::OpenaiBaseService
 
     return { error: response.parsed_response, error_code: response.code } unless response.success?
 
-    choices = JSON.parse(response.body)['choices']
+    parsed_body = JSON.parse(response.body)
+    Llm::UsageTracker.record(
+      account: hook.account, feature: event_name, model: JSON.parse(body)['model'], source: :hook,
+      input_tokens: parsed_body.dig('usage', 'prompt_tokens'), output_tokens: parsed_body.dig('usage', 'completion_tokens')
+    )
+    choices = parsed_body['choices']
 
     return { message: choices.first['message']['content'] } if choices.present?
 

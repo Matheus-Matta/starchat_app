@@ -104,7 +104,7 @@ class Integrations::LlmBaseService
     credential = llm_credential
 
     Llm::Config.with_api_key(credential[:api_key], api_base: api_base) do |context|
-      chat = context.chat(model: model)
+      chat = Llm::UsageTracker.track_chat(context.chat(model: model), account: hook.account, feature: event_name, source: :hook)
       setup_chat_with_messages(chat, messages)
     end
   rescue StandardError => e

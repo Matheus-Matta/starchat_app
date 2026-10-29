@@ -29,6 +29,17 @@ module Llm::Config
       yield context
     end
 
+    # An account's own key takes precedence over the installation key; the endpoint
+    # always stays the installation one.
+    def api_key_for(account)
+      account&.cosmos_api_key.presence || system_api_key
+    end
+
+    def context_for(account)
+      initialize!
+      RubyLLM.context { |config| config.openai_api_key = api_key_for(account) }
+    end
+
     private
 
     def configure_ruby_llm

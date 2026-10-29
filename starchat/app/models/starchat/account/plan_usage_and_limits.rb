@@ -15,7 +15,11 @@ module Starchat::Account::PlanUsageAndLimits
     }
   end
 
+  # Accounts on their own API key pay the provider directly, so their responses
+  # neither consume nor are capped by the plan's cosmos_responses quota.
   def increment_response_usage
+    return if cosmos_api_key.present?
+
     current_usage = custom_attributes[COSMOS_RESPONSES_USAGE].to_i || 0
     custom_attributes[COSMOS_RESPONSES_USAGE] = current_usage + 1
     save
@@ -48,6 +52,9 @@ module Starchat::Account::PlanUsageAndLimits
   private
 
   def get_cosmos_limits(type)
+    unlimited = StarchatsApp.max_limit
+    return { total_count: unlimited, current_available: unlimited, consumed: 0 } if type == :responses && cosmos_api_key.present?
+
     total_count = cosmos_monthly_limit[type.to_s].to_i
 
     consumed = if type == :documents

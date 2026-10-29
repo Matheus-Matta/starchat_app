@@ -14,7 +14,7 @@ class Messages::AudioTranscriptionOpenaiService < Llm::BaseOpenAiService
   attr_reader :attachment, :message, :account
 
   def initialize(attachment)
-    super()
+    super(account: attachment.message.account)
     @attachment = attachment
     @message = attachment.message
     @account = message.account

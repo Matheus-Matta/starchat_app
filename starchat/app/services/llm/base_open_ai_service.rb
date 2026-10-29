@@ -8,21 +8,22 @@ class Llm::BaseOpenAiService < Llm::BaseAiService
   # OpenAI client and account-level model overrides can have them. Every argument stays
   # optional, so existing `super()` callers keep the global default model.
   def initialize(feature: nil, account: nil, fallback_model: nil)
+    usage_middleware = Llm::UsageTracker.openai_client_middleware(account: account, feature: usage_feature(feature)) if account
     @client = OpenAI::Client.new(
-      access_token: InstallationConfig.find_by!(name: 'COSMOS_OPEN_AI_API_KEY').value,
+      access_token: account&.cosmos_api_key.presence || InstallationConfig.find_by!(name: 'COSMOS_OPEN_AI_API_KEY').value,
       uri_base: uri_base,
-      log_errors: Rails.env.development?
+      log_errors: Rails.env.development?,
+      &usage_middleware
     )
     super
   rescue StandardError => e
     raise "Failed to initialize OpenAI client: #{e.message}"
   end
 
-  # Creates a RubyLLM::Chat instance configured with the system API key.
+  # Creates a RubyLLM::Chat instance configured with the account's API key, or the system one.
   # Used by Cosmos::ChatHelper and other concerns that need a RubyLLM chat object.
   def chat(model: @model, temperature: nil)
-    Llm::Config.initialize!
-    llm_chat = RubyLLM.chat(model: model)
+    llm_chat = track_usage(RubyLLM.chat(model: model, context: Llm::Config.context_for(@llm_account)))
     temperature.present? ? llm_chat.with_temperature(temperature.to_f) : llm_chat
   end
 

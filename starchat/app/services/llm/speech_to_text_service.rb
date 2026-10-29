@@ -25,7 +25,7 @@ class Llm::SpeechToTextService < Llm::BaseOpenAiService
   end
 
   def initialize(blob:, account:)
-    super()
+    super(account: account)
     @blob = blob
     @account = account
     @transcription_model = Llm::FeatureRouter.resolve(feature: 'audio_transcription', account: account)[:model]

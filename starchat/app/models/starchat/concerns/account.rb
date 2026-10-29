@@ -39,9 +39,11 @@ module Starchat::Concerns::Account
   included do
     store_accessor :settings, :conversation_required_attributes
     store_accessor :settings, :cosmos_models, :cosmos_features
+    encrypts :cosmos_api_key if Starchats.encryption_configured?
 
     before_validation :compact_cosmos_models
     validate :validate_cosmos_models
+    validate :validate_cosmos_api_key, if: -> { cosmos_api_key.present? && will_save_change_to_cosmos_api_key? }
 
     has_many :sla_policies, dependent: :destroy_async
     has_many :applied_slas, dependent: :destroy_async
@@ -87,5 +89,11 @@ module Starchat::Concerns::Account
 
       errors.add(:cosmos_models, "#{model} is not a valid model for #{feature}")
     end
+  end
+
+  def validate_cosmos_api_key
+    return if Integrations::Openai::KeyValidator.valid?(cosmos_api_key)
+
+    errors.add(:base, I18n.t('errors.openai.invalid_api_key'))
   end
 end

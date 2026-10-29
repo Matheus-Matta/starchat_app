@@ -33,7 +33,8 @@ class AccountDashboard < Administrate::BaseDashboard
     status: AccountStatusField.with_options(collection: [%w[Active active], %w[Suspended suspended]]),
     suspension_history: SuspensionHistoryField,
     account_users: Field::HasMany,
-    custom_attributes: Field::String
+    custom_attributes: Field::String,
+    llm_usage_records: LlmUsageField
   }.merge(premium_attribute_types).freeze
 
   # COLLECTION_ATTRIBUTES
@@ -69,6 +70,7 @@ class AccountDashboard < Administrate::BaseDashboard
     suspension_history
     conversations
     account_users
+    llm_usage_records
   ] + premium_show_page_attributes).freeze
 
   # FORM_ATTRIBUTES

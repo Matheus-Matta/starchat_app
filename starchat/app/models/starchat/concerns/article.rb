@@ -10,8 +10,8 @@ module Starchat::Concerns::Article
 
     add_article_embedding_association
 
-    def self.vector_search(params)
-      embedding = Cosmos::Llm::EmbeddingService.new.get_embedding(params['query'])
+    def self.vector_search(params, account:)
+      embedding = Cosmos::Llm::EmbeddingService.new(account: account).get_embedding(params['query'])
       records = joins(
         :category
       ).search_by_category_slug(
@@ -68,17 +68,22 @@ module Starchat::Concerns::Article
       { role: 'user', content: "title: #{title} \n description: #{description} \n content: #{content}" }
     ]
     headers = { 'Content-Type' => 'application/json', 'Authorization' => "Bearer #{openai_api_key}" }
-    body = { model: 'gpt-4o', messages: messages, response_format: { type: 'json_object' } }.to_json
+    model = 'gpt-4o'
+    body = { model: model, messages: messages, response_format: { type: 'json_object' } }.to_json
     Rails.logger.info "Requesting Chat GPT with body: #{body}"
     response = HTTParty.post(openai_api_url, headers: headers, body: body)
     Rails.logger.info "Chat GPT response: #{response.body}"
+    Llm::UsageTracker.record(
+      account: account, feature: 'article_search_terms', model: model,
+      input_tokens: response.parsed_response.dig('usage', 'prompt_tokens'), output_tokens: response.parsed_response.dig('usage', 'completion_tokens')
+    )
     JSON.parse(response.parsed_response['choices'][0]['message']['content'])['search_terms']
   end
 
   private
 
   def openai_api_key
-    InstallationConfig.find_by(name: 'COSMOS_OPEN_AI_API_KEY')&.value.presence || raise(I18n.t('cosmos.api_key_missing'))
+    Llm::Config.api_key_for(account) || raise(I18n.t('cosmos.api_key_missing'))
   end
 
   def openai_api_url

@@ -54,10 +54,6 @@ class Cosmos::Llm::WidgetTaglineService < Cosmos::BaseTaskService
     'widget_tagline'
   end
 
-  def llm_credential
-    @llm_credential ||= system_llm_credential
-  end
-
   def cosmos_tasks_enabled?
     true
   end

@@ -52,7 +52,7 @@ RSpec.describe Cosmos::Tools::SearchDocumentationService do
     context 'when matching responses exist' do
       before do
         response.update(documentable: documentable)
-        allow(Cosmos::AssistantResponse).to receive(:search).with(question).and_return([response])
+        allow(Cosmos::AssistantResponse).to receive(:search).with(question, account: assistant.account).and_return([response])
       end
 
       it 'returns formatted responses for the search query' do
@@ -66,7 +66,7 @@ RSpec.describe Cosmos::Tools::SearchDocumentationService do
 
     context 'when no matching responses exist' do
       before do
-        allow(Cosmos::AssistantResponse).to receive(:search).with(question).and_return([])
+        allow(Cosmos::AssistantResponse).to receive(:search).with(question, account: assistant.account).and_return([])
       end
 
       it 'returns an empty string' do

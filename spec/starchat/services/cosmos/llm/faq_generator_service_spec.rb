@@ -3,7 +3,8 @@ require 'rails_helper'
 RSpec.describe Cosmos::Llm::FaqGeneratorService do
   let(:content) { 'Sample content for FAQ generation' }
   let(:language) { 'english' }
-  let(:service) { described_class.new(content, language) }
+  let(:account) { create(:account) }
+  let(:service) { described_class.new(content, language, account: account) }
   let(:client) { instance_double(OpenAI::Client) }
   let(:sample_faqs) do
     [

@@ -29,6 +29,7 @@ RSpec.describe Cosmos::Copilot::ChatService do
     allow(OpenAI::Client).to receive(:new).and_return(mock_openai_client)
 
     allow(RubyLLM).to receive(:chat).and_return(mock_chat)
+    allow(mock_chat).to receive(:after_message).and_return(mock_chat)
     allow(mock_chat).to receive(:with_params).and_return(mock_chat)
     allow(mock_chat).to receive(:with_tool).and_return(mock_chat)
     allow(mock_chat).to receive(:with_instructions).and_return(mock_chat)
@@ -111,7 +112,7 @@ RSpec.describe Cosmos::Copilot::ChatService do
     it 'uses the copilot feature model' do
       account.update!(cosmos_models: { 'copilot' => 'gpt-5.2' })
 
-      expect(RubyLLM).to receive(:chat).with(model: 'gpt-5.2').and_return(mock_chat)
+      expect(RubyLLM).to receive(:chat).with(hash_including(model: 'gpt-5.2')).and_return(mock_chat)
 
       described_class.new(assistant, config).generate_response('Hello')
     end

@@ -18,6 +18,12 @@ module Llm::FeatureRouter
       }
     end
 
+    # The model the account gets when it has no override of its own.
+    def default_model(feature:, account: nil)
+      feature_key = feature.to_s
+      installation_model_override(feature_key) || cosmos_v2_assistant_model(account, feature_key) || Llm::Models.default_model_for(feature_key)
+    end
+
     private
 
     def model_and_source(account, feature_key)

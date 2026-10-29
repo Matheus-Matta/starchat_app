@@ -1,6 +1,6 @@
 class Cosmos::Llm::FileProcessingService < Llm::BaseOpenAiService
   def initialize(document)
-    super()
+    super(account: document.account)
     @document = document
   end
 

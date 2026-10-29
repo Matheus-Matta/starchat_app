@@ -15,10 +15,20 @@ class Llm::BaseAiService
   end
 
   def chat(model: @model, temperature: @temperature)
-    RubyLLM.chat(model: model).with_temperature(temperature)
+    track_usage(RubyLLM.chat(model: model, context: Llm::Config.context_for(@llm_account)).with_temperature(temperature))
   end
 
   private
+
+  def track_usage(llm_chat)
+    return llm_chat unless @llm_account
+
+    Llm::UsageTracker.track_chat(llm_chat, account: @llm_account, feature: usage_feature(@llm_feature))
+  end
+
+  def usage_feature(feature)
+    feature.presence || self.class.name.underscore
+  end
 
   def sanitize_json_response(content)
     return nil if content.nil?

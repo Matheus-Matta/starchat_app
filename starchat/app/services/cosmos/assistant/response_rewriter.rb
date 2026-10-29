@@ -70,7 +70,13 @@ class Cosmos::Assistant::ResponseRewriter
         temperature: 0,
         response_schema: Cosmos::ResponseSchema
       )
-      Agents::Runner.with_agents(agent).tap { |runner| install_instrumentation(runner) }
+      llm_context = Llm::Config.context_for(@assistant.account)
+      runner = Agents::Runner.with_agents(agent)
+      runner.on_chat_created do |chat, *|
+        Llm::UsageTracker.track_chat(chat.with_context(llm_context), account: @assistant.account, feature: 'assistant')
+      end
+      install_instrumentation(runner)
+      runner
     end
   end
 

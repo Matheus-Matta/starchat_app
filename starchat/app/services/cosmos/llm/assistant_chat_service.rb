@@ -8,7 +8,7 @@ class Cosmos::Llm::AssistantChatService < Llm::BaseOpenAiService
   end
 
   def initialize(assistant: nil, conversation: nil, source: nil)
-    super()
+    super(account: assistant&.account)
 
     @assistant = assistant
     @messages = [system_message]

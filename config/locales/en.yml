@@ -663,6 +663,18 @@ en:
         category: 'Category'
         reason: 'Reason'
         empty: 'No suspension history recorded.'
+    llm_usage:
+      source: 'Key'
+      model: 'Model'
+      calls: 'Calls'
+      input_tokens: 'Input tokens'
+      cached_tokens: 'Cached input tokens'
+      output_tokens: 'Output tokens'
+      empty: 'No AI usage recorded.'
+      sources:
+        system: 'Installation key'
+        account: 'Account key'
+        hook: 'OpenAI integration key'
     cosmos_model_overrides:
       form:
         helper_text: 'Leave a model blank to use the default routing for that AI feature.'
@@ -704,3 +716,7 @@ en:
         button: 'Resend confirmation email'
         sent: 'Confirmation email sent.'
         already_confirmed: 'User is already confirmed.'
+  helpers:
+    label:
+      account:
+        llm_usage_records: 'AI usage'

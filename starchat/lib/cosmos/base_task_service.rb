@@ -78,7 +78,7 @@ class Cosmos::BaseTaskService
   end
 
   def build_chat(context, model:, messages:, schema: nil, tools: [])
-    chat = context.chat(model: model)
+    chat = Llm::UsageTracker.track_chat(context.chat(model: model), account: account, feature: event_name, source: llm_credential[:source])
     system_msg = messages.find { |m| m[:role] == 'system' }
     chat.with_instructions(system_msg[:content]) if system_msg
     chat.with_schema(schema) if schema
@@ -158,7 +158,7 @@ class Cosmos::BaseTaskService
   # exhausted cosmos_responses quota nor decrements it on success — the call
   # participates in the quota system in neither direction.
   def counts_toward_usage?
-    llm_credential&.dig(:source) != :hook
+    %i[hook account].exclude?(llm_credential&.dig(:source))
   end
 
   def api_key_configured?
@@ -171,10 +171,14 @@ class Cosmos::BaseTaskService
 
   def llm_credential
     @llm_credential ||= if use_account_openai_hook?
-                          hook_llm_credential || system_llm_credential
+                          account_llm_credential || hook_llm_credential || system_llm_credential
                         else
-                          system_llm_credential
+                          account_llm_credential || system_llm_credential
                         end
+  end
+
+  def account_llm_credential
+    { api_key: account.cosmos_api_key, source: :account } if account.cosmos_api_key.present?
   end
 
   def use_account_openai_hook?

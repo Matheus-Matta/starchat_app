@@ -38,9 +38,7 @@ class CosmosModelOverridesField < Administrate::Field::Base
   end
 
   def default_model_id(feature_key)
-    return Llm::FeatureRouter::COSMOS_V2_ASSISTANT_MODEL if feature_key == 'assistant' && resource.feature_enabled?('cosmos_integration_v2')
-
-    Llm::Models.default_model_for(feature_key)
+    Llm::FeatureRouter.default_model(feature: feature_key, account: resource)
   end
 
   def model_options(feature_key)

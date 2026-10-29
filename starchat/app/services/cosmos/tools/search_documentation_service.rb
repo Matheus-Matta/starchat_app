@@ -24,7 +24,7 @@ class Cosmos::Tools::SearchDocumentationService < Cosmos::Tools::BaseService
     query = arguments['search_query']
     Rails.logger.info { "#{self.class.name}: #{query}" }
 
-    responses = assistant.responses.approved.search(query)
+    responses = assistant.responses.approved.search(query, account: assistant.account)
 
     return 'No FAQs found for the given query' if responses.empty?
 
