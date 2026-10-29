@@ -93,7 +93,10 @@ const saveApiKey = async () => {
 };
 
 const removeApiKey = () =>
-  savePreferences({ api_key: null }, t('COSMOS_SETTINGS.API_KEY.REMOVE_SUCCESS'));
+  savePreferences(
+    { api_key: null },
+    t('COSMOS_SETTINGS.API_KEY.REMOVE_SUCCESS')
+  );
 
 const saveModels = () =>
   savePreferences(
@@ -188,7 +191,9 @@ onMounted(async () => {
             >
               <div class="flex flex-col min-w-0">
                 <span class="text-body-main text-n-slate-12">
-                  {{ t(`COSMOS_SETTINGS.MODEL_CONFIG.FEATURES.${feature.key}`) }}
+                  {{
+                    t(`COSMOS_SETTINGS.MODEL_CONFIG.FEATURES.${feature.key}`)
+                  }}
                 </span>
                 <span class="text-label-small text-n-slate-11">
                   {{ feature.key }}

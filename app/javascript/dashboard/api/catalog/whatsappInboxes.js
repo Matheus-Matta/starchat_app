@@ -6,8 +6,11 @@ class CatalogWhatsappInboxes extends ApiClient {
     super('catalog/whatsapp_inboxes', { accountScoped: true });
   }
 
-  update(id, catalogId) {
-    return axios.patch(`${this.url}/${id}`, { catalog_id: catalogId });
+  update(id, { catalogId, productUrl }) {
+    return axios.patch(`${this.url}/${id}`, {
+      catalog_id: catalogId,
+      catalog_product_url: productUrl,
+    });
   }
 
   sync(id) {

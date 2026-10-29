@@ -15,7 +15,7 @@ class Api::V1::Accounts::Catalog::CategoriesController < Api::V1::Accounts::Cata
   end
 
   def destroy
-    return render_destroy_errors(@category) unless @category.destroy
+    return render_record_errors(@category) unless @category.destroy
 
     head :ok
   end

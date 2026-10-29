@@ -75,4 +75,21 @@ RSpec.describe 'Catalog products API', type: :request do
     delete "#{base_url}/#{sofa.id}/images/#{image_id}", headers: admin.create_new_auth_token
     expect(response).to have_http_status(:ok)
   end
+
+  it 'sets a variant image and refuses files that are not images' do
+    shirt = account.catalog_products.create!(name: 'Shirt', product_type: 'variable', variants_attributes: [{ sku: 'S-AZ', price: 1 }])
+    variant = shirt.default_variant
+    image_url = "#{base_url}/#{shirt.id}/variants/#{variant.id}/image"
+
+    post image_url, headers: admin.create_new_auth_token,
+                    params: { image: fixture_file_upload(Rails.root.join('spec/assets/avatar.png'), 'image/png') }
+    expect(response.parsed_body['variants'].sole['image_url']).to be_present
+
+    post image_url, headers: admin.create_new_auth_token,
+                    params: { image: fixture_file_upload(Rails.public_path.join('downloads/import-catalog-products-sample.csv'), 'text/csv') }
+    expect(response).to have_http_status(:unprocessable_entity)
+
+    delete image_url, headers: admin.create_new_auth_token
+    expect(response).to have_http_status(:ok)
+  end
 end

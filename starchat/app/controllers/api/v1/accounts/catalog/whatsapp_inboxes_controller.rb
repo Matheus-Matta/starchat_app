@@ -8,7 +8,10 @@ class Api::V1::Accounts::Catalog::WhatsappInboxesController < Api::V1::Accounts:
 
   def update
     channel = @inbox.channel
-    channel.provider_config = channel.provider_config.merge('catalog_id' => params.require(:catalog_id).to_s.strip.presence)
+    channel.provider_config = channel.provider_config.merge(
+      'catalog_id' => params.require(:catalog_id).to_s.strip.presence,
+      'catalog_product_url' => params[:catalog_product_url].to_s.strip.presence
+    )
     # Saved without validation: provider config validation calls Meta to check the credentials.
     channel.save!(validate: false)
     Catalog::MetaCatalogSyncJob.perform_later(Current.account, @inbox) if Catalog.whatsapp_catalog_id(@inbox)

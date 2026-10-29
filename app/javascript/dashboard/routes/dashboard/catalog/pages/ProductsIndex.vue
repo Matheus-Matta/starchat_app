@@ -125,7 +125,9 @@ watch(
         v-if="isAdmin"
         icon="i-lucide-plus"
         :label="
-          isServices ? t('CATALOG.PRODUCTS.NEW_SERVICE') : t('CATALOG.PRODUCTS.NEW')
+          isServices
+            ? t('CATALOG.PRODUCTS.NEW_SERVICE')
+            : t('CATALOG.PRODUCTS.NEW')
         "
         size="sm"
         @click="newProduct"

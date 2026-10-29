@@ -20,6 +20,9 @@ export const UNITS = [
 export const RULE_KINDS = ['service', 'essential', 'addon'];
 export const RULE_SCOPES = ['category', 'product'];
 
+// Replaced by each variant SKU in the Meta catalog product URL.
+export const SKU_PLACEHOLDER = '{sku}';
+
 export const IMPORT_TEMPLATE_URL =
   '/downloads/import-catalog-products-sample.csv';
 export const IMPORT_ACCEPTED_FILES = '.csv,.xlsx,.xls';

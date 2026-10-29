@@ -92,14 +92,6 @@
         }
       }
     },
-    "ASSISTANTS": {
-      "FORM": {
-        "FEATURES": {
-          "ALLOW_CONTACT_ATTRIBUTES": "Allow access to contact attributes",
-          "ALLOW_CATALOG_SALES": "Sell from the catalog: recommend products, build the cart and offer services and essential items"
-        }
-      }
-    },
     "FORM": {
       "CANCEL": "Cancel",
       "CREATE": "Create"

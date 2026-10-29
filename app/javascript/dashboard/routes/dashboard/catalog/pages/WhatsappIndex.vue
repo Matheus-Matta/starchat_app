@@ -8,19 +8,26 @@ import CatalogWhatsappInboxesAPI from 'dashboard/api/catalog/whatsappInboxes';
 import CatalogPageLayout from 'dashboard/components-next/Catalog/CatalogPageLayout.vue';
 import Button from 'dashboard/components-next/button/Button.vue';
 import Input from 'dashboard/components-next/input/Input.vue';
+import { SKU_PLACEHOLDER } from '../constants';
 
 const { t } = useI18n();
 
 const inboxes = ref([]);
-const catalogIds = ref({});
+const settings = ref({});
 const isLoading = ref(true);
 
 const fetchInboxes = async () => {
   try {
     const { data } = await CatalogWhatsappInboxesAPI.get();
     inboxes.value = data.payload;
-    catalogIds.value = Object.fromEntries(
-      data.payload.map(inbox => [inbox.id, inbox.catalog_id || ''])
+    settings.value = Object.fromEntries(
+      data.payload.map(inbox => [
+        inbox.id,
+        {
+          catalogId: inbox.catalog_id || '',
+          productUrl: inbox.catalog_product_url || '',
+        },
+      ])
     );
   } catch (error) {
     useAlert(t('CATALOG.COMMON.ERROR'));
@@ -31,7 +38,7 @@ const fetchInboxes = async () => {
 
 const saveCatalogId = async inbox => {
   try {
-    await CatalogWhatsappInboxesAPI.update(inbox.id, catalogIds.value[inbox.id]);
+    await CatalogWhatsappInboxesAPI.update(inbox.id, settings.value[inbox.id]);
     useAlert(t('CATALOG.WHATSAPP.SAVE_SUCCESS'));
     await fetchInboxes();
   } catch (error) {
@@ -51,7 +58,8 @@ const syncInbox = async inbox => {
 const syncStatus = sync => {
   if (!sync) return t('CATALOG.WHATSAPP.NEVER_SYNCED');
   const at = dynamicTime(new Date(sync.at).getTime() / 1000);
-  if (sync.error) return t('CATALOG.WHATSAPP.SYNC_ERROR', { at, error: sync.error });
+  if (sync.error)
+    return t('CATALOG.WHATSAPP.SYNC_ERROR', { at, error: sync.error });
   return t('CATALOG.WHATSAPP.SYNC_DONE', {
     at,
     count: sync.synced,
@@ -95,10 +103,20 @@ onMounted(fetchInboxes);
         </div>
         <div class="flex flex-wrap items-end gap-2">
           <Input
-            v-model="catalogIds[inbox.id]"
+            v-model="settings[inbox.id].catalogId"
             class="flex-1 min-w-48"
             :label="t('CATALOG.WHATSAPP.CATALOG_ID')"
             :placeholder="t('CATALOG.WHATSAPP.CATALOG_ID_PLACEHOLDER')"
+          />
+          <Input
+            v-model="settings[inbox.id].productUrl"
+            class="flex-1 min-w-64"
+            :label="t('CATALOG.WHATSAPP.PRODUCT_URL')"
+            :placeholder="
+              t('CATALOG.WHATSAPP.PRODUCT_URL_PLACEHOLDER', {
+                placeholder: SKU_PLACEHOLDER,
+              })
+            "
           />
           <Button
             :label="t('CATALOG.COMMON.SAVE')"
@@ -114,10 +132,19 @@ onMounted(fetchInboxes);
             @click="syncInbox(inbox)"
           />
         </div>
+        <p class="text-label-small text-n-slate-11">
+          {{
+            t('CATALOG.WHATSAPP.PRODUCT_URL_HINT', {
+              placeholder: SKU_PLACEHOLDER,
+            })
+          }}
+        </p>
         <p
           v-if="inbox.catalog_id"
           class="text-label-small"
-          :class="inbox.catalog_sync?.error ? 'text-n-ruby-11' : 'text-n-slate-11'"
+          :class="
+            inbox.catalog_sync?.error ? 'text-n-ruby-11' : 'text-n-slate-11'
+          "
         >
           {{ syncStatus(inbox.catalog_sync) }}
         </p>

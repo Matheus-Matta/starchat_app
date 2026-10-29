@@ -53,7 +53,9 @@ const openForm = brand => {
 
 const saveBrand = async () => {
   isSaving.value = true;
-  const payload = { brand: { name: form.value.name, active: form.value.active } };
+  const payload = {
+    brand: { name: form.value.name, active: form.value.active },
+  };
   try {
     if (form.value.id) {
       await CatalogBrandsAPI.update(form.value.id, payload);

@@ -9,7 +9,9 @@ class Api::V1::Accounts::Catalog::ImportsController < Api::V1::Accounts::Catalog
   def create
     file = params.require(:import_file)
     extension = File.extname(file.original_filename.to_s).delete_prefix('.').downcase
-    return render json: { error: I18n.t('errors.catalog.import.invalid_file') }, status: :unprocessable_entity unless ALLOWED_EXTENSIONS.include?(extension)
+    unless ALLOWED_EXTENSIONS.include?(extension)
+      return render json: { error: I18n.t('errors.catalog.import.invalid_file') }, status: :unprocessable_entity
+    end
 
     @import = Current.account.data_imports.create!(data_type: DATA_TYPE, initiated_by: Current.user)
     @import.import_file.attach(file)

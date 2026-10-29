@@ -38,6 +38,18 @@ RSpec.describe DataImport do
         data_import.save
       end.to have_enqueued_job(DataImportJob).with(data_import).on_queue('low')
     end
+
+    it 'schedules the companies import job for a companies import' do
+      companies_import = build(:data_import, data_type: 'companies')
+
+      expect { companies_import.save! }.to have_enqueued_job(CompaniesDataImportJob).with(companies_import)
+    end
+
+    it 'leaves catalog imports to the job their controller starts' do
+      catalog_import = build(:data_import, data_type: 'catalog_products')
+
+      expect { catalog_import.save! }.not_to have_enqueued_job(DataImportJob)
+    end
   end
 
   describe '#abandon!' do

@@ -134,7 +134,8 @@ class DataImport < ApplicationRecord
 
   def process_data_import
     job_class = data_type == 'companies' ? CompaniesDataImportJob : DataImportJob
-    return unless legacy_contacts_csv_import?
+    # Integration imports and catalog imports start their own jobs.
+    return unless legacy_contacts_csv_import? || data_type == 'companies'
 
     # we wait for the file to be uploaded to the cloud
     job_class.set(wait: 1.minute).perform_later(self)

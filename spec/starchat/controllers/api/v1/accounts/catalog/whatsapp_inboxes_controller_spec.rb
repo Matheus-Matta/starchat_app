@@ -16,10 +16,12 @@ RSpec.describe 'Catalog WhatsApp inboxes API', type: :request do
     expect(response.parsed_body['payload'].pluck('id')).to eq([channel.inbox.id])
 
     expect do
-      patch "#{base_url}/#{channel.inbox.id}", params: { catalog_id: ' CAT-1 ' }, headers: admin.create_new_auth_token, as: :json
+      patch "#{base_url}/#{channel.inbox.id}", params: { catalog_id: ' CAT-1 ', catalog_product_url: 'https://shop.example/p/{sku}' },
+                                               headers: admin.create_new_auth_token, as: :json
     end.to have_enqueued_job(Catalog::MetaCatalogSyncJob)
 
-    expect(response.parsed_body['catalog_id']).to eq('CAT-1')
+    expect(response.parsed_body.slice('catalog_id', 'catalog_product_url'))
+      .to eq('catalog_id' => 'CAT-1', 'catalog_product_url' => 'https://shop.example/p/{sku}')
     expect(Catalog.whatsapp_catalog_id(channel.inbox.reload)).to eq('CAT-1')
   end
 

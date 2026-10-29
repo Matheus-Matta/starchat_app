@@ -35,6 +35,17 @@ RSpec.describe Catalog::MetaCatalogSyncService do
     expect(channel.reload.provider_config['catalog_sync']).to include('synced' => 1, 'skipped_without_image' => ['NOIMG'])
   end
 
+  it 'links items to the product page template when the inbox has one' do
+    channel.update_columns(provider_config: channel.provider_config.merge('catalog_product_url' => 'https://shop.example/p/{sku}'))
+    request = stub_request(:post, batch_url).with do |req|
+      JSON.parse(req.body)['requests'].find { |item| item['data']['id'] == 'SOFA' }['data']['link'] == 'https://shop.example/p/SOFA'
+    end.to_return(status: 200, body: '{}', headers: { 'Content-Type' => 'application/json' })
+
+    service.perform
+
+    expect(request).to have_been_made
+  end
+
   it 'records and raises the error Meta returns' do
     stub_request(:post, batch_url).to_return(status: 400, body: { error: { message: 'Invalid catalog' } }.to_json,
                                              headers: { 'Content-Type' => 'application/json' })

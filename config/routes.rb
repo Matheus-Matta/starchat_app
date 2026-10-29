@@ -68,6 +68,8 @@ Rails.application.routes.draw do
                 get :suggestions
                 post :images, action: :attach_images
                 delete 'images/:image_id', action: :destroy_image, as: :image
+                post 'variants/:variant_id/image', action: :attach_variant_image, as: :variant_image
+                delete 'variants/:variant_id/image', action: :destroy_variant_image
               end
             end
             resources :categories, only: [:index, :create, :update, :destroy]

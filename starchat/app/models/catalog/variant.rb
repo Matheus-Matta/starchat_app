@@ -39,6 +39,7 @@ class Catalog::Variant < ApplicationRecord
   validates :promotional_price, numericality: { greater_than_or_equal_to: 0 }, allow_nil: true
   validates :stock_quantity, numericality: true
   validate :options_are_flat_strings
+  validate :image_is_supported
 
   before_validation :inherit_account_from_product
   after_destroy_commit { Catalog::MetaCatalogDeleteJob.perform_later(account, [sku]) }
@@ -56,6 +57,10 @@ class Catalog::Variant < ApplicationRecord
 
   def inherit_account_from_product
     self.account_id ||= product&.account_id
+  end
+
+  def image_is_supported
+    errors.add(:image, :invalid) if image.attached? && Catalog::Product::IMAGE_CONTENT_TYPES.exclude?(image.content_type)
   end
 
   def options_are_flat_strings

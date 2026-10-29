@@ -79,9 +79,9 @@ const searchOffered = async query => {
 };
 
 const searchTargets = async query => {
-  productOptions.value = (
-    await searchProducts(query, PRODUCT_KINDS.GOODS)
-  ).map(toOption);
+  productOptions.value = (await searchProducts(query, PRODUCT_KINDS.GOODS)).map(
+    toOption
+  );
 };
 
 // Services can only be offered by service rules, so a kind change clears the choice.
@@ -275,7 +275,7 @@ defineExpose({
         </div>
       </div>
 
-      <div class="grid grid-cols-2 gap-4">
+      <div class="flex flex-col gap-4">
         <Input
           v-model="form.price"
           type="number"

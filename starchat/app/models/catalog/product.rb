@@ -36,6 +36,7 @@ class Catalog::Product < ApplicationRecord
   PRODUCT_TYPES = %w[simple variable kit service].freeze
   SALE_METHODS = %w[unit weight fraction].freeze
   UNITS = %w[UN KG G L ML M M2 CX PCT PAR].freeze
+  IMAGE_CONTENT_TYPES = %w[image/jpeg image/png image/webp].freeze
 
   belongs_to :account
   belongs_to :category, class_name: 'Catalog::Category', optional: true, inverse_of: :products
@@ -59,6 +60,7 @@ class Catalog::Product < ApplicationRecord
   validates :reference, uniqueness: { scope: :account_id }, allow_nil: true
   validate :validate_default_variant
   validate :related_records_belong_to_account
+  validate :images_are_supported
 
   before_validation :normalize_reference
   before_validation :assign_default_variant
@@ -97,6 +99,10 @@ class Catalog::Product < ApplicationRecord
 
   def search_text_changed?
     saved_changes.keys.intersect?(%w[name description category_id brand_id])
+  end
+
+  def images_are_supported
+    errors.add(:images, :invalid) if images.any? { |image| IMAGE_CONTENT_TYPES.exclude?(image.content_type) }
   end
 
   def normalize_reference

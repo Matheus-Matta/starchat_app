@@ -13,7 +13,7 @@ class Api::V1::Accounts::Catalog::BaseController < Api::V1::Accounts::StarchatAc
     render json: { error: I18n.t('errors.catalog.disabled') }, status: :forbidden
   end
 
-  def render_destroy_errors(record)
+  def render_record_errors(record)
     render json: { message: record.errors.full_messages.join(', ') }, status: :unprocessable_entity
   end
 end

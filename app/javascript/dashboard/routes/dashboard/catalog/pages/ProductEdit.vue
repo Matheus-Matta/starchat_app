@@ -15,6 +15,7 @@ import Select from 'dashboard/components-next/select/Select.vue';
 import Switch from 'dashboard/components-next/switch/Switch.vue';
 import TextArea from 'dashboard/components-next/textarea/TextArea.vue';
 import ComboBox from 'dashboard/components-next/combobox/ComboBox.vue';
+import VariantImageInput from '../components/VariantImageInput.vue';
 import {
   PRODUCT_KINDS,
   PRODUCT_TYPES,
@@ -140,6 +141,7 @@ const applyProduct = product => {
       name: variant.name || '',
       optionsText: formatOptions(variant.options),
       promotional_price: variant.promotional_price ?? '',
+      stock_quantity: Number(variant.stock_quantity),
       _destroy: false,
     })),
     kit_components: (product.kit_components || []).map(component => ({
@@ -432,7 +434,10 @@ watch(() => props.productId, load, { immediate: true });
         <h3 class="text-heading-2 text-n-slate-12">
           {{ t('CATALOG.PRODUCT_FORM.SECTIONS.PRICING') }}
         </h3>
-        <div v-if="defaultVariant" class="grid grid-cols-2 gap-4 sm:grid-cols-4">
+        <div
+          v-if="defaultVariant"
+          class="grid grid-cols-2 gap-4 sm:grid-cols-4"
+        >
           <Input
             v-model="defaultVariant.sku"
             :label="t('CATALOG.PRODUCT_FORM.FIELDS.SKU')"
@@ -474,7 +479,7 @@ watch(() => props.productId, load, { immediate: true });
         <div
           v-for="(variant, index) in visibleVariants"
           :key="variant.id || `new-${index}`"
-          class="grid items-end grid-cols-2 gap-3 p-3 border rounded-lg sm:grid-cols-7 border-n-weak"
+          class="grid items-end grid-cols-2 gap-3 p-3 border rounded-lg sm:grid-cols-[minmax(0,1fr)_minmax(0,2fr)_repeat(3,minmax(0,1fr))_auto] border-n-weak"
         >
           <Input
             v-model="variant.name"
@@ -482,7 +487,6 @@ watch(() => props.productId, load, { immediate: true });
           />
           <Input
             v-model="variant.optionsText"
-            class="sm:col-span-2"
             :label="t('CATALOG.PRODUCT_FORM.FIELDS.OPTIONS')"
             :placeholder="t('CATALOG.PRODUCT_FORM.FIELDS.OPTIONS_PLACEHOLDER')"
           />
@@ -503,6 +507,12 @@ watch(() => props.productId, load, { immediate: true });
             :label="t('CATALOG.PRODUCT_FORM.FIELDS.STOCK')"
           />
           <div class="flex items-center justify-end gap-3 pb-2">
+            <VariantImageInput
+              v-if="variant.id"
+              v-model="variant.image_url"
+              :product-id="productId"
+              :variant-id="variant.id"
+            />
             <label
               class="flex items-center gap-1 text-label-small text-n-slate-11"
             >
@@ -531,7 +541,7 @@ watch(() => props.productId, load, { immediate: true });
           {{ t('CATALOG.PRODUCT_FORM.SECTIONS.KIT') }}
         </h3>
         <ComboBox
-          :model-value="''"
+          model-value=""
           :options="componentOptions"
           :placeholder="t('CATALOG.PRODUCT_FORM.COMPONENT_SEARCH')"
           :search-placeholder="t('CATALOG.PRODUCT_FORM.COMPONENT_SEARCH')"
@@ -645,7 +655,9 @@ watch(() => props.productId, load, { immediate: true });
             :key="suggestion.product_id"
             class="flex items-center justify-between gap-3 py-2"
           >
-            <span class="flex items-center gap-2 text-body-main text-n-slate-12">
+            <span
+              class="flex items-center gap-2 text-body-main text-n-slate-12"
+            >
               <span
                 class="px-2 py-0.5 rounded-md text-label-small bg-n-alpha-2 text-n-slate-11"
               >

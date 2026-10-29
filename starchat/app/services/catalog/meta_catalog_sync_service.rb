@@ -3,6 +3,7 @@
 # whose product has no image stay out and are reported back.
 class Catalog::MetaCatalogSyncService
   BATCH_SIZE = 1000
+  SKU_PLACEHOLDER = '{sku}'.freeze
 
   class Error < StandardError; end
 
@@ -41,10 +42,16 @@ class Catalog::MetaCatalogSyncService
       sale_price: variant.promotional_price && meta_price(variant.promotional_price),
       brand: product.brand&.name || inbox.account.name,
       image_link: image_url(variant),
-      # The catalog has no storefront, so the item links to its own image.
-      link: image_url(variant),
+      link: product_link(variant),
       item_group_id: product.variable? ? "product-#{product.id}" : nil
     }.compact
+  end
+
+  # Meta requires a link per item: the inbox product URL template, or the item image
+  # when the business has no storefront.
+  def product_link(variant)
+    template = inbox.channel.provider_config['catalog_product_url'].presence
+    template ? template.gsub(SKU_PLACEHOLDER, ERB::Util.url_encode(variant.sku)) : image_url(variant)
   end
 
   def available?(variant)

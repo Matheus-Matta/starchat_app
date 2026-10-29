@@ -23,6 +23,19 @@ class CatalogProducts extends ApiClient {
   deleteImage(id, imageId) {
     return axios.delete(`${this.url}/${id}/images/${imageId}`);
   }
+
+  attachVariantImage(id, variantId, file) {
+    const formData = new FormData();
+    formData.append('image', file);
+    return axios.post(
+      `${this.url}/${id}/variants/${variantId}/image`,
+      formData
+    );
+  }
+
+  deleteVariantImage(id, variantId) {
+    return axios.delete(`${this.url}/${id}/variants/${variantId}/image`);
+  }
 }
 
 export default new CatalogProducts();

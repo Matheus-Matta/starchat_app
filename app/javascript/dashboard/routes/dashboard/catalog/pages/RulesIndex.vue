@@ -121,9 +121,13 @@ onMounted(async () => {
     >
       <template #row="{ items }">
         <BaseTableRow v-for="rule in items" :key="rule.id" :item="rule">
-          <BaseTableCell>{{ t(`CATALOG.RULE_KINDS.${rule.kind}`) }}</BaseTableCell>
           <BaseTableCell>
-            <span class="text-n-slate-12">{{ rule.suggested_product.name }}</span>
+            {{ t(`CATALOG.RULE_KINDS.${rule.kind}`) }}
+          </BaseTableCell>
+          <BaseTableCell>
+            <span class="text-n-slate-12">{{
+              rule.suggested_product.name
+            }}</span>
           </BaseTableCell>
           <BaseTableCell>{{ appliesTo(rule) }}</BaseTableCell>
           <BaseTableCell>

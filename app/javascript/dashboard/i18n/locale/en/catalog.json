@@ -90,7 +90,10 @@
       "DELETE_IMAGE": "Delete image",
       "SUGGESTIONS_DESCRIPTION": "Services, essential items and add-ons that the rules offer with this product.",
       "SUGGESTIONS_EMPTY": "No rule offers anything with this product yet.",
-      "MANAGE_RULES": "Manage rules"
+      "MANAGE_RULES": "Manage rules",
+      "VARIANT_IMAGE": "Variant image",
+      "UPLOAD_VARIANT_IMAGE": "Upload variant image",
+      "REMOVE_VARIANT_IMAGE": "Remove variant image"
     },
     "RULE_KINDS": {
       "service": "Service",
@@ -164,8 +167,8 @@
         "NO_PRODUCTS_FOUND": "No matching items",
         "SCOPE": "Applies to",
         "SCOPES": {
-          "category": "Categories and price range",
-          "product": "Chosen products"
+          "category": "By category",
+          "product": "By product"
         },
         "CATEGORIES": "Categories",
         "SELECT_CATEGORIES": "Select categories",
@@ -239,7 +242,10 @@
       "SYNC_STARTED": "Sync started.",
       "NEVER_SYNCED": "Not synced yet.",
       "SYNC_DONE": "Synced {at}: {count} items, {skipped} without image skipped.",
-      "SYNC_ERROR": "Sync failed {at}: {error}"
+      "SYNC_ERROR": "Sync failed {at}: {error}",
+      "PRODUCT_URL": "Product page URL",
+      "PRODUCT_URL_PLACEHOLDER": "https://yourstore.com/p/{placeholder}",
+      "PRODUCT_URL_HINT": "Optional. {placeholder} is replaced by each variant SKU. Without it, items link to their image."
     }
   }
 }

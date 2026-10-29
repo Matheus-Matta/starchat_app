@@ -85,7 +85,10 @@ watch(conversationId, fetchCart, { immediate: true });
         type="search"
         :placeholder="t('CATALOG.CART.SEARCH')"
       />
-      <ul v-if="results.length" class="flex flex-col divide-y divide-n-weak">
+      <ul
+        v-if="results.length"
+        class="flex flex-col !m-0 list-none divide-y divide-n-weak"
+      >
         <li
           v-for="variant in results"
           :key="variant.id"
@@ -130,8 +133,8 @@ watch(conversationId, fetchCart, { immediate: true });
       >
         {{ t('CATALOG.CART.FROM_WHATSAPP') }}
       </p>
-      <ul class="flex flex-col gap-2">
-        <li v-for="item in topLevelItems" :key="item.id">
+      <ul class="flex flex-col gap-2 !m-0 list-none">
+        <li v-for="item in topLevelItems" :key="item.id" class="list-none">
           <div
             v-for="line in [item, ...childrenOf(item)]"
             :key="line.id"
@@ -153,7 +156,7 @@ watch(conversationId, fetchCart, { immediate: true });
               type="number"
               min="0"
               :value="Number(line.quantity)"
-              class="w-14 !mb-0 !py-1 !px-2 text-body-main"
+              class="!w-16 shrink-0 !mb-0 !py-1 !px-2 text-body-main"
               :aria-label="t('CATALOG.CART.QUANTITY')"
               @change="changeQuantity(line, $event.target.value)"
             />
