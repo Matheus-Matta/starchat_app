@@ -206,6 +206,40 @@
         "completed_with_errors": "Completed with errors",
         "abandoned": "Abandoned"
       }
+    },
+    "CART": {
+      "SEARCH": "Search products to add or send",
+      "ADD": "Add to cart",
+      "SEND_PRODUCT": "Send to customer",
+      "PRODUCT_SENT": "Product sent to the customer.",
+      "EMPTY": "The cart is empty. Search a product to add it, or wait for the customer to send their WhatsApp cart.",
+      "FROM_WHATSAPP": "Sent by the customer from WhatsApp",
+      "QUANTITY": "Quantity",
+      "REMOVE": "Remove item",
+      "TOTAL": "Total",
+      "OFFER_TOO": "Offer with it",
+      "SEND_SUMMARY": "Send summary",
+      "CLOSE": "Close cart",
+      "SUGGESTIONS_TITLE": "Offer with the products in the cart",
+      "SUGGESTION_TEXT": "For the {parent}, we also recommend {name} for {price}. Would you like to add it?"
+    },
+    "BUBBLE": {
+      "PRODUCTS": "Products",
+      "ORDER": "Order from WhatsApp",
+      "TOTAL": "Total"
+    },
+    "WHATSAPP": {
+      "TITLE": "WhatsApp catalog",
+      "DESCRIPTION": "Connect a Meta catalog to each WhatsApp Cloud inbox. The catalog is kept in sync with your products, so Cosmos and agents can send product cards customers add to their WhatsApp cart. Products need an image to appear on WhatsApp.",
+      "EMPTY": "No WhatsApp Cloud inboxes in this account.",
+      "CATALOG_ID": "Meta catalog ID",
+      "CATALOG_ID_PLACEHOLDER": "Catalog ID from Commerce Manager",
+      "SYNC": "Sync now",
+      "SAVE_SUCCESS": "Catalog saved. The products are being synced.",
+      "SYNC_STARTED": "Sync started.",
+      "NEVER_SYNCED": "Not synced yet.",
+      "SYNC_DONE": "Synced {at}: {count} items, {skipped} without image skipped.",
+      "SYNC_ERROR": "Sync failed {at}: {error}"
     }
   }
 }

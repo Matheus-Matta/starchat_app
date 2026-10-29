@@ -696,6 +696,11 @@ const menuItems = computed(() => {
           label: t('SIDEBAR.CATALOG_IMPORTS'),
           to: accountScopedRoute('catalog_imports_index'),
         },
+        {
+          name: 'Catalog Whatsapp',
+          label: t('SIDEBAR.CATALOG_WHATSAPP'),
+          to: accountScopedRoute('catalog_whatsapp_index'),
+        },
       ],
     },
     {

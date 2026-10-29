@@ -7,6 +7,7 @@
 #  id           :bigint           not null, primary key
 #  active       :boolean          default(TRUE), not null
 #  description  :text
+#  embedding    :vector(1536)
 #  metafields   :jsonb            not null
 #  name         :string           not null
 #  product_type :string           default("simple"), not null
@@ -26,6 +27,7 @@
 #  index_catalog_products_on_account_id_and_reference  (account_id,reference) UNIQUE WHERE (reference IS NOT NULL)
 #  index_catalog_products_on_brand_id                  (brand_id)
 #  index_catalog_products_on_category_id               (category_id)
+#  index_catalog_products_on_embedding                 (embedding) USING ivfflat
 #  index_catalog_products_on_name                      (name) USING gin
 #
 class Catalog::Product < ApplicationRecord
@@ -45,6 +47,7 @@ class Catalog::Product < ApplicationRecord
                               inverse_of: :suggested_product
   has_many :rule_products, class_name: 'Catalog::RuleProduct', dependent: :delete_all
   has_many_attached :images
+  has_neighbors :embedding, normalize: true
 
   accepts_nested_attributes_for :variants, allow_destroy: true
   accepts_nested_attributes_for :kit_components, allow_destroy: true
@@ -59,6 +62,8 @@ class Catalog::Product < ApplicationRecord
 
   before_validation :normalize_reference
   before_validation :assign_default_variant
+  after_commit { Catalog::MetaCatalogSyncJob.schedule(account) }
+  after_commit :index_for_search, on: [:create, :update], if: :search_text_changed?
 
   scope :ordered, -> { order(:name) }
   scope :services, -> { where(product_type: 'service') }
@@ -84,6 +89,15 @@ class Catalog::Product < ApplicationRecord
   end
 
   private
+
+  # Cosmos searches the catalog by meaning only when it can sell from it.
+  def index_for_search
+    Catalog::ProductEmbeddingJob.perform_later(self) if account.feature_enabled?('cosmos_integration')
+  end
+
+  def search_text_changed?
+    saved_changes.keys.intersect?(%w[name description category_id brand_id])
+  end
 
   def normalize_reference
     self.reference = reference.presence&.strip

@@ -31,6 +31,7 @@ class Catalog::Variant < ApplicationRecord
   belongs_to :account
   belongs_to :product, class_name: 'Catalog::Product', inverse_of: :variants
   has_many :kit_components, class_name: 'Catalog::KitComponent', dependent: :restrict_with_error, inverse_of: :variant
+  has_many :cart_items, class_name: 'Catalog::CartItem', dependent: :nullify, inverse_of: :variant
   has_one_attached :image
 
   validates :sku, presence: true, uniqueness: { scope: :account_id }
@@ -40,6 +41,7 @@ class Catalog::Variant < ApplicationRecord
   validate :options_are_flat_strings
 
   before_validation :inherit_account_from_product
+  after_destroy_commit { Catalog::MetaCatalogDeleteJob.perform_later(account, [sku]) }
   before_validation { self.sku = sku&.strip }
 
   def display_name

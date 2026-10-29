@@ -13,6 +13,7 @@ import Banner from 'dashboard/components/ui/Banner.vue';
 import Spinner from 'dashboard/components-next/spinner/Spinner.vue';
 import ResizableEditorWrapper from './ResizableEditorWrapper.vue';
 import ReferralBubble from 'dashboard/components-next/Conversation/ReferralBubble.vue';
+import CatalogCartSuggestions from 'dashboard/components-next/Catalog/CatalogCartSuggestions.vue';
 
 // stores and apis
 import { mapGetters } from 'vuex';
@@ -49,6 +50,7 @@ export default {
     Spinner,
     ResizableEditorWrapper,
     ReferralBubble,
+    CatalogCartSuggestions,
   },
   mixins: [inboxMixin],
   setup() {
@@ -529,6 +531,11 @@ export default {
           :suggested-labels="labelSuggestions"
           :chat-labels="currentChat.labels"
           :conversation-id="currentChat.id"
+        />
+        <CatalogCartSuggestions
+          :conversation-id="currentChat.id"
+          :inbox-type="inbox.channel_type"
+          :message-count="getMessages.length"
         />
       </template>
     </MessageList>

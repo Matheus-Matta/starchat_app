@@ -135,6 +135,7 @@ class Api::V1::Accounts::Cosmos::AssistantsController < Api::V1::Accounts::BaseC
     if Current.account.feature_enabled?('cosmos_integration_v2')
       config_attributes += [:auto_resolve_after, :send_inactivity_resolution_message]
     end
+    config_attributes << :feature_catalog_sales if Current.account.feature_enabled?('catalog')
 
     permitted = params.require(:assistant).permit(
       :name, :description,

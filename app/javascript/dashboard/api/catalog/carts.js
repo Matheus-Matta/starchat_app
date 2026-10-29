@@ -1,0 +1,51 @@
+/* global axios */
+import ApiClient from '../ApiClient';
+
+class CatalogCarts extends ApiClient {
+  constructor() {
+    super('conversations', { accountScoped: true });
+  }
+
+  cartUrl(conversationId) {
+    return `${this.url}/${conversationId}/catalog_cart`;
+  }
+
+  get(conversationId) {
+    return axios.get(this.cartUrl(conversationId));
+  }
+
+  addItem(conversationId, { variantId, quantity = 1, parentItemId }) {
+    return axios.post(`${this.cartUrl(conversationId)}/items`, {
+      variant_id: variantId,
+      quantity,
+      parent_item_id: parentItemId,
+    });
+  }
+
+  updateItem(conversationId, itemId, quantity) {
+    return axios.patch(`${this.cartUrl(conversationId)}/items/${itemId}`, {
+      quantity,
+    });
+  }
+
+  removeItem(conversationId, itemId) {
+    return axios.delete(`${this.cartUrl(conversationId)}/items/${itemId}`);
+  }
+
+  sendSummary(conversationId) {
+    return axios.post(`${this.cartUrl(conversationId)}/send_summary`);
+  }
+
+  sendProducts(conversationId, variantIds, text) {
+    return axios.post(`${this.cartUrl(conversationId)}/send_products`, {
+      variant_ids: variantIds,
+      text,
+    });
+  }
+
+  close(conversationId) {
+    return axios.post(`${this.cartUrl(conversationId)}/close`);
+  }
+}
+
+export default new CatalogCarts();

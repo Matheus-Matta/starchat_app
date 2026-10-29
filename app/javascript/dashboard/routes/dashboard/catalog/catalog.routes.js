@@ -7,6 +7,7 @@ import CategoriesIndex from './pages/CategoriesIndex.vue';
 import BrandsIndex from './pages/BrandsIndex.vue';
 import RulesIndex from './pages/RulesIndex.vue';
 import ImportsIndex from './pages/ImportsIndex.vue';
+import WhatsappIndex from './pages/WhatsappIndex.vue';
 
 // Agents browse the catalog to sell; only administrators change it.
 const readMeta = {
@@ -70,6 +71,12 @@ export const routes = [
     path: catalogURL('imports'),
     name: 'catalog_imports_index',
     component: ImportsIndex,
+    meta: manageMeta,
+  },
+  {
+    path: catalogURL('whatsapp'),
+    name: 'catalog_whatsapp_index',
+    component: WhatsappIndex,
     meta: manageMeta,
   },
 ];

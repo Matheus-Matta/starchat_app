@@ -3,6 +3,8 @@ import { reactive, computed, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useVuelidate } from '@vuelidate/core';
 import { required, minLength } from '@vuelidate/validators';
+import { useAccount } from 'dashboard/composables/useAccount';
+import { FEATURE_FLAGS } from 'dashboard/featureFlags';
 
 import Input from 'dashboard/components-next/input/Input.vue';
 import Button from 'dashboard/components-next/button/Button.vue';
@@ -18,6 +20,10 @@ const props = defineProps({
 const emit = defineEmits(['submit']);
 
 const { t } = useI18n();
+const { isCloudFeatureEnabled } = useAccount();
+const isCatalogEnabled = computed(() =>
+  isCloudFeatureEnabled(FEATURE_FLAGS.CATALOG)
+);
 
 const initialState = {
   name: '',
@@ -28,6 +34,7 @@ const initialState = {
     memories: false,
     citations: false,
     contactAttributes: false,
+    catalogSales: false,
   },
 };
 
@@ -61,6 +68,7 @@ const updateStateFromAssistant = assistant => {
     memories: config.feature_memory || false,
     citations: config.feature_citation || false,
     contactAttributes: config.feature_contact_attributes || false,
+    catalogSales: config.feature_catalog_sales || false,
   };
 };
 
@@ -82,6 +90,9 @@ const handleBasicInfoUpdate = async () => {
       feature_memory: state.features.memories,
       feature_citation: state.features.citations,
       feature_contact_attributes: state.features.contactAttributes,
+      ...(isCatalogEnabled.value && {
+        feature_catalog_sales: state.features.catalogSales,
+      }),
     },
   };
 
@@ -145,6 +156,10 @@ watch(
         <label class="flex items-center gap-2">
           <input v-model="state.features.contactAttributes" type="checkbox" />
           {{ t('COSMOS.ASSISTANTS.FORM.FEATURES.ALLOW_CONTACT_ATTRIBUTES') }}
+        </label>
+        <label v-if="isCatalogEnabled" class="flex items-center gap-2">
+          <input v-model="state.features.catalogSales" type="checkbox" />
+          {{ t('COSMOS.ASSISTANTS.FORM.FEATURES.ALLOW_CATALOG_SALES') }}
         </label>
       </div>
     </div>

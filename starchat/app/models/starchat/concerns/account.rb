@@ -65,6 +65,7 @@ module Starchat::Concerns::Account
     has_many :catalog_brands, dependent: :delete_all, class_name: 'Catalog::Brand'
     has_many :catalog_products, dependent: :destroy_async, class_name: 'Catalog::Product'
     has_many :catalog_rules, dependent: :destroy_async, class_name: 'Catalog::Rule'
+    has_many :catalog_variants, class_name: 'Catalog::Variant', dependent: nil
     has_many :calls, dependent: :destroy_async
 
     has_one :saml_settings, dependent: :destroy_async, class_name: 'AccountSamlSettings'

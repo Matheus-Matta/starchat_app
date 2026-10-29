@@ -49,7 +49,8 @@ class Cosmos::Assistant < ApplicationRecord
   has_many :conversation_outcomes, dependent: :destroy_async
 
   store_accessor :config, :temperature, :feature_faq, :feature_memory, :feature_contact_attributes, :product_name,
-                 :auto_resolve_mode, :auto_resolve_after, :send_inactivity_resolution_message, :response_window
+                 :auto_resolve_mode, :auto_resolve_after, :send_inactivity_resolution_message, :response_window,
+                 :feature_catalog_sales
 
   before_validation :set_default_auto_resolve_mode, on: :create
   before_validation :normalize_auto_resolve_after
@@ -210,8 +211,19 @@ class Cosmos::Assistant < ApplicationRecord
     [
       self.class.resolve_tool_class('faq_lookup').new(self),
       self.class.resolve_tool_class('handoff').new(self),
+      *(catalog_sales_enabled? ? catalog_sales_tool_classes.map { |tool_class| tool_class.new(self) } : []),
       *account.cosmos_custom_tools.enabled.map { |custom_tool| custom_tool.tool(self) }
     ]
+  end
+
+  def catalog_sales_tool_classes
+    [Cosmos::Tools::SearchProductsTool, Cosmos::Tools::GetProductTool, Cosmos::Tools::AddToCartTool,
+     Cosmos::Tools::RemoveFromCartTool, Cosmos::Tools::ViewCartTool, Cosmos::Tools::SendProductsTool]
+  end
+
+  # Selling from the catalog is a per-assistant choice on top of the account catalog module.
+  def catalog_sales_enabled?
+    account.feature_enabled?('catalog') && ActiveModel::Type::Boolean.new.cast(feature_catalog_sales).present?
   end
 
   def prompt_context
@@ -228,7 +240,8 @@ class Cosmos::Assistant < ApplicationRecord
         }
       end,
       response_guidelines: response_guidelines || [],
-      guardrails: guardrails || []
+      guardrails: guardrails || [],
+      catalog_sales_enabled: catalog_sales_enabled?
     }
   end
 

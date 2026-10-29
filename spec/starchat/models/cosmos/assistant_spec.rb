@@ -300,6 +300,18 @@ RSpec.describe Cosmos::Assistant, type: :model do
         an_instance_of(Cosmos::Tools::HandoffTool)
       )
     end
+
+    it 'adds the catalog sales tools and instructions only when the assistant sells from an enabled catalog' do
+      account.enable_features!('catalog')
+      expect(assistant.send(:agent_tools)).not_to include(an_instance_of(Cosmos::Tools::SearchProductsTool))
+
+      assistant.update!(config: assistant.config.merge('feature_catalog_sales' => true))
+      expect(assistant.send(:agent_tools).map(&:class)).to include(Cosmos::Tools::SearchProductsTool, Cosmos::Tools::SendProductsTool)
+      expect(assistant.agent_instructions).to include('Selling From the Catalog')
+
+      account.disable_features!('catalog')
+      expect(assistant.reload.send(:agent_tools)).not_to include(an_instance_of(Cosmos::Tools::SearchProductsTool))
+    end
   end
 
   describe '#agent_instructions' do

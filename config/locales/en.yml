@@ -73,6 +73,20 @@ en:
     sessions:
       cannot_revoke_current: You cannot revoke the current session.
 
+  catalog:
+    cart:
+      summary_header: 'Your cart:'
+      summary_line: '• %{quantity}x %{name} — %{total}'
+      summary_total: 'Total: %{total}'
+    whatsapp:
+      products_header: 'Products'
+      products_body: 'Here are some options for you:'
+      product_line: '• %{name} — %{price}'
+      other_section: 'Other'
+      order_received:
+        one: 'Order sent with 1 item'
+        other: 'Order sent with %{count} items'
+      catalog_not_configured: 'This inbox is not connected to a Meta catalog'
   errors:
     catalog:
       disabled: 'The catalog is not enabled for this account'

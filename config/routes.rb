@@ -74,6 +74,9 @@ Rails.application.routes.draw do
             resources :brands, only: [:index, :create, :update, :destroy]
             resources :rules, only: [:index, :create, :update, :destroy]
             resources :imports, only: [:index, :create]
+            resources :whatsapp_inboxes, only: [:index, :update] do
+              post :sync, on: :member
+            end
           end
           namespace :cosmos do
             resources :assistants do
@@ -218,6 +221,14 @@ Rails.application.routes.draw do
               resource :participants, only: [:show, :create, :update, :destroy]
               resource :direct_uploads, only: [:create]
               resource :draft_messages, only: [:show, :update, :destroy]
+              resource :catalog_cart, only: [:show] do
+                post :items, action: :add_item
+                patch 'items/:item_id', action: :update_item, as: :item
+                delete 'items/:item_id', action: :remove_item
+                post :send_summary
+                post :send_products
+                post :close
+              end
             end
             member do
               post :mute

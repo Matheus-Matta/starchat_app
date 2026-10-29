@@ -44,6 +44,7 @@ import FormBubble from './bubbles/Form.vue';
 import VoiceCallBubble from './bubbles/VoiceCall.vue';
 import StickerBubble from './bubbles/Sticker.vue';
 import WhatsappFlowResponseBubble from './bubbles/WhatsappFlowResponse.vue';
+import CatalogBubble from './bubbles/Catalog.vue';
 import WhatsappReferral from './bubbles/Text/WhatsappReferral.vue';
 
 import MessageError from './MessageError.vue';
@@ -313,6 +314,13 @@ const componentToRender = computed(() => {
 
   if (props.contentAttributes?.whatsappFlowResponse) {
     return WhatsappFlowResponseBubble;
+  }
+
+  if (
+    props.contentAttributes?.catalogItems ||
+    props.contentAttributes?.catalogOrder
+  ) {
+    return CatalogBubble;
   }
 
   if (props.contentType === CONTENT_TYPES.INPUT_CSAT) {

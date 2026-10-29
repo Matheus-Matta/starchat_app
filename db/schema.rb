@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.1].define(version: 2026_10_29_170954) do
+ActiveRecord::Schema[7.1].define(version: 2026_10_29_174956) do
   # These extensions should be enabled to support this database
   enable_extension "pg_stat_statements"
   enable_extension "pg_trgm"
@@ -429,6 +429,40 @@ ActiveRecord::Schema[7.1].define(version: 2026_10_29_170954) do
     t.index "account_id, lower((name)::text)", name: "index_catalog_brands_uniqueness", unique: true
   end
 
+  create_table "catalog_cart_items", force: :cascade do |t|
+    t.bigint "cart_id", null: false
+    t.bigint "variant_id"
+    t.bigint "parent_item_id"
+    t.string "kind", default: "product", null: false
+    t.string "sku", null: false
+    t.string "name", null: false
+    t.decimal "quantity", precision: 14, scale: 3, default: "1.0", null: false
+    t.decimal "unit_price", precision: 14, scale: 2, null: false
+    t.string "added_by", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["cart_id"], name: "index_catalog_cart_items_on_cart_id"
+    t.index ["parent_item_id"], name: "index_catalog_cart_items_on_parent_item_id"
+    t.index ["variant_id"], name: "index_catalog_cart_items_on_variant_id"
+  end
+
+  create_table "catalog_carts", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "conversation_id", null: false
+    t.bigint "contact_id"
+    t.bigint "inbox_id"
+    t.string "status", default: "open", null: false
+    t.string "source", null: false
+    t.datetime "customer_ordered_at"
+    t.datetime "sent_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id"], name: "index_catalog_carts_on_account_id"
+    t.index ["contact_id"], name: "index_catalog_carts_on_contact_id"
+    t.index ["conversation_id"], name: "index_catalog_carts_one_open_per_conversation", unique: true, where: "((status)::text = 'open'::text)"
+    t.index ["inbox_id"], name: "index_catalog_carts_on_inbox_id"
+  end
+
   create_table "catalog_categories", force: :cascade do |t|
     t.bigint "account_id", null: false
     t.bigint "parent_id"
@@ -468,10 +502,12 @@ ActiveRecord::Schema[7.1].define(version: 2026_10_29_170954) do
     t.jsonb "metafields", default: {}, null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.vector "embedding", limit: 1536
     t.index ["account_id", "active", "product_type"], name: "idx_on_account_id_active_product_type_317b764cfb"
     t.index ["account_id", "reference"], name: "index_catalog_products_on_account_id_and_reference", unique: true, where: "(reference IS NOT NULL)"
     t.index ["brand_id"], name: "index_catalog_products_on_brand_id"
     t.index ["category_id"], name: "index_catalog_products_on_category_id"
+    t.index ["embedding"], name: "index_catalog_products_on_embedding", opclass: :vector_cosine_ops, using: :ivfflat
     t.index ["name"], name: "index_catalog_products_on_name", opclass: :gin_trgm_ops, using: :gin
   end
 

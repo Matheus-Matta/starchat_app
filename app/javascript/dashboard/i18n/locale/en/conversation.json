@@ -454,7 +454,8 @@
       "MACROS": "Macros",
       "SHARED_FILES": "Attachments",
       "CONTACT_DETAILS": "Contact Details",
-      "LINEAR_ISSUES": "Linked Linear Issues"
+      "LINEAR_ISSUES": "Linked Linear Issues",
+      "CATALOG_CART": "Cart"
     },
     "SHARED_FILES": {
       "EMPTY": "No attachments yet",

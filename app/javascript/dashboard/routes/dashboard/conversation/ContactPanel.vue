@@ -24,6 +24,7 @@ import ShopifyOrdersList from 'dashboard/components/widgets/conversation/Shopify
 import SidebarActionsHeader from 'dashboard/components-next/SidebarActionsHeader.vue';
 import LinearIssuesList from 'dashboard/components/widgets/conversation/linear/IssuesList.vue';
 import LinearSetupCTA from 'dashboard/components/widgets/conversation/linear/LinearSetupCTA.vue';
+import CatalogCartPanel from 'dashboard/components-next/Catalog/CatalogCartPanel.vue';
 
 const props = defineProps({
   conversationId: {
@@ -59,6 +60,9 @@ const { isCloudFeatureEnabled } = useAccount();
 
 const isLinearFeatureEnabled = computed(() =>
   isCloudFeatureEnabled(FEATURE_FLAGS.LINEAR)
+);
+const isCatalogEnabled = computed(() =>
+  isCloudFeatureEnabled(FEATURE_FLAGS.CATALOG)
 );
 
 const linearIntegration = useFunctionGetter(
@@ -236,6 +240,18 @@ onMounted(() => {
                 :contact-id="contact.id"
                 :conversation-id="conversationId"
               />
+            </AccordionItem>
+          </div>
+          <div v-else-if="element.name === 'catalog_cart' && isCatalogEnabled">
+            <AccordionItem
+              :title="$t('CONVERSATION_SIDEBAR.ACCORDION.CATALOG_CART')"
+              :is-open="isContactSidebarItemOpen('is_catalog_cart_open')"
+              compact
+              @toggle="
+                value => toggleSidebarUIState('is_catalog_cart_open', value)
+              "
+            >
+              <CatalogCartPanel :conversation-id="conversationId" />
             </AccordionItem>
           </div>
           <woot-feature-toggle
