@@ -107,6 +107,8 @@ Lint/OrAssignmentToConstant:
 Rails/HelperInstanceVariable:
   Exclude:
     - starchat/app/helpers/cosmos/chat_helper.rb
+    - starchat/app/helpers/cosmos/chat_response_helper.rb
+    - starchat/app/helpers/cosmos/chat_generation_recorder.rb
 
 Rails/ApplicationController:
   Exclude:

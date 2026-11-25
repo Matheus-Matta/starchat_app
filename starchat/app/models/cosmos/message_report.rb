@@ -14,10 +14,10 @@
 #
 # Indexes
 #
-#  index_cosmos_message_reports_on_account_id       (account_id)
-#  index_cosmos_message_reports_on_conversation_id  (conversation_id)
-#  index_cosmos_message_reports_on_message_id       (message_id)
-#  index_cosmos_message_reports_on_user_id          (user_id)
+#  index_cosmos_message_reports_on_account_id              (account_id)
+#  index_cosmos_message_reports_on_conversation_id         (conversation_id)
+#  index_cosmos_message_reports_on_message_id_and_user_id  (message_id,user_id) UNIQUE
+#  index_cosmos_message_reports_on_user_id                 (user_id)
 #
 class Cosmos::MessageReport < ApplicationRecord
   self.table_name = 'cosmos_message_reports'
@@ -32,6 +32,7 @@ class Cosmos::MessageReport < ApplicationRecord
   belongs_to :user
 
   validates :report_reason, presence: true, inclusion: { in: REPORT_REASONS }
+  validates :message_id, uniqueness: { scope: :user_id }
 
   before_validation :ensure_account_and_conversation
 

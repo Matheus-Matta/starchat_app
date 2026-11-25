@@ -57,7 +57,181 @@ pt_BR:
   profile_settings:
     sessions:
       cannot_revoke_current: Você não pode revogar a sessão atual.
+  catalog:
+    sales_report:
+      columns:
+        number: 'Pedido'
+        created_at: 'Data'
+        status: 'Situação'
+        payment_status: 'Pagamento'
+        fulfillment_status: 'Entrega'
+        source: 'Origem'
+        seller: 'Vendedor'
+        inbox: 'Caixa de entrada'
+        customer: 'Cliente'
+        document: 'CPF/CNPJ'
+        city: 'Cidade'
+        items: 'Itens'
+        subtotal: 'Subtotal'
+        discount: 'Desconto'
+        freight: 'Frete'
+        total: 'Total'
+        paid: 'Pago'
+        payment_method: 'Forma de pagamento'
+        pay_on_delivery: 'Pagar na entrega'
+      values:
+        status:
+          'open': 'Em aberto'
+          'confirmed': 'Confirmado'
+          'cancelled': 'Cancelado'
+        payment_status:
+          'pending': 'Aguardando pagamento'
+          'partial': 'Pago em parte'
+          'paid': 'Pago'
+          'cancelled': 'Cancelado'
+        fulfillment_status:
+          'pending': 'Pendente'
+          'ready': 'Separado'
+          'shipped': 'Saiu para entrega'
+          'delivered': 'Entregue'
+          'picked_up': 'Retirado na loja'
+          'cancelled': 'Cancelado'
+        source:
+          'agent': 'Agente'
+          'ai': 'Cosmos'
+        payment_method:
+          'pix': 'Pix'
+          'cash': 'Dinheiro'
+          'credit_card': 'Cartão de crédito'
+          'debit_card': 'Cartão de débito'
+          'bank_slip': 'Boleto'
+          'bank_transfer': 'Transferência bancária'
+          'voucher': 'Vale-refeição'
+          'other': 'Outro'
+        boolean:
+          'true': 'Sim'
+          'false': 'Não'
+    customer:
+      delivery_label: 'Entrega'
+      billing_label: 'Cobrança'
+    freight:
+      invalid_zip: "CEP '%{zip}' inválido: informe os 8 dígitos"
+      zip_not_covered: 'O CEP %{zip} não está em nenhuma faixa de %{table}'
+      range_label: 'Faixa %{start} a %{end}'
+      too_far: '%{km} km passa da distância máxima de %{max} km'
+      road_km: '%{km} km por estrada'
+      estimated_km: '%{km} km estimados (linha reta × 1,3; rota indisponível)'
+      zip_not_found: 'Não foi possível localizar o CEP %{zip}'
+    order:
+      activity:
+        created: 'Pedido #%{number} criado, total %{total}'
+    flow:
+      confirm_address: "Vamos entregar neste endereço:\n%{address}\n\nEstá certo?"
+      confirm_address_button: 'Confirmar endereço'
+      change_address_button: 'Corrigir endereço'
+      choose_freight: 'Escolha como quer receber o pedido:'
+      freight_button: 'Opções de entrega'
+      lead_days:
+        one: '1 dia útil'
+        other: '%{count} dias úteis'
+      summary_header: 'Resumo do pedido:'
+      go_to_payment_button: 'Ir para o pagamento'
+      choose_payment: 'Como você prefere pagar?'
+      choose_delivery_method: 'Como vai pagar na entrega?'
+      delivery_method_button: 'Formas de pagamento'
+      pay_button: 'Pagar agora'
+      placed_online: "Pedido #%{number} confirmado! Total: %{total}.\nPara pagar com %{option}, toque no botão abaixo:"
+      placed_without_link: 'Pedido #%{number} confirmado! Nossa equipe vai te enviar o link de pagamento em instantes.'
+      placed_on_delivery: "Pedido #%{number} confirmado!\nTotal: %{total}, pago na entrega com %{method}.\n%{delivery}\nObrigado pela compra!"
+      placed_on_delivery_any: "Pedido #%{number} confirmado!\nTotal: %{total}, pago na entrega.\n%{delivery}\nObrigado pela compra!"
+      delivery:
+        one: 'Entrega: %{name}, em até 1 dia útil.'
+        other: 'Entrega: %{name}, em até %{count} dias úteis.'
+      pickup: 'Retirada na loja.'
+      seller_note_header: 'Venda pronta, falta só o pagamento. Resumo:'
+    payment_options:
+      pix: 'Pix'
+      credit_card: 'Cartão de crédito'
+      on_delivery: 'Pagar na entrega'
+    checkout:
+      item_title: 'Pedido #%{number}'
+      message: 'Para pagar o pedido #%{number} (%{total}) com %{option}, toque no botão abaixo ou abra o link:'
+      button: 'Pagar agora'
+      paid_message: 'Recebemos seu pagamento de %{amount} do pedido #%{number}. Obrigado!'
+      activity:
+        paid: 'Pagamento de %{amount} aprovado no Mercado Pago para o pedido #%{number}'
+        not_registered: 'O pagamento %{id} do Mercado Pago para o pedido #%{number} não foi registrado: %{reason}'
+    payment_methods:
+      pix: 'Pix'
+      cash: 'Dinheiro'
+      credit_card: 'Cartão de crédito'
+      debit_card: 'Cartão de débito'
+      bank_slip: 'Boleto'
+      bank_transfer: 'Transferência'
+      voucher: 'Vale-refeição'
+      other: 'Outro'
+    cart:
+      summary_header: 'Seu carrinho:'
+      summary_line: '• %{quantity}x %{name} — %{total}'
+      summary_freight:
+        one: 'Frete (%{name}, 1 dia útil): %{total}'
+        other: 'Frete (%{name}, %{count} dias úteis): %{total}'
+      summary_address: 'Entrega em: %{address}'
+      summary_freight_options: 'Opções de frete (ainda fora do total):'
+      summary_freight_option:
+        one: '◦ %{name}, 1 dia útil: %{total}'
+        other: '◦ %{name}, %{count} dias úteis: %{total}'
+      summary_total: 'Total: %{total}'
+      summary_payment: 'Pagamento: %{method}'
+      summary_payment_on_delivery: 'Pagamento na entrega: %{method}'
+      summary_change_for: '%{method} (troco para %{amount})'
+    whatsapp:
+      products_header: 'Produtos'
+      products_body: 'Separei algumas opções para você:'
+      product_line: '• %{name} — %{price}'
+      other_section: 'Outros'
+      add_button: 'Adicionar'
+      added_from_button: 'Adicionar: %{name}'
+      order_received:
+        one: 'Pedido enviado com 1 item'
+        other: 'Pedido enviado com %{count} itens'
+      catalog_not_configured: 'Esta caixa de entrada não está conectada a um catálogo da Meta'
+      setup_failed: 'A Meta não conectou o catálogo: %{error}'
+      catalog_body: 'Confira nosso catálogo e adicione ao carrinho o que gostar:'
   errors:
+    catalog:
+      disabled: 'O catálogo não está ativo nesta conta'
+      bulk_limit: 'Envie no máximo %{limit} produtos por requisição'
+      cart:
+        invalid_quantity: 'A quantidade precisa ser maior que zero'
+        whole_quantity: '%{name} é vendido por unidade, então a quantidade precisa ser um número inteiro'
+        quantity_limit: 'No máximo %{limit} unidades de um item por carrinho'
+        items_limit: 'O carrinho pode ter no máximo %{limit} itens'
+        unavailable: '%{name} não está disponível para venda'
+        not_enough_stock: 'Há apenas %{available} unidades de %{name} em estoque'
+        freight_unavailable: 'Esta opção de frete não está disponível para o endereço'
+      order:
+        empty_cart: 'Adicione itens ao carrinho antes de criar o pedido'
+        not_open: 'Só pedidos abertos podem ser confirmados'
+        invalid_step: 'Esta etapa não se aplica ao pedido agora'
+        cancelled: 'O pedido está cancelado'
+        locked: 'O desconto só muda enquanto o pedido está aberto'
+        not_cancellable: 'Pedidos entregues ou cancelados não podem ser cancelados'
+        overpaid: 'O valor passa dos %{balance} que faltam pagar'
+        cart_closed: 'Este carrinho já virou um pedido'
+      flow:
+        empty_cart: 'O carrinho está vazio: adicione produtos antes'
+        wrong_step: 'Agora não: a venda está na etapa %{step} e isto precisa de %{expected}'
+        no_address: 'Salve o CPF ou CNPJ e o endereço de entrega antes'
+        unknown_option: '"%{option}" não é uma das opções: %{options}'
+      payment:
+        label_too_long: 'O nome do botão tem no máximo %{limit} caracteres'
+        unavailable_option: 'Esta forma de pagamento está desligada, ou o Mercado Pago não está conectado'
+        nothing_to_pay: 'O pedido não tem mais nada a pagar'
+        checkout_failed: 'O Mercado Pago não criou o link de pagamento: %{message}'
+        invalid_token: 'O Mercado Pago recusou o access token. Confira em Configurações > Integrações > Mercado Pago'
+      import:
+        invalid_file: 'Envie um arquivo CSV, XLSX ou XLS'
     account:
       not_authorized: Você não está autorizado a acessar esta conta
       email_limit_exceeded: O limite diário de envio de e-mails desta conta foi atingido
@@ -293,6 +467,9 @@ pt_BR:
       sla_missed_first_response: 'Meta de SLA de Primeira Resposta não alcançada para a conversa (#%{display_id})'
       sla_missed_next_response: 'Meta de SLA de Próxima Resposta não alcançada para a conversa (#%{display_id})'
       sla_missed_resolution: 'Meta de SLA de Resolução não alcançada para a conversa (#%{display_id})'
+      cosmos_supervision_alert: 'Uma mensagem na conversa (#%{display_id}) saiu das regras de supervisão'
+    notification_body:
+      cosmos_supervision_alert: 'Mensagem de %{agent}. Veja os detalhes no Copilot, em Supervisão.'
     email_subject:
       conversation_creation: '%{agent_name}, uma nova conversa [ID - %{display_id}] foi criada em %{inbox_name}.'
       conversation_assignment: '%{agent_name}, uma nova conversa [ID - %{display_id}] foi atribuída a você.'
@@ -305,6 +482,7 @@ pt_BR:
   conversations:
     cosmos:
       handoff: 'Transferindo para que outro agente dê assistência.'
+      limit_handoff: 'Transferindo para outro atendente devido ao limite.'
     messages:
       instagram_story_content: '%{story_sender} mencionou você na conversa: '
       instagram_deleted_story_content: Este Story não está mais disponível.
@@ -403,6 +581,10 @@ pt_BR:
     dashboard_apps:
       name: 'Painel de Aplicativos'
       description: 'O Painel de Aplicativos permite que você crie e incorpore aplicativos que exibem informações, pedidos ou histórico de pagamento, fornecendo mais contexto aos seus agentes de suporte ao cliente.'
+    mercado_pago:
+      name: 'Mercado Pago'
+      short_description: 'Receba pagamentos por Pix e cartão de crédito nos pedidos do catálogo.'
+      description: 'Conecte sua conta do Mercado Pago com o access token de produção e a assinatura secreta do webhook da sua aplicação de Checkout Pro (Suas integrações). Os pedidos ganham um link do Checkout Pro para Pix ou cartão de crédito, enviado no WhatsApp com botão de link, e os pagamentos aprovados entram no pedido sozinhos pelo webhook de Order.'
     dyte:
       name: 'Cloudflare RealtimeKit'
       short_description: 'Iniciar chamadas de vídeo/voz com clientes diretamente do Starchats.'
@@ -434,8 +616,8 @@ pt_BR:
       attachment_link_title: 'Conversa (#%{conversation_id}) com %{name}'
     notion:
       name: 'Notion'
-      short_description: 'Integre banco de dados, documentos e páginas diretamente com o Capitão.'
-      description: 'Conecte o seu espaço de trabalho Notion para permitir que o Capitão acesse e gere respostas inteligentes usando o conteúdo de seus bancos de dados, documentos e páginas para fornecer suporte ao cliente mais contextual.'
+      short_description: 'Integre banco de dados, documentos e páginas diretamente com o Cosmos.'
+      description: 'Conecte o seu espaço de trabalho Notion para permitir que o Cosmos acesse e gere respostas inteligentes usando o conteúdo de seus bancos de dados, documentos e páginas para fornecer suporte ao cliente mais contextual.'
     shopify:
       name: 'Shopify'
       short_description: 'Acessar detalhes do pedido e dados de clientes da sua loja Shopify.'
@@ -448,14 +630,32 @@ pt_BR:
     copilot_message_required: A mensagem é obrigatória
     copilot_error: 'Conecte com um assistente a esta caixa de entrada para usar Copilot'
     copilot_limit: 'Você está sem créditos de Copilot. Pode comprar mais créditos na seção de faturamento.'
-    upgrade: 'Atualize seu plano para habilitar o Capitão IA'
-    disabled: 'O Capitão IA está desativado para esta conta.'
-    api_key_missing: 'A chave de API do Capitão IA não está configurada.'
+    upgrade: 'Atualize seu plano para habilitar o Cosmos AI'
+    disabled: 'O Cosmos AI está desativado para esta conta.'
+    api_key_missing: 'A chave de API do Cosmos AI não está configurada.'
+    conversation_not_found: 'Conversa não encontrada.'
+    invalid_operation: 'Esta opção de reescrita não está disponível.'
+    supervision:
+      thread_title: 'Supervisão'
+      reply_suggestion_title: 'Sugestão de resposta automática'
+      alert_heading: '**%{agent}** saiu das regras de supervisão na [conversa #%{display_id}](%{url}):'
+      broken_rules: 'Regras não seguidas:'
+      better_reply: 'Como poderia ser:'
+      sales_rule: 'Informar ao cliente apenas preços, totais, descontos e condições que batem com o catálogo e o pedido'
+    copilot_failed: 'O Copilot não conseguiu responder agora. Tente novamente.'
+    auto_resolve:
+      resolved_note: 'Resolvida automaticamente: %{reason}'
+      handoff_note: 'Transferida automaticamente: %{reason}'
+    product_suggestion:
+      no_customer_messages: 'O cliente ainda não disse o que procura.'
+      no_match: 'Nenhum produto do catálogo combina com esta conversa.'
     copilot:
       using_tool: 'Usando a ferramenta %{function_name}'
       completed_tool_call: 'Uso da ferramenta %{function_name} concluída'
       invalid_tool_call: 'Ferramenta inválida'
       tool_not_available: 'Ferramenta indisponível'
+      reply_suggestion_discarded: 'A conversa mudou enquanto o Copilot escrevia, então a sugestão foi descartada.'
+      reply_suggestion_failed: 'O Copilot não conseguiu gerar uma resposta. Tente novamente.'
     documents:
       limit_exceeded: 'Limite de documento excedido'
       pdf_format_error: 'Deve ser um arquivo PDF'
@@ -611,7 +811,7 @@ pt_BR:
     analytics:
       invalid_configuration: 'Configuração de analytics inválida'
     articles:
-      cosmos_not_available: 'A tradução requer que o Capitão esteja ativado para esta conta'
+      cosmos_not_available: 'A tradução requer que o Cosmos esteja ativado para esta conta'
       locale_not_available: 'Localidade não disponível neste portal'
       category_not_found: 'Categoria não encontrada neste portal'
       no_articles_found: 'Nenhum artigo encontrado para processar'
@@ -652,6 +852,9 @@ pt_BR:
       form:
         helper_text: 'Deixe um modelo em branco para usar o padrão definido no YAML para esse recurso de IA.'
         use_default: 'Usar padrão: %{model} (%{model_id})'
+        use_installation_model: 'Usar modelo da instalação: %{model} (%{model_id})'
+        customer_features: 'Recursos para clientes'
+        internal_features: 'Recursos internos'
       show:
         summary: 'Ver roteamento de modelo'
         provider: 'Fornecedor'
@@ -659,11 +862,13 @@ pt_BR:
       sources:
         account_override: 'Sobrescrever para esta conta'
         default: 'Padrão'
+        installation_override: 'Configuração da instalação'
       features:
         editor: 'Editores'
         assistant: 'Assistente'
         copilot: 'Copiloto'
         label_suggestion: 'Sugestão de etiqueta'
+        supervision: 'Supervisão das mensagens dos atendentes'
         document_faq_generation: 'Geração de FAQs para documentos'
         conversation_faq_generation: 'Geração de FAQs para conversas'
         conversation_faq_matching: 'Correspondência de FAQs da conversa'
@@ -672,6 +877,7 @@ pt_BR:
         help_center_query_translation: 'Tradução de consultas da central de ajuda'
         audio_transcription: 'Transcrição de áudio'
         help_center_search: 'Pesquisa na central de ajuda'
+        conversation_completion: 'Avaliador de conclusão de conversas inativas'
     push_diagnostics:
       user_not_found: 'Usuário não encontrado.'
       no_subscriptions_to_test: 'Selecione pelo menos uma assinatura para teste.'

@@ -1,0 +1,132 @@
+# A sale closed from a cart, as the Starrp sale: the order keeps its own copy of the
+# items, the customer document, the addresses and the freight, so later changes to the
+# catalog or the contact don't rewrite it. Like Starrp it has three situations:
+#
+# - `status`, the order itself: open → confirmed, or cancelled. Confirming takes the stock.
+# - `payment_status`, the money: from `paid_amount`, the sum of the payments, against `total`.
+#   `payment_method` and `pay_on_delivery` are what the customer said they'd pay with.
+# - `fulfillment_status`, the goods: pending → ready → shipped → delivered, or picked up
+#   at the store when the order has no delivery address.
+#
+# `overall_status` sums them up until the goods reach the customer. Payment and overall
+# are derived on save, so no flow forgets to update them.
+# == Schema Information
+#
+# Table name: catalog_orders
+#
+#  id                  :bigint           not null, primary key
+#  billing_address     :jsonb
+#  cancel_reason       :text
+#  cancelled_at        :datetime
+#  change_for          :decimal(14, 2)
+#  checkout            :jsonb
+#  confirmed_at        :datetime
+#  customer_document   :string
+#  customer_name       :string
+#  customer_ordered_at :datetime
+#  delivered_at        :datetime
+#  delivery_address    :jsonb
+#  discount            :decimal(14, 2)   default(0.0), not null
+#  freight             :jsonb
+#  freight_value       :decimal(14, 2)   default(0.0), not null
+#  fulfillment_status  :string           default("pending"), not null
+#  history             :jsonb            not null
+#  notes               :text
+#  number              :integer          not null
+#  overall_status      :string           default("open"), not null
+#  paid_amount         :decimal(14, 2)   default(0.0), not null
+#  pay_on_delivery     :boolean          default(FALSE), not null
+#  payment_method      :string
+#  payment_status      :string           default("pending"), not null
+#  ready_at            :datetime
+#  shipped_at          :datetime
+#  source              :string           not null
+#  status              :string           default("open"), not null
+#  subtotal            :decimal(14, 2)   default(0.0), not null
+#  total               :decimal(14, 2)   default(0.0), not null
+#  created_at          :datetime         not null
+#  updated_at          :datetime         not null
+#  account_id          :bigint           not null
+#  cart_id             :bigint
+#  contact_id          :bigint
+#  conversation_id     :bigint
+#  created_by_id       :bigint
+#  inbox_id            :bigint
+#  seller_id           :bigint
+#
+# Indexes
+#
+#  idx_on_account_id_overall_status_created_at_598c500427  (account_id,overall_status,created_at)
+#  index_catalog_orders_on_account_id_and_number           (account_id,number) UNIQUE
+#  index_catalog_orders_on_contact_id                      (contact_id)
+#  index_catalog_orders_on_conversation_id                 (conversation_id)
+#
+class Catalog::Order < ApplicationRecord
+  self.table_name = 'catalog_orders'
+
+  STATUSES = %w[open confirmed cancelled].freeze
+  SOURCES = %w[agent ai].freeze
+  PAYMENT_STATUSES = %w[pending partial paid cancelled].freeze
+  FULFILLMENT_STATUSES = %w[pending ready shipped delivered picked_up cancelled].freeze
+  OVERALL_STATUSES = %w[open awaiting_payment awaiting_picking ready in_transit completed cancelled].freeze
+
+  belongs_to :account
+  belongs_to :conversation, optional: true
+  belongs_to :contact, optional: true
+  belongs_to :inbox, optional: true
+  belongs_to :cart, class_name: 'Catalog::Cart', optional: true, inverse_of: :order
+  belongs_to :created_by, class_name: 'User', optional: true
+  belongs_to :seller, class_name: 'User', optional: true
+  has_many :items, -> { order(:position, :id) }, class_name: 'Catalog::OrderItem', dependent: :destroy, inverse_of: :order
+  has_many :payments, -> { order(:paid_at, :id) }, class_name: 'Catalog::OrderPayment', dependent: :destroy, inverse_of: :order
+  # Documents of the sale: receipts, invoices, signed delivery notes.
+  has_many_attached :attachments
+
+  validates :number, presence: true, uniqueness: { scope: :account_id }
+  validates :status, inclusion: { in: STATUSES }
+  validates :source, inclusion: { in: SOURCES }
+  validates :fulfillment_status, inclusion: { in: FULFILLMENT_STATUSES }
+  validates :discount, numericality: { greater_than_or_equal_to: 0, less_than_or_equal_to: :items_and_freight }
+  validates :paid_amount, numericality: { greater_than_or_equal_to: 0 }
+  validates :payment_method, inclusion: { in: Catalog::OrderPayment::METHODS }, allow_nil: true
+
+  before_validation :derive_statuses
+
+  scope :newest_first, -> { order(number: :desc) }
+
+  def delivers?
+    delivery_address.present?
+  end
+
+  def balance_due
+    [total - paid_amount, 0].max
+  end
+
+  def items_and_freight
+    subtotal + freight_value
+  end
+
+  private
+
+  def derive_statuses
+    self.total = items_and_freight - discount.to_d
+    self.payment_status = derive_payment_status
+    self.fulfillment_status = 'cancelled' if status == 'cancelled'
+    self.overall_status = derive_overall_status
+  end
+
+  def derive_payment_status
+    return 'cancelled' if status == 'cancelled'
+    return 'paid' if total.positive? && paid_amount >= total
+    return 'partial' if paid_amount.positive?
+
+    'pending'
+  end
+
+  def derive_overall_status
+    return 'cancelled' if status == 'cancelled'
+    return paid_amount.positive? ? 'awaiting_payment' : 'open' if status == 'open'
+
+    { 'pending' => 'awaiting_picking', 'ready' => 'ready', 'shipped' => 'in_transit' }.fetch(fulfillment_status, 'completed')
+  end
+end

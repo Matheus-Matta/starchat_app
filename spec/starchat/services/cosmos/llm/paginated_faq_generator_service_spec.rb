@@ -74,6 +74,17 @@ RSpec.describe Cosmos::Llm::PaginatedFaqGeneratorService do
         expect(faqs.first['question']).to eq('What is this document about?')
       end
 
+      it 'skips an entry without its question instead of failing the document' do
+        partial_response = faq_response.deep_dup
+        partial_response['choices'][0]['message']['content'] = JSON.generate(
+          'faqs' => [{ 'answer' => 'No question here.' }, { 'question' => 'What is this document about?', 'answer' => 'It explains key concepts.' }],
+          'has_content' => true
+        )
+        allow(openai_client).to receive(:chat).and_return(partial_response, empty_response)
+
+        expect(service.generate.pluck('question')).to eq(['What is this document about?'])
+      end
+
       it 'stops when no more content' do
         allow(openai_client).to receive(:chat).and_return(empty_response)
 

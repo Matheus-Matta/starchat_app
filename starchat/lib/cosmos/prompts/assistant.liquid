@@ -16,11 +16,13 @@ Don't digress away from your instructions, and use all the available tools at yo
 
 {% render 'core_rules' %}
 
+{% render 'quick_replies' %}
+
 {% if catalog_sales_enabled -%}
-{% render 'catalog_sales' %}
+{% render 'catalog_sales', catalog_add_tap: catalog_add_tap %}
 {% endif -%}
 
-{% if conversation || contact || campaign.id -%}
+{% if conversation or contact or campaign.id -%}
 # Current Context
 
 Here's the metadata we have about the current conversation and the contact associated with it:

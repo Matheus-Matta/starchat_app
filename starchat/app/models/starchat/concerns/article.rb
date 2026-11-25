@@ -87,8 +87,6 @@ module Starchat::Concerns::Article
   end
 
   def openai_api_url
-    endpoint = InstallationConfig.find_by(name: 'COSMOS_OPEN_AI_ENDPOINT')&.value.presence || 'https://api.openai.com/'
-    endpoint = endpoint.chomp('/')
-    "#{endpoint}/v1/chat/completions"
+    "#{Llm::Config.api_base(own_key: account.cosmos_api_key.present?)}/chat/completions"
   end
 end

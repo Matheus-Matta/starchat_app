@@ -17,6 +17,9 @@ const isFeatureEnabledonAccount = useMapGetter(
 const showCopilotTab = computed(() =>
   isFeatureEnabledonAccount.value(currentAccountId.value, FEATURE_FLAGS.COSMOS)
 );
+const showCatalogTab = computed(() =>
+  isFeatureEnabledonAccount.value(currentAccountId.value, FEATURE_FLAGS.CATALOG)
+);
 
 const { uiSettings } = useUISettings();
 const isContactSidebarOpen = computed(
@@ -25,11 +28,15 @@ const isContactSidebarOpen = computed(
 const isCopilotPanelOpen = computed(
   () => uiSettings.value.is_copilot_panel_open
 );
+const isCatalogPanelOpen = computed(
+  () => uiSettings.value.is_catalog_panel_open
+);
 
 const toggleConversationSidebarToggle = () => {
   updateUISettings({
     is_contact_sidebar_open: !isContactSidebarOpen.value,
     is_copilot_panel_open: false,
+    is_catalog_panel_open: false,
   });
 };
 
@@ -37,6 +44,7 @@ const handleConversationSidebarToggle = () => {
   updateUISettings({
     is_contact_sidebar_open: true,
     is_copilot_panel_open: false,
+    is_catalog_panel_open: false,
   });
 };
 
@@ -44,6 +52,15 @@ const handleCopilotSidebarToggle = () => {
   updateUISettings({
     is_contact_sidebar_open: false,
     is_copilot_panel_open: true,
+    is_catalog_panel_open: false,
+  });
+};
+
+const handleCatalogSidebarToggle = () => {
+  updateUISettings({
+    is_contact_sidebar_open: false,
+    is_copilot_panel_open: false,
+    is_catalog_panel_open: true,
   });
 };
 
@@ -84,6 +101,20 @@ useKeyboardEvents(keyboardEvents);
       }"
       icon="i-woot-cosmos"
       @click="handleCopilotSidebarToggle"
+    />
+    <Button
+      v-if="showCatalogTab"
+      v-tooltip.bottom="$t('CONVERSATION.SIDEBAR.CATALOG')"
+      ghost
+      slate
+      sm
+      class="!rounded-full transition-all duration-[250ms] ease-out active:!scale-95 active:duration-75"
+      :class="{
+        'bg-n-alpha-2 !text-n-iris-9 active:!brightness-105 active:shadow-sm':
+          isCatalogPanelOpen,
+      }"
+      icon="i-lucide-shopping-bag"
+      @click="handleCatalogSidebarToggle"
     />
   </ButtonGroup>
 </template>

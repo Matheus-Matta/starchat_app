@@ -25,6 +25,8 @@ import SidebarActionsHeader from 'dashboard/components-next/SidebarActionsHeader
 import LinearIssuesList from 'dashboard/components/widgets/conversation/linear/IssuesList.vue';
 import LinearSetupCTA from 'dashboard/components/widgets/conversation/linear/LinearSetupCTA.vue';
 import CatalogCartPanel from 'dashboard/components-next/Catalog/CatalogCartPanel.vue';
+import CatalogCustomerDetails from 'dashboard/components-next/Catalog/CatalogCustomerDetails.vue';
+import { useCatalogCart } from 'dashboard/composables/useCatalogCart';
 
 const props = defineProps({
   conversationId: {
@@ -81,6 +83,8 @@ const isLinearConnected = computed(
 const store = useStore();
 const currentChat = useMapGetter('getSelectedChat');
 const conversationId = computed(() => props.conversationId);
+// A new address or document changes the delivery of the open cart at once.
+const { refreshFreight } = useCatalogCart(conversationId);
 const conversationMetadataGetter = useMapGetter(
   'conversationMetadata/getConversationMetadata'
 );
@@ -239,6 +243,23 @@ onMounted(() => {
               <ContactConversations
                 :contact-id="contact.id"
                 :conversation-id="conversationId"
+              />
+            </AccordionItem>
+          </div>
+          <div
+            v-else-if="element.name === 'catalog_customer' && isCatalogEnabled"
+          >
+            <AccordionItem
+              :title="$t('CONVERSATION_SIDEBAR.ACCORDION.CATALOG_CUSTOMER')"
+              :is-open="isContactSidebarItemOpen('is_catalog_customer_open')"
+              compact
+              @toggle="
+                value => toggleSidebarUIState('is_catalog_customer_open', value)
+              "
+            >
+              <CatalogCustomerDetails
+                :contact-id="contact.id"
+                @changed="refreshFreight"
               />
             </AccordionItem>
           </div>

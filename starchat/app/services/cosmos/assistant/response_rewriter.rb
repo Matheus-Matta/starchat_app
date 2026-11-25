@@ -23,6 +23,8 @@ class Cosmos::Assistant::ResponseRewriter
     raise rewrite_run_result.error || 'Cosmos response rewrite failed' if rewrite_run_result.failed?
 
     rewritten_model_output = rewritten_response_with_original_citations(rewrite_run_result.output, response_parts)
+    # The rewrite only sees the response parts, so the buttons come from the original answer.
+    rewritten_model_output['quick_replies'] = run_result.output.with_indifferent_access[:quick_replies]
     replace_final_assistant_output(run_result.context[:conversation_history], rewritten_model_output)
     replace_final_assistant_output(run_result.messages, rewritten_model_output)
     run_result.output = rewritten_model_output
@@ -51,9 +53,7 @@ class Cosmos::Assistant::ResponseRewriter
 
     original_citation_indexes = original_parts.pluck('citation_indexes')
     rewritten_citation_indexes = rewritten_parts.pluck('citation_indexes')
-    if @assistant.citations_enabled? && rewritten_citation_indexes != original_citation_indexes
-      raise 'Cosmos response rewrite changed the response part citation order'
-    end
+    raise 'Cosmos response rewrite changed the response part citation order' if @assistant.citations_enabled? && rewritten_citation_indexes != original_citation_indexes
 
     rewritten_model_output['response_parts'] = rewritten_parts.zip(original_parts).map do |rewritten_part, original_part|
       rewritten_part.merge('citation_indexes' => original_part['citation_indexes'])

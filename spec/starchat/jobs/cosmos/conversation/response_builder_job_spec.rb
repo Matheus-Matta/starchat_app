@@ -42,7 +42,7 @@ RSpec.describe Cosmos::Conversation::ResponseBuilderJob, type: :job do
       end
 
       it 'uses Cosmos::Llm::AssistantChatService' do
-        expect(Cosmos::Llm::AssistantChatService).to receive(:new).with(assistant: assistant)
+        expect(Cosmos::Llm::AssistantChatService).to receive(:new).with(assistant: assistant, conversation: conversation)
         expect(Cosmos::Assistant::AgentRunnerService).not_to receive(:new)
 
         described_class.perform_now(conversation, assistant)
@@ -279,6 +279,59 @@ RSpec.describe Cosmos::Conversation::ResponseBuilderJob, type: :job do
         expect(
           conversation.messages.last.additional_attributes[Cosmos::Assistant::ResponseParts::MESSAGE_ATTRIBUTE_KEY]
         ).to eq(v2_response_parts)
+      end
+
+      it 'answers with the message a sales step already sent instead of the model text' do
+        step_message = create(:message, conversation: conversation, account: account, inbox: conversation.inbox,
+                                        message_type: :outgoing, sender: assistant, content: 'Choose the delivery:')
+        allow(mock_agent_runner_service).to receive(:generate_response).and_return(
+          'response_parts' => v2_response_parts, 'response' => 'Ignored', 'reasoning' => 'Step', 'catalog_message_id' => step_message.id
+        )
+
+        expect { described_class.perform_now(conversation, assistant) }.not_to(change { conversation.messages.count })
+        expect(conversation.messages.last).to eq(step_message)
+        expect(account.reload.usage_limits[:cosmos][:responses][:consumed]).to eq(1)
+      end
+
+      it 'records a sales step reply even when the run was discarded' do
+        step_message = create(:message, conversation: conversation, account: account, inbox: conversation.inbox,
+                                        message_type: :outgoing, sender: assistant, content: 'Choose the delivery:')
+        allow(mock_agent_runner_service).to receive(:response_discarded?).and_return(true)
+        allow(mock_agent_runner_service).to receive(:generate_response).and_return(
+          'response_parts' => [], 'response' => '', 'reasoning' => 'Step', 'catalog_message_id' => step_message.id
+        )
+
+        expect { described_class.perform_now(conversation, assistant) }.not_to(change { conversation.messages.count })
+        expect(account.reload.usage_limits[:cosmos][:responses][:consumed]).to eq(1)
+      end
+
+      it 'sends the choices of a question as buttons' do
+        allow(mock_agent_runner_service).to receive(:generate_response).and_return(
+          'response_parts' => v2_response_parts, 'response' => 'How would you like to pay?', 'reasoning' => 'Asking',
+          'quick_replies' => ['Pix', 'Cartão de crédito', 'Pagar na entrega', 'Boleto']
+        )
+
+        described_class.perform_now(conversation, assistant)
+
+        message = conversation.messages.last
+        expect(message.content_type).to eq('input_select')
+        expect(message.content_attributes['items'].pluck('title')).to eq(['Pix', 'Cartão de crédito', 'Pagar na entrega'])
+      end
+
+      context 'when a WhatsApp reply is longer than a button message allows' do
+        let(:inbox) { create(:channel_whatsapp, account: account, sync_templates: false, validate_provider_config: false).inbox }
+
+        it 'sends it as plain text' do
+          long_text = 'a' * 1025
+          allow(mock_agent_runner_service).to receive(:generate_response).and_return(
+            'response_parts' => [{ 'text' => long_text, 'citation_indexes' => [] }], 'response' => long_text, 'reasoning' => 'Asking',
+            'quick_replies' => ['Pix']
+          )
+
+          described_class.perform_now(conversation, assistant)
+
+          expect(conversation.messages.last.content_type).to eq('text')
+        end
       end
 
       it 'increments usage response' do
@@ -713,15 +766,12 @@ RSpec.describe Cosmos::Conversation::ResponseBuilderJob, type: :job do
       end
 
       context 'when ActiveStorage::FileNotFoundError occurs' do
-        it 'handles file errors and triggers handoff' do
+        it 'retries without handing off' do
           allow(mock_message_builder).to receive(:generate_content)
             .and_raise(ActiveStorage::FileNotFoundError, 'Image file not found')
 
-          # For retryable errors, the job should handle them and proceed with handoff
-          described_class.perform_now(conversation, assistant)
-
-          # Verify handoff occurred due to repeated failures
-          expect(conversation.reload.status).to eq('open')
+          expect { described_class.perform_now(conversation, assistant) }.to have_enqueued_job(described_class)
+          expect(conversation.reload.status).to eq('pending')
         end
 
         it 'succeeds when no error occurs' do

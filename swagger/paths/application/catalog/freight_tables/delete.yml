@@ -1,0 +1,16 @@
+tags:
+- Catalog Freight
+operationId: delete-catalog-freight-table
+summary: Delete a freight table
+security:
+- userApiKey: []
+description: Administrators only.
+responses:
+  '200':
+    description: Success
+  '401':
+    description: Unauthorized
+    content:
+      application/json:
+        schema:
+          $ref: '#/components/schemas/bad_request_error'

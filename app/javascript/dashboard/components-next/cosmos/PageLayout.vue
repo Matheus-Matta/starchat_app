@@ -149,7 +149,7 @@ const handleCreateAssistant = () => {
 
                     <AssistantSwitcher
                       v-if="showAssistantSwitcherDropdown"
-                      class="absolute ltr:left-0 rtl:right-0 top-9"
+                      class="absolute start-0 top-9"
                       @close="showAssistantSwitcherDropdown = false"
                       @create-assistant="handleCreateAssistant"
                     />

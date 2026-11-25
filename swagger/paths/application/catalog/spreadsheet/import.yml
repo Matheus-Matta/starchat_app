@@ -1,0 +1,45 @@
+tags:
+- Catalog Spreadsheets
+operationId: import-catalog-spreadsheet
+summary: Import a catalog spreadsheet
+security:
+- userApiKey: []
+description: Imports an XLSX with the export tabs, or a CSV of products, in the background. Records are matched (categories by path, brands and
+  freight tables by name, products by reference or SKU, rules by id), so importing the same file again changes them instead of duplicating. Administrators
+  only.
+responses:
+  '200':
+    description: Success
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            id:
+              type: integer
+            status: &id001
+              type: string
+  '401':
+    description: Unauthorized
+    content:
+      application/json:
+        schema:
+          $ref: '#/components/schemas/bad_request_error'
+  '422':
+    description: Invalid data
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            message: *id001
+requestBody:
+  required: true
+  content:
+    multipart/form-data:
+      schema:
+        type: object
+        properties:
+          import_file:
+            type: string
+            format: binary

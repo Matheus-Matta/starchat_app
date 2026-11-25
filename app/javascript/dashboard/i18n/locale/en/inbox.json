@@ -26,7 +26,8 @@
       "SLA_MISSED_FIRST_RESPONSE": "SLA target first response missed for conversation",
       "SLA_MISSED_NEXT_RESPONSE": "SLA target next response missed for conversation",
       "SLA_MISSED_RESOLUTION": "SLA target resolution missed for conversation",
-      "INBOX_CONNECTION_UPDATE": "Inbox connection has been updated"
+      "INBOX_CONNECTION_UPDATE": "Inbox connection has been updated",
+      "COSMOS_SUPERVISION_ALERT": "A message broke the supervision rules"
     },
     "TYPES_NEXT": {
       "CONVERSATION_MENTION": "Mentioned",
@@ -39,7 +40,8 @@
       "ASSIGNED_CONVERSATION_NEW_MESSAGE": "New message",
       "SNOOZED_UNTIL": "Snoozed for {time}",
       "SNOOZED_ENDS": "Snooze ended",
-      "INBOX_CONNECTION_UPDATE": "Inbox Connection"
+      "INBOX_CONNECTION_UPDATE": "Inbox Connection",
+      "COSMOS_SUPERVISION_ALERT": "Supervision"
     },
     "NO_CONTENT": "No content available",
     "MENU_ITEM": {

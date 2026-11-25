@@ -21,6 +21,52 @@ RSpec.describe Catalog::ProductSearchService do
     expect(described_class.new(account: account, query: 'something to light the room').perform).to be_empty
   end
 
+  it 'matches every word anywhere in the product data, ignoring case and accents' do
+    living = account.catalog_categories.create!(name: 'Sala', parent: account.catalog_categories.create!(name: 'Móveis'))
+    sofa.update!(name: 'Sofá retrátil', category: living, brand: account.catalog_brands.create!(name: 'Casa Viva'),
+                 product_type: 'variable', variants_attributes: [{ id: sofa.default_variant.id, name: 'Cinza', options: { 'Cor' => 'Cinza' } }])
+    search = ->(query) { described_class.new(account: account, query: query).perform.to_a }
+    allow(embedding_service).to receive(:get_embedding).and_raise(Cosmos::Llm::EmbeddingService::EmbeddingsError)
+
+    expect([search.call('SOFA cinza'), search.call('moveis casa viva'), search.call('sofa azul')]).to eq([[sofa], [sofa], []])
+  end
+
+  describe 'codes the customer sends' do
+    let!(:rug) { account.catalog_products.create!(name: 'Rug', reference: 'TP-200', variants_attributes: [{ sku: 'PROD-4512-AZ', price: 1 }]) }
+
+    before { allow(embedding_service).to receive(:get_embedding).and_raise(Cosmos::Llm::EmbeddingService::EmbeddingsError) }
+
+    it 'finds a SKU or reference typed any way, first, and flags it' do
+      search = described_class.new(account: account, query: 'cód: prod 4512 az')
+
+      expect(search.perform.to_a).to eq([rug])
+      expect(search.exact_code_variants).to eq([rug.default_variant])
+      expect(described_class.new(account: account, query: 'ref tp200').exact_code_product_ids.pluck(:id)).to eq([rug.id])
+    end
+
+    it 'finds a numeric code inside a longer SKU without flagging it' do
+      search = described_class.new(account: account, query: '4512')
+
+      expect(search.perform.to_a).to eq([rug])
+      expect(search.exact_code_variants).to be_empty
+    end
+  end
+
+  it 'puts products named with the words before those that only mention them' do
+    kit = account.catalog_products.create!(name: 'Living room kit', description: 'With a gray fabric sofa',
+                                           variants_attributes: [{ sku: 'KIT', price: 1 }])
+    sofa.update!(product_type: 'variable', variants_attributes: [{ id: sofa.default_variant.id, name: 'Gray', options: { 'Color' => 'Gray' } }])
+    allow(embedding_service).to receive(:get_embedding).and_raise(Cosmos::Llm::EmbeddingService::EmbeddingsError)
+
+    expect(described_class.new(account: account, query: 'sofa gray').perform.to_a).to eq([sofa, kit])
+  end
+
+  it 'keeps the filters the caller applied' do
+    services = account.catalog_products.where(product_type: 'service')
+
+    expect(described_class.new(account: account, query: 'sofa', products: services).perform).to be_empty
+  end
+
   it 'indexes name, category, brand, options and description' do
     sofa.update!(description: '<p>Soft <b>gray</b> fabric</p>', category: account.catalog_categories.create!(name: 'Living'))
 

@@ -279,4 +279,27 @@ RSpec.describe 'Api::V1::Accounts::Cosmos::CustomTools', type: :request do
       end
     end
   end
+
+  describe 'POST /api/v1/accounts/{account.id}/cosmos/custom_tools/test' do
+    let(:test_url) { "/api/v1/accounts/#{account.id}/cosmos/custom_tools/test" }
+
+    before do
+      allow(SafeFetch).to receive(:fetch).and_yield(Struct.new(:tempfile).new(StringIO.new('{"ok":true}')))
+    end
+
+    it 'calls an allowed endpoint and returns its body' do
+      post test_url, params: { custom_tool: { endpoint_url: 'https://api.example.com/status' } }, headers: admin.create_new_auth_token, as: :json
+
+      expect(response).to have_http_status(:success)
+      expect(json_response[:body]).to eq('{"ok":true}')
+    end
+
+    it 'refuses an endpoint a saved tool could not use, without calling it' do
+      post test_url, params: { custom_tool: { endpoint_url: 'http://api.example.com/status' } }, headers: admin.create_new_auth_token, as: :json
+
+      expect(response).to have_http_status(:unprocessable_content)
+      expect(json_response[:error]).to include('HTTPS')
+      expect(SafeFetch).not_to have_received(:fetch)
+    end
+  end
 end

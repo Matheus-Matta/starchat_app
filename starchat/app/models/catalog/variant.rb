@@ -32,6 +32,7 @@ class Catalog::Variant < ApplicationRecord
   belongs_to :product, class_name: 'Catalog::Product', inverse_of: :variants
   has_many :kit_components, class_name: 'Catalog::KitComponent', dependent: :restrict_with_error, inverse_of: :variant
   has_many :cart_items, class_name: 'Catalog::CartItem', dependent: :nullify, inverse_of: :variant
+  has_many :order_items, class_name: 'Catalog::OrderItem', dependent: :nullify, inverse_of: :variant
   has_one_attached :image
 
   validates :sku, presence: true, uniqueness: { scope: :account_id }
@@ -51,6 +52,18 @@ class Catalog::Variant < ApplicationRecord
 
   def effective_price
     promotional_price || price
+  end
+
+  # The variant's own image, or the product's first one.
+  def display_image
+    image.attached? ? image : product.images.first
+  end
+
+  # Units that can still be sold, or nil when the stock isn't limited. A kit holds what its components allow.
+  def available_quantity
+    return stock_quantity if product.keeps_stock?
+
+    product.stock_quantity if product.kit?
   end
 
   private

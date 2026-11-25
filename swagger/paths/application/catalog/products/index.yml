@@ -1,0 +1,114 @@
+tags:
+- Catalog
+operationId: list-catalog-products
+summary: List Products
+security:
+- userApiKey: []
+description: Products of the catalog. Agents can read; only administrators change it.
+responses:
+  '200':
+    description: Success
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            payload:
+              type: array
+              items:
+                type: object
+                properties:
+                  id: &id003
+                    type: integer
+                  name: &id001
+                    type: string
+                  reference:
+                    type: string
+                    nullable: true
+                  product_type:
+                    type: string
+                    enum:
+                    - simple
+                    - variable
+                    - kit
+                    - service
+                  sale_method: *id001
+                  unit: *id001
+                  description:
+                    type: string
+                    nullable: true
+                  track_stock: &id002
+                    type: boolean
+                  active: *id002
+                  category:
+                    type: object
+                    properties:
+                      id: *id003
+                      name: *id001
+                      path: *id001
+                    nullable: true
+                  brand:
+                    type: object
+                    properties:
+                      id: *id003
+                      name: *id001
+                    nullable: true
+                  variants:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        id: *id003
+                        sku: *id001
+                        name:
+                          type: string
+                          nullable: true
+                        options:
+                          type: object
+                          additionalProperties: *id001
+                        price: &id004
+                          type: string
+                          description: Decimal as a string, e.g. "2499.00"
+                        promotional_price:
+                          type: string
+                          description: Decimal as a string, e.g. "2499.00"
+                          nullable: true
+                        stock_quantity: *id004
+                        available_quantity:
+                          type: string
+                          description: Decimal as a string, e.g. "2499.00"
+                          nullable: true
+                        active: *id002
+                        is_default: *id002
+  '401':
+    description: Unauthorized
+    content:
+      application/json:
+        schema:
+          $ref: '#/components/schemas/bad_request_error'
+parameters:
+- name: q
+  in: query
+  required: false
+  schema: *id001
+  description: Search by every word in name, codes, description, category, brand and variants; codes match ignoring case, spaces and punctuation
+- name: kind
+  in: query
+  required: false
+  schema:
+    type: string
+    enum:
+    - goods
+    - services
+  description: Only goods or only services
+- name: category_id
+  in: query
+  required: false
+  schema: *id003
+  description: Only this category and its subcategories
+- name: active
+  in: query
+  required: false
+  schema: *id002
+  description: Only active or inactive products
+- $ref: '#/components/parameters/page'

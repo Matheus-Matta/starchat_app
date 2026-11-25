@@ -10,12 +10,13 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.1].define(version: 2026_10_29_174956) do
+ActiveRecord::Schema[7.1].define(version: 2026_11_19_120000) do
   # These extensions should be enabled to support this database
   enable_extension "pg_stat_statements"
   enable_extension "pg_trgm"
   enable_extension "pgcrypto"
   enable_extension "plpgsql"
+  enable_extension "unaccent"
   enable_extension "vector"
 
   create_table "access_tokens", force: :cascade do |t|
@@ -457,6 +458,16 @@ ActiveRecord::Schema[7.1].define(version: 2026_10_29_174956) do
     t.datetime "sent_at"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "customer_document"
+    t.jsonb "delivery_address"
+    t.jsonb "billing_address"
+    t.jsonb "freight_options", default: [], null: false
+    t.jsonb "freight"
+    t.datetime "freight_quoted_at"
+    t.string "payment_method"
+    t.boolean "pay_on_delivery", default: false, null: false
+    t.decimal "change_for", precision: 14, scale: 2
+    t.string "checkout_step"
     t.index ["account_id"], name: "index_catalog_carts_on_account_id"
     t.index ["contact_id"], name: "index_catalog_carts_on_contact_id"
     t.index ["conversation_id"], name: "index_catalog_carts_one_open_per_conversation", unique: true, where: "((status)::text = 'open'::text)"
@@ -476,6 +487,68 @@ ActiveRecord::Schema[7.1].define(version: 2026_10_29_174956) do
     t.index ["parent_id"], name: "index_catalog_categories_on_parent_id"
   end
 
+  create_table "catalog_customer_addresses", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "contact_id", null: false
+    t.string "label", default: "", null: false
+    t.string "zip_code", null: false
+    t.string "street", null: false
+    t.string "number"
+    t.string "complement"
+    t.string "district"
+    t.string "city", null: false
+    t.string "city_ibge"
+    t.string "state", null: false
+    t.string "reference"
+    t.boolean "is_default", default: false, null: false
+    t.boolean "is_billing", default: false, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["contact_id"], name: "index_catalog_customer_addresses_on_contact_id"
+  end
+
+  create_table "catalog_customer_profiles", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "contact_id", null: false
+    t.string "person_type", default: "individual", null: false
+    t.string "document"
+    t.string "document_source"
+    t.boolean "billing_same_as_delivery", default: true, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id", "document"], name: "index_catalog_customer_profiles_on_account_id_and_document"
+    t.index ["contact_id"], name: "index_catalog_customer_profiles_on_contact_id", unique: true
+  end
+
+  create_table "catalog_freight_tables", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.string "name", null: false
+    t.string "kind", default: "zip_range", null: false
+    t.integer "lead_days", default: 0, null: false
+    t.string "origin_zip"
+    t.decimal "price_per_km", precision: 14, scale: 2
+    t.decimal "fixed_fee", precision: 14, scale: 2, default: "0.0", null: false
+    t.decimal "min_value", precision: 14, scale: 2, default: "0.0", null: false
+    t.decimal "max_distance_km", precision: 8, scale: 1
+    t.integer "position", default: 0, null: false
+    t.boolean "active", default: true, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index "account_id, lower((name)::text)", name: "index_catalog_freight_tables_uniqueness", unique: true
+  end
+
+  create_table "catalog_freight_zip_ranges", force: :cascade do |t|
+    t.bigint "freight_table_id", null: false
+    t.string "zip_start", null: false
+    t.string "zip_end", null: false
+    t.decimal "value", precision: 14, scale: 2, null: false
+    t.integer "lead_days"
+    t.string "label"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["freight_table_id"], name: "index_catalog_freight_zip_ranges_on_freight_table_id"
+  end
+
   create_table "catalog_kit_components", force: :cascade do |t|
     t.bigint "account_id", null: false
     t.bigint "kit_id", null: false
@@ -485,6 +558,84 @@ ActiveRecord::Schema[7.1].define(version: 2026_10_29_174956) do
     t.datetime "updated_at", null: false
     t.index ["kit_id", "variant_id"], name: "index_catalog_kit_components_on_kit_id_and_variant_id", unique: true
     t.index ["variant_id"], name: "index_catalog_kit_components_on_variant_id"
+  end
+
+  create_table "catalog_order_items", force: :cascade do |t|
+    t.bigint "order_id", null: false
+    t.bigint "variant_id"
+    t.bigint "parent_item_id"
+    t.integer "position", default: 0, null: false
+    t.string "kind", default: "product", null: false
+    t.string "sku", null: false
+    t.string "name", null: false
+    t.string "unit"
+    t.decimal "quantity", precision: 14, scale: 3, default: "1.0", null: false
+    t.decimal "unit_price", precision: 14, scale: 2, null: false
+    t.decimal "total", precision: 14, scale: 2, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["order_id"], name: "index_catalog_order_items_on_order_id"
+    t.index ["parent_item_id"], name: "index_catalog_order_items_on_parent_item_id"
+    t.index ["variant_id"], name: "index_catalog_order_items_on_variant_id"
+  end
+
+  create_table "catalog_order_payments", force: :cascade do |t|
+    t.bigint "order_id", null: false
+    t.bigint "created_by_id"
+    t.string "payment_method", null: false
+    t.decimal "amount", precision: 14, scale: 2, null: false
+    t.decimal "tendered_amount", precision: 14, scale: 2
+    t.decimal "change_amount", precision: 14, scale: 2, default: "0.0", null: false
+    t.string "reference"
+    t.datetime "paid_at", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["order_id"], name: "index_catalog_order_payments_on_order_id"
+  end
+
+  create_table "catalog_orders", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.integer "number", null: false
+    t.bigint "conversation_id"
+    t.bigint "contact_id"
+    t.bigint "inbox_id"
+    t.bigint "cart_id"
+    t.bigint "created_by_id"
+    t.bigint "seller_id"
+    t.string "source", null: false
+    t.string "status", default: "open", null: false
+    t.string "payment_status", default: "pending", null: false
+    t.string "fulfillment_status", default: "pending", null: false
+    t.string "overall_status", default: "open", null: false
+    t.string "customer_name"
+    t.string "customer_document"
+    t.jsonb "delivery_address"
+    t.jsonb "billing_address"
+    t.jsonb "freight"
+    t.decimal "subtotal", precision: 14, scale: 2, default: "0.0", null: false
+    t.decimal "discount", precision: 14, scale: 2, default: "0.0", null: false
+    t.decimal "freight_value", precision: 14, scale: 2, default: "0.0", null: false
+    t.decimal "total", precision: 14, scale: 2, default: "0.0", null: false
+    t.decimal "paid_amount", precision: 14, scale: 2, default: "0.0", null: false
+    t.text "notes"
+    t.text "cancel_reason"
+    t.datetime "customer_ordered_at"
+    t.datetime "confirmed_at"
+    t.datetime "ready_at"
+    t.datetime "shipped_at"
+    t.datetime "delivered_at"
+    t.datetime "cancelled_at"
+    t.jsonb "history", default: [], null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.string "payment_method"
+    t.boolean "pay_on_delivery", default: false, null: false
+    t.decimal "change_for", precision: 14, scale: 2
+    t.jsonb "checkout"
+    t.index ["account_id", "number"], name: "index_catalog_orders_on_account_id_and_number", unique: true
+    t.index ["account_id", "overall_status", "created_at"], name: "idx_on_account_id_overall_status_created_at_598c500427"
+    t.index ["contact_id"], name: "index_catalog_orders_on_contact_id"
+    t.index ["conversation_id"], name: "index_catalog_orders_on_conversation_id"
   end
 
   create_table "catalog_products", force: :cascade do |t|
@@ -562,6 +713,25 @@ ActiveRecord::Schema[7.1].define(version: 2026_10_29_174956) do
     t.index ["account_id", "sku"], name: "index_catalog_variants_on_account_id_and_sku", unique: true
     t.index ["product_id"], name: "index_catalog_variants_on_product_id"
     t.index ["product_id"], name: "index_catalog_variants_one_default", unique: true, where: "is_default"
+  end
+
+  create_table "catalog_zip_coordinates", force: :cascade do |t|
+    t.string "zip_code", null: false
+    t.decimal "latitude", precision: 10, scale: 7, null: false
+    t.decimal "longitude", precision: 10, scale: 7, null: false
+    t.string "source", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["zip_code"], name: "index_catalog_zip_coordinates_on_zip_code", unique: true
+  end
+
+  create_table "catalog_zip_distances", force: :cascade do |t|
+    t.string "origin", null: false
+    t.string "destination", null: false
+    t.decimal "km", precision: 8, scale: 1, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["origin", "destination"], name: "index_catalog_zip_distances_on_origin_and_destination", unique: true
   end
 
   create_table "categories", force: :cascade do |t|
@@ -1004,8 +1174,11 @@ ActiveRecord::Schema[7.1].define(version: 2026_10_29_174956) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.integer "assistant_id"
+    t.integer "thread_type", default: 0, null: false
+    t.bigint "conversation_id"
     t.index ["account_id"], name: "index_copilot_threads_on_account_id"
     t.index ["assistant_id"], name: "index_copilot_threads_on_assistant_id"
+    t.index ["user_id", "assistant_id", "thread_type"], name: "idx_on_user_id_assistant_id_thread_type_db260c667c"
     t.index ["user_id"], name: "index_copilot_threads_on_user_id"
   end
 
@@ -1037,6 +1210,7 @@ ActiveRecord::Schema[7.1].define(version: 2026_10_29_174956) do
     t.jsonb "config", default: {}, null: false
     t.jsonb "response_guidelines", default: []
     t.jsonb "guardrails", default: []
+    t.jsonb "supervision_rules", default: [], null: false
     t.index ["account_id"], name: "index_cosmos_assistants_on_account_id"
   end
 
@@ -1123,7 +1297,7 @@ ActiveRecord::Schema[7.1].define(version: 2026_10_29_174956) do
     t.datetime "updated_at", null: false
     t.index ["cosmos_assistant_id", "inbox_id"], name: "index_cosmos_inboxes_on_cosmos_assistant_id_and_inbox_id", unique: true
     t.index ["cosmos_assistant_id"], name: "index_cosmos_inboxes_on_cosmos_assistant_id"
-    t.index ["inbox_id"], name: "index_cosmos_inboxes_on_inbox_id"
+    t.index ["inbox_id"], name: "index_cosmos_inboxes_on_inbox_id", unique: true
   end
 
   create_table "cosmos_message_reports", force: :cascade do |t|
@@ -1137,7 +1311,7 @@ ActiveRecord::Schema[7.1].define(version: 2026_10_29_174956) do
     t.datetime "updated_at", null: false
     t.index ["account_id"], name: "index_cosmos_message_reports_on_account_id"
     t.index ["conversation_id"], name: "index_cosmos_message_reports_on_conversation_id"
-    t.index ["message_id"], name: "index_cosmos_message_reports_on_message_id"
+    t.index ["message_id", "user_id"], name: "index_cosmos_message_reports_on_message_id_and_user_id", unique: true
     t.index ["user_id"], name: "index_cosmos_message_reports_on_user_id"
   end
 
@@ -1924,6 +2098,7 @@ ActiveRecord::Schema[7.1].define(version: 2026_10_29_174956) do
   add_foreign_key "campaign_recipients", "campaigns", on_delete: :cascade
   add_foreign_key "campaign_recipients", "contacts", on_delete: :cascade
   add_foreign_key "campaign_recipients", "inboxes", on_delete: :cascade
+  add_foreign_key "catalog_freight_zip_ranges", "catalog_freight_tables", column: "freight_table_id", on_delete: :cascade
   add_foreign_key "contact_responsible_agents", "contacts"
   add_foreign_key "contact_responsible_agents", "users"
   add_foreign_key "conversation_flows", "accounts"
@@ -1933,6 +2108,7 @@ ActiveRecord::Schema[7.1].define(version: 2026_10_29_174956) do
   add_foreign_key "inbox_conversation_flows", "inboxes"
   add_foreign_key "inboxes", "portals"
   add_foreign_key "inboxes", "protocol_policies"
+  add_foreign_key "llm_usage_records", "accounts"
   add_foreign_key "protocol_comments", "accounts"
   add_foreign_key "protocol_comments", "protocols"
   add_foreign_key "protocol_comments", "users"

@@ -1,8 +1,9 @@
 <script setup>
-import { computed, watch, ref, nextTick, onMounted } from 'vue';
+import { computed, watch, ref, nextTick } from 'vue';
 import { useMapGetter, useStore } from 'dashboard/composables/store';
 import { useRoute } from 'vue-router';
 import { FEATURE_FLAGS } from 'dashboard/featureFlags';
+import { useAbortableRequest } from 'dashboard/composables/useAbortableRequest';
 
 import DeleteDialog from 'dashboard/components-next/cosmos/pageComponents/DeleteDialog.vue';
 import PageLayout from 'dashboard/components-next/cosmos/PageLayout.vue';
@@ -47,11 +48,17 @@ const handleCreateClose = () => {
   selectedInbox.value = null;
 };
 
-const assistantId = Number(route.params.assistantId);
-onMounted(() =>
-  store.dispatch('cosmosInboxes/get', {
-    assistantId: assistantId,
-  })
+const assistantId = computed(() => Number(route.params.assistantId));
+// Switching assistants cancels the previous fetch so its reply can't
+// overwrite the new assistant's inboxes.
+const { run: runInboxesRequest } = useAbortableRequest();
+watch(
+  assistantId,
+  id =>
+    runInboxesRequest(signal =>
+      store.dispatch('cosmosInboxes/get', { assistantId: id, signal })
+    ),
+  { immediate: true }
 );
 </script>
 

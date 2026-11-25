@@ -6,11 +6,6 @@ class Cosmos::BaseTaskService
   TOKEN_LIMIT = 400_000
   GPT_MODEL = Llm::Config::DEFAULT_MODEL
 
-  def self.inherited(subclass)
-    super
-    subclass.prepend_mod_with('Cosmos::BaseTaskService')
-  end
-
   pattr_initialize [:account!, { conversation_display_id: nil }]
 
   private
@@ -23,18 +18,7 @@ class Cosmos::BaseTaskService
     @conversation ||= account.conversations.find_by(display_id: conversation_display_id)
   end
 
-  def api_base
-    endpoint = InstallationConfig.find_by(name: 'COSMOS_OPEN_AI_ENDPOINT')&.value.presence || 'https://api.openai.com/'
-    endpoint = endpoint.chomp('/')
-    "#{endpoint}/v1"
-  end
-
-  def make_api_call(model:, messages:, schema: nil, tools: [])
-  end
-
   def make_api_call(messages:, model: nil, feature: nil, schema: nil, tools: [])
-    # Community edition prerequisite checks
-    # Enterprise module handles these with more specific error messages (cloud vs self-hosted)
     return { error: I18n.t('cosmos.disabled'), error_code: 403 } unless cosmos_tasks_enabled?
     return { error: I18n.t('cosmos.api_key_missing'), error_code: 401 } unless api_key_configured?
 
@@ -63,7 +47,7 @@ class Cosmos::BaseTaskService
   def execute_ruby_llm_request(model:, messages:, schema: nil, tools: [])
     credential = llm_credential
 
-    Llm::Config.with_api_key(credential[:api_key], api_base: api_base) do |context|
+    Llm::Config.with_api_key(credential[:api_key], api_base: Llm::Config.api_base(own_key: credential[:source] != :system)) do |context|
       chat = build_chat(context, model: model, messages: messages, schema: schema, tools: tools)
 
       conversation_messages = messages.reject { |m| m[:role] == 'system' }
@@ -74,7 +58,7 @@ class Cosmos::BaseTaskService
     end
   rescue StandardError => e
     capture_llm_exception(e, credential: credential)
-    { error: e.message, request_messages: messages }
+    { error: I18n.t('cosmos.task_failed'), request_messages: messages }
   end
 
   def build_chat(context, model:, messages:, schema: nil, tools: [])
@@ -135,8 +119,8 @@ class Cosmos::BaseTaskService
     conversation.messages
                 .where(message_type: [:incoming, :outgoing])
                 .where(private: false)
-                .reorder('id desc')
-                .each do |message|
+                .reorder(nil)
+                .find_each(order: :desc) do |message|
       content = message.content_for_llm
       next if content.blank?
       break if character_count + content.length > TOKEN_LIMIT
@@ -150,15 +134,6 @@ class Cosmos::BaseTaskService
 
   def cosmos_tasks_enabled?
     account.feature_enabled?('cosmos_tasks')
-  end
-
-  # Extension point consulted by the Enterprise quota wrapper. Subclasses
-  # whose calls should not consume cosmos_responses should override this to
-  # return false. When false, the wrapper neither blocks the call on an
-  # exhausted cosmos_responses quota nor decrements it on success — the call
-  # participates in the quota system in neither direction.
-  def counts_toward_usage?
-    %i[hook account].exclude?(llm_credential&.dig(:source))
   end
 
   def api_key_configured?
@@ -229,5 +204,3 @@ class Cosmos::BaseTaskService
     user_msg ? user_msg[:content] : nil
   end
 end
-
-Cosmos::BaseTaskService.prepend_mod_with('Cosmos::BaseTaskService')

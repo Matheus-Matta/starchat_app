@@ -49,7 +49,6 @@ RSpec.describe Cosmos::Documents::ScheduleSyncsJob, type: :job do
     end
   end
 
-
   context 'when an available document has backfilled sync metadata' do
     it 'leaves it alone when last synced within the configured cadence' do
       create(
@@ -156,7 +155,7 @@ RSpec.describe Cosmos::Documents::ScheduleSyncsJob, type: :job do
         sync_execution_delay = 12_345.seconds
 
         clear_enqueued_jobs
-        allow(job).to receive(:rand).with(0..described_class::WEEKLY_SYNC_JITTER.to_i).and_return(sync_execution_delay.to_i)
+        allow(job).to receive(:rand).with(0..described_class::LONG_INTERVAL_SYNC_JITTER.to_i).and_return(sync_execution_delay.to_i)
 
         expect { job.perform }
           .to sync_job_for(document)

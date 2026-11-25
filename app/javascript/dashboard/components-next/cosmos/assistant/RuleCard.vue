@@ -61,12 +61,12 @@ const saveEdit = () => {
 <template>
   <CardLayout
     selectable
-    class="relative [&>div]:!py-5 [&>div]:ltr:!pr-4 [&>div]:rtl:!pl-4"
+    class="relative [&>div]:!py-5 [&>div]:!pe-4"
     layout="row"
     @mouseenter="emit('hover', true)"
     @mouseleave="emit('hover', false)"
   >
-    <div v-show="selectable" class="absolute top-6 ltr:left-3 rtl:right-3">
+    <div v-show="selectable" class="absolute top-6 start-3">
       <Checkbox v-model="modelValue" />
     </div>
     <InlineInput

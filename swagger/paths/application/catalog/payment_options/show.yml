@@ -1,0 +1,51 @@
+tags:
+- Catalog Orders
+operationId: get-catalog-payment-options
+summary: Get the payment options
+security:
+- userApiKey: []
+description: 'The three ways customers pay in conversations: Pix and credit card through Mercado Pago, and paying on delivery.'
+responses:
+  '200':
+    description: Success
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            checkout_active:
+              type: boolean
+              description: Mercado Pago is connected
+            webhook_url:
+              type: string
+              description: URL to set as the Order webhook in Mercado Pago
+            options:
+              type: array
+              items:
+                type: object
+                properties:
+                  key:
+                    type: string
+                    enum:
+                    - pix
+                    - credit_card
+                    - on_delivery
+                  label:
+                    type: string
+                  enabled:
+                    type: boolean
+                  requires_checkout:
+                    type: boolean
+                    description: Needs Mercado Pago connected
+                  available:
+                    type: boolean
+                    description: Offered to customers now
+                  max_installments:
+                    type: integer
+                    description: Credit card only
+  '401':
+    description: Unauthorized
+    content:
+      application/json:
+        schema:
+          $ref: '#/components/schemas/bad_request_error'

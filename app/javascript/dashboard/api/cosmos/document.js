@@ -6,7 +6,7 @@ class CosmosDocument extends ApiClient {
     super('cosmos/documents', { accountScoped: true });
   }
 
-  get({ page = 1, searchKey, assistantId, filter, source, sort } = {}) {
+  get({ page = 1, searchKey, assistantId, filter, source, sort, signal } = {}) {
     return axios.get(this.url, {
       params: {
         page,
@@ -16,6 +16,7 @@ class CosmosDocument extends ApiClient {
         source,
         sort,
       },
+      signal,
     });
   }
 

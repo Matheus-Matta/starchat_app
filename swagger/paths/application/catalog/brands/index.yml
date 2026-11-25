@@ -1,0 +1,32 @@
+tags:
+- Catalog
+operationId: list-catalog-brands
+summary: List Brands
+security:
+- userApiKey: []
+description: Brands of the catalog. Agents can read; only administrators change it.
+responses:
+  '200':
+    description: Success
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            payload:
+              type: array
+              items:
+                type: object
+                properties:
+                  id:
+                    type: integer
+                  name:
+                    type: string
+                  active:
+                    type: boolean
+  '401':
+    description: Unauthorized
+    content:
+      application/json:
+        schema:
+          $ref: '#/components/schemas/bad_request_error'

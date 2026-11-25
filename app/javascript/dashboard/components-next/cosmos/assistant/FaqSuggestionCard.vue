@@ -16,6 +16,11 @@ const props = defineProps({
     type: Boolean,
     default: false,
   },
+  // Review, approve and dismiss are administrator-only actions.
+  canManage: {
+    type: Boolean,
+    default: false,
+  },
 });
 
 const emit = defineEmits(['approve', 'dismiss', 'review']);
@@ -61,6 +66,7 @@ const language = computed(() =>
         </h3>
       </div>
       <Button
+        v-if="canManage"
         :label="$t('COSMOS.FAQ_SUGGESTIONS.REVIEW')"
         icon="i-lucide-list-collapse"
         size="sm"
@@ -91,7 +97,7 @@ const language = computed(() =>
         </span>
       </div>
 
-      <div class="flex items-center gap-2">
+      <div v-if="canManage" class="flex items-center gap-2">
         <Button
           :label="$t('COSMOS.FAQ_SUGGESTIONS.DISMISS')"
           icon="i-lucide-circle-x"

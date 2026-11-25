@@ -1,5 +1,7 @@
 class Api::V1::Accounts::Conversations::CatalogCartsController < Api::V1::Accounts::Conversations::BaseController
-  before_action :ensure_catalog_enabled!
+  include ::Catalog::FeatureCheck
+
+  rescue_from CustomExceptions::Catalog::CartError, with: :render_error_response
   before_action :fetch_item, only: [:update_item, :remove_item]
 
   def show
@@ -32,10 +34,42 @@ class Api::V1::Accounts::Conversations::CatalogCartsController < Api::V1::Accoun
 
   def send_products
     variants = Current.account.catalog_variants.includes(product: :category).find(params.require(:variant_ids))
-    Catalog::ProductMessageService.new(conversation: @conversation, variants: variants, sender: Current.user, text: params[:text]).perform
+    whole_catalog = ActiveModel::Type::Boolean.new.cast(params[:whole_catalog])
+    Catalog::ProductMessageService.new(conversation: @conversation, variants: variants, sender: Current.user, text: params[:text],
+                                       whole_catalog: whole_catalog).perform
+    if Current.account.catalog_send_product_photos && !whole_catalog
+      variants.each { |variant| Catalog::ProductPhotosService.new(conversation: @conversation, variant: variant, sender: Current.user).perform }
+    end
     head :ok
   rescue ArgumentError => e
     render json: { error: e.message }, status: :unprocessable_entity
+  end
+
+  def choose_freight
+    Catalog::CartDeliveryService.new(cart: cart_service.cart).choose(params.require(:table_id))
+    render_cart
+  end
+
+  def choose_payment
+    cart_service.choose_payment(payment_method: params[:payment_method], pay_on_delivery: params[:pay_on_delivery],
+                                change_for: params[:change_for])
+    render_cart
+  end
+
+  # Quotes again now, for an agent who just changed the address or the freight tables.
+  # Without an open cart there is nothing to deliver, and none is opened for it.
+  def refresh_freight
+    cart = Catalog::Cart.open_for(@conversation)
+    Catalog::CartDeliveryService.new(cart: cart).refresh if cart
+    render_cart
+  end
+
+  def create_order
+    cart = Catalog::Cart.open_for(@conversation)
+    raise CustomExceptions::Catalog::OrderError.new(reason: :empty_cart) unless cart
+
+    @order = Catalog::OrderCreationService.new(cart: cart, source: 'agent', user: Current.user).perform
+    render 'api/v1/accounts/catalog/orders/show'
   end
 
   def close
@@ -57,11 +91,5 @@ class Api::V1::Accounts::Conversations::CatalogCartsController < Api::V1::Accoun
 
   def fetch_item
     @item = cart_service.cart.items.find(params[:item_id])
-  end
-
-  def ensure_catalog_enabled!
-    return if Current.account.feature_enabled?('catalog')
-
-    render json: { error: I18n.t('errors.catalog.disabled') }, status: :forbidden
   end
 end

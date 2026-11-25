@@ -1,0 +1,16 @@
+tags:
+- Contact Sales Details
+operationId: delete-contact-address
+summary: Delete an address of a contact
+security:
+- userApiKey: []
+description: Another address becomes the delivery address.
+responses:
+  '200':
+    description: Success
+  '401':
+    description: Unauthorized
+    content:
+      application/json:
+        schema:
+          $ref: '#/components/schemas/bad_request_error'

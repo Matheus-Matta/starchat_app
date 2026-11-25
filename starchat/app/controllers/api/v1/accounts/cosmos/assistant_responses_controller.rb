@@ -32,7 +32,10 @@ class Api::V1::Accounts::Cosmos::AssistantResponsesController < Api::V1::Account
 
   def update
     @response.assistant = @assistant if response_params.key?(:assistant_id)
-    @response.update!(response_params.except(:assistant_id))
+    @response.assign_attributes(response_params.except(:assistant_id))
+    # Marks the FAQ as human-edited so document re-syncs keep it.
+    @response.edited = true if @response.question_changed? || @response.answer_changed?
+    @response.save!
   end
 
   def destroy
@@ -69,7 +72,7 @@ class Api::V1::Accounts::Cosmos::AssistantResponsesController < Api::V1::Account
     end
 
     if permitted_params[:search].present?
-      search_term = "%#{permitted_params[:search]}%"
+      search_term = "%#{ActiveRecord::Base.sanitize_sql_like(permitted_params[:search])}%"
       base_query = base_query.where(
         'question ILIKE :search OR answer ILIKE :search',
         search: search_term

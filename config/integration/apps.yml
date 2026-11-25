@@ -23,6 +23,38 @@ dashboard_apps:
   i18n_key: dashboard_apps
   hook_type: account
   allow_multiple_hooks: true
+mercado_pago:
+  id: mercado_pago
+  logo: mercado_pago.png
+  i18n_key: mercado_pago
+  action: /mercado_pago
+  hook_type: account
+  allow_multiple_hooks: false
+  settings_json_schema:
+    {
+      'type': 'object',
+      'properties': { 'access_token': { 'type': 'string' }, 'webhook_secret': { 'type': 'string' } },
+      'required': ['access_token', 'webhook_secret'],
+      'additionalProperties': false,
+    }
+  settings_form_schema:
+    [
+      {
+        'label': 'Access Token',
+        'type': 'password',
+        'name': 'access_token',
+        'validation': 'required',
+        'help': 'Mercado Pago > Your integrations > your Checkout Pro app > Production credentials. It starts with APP_USR-',
+      },
+      {
+        'label': 'Webhook secret',
+        'type': 'password',
+        'name': 'webhook_secret',
+        'validation': 'required',
+        'help': 'Your integrations > your app > Webhooks: paste the URL shown in Catalog > Payments, check the Order (Mercado Pago) event, save and copy the secret signature',
+      },
+    ]
+  visible_properties: []
 openai:
   id: openai
   logo: openai.png

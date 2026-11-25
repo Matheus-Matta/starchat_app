@@ -1,0 +1,127 @@
+tags:
+- Catalog
+operationId: create-catalog-product
+summary: Create a product
+security:
+- userApiKey: []
+description: Administrators only.
+requestBody:
+  required: true
+  content:
+    application/json:
+      schema:
+        type: object
+        properties:
+          product:
+            type: object
+            properties:
+              name: &id001
+                type: string
+              reference: *id001
+              product_type: *id001
+              sale_method: *id001
+              unit: *id001
+              description: *id001
+              category_id: &id002
+                type: integer
+              brand_id: *id002
+              track_stock: &id003
+                type: boolean
+              active: *id003
+              variants_attributes:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    id: *id002
+                    sku: *id001
+                    name: *id001
+                    options:
+                      type: object
+                    price: &id004
+                      type: string
+                      description: Decimal as a string, e.g. "2499.00"
+                    promotional_price: *id004
+                    stock_quantity: *id004
+                    active: *id003
+                    is_default: *id003
+                    _destroy: *id003
+responses:
+  '200':
+    description: Success
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            id: *id002
+            name: *id001
+            reference:
+              type: string
+              nullable: true
+            product_type:
+              type: string
+              enum:
+              - simple
+              - variable
+              - kit
+              - service
+            sale_method: *id001
+            unit: *id001
+            description:
+              type: string
+              nullable: true
+            track_stock: *id003
+            active: *id003
+            category:
+              type: object
+              properties:
+                id: *id002
+                name: *id001
+                path: *id001
+              nullable: true
+            brand:
+              type: object
+              properties:
+                id: *id002
+                name: *id001
+              nullable: true
+            variants:
+              type: array
+              items:
+                type: object
+                properties:
+                  id: *id002
+                  sku: *id001
+                  name:
+                    type: string
+                    nullable: true
+                  options:
+                    type: object
+                    additionalProperties: *id001
+                  price: *id004
+                  promotional_price:
+                    type: string
+                    description: Decimal as a string, e.g. "2499.00"
+                    nullable: true
+                  stock_quantity: *id004
+                  available_quantity:
+                    type: string
+                    description: Decimal as a string, e.g. "2499.00"
+                    nullable: true
+                  active: *id003
+                  is_default: *id003
+  '401':
+    description: Unauthorized
+    content:
+      application/json:
+        schema:
+          $ref: '#/components/schemas/bad_request_error'
+  '422':
+    description: Invalid data
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            message: *id001

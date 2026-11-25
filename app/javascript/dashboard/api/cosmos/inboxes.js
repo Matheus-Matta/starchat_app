@@ -6,8 +6,8 @@ class CosmosInboxes extends ApiClient {
     super('cosmos/assistants', { accountScoped: true });
   }
 
-  get({ assistantId } = {}) {
-    return axios.get(`${this.url}/${assistantId}/inboxes`);
+  get({ assistantId, signal } = {}) {
+    return axios.get(`${this.url}/${assistantId}/inboxes`, { signal });
   }
 
   create(params = {}) {

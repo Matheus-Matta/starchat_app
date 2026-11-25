@@ -1,15 +1,64 @@
-# frozen_string_literal: true
+class Cosmos::CsatUtilityAnalysisService < Cosmos::BaseTaskService
+  CLASSIFICATIONS = %w[LIKELY_UTILITY LIKELY_MARKETING UNCLEAR].freeze
 
-class Cosmos::CsatUtilityAnalysisService
-  def initialize(account:, message:, button_text: nil, language: 'en', baseline: nil)
-    @account = account
-    @message = message
-    @button_text = button_text
-    @language = language
-    @baseline = baseline
-  end
+  pattr_initialize [:account!, :message!, { button_text: nil, language: 'en', baseline: {} }]
 
   def perform
-    { error: 'Not implemented' }
+    api_response = make_api_call(
+      feature: 'editor',
+      messages: [
+        { role: 'system', content: system_prompt },
+        { role: 'user', content: message }
+      ]
+    )
+
+    return api_response if api_response[:error]
+
+    build_result(api_response[:message])
+  end
+
+  private
+
+  def build_result(response_message)
+    parsed = parse_json_response(response_message)
+    return { error: 'Invalid LLM response format' } if parsed.blank?
+
+    {
+      classification: normalize_classification(parsed['classification']),
+      optimized_message: parsed['optimized_message'].presence || baseline[:optimized_message],
+      message: response_message
+    }
+  end
+
+  def system_prompt
+    Liquid::Template.parse(prompt_from_file('csat_utility_analysis')).render(
+      'message' => message.to_s,
+      'button_text' => button_text.to_s,
+      'language' => language.to_s,
+      'baseline_classification' => baseline[:classification].to_s
+    )
+  end
+
+  def parse_json_response(content)
+    raw = content.to_s.strip
+    json = raw.match(/```json\s*(.*?)\s*```/m)&.captures&.first || raw
+    JSON.parse(json)
+  rescue JSON::ParserError
+    nil
+  end
+
+  def normalize_classification(value)
+    normalized = value.to_s.upcase
+    return normalized if CLASSIFICATIONS.include?(normalized)
+
+    baseline[:classification].presence || 'UNCLEAR'
+  end
+
+  def event_name
+    'csat_utility_analysis'
+  end
+
+  def use_account_openai_hook?
+    true
   end
 end

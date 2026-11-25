@@ -29,15 +29,15 @@ RSpec.describe Cosmos::Llm::AssistantFalsePromiseService do
       ]
     end
 
-    it 'uses the detector model even when the assistant feature model is overridden' do
+    it 'uses the assistant feature model' do
       account.update!(cosmos_models: { 'assistant' => 'gpt-5-mini' })
 
-      expect(RubyLLM).to receive(:chat).with(hash_including(model: 'gpt-5.2')).and_return(mock_chat)
+      expect(RubyLLM).to receive(:chat).with(hash_including(model: 'gpt-5-mini')).and_return(mock_chat)
       allow(mock_chat).to receive(:ask).and_return(mock_response)
 
       result = service.detect(message_history: message_history, assistant_response: 'Try restarting the app.')
 
-      expect(result).to include('model' => 'gpt-5.2')
+      expect(result).to include('model' => 'gpt-5-mini')
     end
 
     it 'uses the false promise schema and detector prompt' do

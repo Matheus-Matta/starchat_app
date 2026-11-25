@@ -1,0 +1,288 @@
+tags:
+- Catalog Orders
+operationId: remove-catalog-order-payment
+summary: Remove a payment
+security:
+- userApiKey: []
+description: Removes a payment registered by mistake or refunded.
+responses:
+  '200':
+    description: Success
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            id: &id003
+              type: integer
+            number:
+              type: integer
+              description: Sequential per account
+            source:
+              type: string
+              enum:
+              - agent
+              - ai
+            status:
+              type: string
+              enum:
+              - open
+              - confirmed
+              - cancelled
+            payment_status:
+              type: string
+              enum:
+              - pending
+              - partial
+              - paid
+              - cancelled
+            fulfillment_status:
+              type: string
+              enum:
+              - pending
+              - ready
+              - shipped
+              - delivered
+              - picked_up
+              - cancelled
+            overall_status:
+              type: string
+              enum:
+              - open
+              - awaiting_payment
+              - awaiting_picking
+              - ready
+              - in_transit
+              - completed
+              - cancelled
+            delivers:
+              type: boolean
+              description: False when the customer picks the order up at the store
+            conversation_id:
+              type: integer
+              nullable: true
+            contact_id:
+              type: integer
+              nullable: true
+            seller_name:
+              type: string
+              nullable: true
+            customer_name:
+              type: string
+              nullable: true
+            customer_document:
+              type: string
+              nullable: true
+            delivery_address:
+              type: object
+              properties: &id002
+                zip_code: &id001
+                  type: string
+                street: *id001
+                number:
+                  type: string
+                  nullable: true
+                complement:
+                  type: string
+                  nullable: true
+                district:
+                  type: string
+                  nullable: true
+                city: *id001
+                city_ibge:
+                  type: string
+                  nullable: true
+                state: *id001
+                reference:
+                  type: string
+                  nullable: true
+                label: *id001
+              nullable: true
+            billing_address:
+              type: object
+              properties: *id002
+              nullable: true
+            freight:
+              type: object
+              properties:
+                table_id: *id003
+                name: *id001
+                value: &id004
+                  type: string
+                  description: Decimal as a string, e.g. "2499.00"
+                lead_days:
+                  type: integer
+                  nullable: true
+                detail:
+                  type: string
+                  nullable: true
+              nullable: true
+            subtotal: *id004
+            discount: *id004
+            freight_value: *id004
+            total: *id004
+            paid_amount: *id004
+            balance_due: *id004
+            payment_method:
+              type: string
+              enum: &id005
+              - pix
+              - cash
+              - credit_card
+              - debit_card
+              - bank_slip
+              - bank_transfer
+              - voucher
+              - other
+              nullable: true
+            pay_on_delivery:
+              type: boolean
+              description: The customer pays on delivery or at pickup
+            change_for:
+              type: string
+              description: In cash, the amount the customer needs change for
+              nullable: true
+            notes:
+              type: string
+              nullable: true
+            cancel_reason:
+              type: string
+              nullable: true
+            customer_ordered_at:
+              type: string
+              nullable: true
+            confirmed_at:
+              type: string
+              nullable: true
+            ready_at:
+              type: string
+              nullable: true
+            shipped_at:
+              type: string
+              nullable: true
+            delivered_at:
+              type: string
+              nullable: true
+            cancelled_at:
+              type: string
+              nullable: true
+            created_at: *id001
+            history:
+              type: array
+              items:
+                type: object
+                properties:
+                  event:
+                    type: string
+                    enum:
+                    - created
+                    - confirmed
+                    - payment
+                    - payment_removed
+                    - attachment
+                    - attachment_removed
+                    - ready
+                    - shipped
+                    - delivered
+                    - picked_up
+                    - cancelled
+                  user_name:
+                    type: string
+                    nullable: true
+                  source:
+                    type: string
+                    nullable: true
+                  detail:
+                    type: string
+                    nullable: true
+                  at: *id001
+            payments:
+              type: array
+              items:
+                type: object
+                properties:
+                  id: *id003
+                  payment_method:
+                    type: string
+                    enum: *id005
+                  amount: *id004
+                  tendered_amount:
+                    type: string
+                    description: Decimal as a string, e.g. "2499.00"
+                    nullable: true
+                  change_amount: *id004
+                  reference:
+                    type: string
+                    nullable: true
+                  paid_at: *id001
+                  created_by_name:
+                    type: string
+                    nullable: true
+                  receipt_name:
+                    type: string
+                    nullable: true
+                  receipt_url:
+                    type: string
+                    nullable: true
+            attachments:
+              type: array
+              items:
+                type: object
+                properties:
+                  id: *id003
+                  filename: *id001
+                  content_type: *id001
+                  byte_size: *id003
+                  url: *id001
+                  created_at: *id001
+            items:
+              type: array
+              items:
+                type: object
+                properties:
+                  id: *id003
+                  variant_id:
+                    type: integer
+                    nullable: true
+                  parent_item_id:
+                    type: integer
+                    nullable: true
+                  kind: *id001
+                  sku: *id001
+                  name: *id001
+                  unit:
+                    type: string
+                    nullable: true
+                  quantity: *id004
+                  unit_price: *id004
+                  total: *id004
+            checkout:
+              type: object
+              nullable: true
+              description: The last Mercado Pago link sent
+              properties:
+                provider: *id001
+                option:
+                  type: string
+                  enum:
+                  - pix
+                  - credit_card
+                mp_order_id: *id001
+                url: *id001
+                amount: *id004
+                created_at: *id001
+  '401':
+    description: Unauthorized
+    content:
+      application/json:
+        schema:
+          $ref: '#/components/schemas/bad_request_error'
+  '422':
+    description: The order situation does not allow it
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            error:
+              type: string

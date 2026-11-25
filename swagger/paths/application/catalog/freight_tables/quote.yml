@@ -1,0 +1,63 @@
+tags:
+- Catalog Freight
+operationId: quote-catalog-freight
+summary: Quote a delivery
+security:
+- userApiKey: []
+description: 'Quotes every active freight table for a CEP: by CEP range (the narrowest range holding it) or by road distance from the origin CEP.
+  Tables that deliver come first, cheapest first; the others say why. Agents can quote.'
+parameters:
+- name: zip_code
+  in: query
+  required: true
+  schema: &id001
+    type: string
+  description: The CEP, with or without the hyphen
+responses:
+  '200':
+    description: Success
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            payload:
+              type: array
+              items:
+                type: object
+                properties:
+                  table_id:
+                    type: integer
+                  table_name: *id001
+                  value:
+                    type: string
+                    description: Decimal as a string, e.g. "2499.00"
+                    nullable: true
+                  lead_days:
+                    type: integer
+                    nullable: true
+                  distance_km:
+                    type: string
+                    description: Decimal as a string, e.g. "2499.00"
+                    nullable: true
+                  detail:
+                    type: string
+                    nullable: true
+                  error:
+                    type: string
+                    description: Why this table does not deliver to the CEP
+                    nullable: true
+  '401':
+    description: Unauthorized
+    content:
+      application/json:
+        schema:
+          $ref: '#/components/schemas/bad_request_error'
+  '422':
+    description: Invalid data
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            message: *id001

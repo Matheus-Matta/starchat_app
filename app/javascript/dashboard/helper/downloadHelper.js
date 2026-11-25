@@ -42,6 +42,15 @@ export const downloadXlsFile = (fileName, csvContent) => {
   XLSX.writeFile(wb, xlsxFileName);
 };
 
+export const downloadBlobFile = (fileName, blob) => {
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.setAttribute('download', fileName);
+  link.setAttribute('href', url);
+  link.click();
+  URL.revokeObjectURL(url);
+};
+
 export const downloadTextFile = (fileName, content) => {
   const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
   const url = URL.createObjectURL(blob);

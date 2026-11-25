@@ -6,7 +6,7 @@ RSpec.describe Cosmos::InboxPendingConversationsResolutionJob, type: :job do
   let!(:recent_pending_conversation) { create(:conversation, inbox: inbox, last_activity_at: 1.minute.ago, status: :pending) }
   let!(:open_conversation) { create(:conversation, inbox: inbox, last_activity_at: 1.hour.ago, status: :open) }
 
-  let!(:cosmos_assistant) { create(:cosmos_assistant, account: inbox.account) }
+  let!(:cosmos_assistant) { create(:cosmos_assistant, account: inbox.account, config: { 'auto_resolve_mode' => 'legacy' }) }
 
   before do
     create(:cosmos_inbox, inbox: inbox, cosmos_assistant: cosmos_assistant)
@@ -74,9 +74,38 @@ RSpec.describe Cosmos::InboxPendingConversationsResolutionJob, type: :job do
     end
   end
 
+  context 'when another run holds the inbox lock' do
+    let(:lock_key) { format(described_class::LOCK_KEY, inbox_id: inbox.id) }
+
+    before { Redis::LockManager.new.lock(lock_key, 1.minute) }
+    after { Redis::LockManager.new.unlock(lock_key) }
+
+    it 'skips the run' do
+      described_class.perform_now(inbox)
+
+      expect(resolvable_pending_conversation.reload.status).to eq('pending')
+    end
+  end
+
+  context 'when the completion evaluation fails' do
+    before do
+      cosmos_assistant.update!(config: { 'auto_resolve_mode' => 'evaluated' })
+      allow(inbox.account).to receive(:feature_enabled?).and_call_original
+      allow(inbox.account).to receive(:feature_enabled?).with('cosmos_tasks').and_return(true)
+      allow(Cosmos::ConversationCompletionService).to receive(:new)
+        .and_return(instance_double(Cosmos::ConversationCompletionService, perform: { error: 'timeout' }))
+    end
+
+    it 'keeps the conversation pending instead of handing it off' do
+      described_class.perform_now(inbox)
+
+      expect(resolvable_pending_conversation.reload.status).to eq('pending')
+    end
+  end
+
   it 'creates exactly one outgoing message with configured content' do
     custom_message = 'This is a custom resolution message.'
-    cosmos_assistant.update!(config: { 'resolution_message' => custom_message })
+    cosmos_assistant.update!(config: { 'auto_resolve_mode' => 'legacy', 'resolution_message' => custom_message })
 
     described_class.perform_now(inbox)
 
@@ -86,7 +115,7 @@ RSpec.describe Cosmos::InboxPendingConversationsResolutionJob, type: :job do
   end
 
   it 'creates an outgoing message with default auto resolution message if not configured' do
-    cosmos_assistant.update!(config: {})
+    cosmos_assistant.update!(config: { 'auto_resolve_mode' => 'legacy' })
 
     described_class.perform_now(inbox)
 

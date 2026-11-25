@@ -22,6 +22,11 @@ class Cosmos::Tools::BaseService
     raise NotImplementedError, "#{self.class} must implement execute"
   end
 
+  # RubyLLM runs a registered tool through #call; #execute reads string keys.
+  def call(arguments)
+    execute(arguments.to_h.stringify_keys)
+  end
+
   def params_schema
     RubyLLM::Utils.deep_stringify_keys(parameters)
   end
@@ -52,7 +57,10 @@ class Cosmos::Tools::BaseService
 
     account_user = AccountUser.find_by(account_id: @assistant.account_id, user_id: @user.id)
     return false if account_user.blank?
+    return account_user.permission?(permission) if account_user.custom_role_id.present?
 
-    account_user.permission?(permission)
+    # Without a custom role, admins and agents use every Copilot tool: the conversation tools
+    # already return only the conversations the user can open (Cosmos::Copilot::ConversationAccess).
+    true
   end
 end

@@ -205,7 +205,10 @@ class Cosmos::Llm::ConversationFaqService < Llm::BaseAiService
   def parse_generation_response(response)
     return [] if response.nil?
 
-    JSON.parse(sanitize_json_response(response)).fetch('faqs', [])
+    # An entry without its question or answer is skipped, so it can't fail the others of the conversation.
+    Array(JSON.parse(sanitize_json_response(response)).fetch('faqs', [])).select do |faq|
+      faq.is_a?(Hash) && faq['question'].is_a?(String) && faq['question'].present? && faq['answer'].is_a?(String) && faq['answer'].present?
+    end
   rescue JSON::ParserError => e
     Rails.logger.error "Error in parsing GPT processed response: #{e.message}"
     []

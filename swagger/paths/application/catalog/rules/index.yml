@@ -1,0 +1,75 @@
+tags:
+- Catalog
+operationId: list-catalog-rules
+summary: List Rules
+security:
+- userApiKey: []
+description: Rules of the catalog. Agents can read; only administrators change it.
+responses:
+  '200':
+    description: Success
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            payload:
+              type: array
+              items:
+                type: object
+                properties:
+                  id: &id001
+                    type: integer
+                  kind:
+                    type: string
+                    enum:
+                    - service
+                    - essential
+                    - addon
+                  scope:
+                    type: string
+                    enum:
+                    - category
+                    - product
+                  position: *id001
+                  price_min:
+                    type: string
+                    description: Decimal as a string, e.g. "2499.00"
+                    nullable: true
+                  price_max:
+                    type: string
+                    description: Decimal as a string, e.g. "2499.00"
+                    nullable: true
+                  price:
+                    type: string
+                    description: Decimal as a string, e.g. "2499.00"
+                    nullable: true
+                  active:
+                    type: boolean
+                  suggested_product:
+                    type: object
+                    properties:
+                      id: *id001
+                      name: &id002
+                        type: string
+                      product_type: *id002
+                  categories:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        id: *id001
+                        name: *id002
+                  products:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        id: *id001
+                        name: *id002
+  '401':
+    description: Unauthorized
+    content:
+      application/json:
+        schema:
+          $ref: '#/components/schemas/bad_request_error'

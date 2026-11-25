@@ -4,7 +4,7 @@ RSpec.describe Migration::CopyCosmosAutoResolveModeToAssistantsJob, type: :job d
   it 'copies the account mode to assistants without an assistant setting' do
     account = create(:account, cosmos_auto_resolve_mode: 'legacy')
     assistant = create(:cosmos_assistant, account: account)
-    assistant.update_columns(config: assistant.config.except('auto_resolve_mode')) # rubocop:disable Rails/SkipsModelValidations
+    assistant.update_columns(config: assistant.config.except('auto_resolve_mode'))
 
     described_class.perform_now
 

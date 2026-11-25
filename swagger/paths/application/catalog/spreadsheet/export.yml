@@ -1,0 +1,22 @@
+tags:
+- Catalog Spreadsheets
+operationId: export-catalog-spreadsheet
+summary: Export the catalog spreadsheet
+security:
+- userApiKey: []
+description: 'The whole catalog as an XLSX file, one tab per kind: Categories, Brands, Products, Services, Rules, Freight and Freight ranges.
+  The import reads the same file back. Administrators only.'
+responses:
+  '200':
+    description: Success
+    content:
+      application/vnd.openxmlformats-officedocument.spreadsheetml.sheet:
+        schema:
+          type: string
+          format: binary
+  '401':
+    description: Unauthorized
+    content:
+      application/json:
+        schema:
+          $ref: '#/components/schemas/bad_request_error'

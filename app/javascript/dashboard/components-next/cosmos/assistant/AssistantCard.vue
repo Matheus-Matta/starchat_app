@@ -96,7 +96,7 @@ const handleAction = ({ action, value }) => {
           <DropdownMenu
             v-if="showActionsDropdown"
             :menu-items="menuItems"
-            class="mt-1 ltr:right-0 rtl:left-0 top-full"
+            class="mt-1 end-0 top-full"
             @action="handleAction($event)"
           />
         </div>

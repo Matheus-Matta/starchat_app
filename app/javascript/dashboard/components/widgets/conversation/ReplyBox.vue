@@ -9,6 +9,7 @@ import keyboardEventListenerMixins from 'shared/mixins/keyboardEventListenerMixi
 import ReplyToMessage from './ReplyToMessage.vue';
 import AttachmentPreview from 'dashboard/components/widgets/AttachmentsPreview.vue';
 import ReplyTopPanel from 'dashboard/components/widgets/WootWriter/ReplyTopPanel.vue';
+import CopilotAutoReplySuggestion from 'dashboard/components-next/copilot/CopilotAutoReplySuggestion.vue';
 import { INBOX_TYPES } from 'dashboard/helper/inbox';
 import ReplyEmailHead from './ReplyEmailHead.vue';
 import ReplyBottomPanel from 'dashboard/components/widgets/WootWriter/ReplyBottomPanel.vue';
@@ -79,6 +80,7 @@ export default {
     ReplyEmailHead,
     ReplyToMessage,
     ReplyTopPanel,
+    CopilotAutoReplySuggestion,
     ContentTemplates,
     WhatsappTemplates,
     WootMessageEditor,
@@ -1364,6 +1366,11 @@ export default {
       @toggle-editor-size="toggleEditorSize"
       @toggle-copilot="copilot.toggleEditor"
       @execute-copilot-action="executeCopilotAction"
+    />
+    <CopilotAutoReplySuggestion
+      v-if="!isOnPrivateNote"
+      :conversation-id="conversationId"
+      :inbox-type="inbox.channel_type"
     />
     <ArticleSearchPopover
       v-if="showArticleSearchPopover && connectedPortalSlug"

@@ -4,6 +4,8 @@ class Cosmos::Tools::SimplePageCrawlParserJob < ApplicationJob
   queue_as :low
 
   discard_on PermanentCrawlError
+  # A parallel crawl page took the last plan slot after this job's pre-check.
+  discard_on Cosmos::Document::LimitExceededError
 
   def perform(assistant_id:, page_link:)
     assistant = Cosmos::Assistant.find(assistant_id)
@@ -21,7 +23,7 @@ class Cosmos::Tools::SimplePageCrawlParserJob < ApplicationJob
     handle_failed_fetch!(document, crawler.status_code, page_link) unless crawler.success?
 
     persist_document!(document, normalized_link, crawler)
-  rescue PermanentCrawlError
+  rescue PermanentCrawlError, Cosmos::Document::LimitExceededError
     raise
   rescue StandardError => e
     raise "Failed to parse data: #{page_link} #{e.message}"
@@ -40,10 +42,12 @@ class Cosmos::Tools::SimplePageCrawlParserJob < ApplicationJob
   end
 
   def persist_document!(document, normalized_link, crawler)
+    content = crawler.body_markdown.to_s.truncate(Cosmos::Documents::SinglePageFetcher::CONTENT_MAX_LENGTH, omission: '')
     document.update!(
       external_link: normalized_link,
-      name: (crawler.page_title || '')[0..254],
-      content: (crawler.body_markdown || '')[0..14_999],
+      name: crawler.page_title.to_s.truncate(Cosmos::Documents::SinglePageFetcher::TITLE_MAX_LENGTH, omission: ''),
+      content: content,
+      content_fingerprint: Cosmos::Documents::SyncService.fingerprint(content),
       status: :available,
       **synced_attributes
     )

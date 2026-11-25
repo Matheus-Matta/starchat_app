@@ -5,6 +5,8 @@ RSpec.describe Cosmos::Tools::FaqLookupTool, type: :model do
   let(:assistant) { create(:cosmos_assistant, account: account) }
   let(:tool) { described_class.new(assistant) }
   let(:tool_context) { Struct.new(:state).new({}) }
+  # Same vector the mocked embedding service returns, so search keeps these FAQs.
+  let(:query_embedding) { Array.new(1536, 0.1) }
 
   before do
     # Create installation config for OpenAI API key to avoid errors
@@ -13,7 +15,7 @@ RSpec.describe Cosmos::Tools::FaqLookupTool, type: :model do
     # Mock embedding service to avoid actual API calls
     embedding_service = instance_double(Cosmos::Llm::EmbeddingService)
     allow(Cosmos::Llm::EmbeddingService).to receive(:new).and_return(embedding_service)
-    allow(embedding_service).to receive(:get_embedding).and_return(Array.new(1536, 0.1))
+    allow(embedding_service).to receive(:get_embedding).and_return(query_embedding)
   end
 
   describe '#description' do
@@ -40,6 +42,7 @@ RSpec.describe Cosmos::Tools::FaqLookupTool, type: :model do
                question: 'How to reset password?',
                answer: 'Click on forgot password link',
                documentable: document,
+               embedding: query_embedding,
                status: 'approved')
       end
       let!(:response2) do
@@ -48,6 +51,7 @@ RSpec.describe Cosmos::Tools::FaqLookupTool, type: :model do
                question: 'How to change email?',
                answer: 'Go to settings and update email',
                documentable: document,
+               embedding: query_embedding,
                status: 'approved')
       end
 
@@ -135,7 +139,7 @@ RSpec.describe Cosmos::Tools::FaqLookupTool, type: :model do
         tool.perform(tool_context, query: 'password reset')
 
         user = create(:user, account: account)
-        user_faq = create(:cosmos_assistant_response, assistant: assistant, documentable: user, status: :approved)
+        user_faq = create(:cosmos_assistant_response, assistant: assistant, documentable: user, embedding: query_embedding, status: :approved)
         allow(Cosmos::AssistantResponse).to receive(:nearest_neighbors).and_return(
           Cosmos::AssistantResponse.where(id: user_faq.id)
         )

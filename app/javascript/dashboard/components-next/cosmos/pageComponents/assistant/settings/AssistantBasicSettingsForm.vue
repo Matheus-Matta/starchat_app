@@ -21,8 +21,11 @@ const emit = defineEmits(['submit']);
 
 const { t } = useI18n();
 const { isCloudFeatureEnabled } = useAccount();
-const isCatalogEnabled = computed(() =>
-  isCloudFeatureEnabled(FEATURE_FLAGS.CATALOG)
+// Only the Cosmos v2 agent has the catalog tools.
+const isCatalogEnabled = computed(
+  () =>
+    isCloudFeatureEnabled(FEATURE_FLAGS.CATALOG) &&
+    isCloudFeatureEnabled(FEATURE_FLAGS.COSMOS_V2)
 );
 
 const initialState = {

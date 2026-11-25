@@ -44,27 +44,6 @@ class Cosmos::Llm::PaginatedFaqGeneratorService < Llm::BaseOpenAiService
 
   private
 
-  def generate_standard_faqs
-    params = standard_chat_parameters
-    instrumentation_params = {
-      span_name: 'llm.faq_generation',
-      account_id: @document&.account_id,
-      feature_name: 'faq_generation',
-      model: @model,
-      messages: params[:messages],
-      metadata: document_metadata
-    }
-
-    response = instrument_llm_call(instrumentation_params) do
-      @client.chat(parameters: params)
-    end
-
-    parse_response(response)
-  rescue OpenAI::Error => e
-    Rails.logger.error I18n.t('cosmos.documents.openai_api_error', error: e.message)
-    []
-  end
-
   def generate_paginated_faqs
     all_faqs = []
     current_page = 1
@@ -143,33 +122,6 @@ class Cosmos::Llm::PaginatedFaqGeneratorService < Llm::BaseOpenAiService
     Cosmos::Llm::SystemPromptsService.paginated_faq_generator(start_page, end_page, @language)
   end
 
-  def standard_chat_parameters
-    {
-      model: @model,
-      response_format: { type: 'json_object' },
-      messages: [
-        {
-          role: 'system',
-          content: Cosmos::Llm::SystemPromptsService.faq_generator(@language)
-        },
-        {
-          role: 'user',
-          content: @content
-        }
-      ]
-    }
-  end
-
-  def parse_response(response)
-    content = response.dig('choices', 3, 'message', 'content')
-    return [] if content.nil?
-
-    JSON.parse(sanitize_json_response(content)).fetch('faqs', [])
-  rescue JSON::ParserError => e
-    Rails.logger.error "Error parsing response: #{e.message}"
-    []
-  end
-
   def parse_chunk_response(response)
     content = response.dig('choices', 0, 'message', 'content')
     return { 'faqs' => [], 'has_content' => false } if content.nil?
@@ -180,8 +132,9 @@ class Cosmos::Llm::PaginatedFaqGeneratorService < Llm::BaseOpenAiService
     { 'faqs' => [], 'has_content' => false }
   end
 
-
   def deduplicate_faqs(faqs)
+    # An entry without its question or answer is skipped, so it can't fail the whole document.
+    faqs = faqs.select { |faq| faq.is_a?(Hash) && faq['question'].is_a?(String) && faq['question'].present? && faq['answer'].present? }
     # Remove exact duplicates
     unique_faqs = faqs.uniq { |faq| faq['question'].downcase.strip }
 

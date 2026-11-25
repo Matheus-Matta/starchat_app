@@ -15,6 +15,14 @@ class Cosmos::Copilot::ReplySuggestionJob < ApplicationJob
       copilot_thread_id: copilot_thread_id
     )
     @reply_suggestion_service.generate_response
+  rescue Cosmos::Copilot::ReplySuggestionService::GenerationError
+    raise
+  rescue StandardError => e
+    # Any other failure still settles the thread with a message, or the Copilot panel keeps loading.
+    raise unless @reply_suggestion_service
+
+    StarchatsExceptionTracker.new(e, account: assistant.account).capture_exception
+    persist_failure_response
   end
 
   private

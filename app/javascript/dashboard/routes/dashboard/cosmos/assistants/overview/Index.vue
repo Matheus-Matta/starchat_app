@@ -1,10 +1,14 @@
 <script setup>
-import { computed, onUnmounted, ref, watch } from 'vue';
+import { computed, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRoute } from 'vue-router';
 import { FEATURE_FLAGS } from 'dashboard/featureFlags';
 import { usePolicy } from 'dashboard/composables/usePolicy';
 import CosmosAssistant from 'dashboard/api/cosmos/assistant';
+import {
+  isAbortError,
+  useAbortableRequest,
+} from 'dashboard/composables/useAbortableRequest';
 import { LOCAL_STORAGE_KEYS } from 'dashboard/constants/localStorage';
 import { LocalStorage } from 'shared/helpers/localStorage';
 
@@ -32,65 +36,47 @@ const selectedRange = ref('7');
 const assistantId = computed(() => route.params.assistantId);
 const metricStats = ref(null);
 const faqStats = ref(null);
-const isFetchingMetrics = ref(false);
 
-// Increments on every fetch so a response (or retry) from a superseded
-// range/assistant can't clobber the latest request's state.
-let metricsFetchToken = 0;
-let faqStatsFetchToken = 0;
-let metricsAbortController = null;
-let faqStatsAbortController = null;
+const { run: runMetricsRequest, isPending: isFetchingMetrics } =
+  useAbortableRequest();
+const { run: runFaqStatsRequest } = useAbortableRequest();
 
 const fetchMetrics = async () => {
-  metricsFetchToken += 1;
-  const token = metricsFetchToken;
-  metricsAbortController?.abort();
-  metricsAbortController = new AbortController();
-  const { signal } = metricsAbortController;
   metricStats.value = null;
-  isFetchingMetrics.value = true;
 
-  const requestMetrics = () =>
+  const requestMetrics = signal =>
     CosmosAssistant.getMetrics({
       assistantId: assistantId.value,
       range: selectedRange.value,
       signal,
-    });
+    }).then(({ data }) => data);
 
-  let data = null;
   try {
-    ({ data } = await requestMetrics());
+    const data = await runMetricsRequest(async signal => {
+      try {
+        return await requestMetrics(signal);
+      } catch (error) {
+        if (isAbortError(error)) throw error;
+        // One silent retry before giving up.
+        return requestMetrics(signal);
+      }
+    });
+    if (data) metricStats.value = data;
   } catch {
-    // One silent retry before giving up, unless the request was aborted.
-    try {
-      if (token === metricsFetchToken && !signal.aborted)
-        ({ data } = await requestMetrics());
-    } catch {
-      data = null;
-    }
+    metricStats.value = null;
   }
-
-  if (token !== metricsFetchToken || signal.aborted) return;
-  metricStats.value = data;
-  isFetchingMetrics.value = false;
 };
 
 const fetchFaqStats = async () => {
-  faqStatsFetchToken += 1;
-  const token = faqStatsFetchToken;
-  faqStatsAbortController?.abort();
-  faqStatsAbortController = new AbortController();
-  const { signal } = faqStatsAbortController;
   faqStats.value = null;
 
   try {
-    const { data } = await CosmosAssistant.getFaqStats({
-      assistantId: assistantId.value,
-      signal,
-    });
-    if (token === faqStatsFetchToken && !signal.aborted) faqStats.value = data;
+    const response = await runFaqStatsRequest(signal =>
+      CosmosAssistant.getFaqStats({ assistantId: assistantId.value, signal })
+    );
+    if (response) faqStats.value = response.data;
   } catch {
-    if (token === faqStatsFetchToken && !signal.aborted) faqStats.value = null;
+    faqStats.value = null;
   }
 };
 
@@ -98,11 +84,6 @@ const summaryStats = computed(() => {
   if (!metricStats.value || !faqStats.value) return null;
 
   return { ...metricStats.value, knowledge: faqStats.value };
-});
-
-onUnmounted(() => {
-  metricsAbortController?.abort();
-  faqStatsAbortController?.abort();
 });
 
 if (!isOverviewV2Enabled) {
@@ -117,15 +98,24 @@ const resolveTrendGood = (trendValue, direction) => {
   return direction === 'up' ? trendValue > 0 : trendValue < 0;
 };
 
-// Trend units mirror the backend pack mode: a relative percent change ('%') for
-// :percent metrics, a percentage-point delta (' pts') for rate metrics packed as
-// :point, and a plain number for :absolute counts like conversation depth.
-const TREND_SUFFIX = { percent: '%', point: ' pts', absolute: '' };
-
-// Hours-saved is reported in hours, but large values read better as days. Past
-// 100h we switch the unit so the card stays legible.
+// Hours-saved is reported in hours, but large values read better as days.
+const HOURS_PER_DAY = 24;
+const DURATION_DAY_THRESHOLD_HOURS = 100;
 const formatDuration = hours =>
-  hours >= 100 ? `${Math.round(hours / 24)}d` : `${hours}h`;
+  hours >= DURATION_DAY_THRESHOLD_HOURS
+    ? t('COSMOS.OVERVIEW.V2.UNITS.DAYS', {
+        value: Math.round(hours / HOURS_PER_DAY),
+      })
+    : t('COSMOS.OVERVIEW.V2.UNITS.HOURS', { value: hours });
+
+// Trend units mirror the backend pack mode: a relative percent change for
+// :percent metrics, a percentage-point delta for rate metrics packed as
+// :point, and a plain number for :absolute counts like conversation depth.
+const TREND_FORMATTERS = {
+  percent: value => `${value}%`,
+  point: value => t('COSMOS.OVERVIEW.UNITS.POINTS', { value }),
+  absolute: value => `${value}`,
+};
 
 const metricFor = (statKey, formatValue, direction, trendKind = 'percent') => {
   const data = metricStats.value?.[statKey];
@@ -134,7 +124,7 @@ const metricFor = (statKey, formatValue, direction, trendKind = 'percent') => {
   const sign = data.trend > 0 ? '+' : '';
   return {
     value: formatValue(data.current),
-    trend: `${sign}${data.trend}${TREND_SUFFIX[trendKind]}`,
+    trend: `${sign}${TREND_FORMATTERS[trendKind](data.trend)}`,
     trendGood: resolveTrendGood(data.trend, direction),
   };
 };

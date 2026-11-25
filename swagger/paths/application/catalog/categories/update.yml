@@ -1,0 +1,58 @@
+tags:
+- Catalog
+operationId: update-catalog-category
+summary: Update a category
+security:
+- userApiKey: []
+description: Administrators only. Only the keys sent change.
+requestBody:
+  required: true
+  content:
+    application/json:
+      schema:
+        type: object
+        properties:
+          category:
+            type: object
+            properties:
+              name: &id001
+                type: string
+              parent_id: &id002
+                type: integer
+              description: *id001
+              position: *id002
+              active: &id003
+                type: boolean
+responses:
+  '200':
+    description: Success
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            id: *id002
+            name: *id001
+            parent_id:
+              type: integer
+              nullable: true
+            path: *id001
+            description:
+              type: string
+              nullable: true
+            position: *id002
+            active: *id003
+  '401':
+    description: Unauthorized
+    content:
+      application/json:
+        schema:
+          $ref: '#/components/schemas/bad_request_error'
+  '422':
+    description: Invalid data
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            message: *id001

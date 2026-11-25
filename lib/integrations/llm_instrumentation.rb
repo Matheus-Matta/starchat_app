@@ -11,15 +11,20 @@ module Integrations::LlmInstrumentation
     return yield unless StarchatsApp.otel_enabled?
 
     result = nil
+    started = false
     executed = false
     tracer.in_span(params[:span_name]) do |span|
       setup_span_attributes(span, params)
+      started = true
       result = yield
       executed = true
       record_completion(span, result)
       result
     end
   rescue StandardError => e
+    # The call itself failed: running it again would repeat its work.
+    raise if started && !executed
+
     StarchatsExceptionTracker.new(e, account: resolve_account(params)).capture_exception
     executed ? result : yield
   end
@@ -28,6 +33,7 @@ module Integrations::LlmInstrumentation
     return yield unless StarchatsApp.otel_enabled?
 
     result = nil
+    started = false
     executed = false
     with_propagated_langfuse_attributes(params) do
       tracer.in_span(params[:span_name]) do |span|
@@ -35,6 +41,7 @@ module Integrations::LlmInstrumentation
 
         # By default, the input and output of a trace are set from the root observation
         span.set_attribute(ATTR_LANGFUSE_OBSERVATION_INPUT, params[:messages].to_json)
+        started = true
         result = yield
         executed = true
         span.set_attribute(ATTR_LANGFUSE_OBSERVATION_OUTPUT, result.to_json)
@@ -43,6 +50,9 @@ module Integrations::LlmInstrumentation
       end
     end
   rescue StandardError => e
+    # The call itself failed: running it again would repeat its work.
+    raise if started && !executed
+
     StarchatsExceptionTracker.new(e, account: resolve_account(params)).capture_exception
     executed ? result : yield
   end

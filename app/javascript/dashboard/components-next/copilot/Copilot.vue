@@ -35,9 +35,31 @@ const props = defineProps({
     type: Boolean,
     default: true,
   },
+  // Admins switch between their Copilot chat and the supervision alerts.
+  canSupervise: {
+    type: Boolean,
+    default: false,
+  },
+  isSupervisionMode: {
+    type: Boolean,
+    default: false,
+  },
+  hasUnseenAlerts: {
+    type: Boolean,
+    default: false,
+  },
+  hasSupervisionThread: {
+    type: Boolean,
+    default: false,
+  },
 });
 
-const emit = defineEmits(['sendMessage', 'reset', 'setAssistant']);
+const emit = defineEmits([
+  'sendMessage',
+  'reset',
+  'setAssistant',
+  'toggleSupervision',
+]);
 
 const { t } = useI18n();
 
@@ -83,12 +105,9 @@ const groupedMessages = computed(() => {
   return result;
 });
 
-const isLastMessageFromAssistant = computed(() => {
-  return (
-    groupedMessages.value[groupedMessages.value.length - 1].message_type ===
-    'assistant'
-  );
-});
+const isLastMessageFromAssistant = computed(
+  () => groupedMessages.value.at(-1)?.message_type === 'assistant'
+);
 
 const { updateUISettings } = useUISettings();
 
@@ -102,23 +121,47 @@ const closeCopilotPanel = () => {
 const handleSidebarAction = action => {
   if (action === 'reset') {
     emit('reset');
+  } else if (action === 'supervision') {
+    emit('toggleSupervision');
   }
 };
 
 const hasAssistants = computed(() => props.assistants.length > 0);
 const hasMessages = computed(() => props.messages.length > 0);
+const supervisionButton = computed(() => ({
+  key: 'supervision',
+  icon: props.isSupervisionMode ? 'i-lucide-message-circle' : 'i-lucide-eye',
+  color: props.hasUnseenAlerts ? 'ruby' : null,
+  tooltip: props.isSupervisionMode
+    ? t('COSMOS.COPILOT.SUPERVISION.BACK_TO_CHAT')
+    : t('COSMOS.COPILOT.SUPERVISION.OPEN'),
+}));
+
 const copilotButtons = computed(() => {
-  if (hasMessages.value) {
-    return [
-      {
-        key: 'reset',
-        icon: 'i-lucide-refresh-ccw',
-        tooltip: t('COSMOS.COPILOT.RESET'),
-      },
-    ];
+  const buttons = [];
+  if (hasMessages.value && !props.isSupervisionMode) {
+    buttons.push({
+      key: 'reset',
+      icon: 'i-lucide-refresh-ccw',
+      tooltip: t('COSMOS.COPILOT.RESET'),
+    });
   }
-  return [];
+  if (props.canSupervise) buttons.push(supervisionButton.value);
+  return buttons;
 });
+
+const headerTitle = computed(() =>
+  props.isSupervisionMode
+    ? t('COSMOS.COPILOT.SUPERVISION.TITLE')
+    : t('COSMOS.COPILOT.TITLE')
+);
+
+// In supervision only an existing alerts thread takes a question.
+const canSendMessage = computed(
+  () =>
+    hasAssistants.value &&
+    (!props.isSupervisionMode || props.hasSupervisionThread)
+);
 watch(
   [() => props.messages],
   () => {
@@ -131,7 +174,7 @@ watch(
 <template>
   <div class="flex flex-col h-full text-sm leading-6 tracking-tight w-full">
     <SidebarActionsHeader
-      :title="$t('COSMOS.COPILOT.TITLE')"
+      :title="headerTitle"
       :buttons="copilotButtons"
       @click="handleSidebarAction"
       @close="closeCopilotPanel"
@@ -161,6 +204,16 @@ watch(
 
         <CopilotLoader v-if="!isLastMessageFromAssistant" />
       </div>
+      <div
+        v-else-if="isSupervisionMode"
+        class="flex flex-col gap-2 w-full text-center text-n-slate-11 mt-10"
+      >
+        <span class="i-lucide-eye size-6 mx-auto" />
+        <p class="font-medium text-n-slate-12">
+          {{ $t('COSMOS.COPILOT.SUPERVISION.EMPTY_TITLE') }}
+        </p>
+        <p>{{ $t('COSMOS.COPILOT.SUPERVISION.EMPTY_DESCRIPTION') }}</p>
+      </div>
       <CopilotEmptyState
         v-else
         :has-assistants="hasAssistants"
@@ -180,7 +233,7 @@ watch(
         <div v-else />
       </div>
       <CopilotInput
-        v-if="hasAssistants"
+        v-if="canSendMessage"
         class="mb-1 w-full"
         @send="sendMessage"
       />

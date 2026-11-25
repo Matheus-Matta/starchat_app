@@ -98,9 +98,6 @@ class Messages::AudioTranscriptionWhisperService
   end
 
   def transcribe_audio
-    transcribed_text = attachment.meta&.[]('transcribed_text') || ''
-    return transcribed_text if transcribed_text.present?
-
     source_path = fetch_audio_file
     wav_path = "#{source_path}.16k.wav"
     convert_to_wav!(source_path, wav_path)

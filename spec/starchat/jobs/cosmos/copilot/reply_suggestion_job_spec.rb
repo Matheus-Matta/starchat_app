@@ -55,4 +55,11 @@ RSpec.describe Cosmos::Copilot::ReplySuggestionJob, type: :job do
     expect { job.perform_now }.not_to have_enqueued_job(described_class)
     expect(service).to have_received(:persist_failure_response).once
   end
+
+  it 'persists a failure response at once when anything else fails, so the panel stops loading' do
+    allow(service).to receive(:generate_response).and_raise(ActiveRecord::ConnectionTimeoutError)
+
+    expect { described_class.perform_now(**job_arguments) }.not_to have_enqueued_job(described_class)
+    expect(service).to have_received(:persist_failure_response).once
+  end
 end

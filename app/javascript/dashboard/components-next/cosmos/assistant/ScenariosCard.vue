@@ -128,8 +128,8 @@ const renderInstruction = instruction => () =>
     selectable
     class="relative [&>div]:!py-4"
     :class="{
-      '[&>div]:ltr:!pr-4 [&>div]:rtl:!pl-4': !isEditing,
-      '[&>div]:ltr:!pr-10 [&>div]:rtl:!pl-10': isEditing,
+      '[&>div]:!pe-4': !isEditing,
+      '[&>div]:!pe-10': isEditing,
     }"
     layout="row"
     @mouseenter="emit('hover', true)"
@@ -137,7 +137,7 @@ const renderInstruction = instruction => () =>
   >
     <div
       v-show="selectable && !isEditing"
-      class="absolute top-[1.125rem] ltr:left-3 rtl:right-3"
+      class="absolute top-[1.125rem] start-3"
     >
       <Checkbox v-model="modelValue" />
     </div>

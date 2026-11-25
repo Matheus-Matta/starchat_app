@@ -1,4 +1,5 @@
 import catalogCartsAPI from '../catalog/carts';
+import catalogContactCartsAPI from '../catalog/contactCarts';
 import ApiClient from '../ApiClient';
 
 describe('#CatalogCartsAPI', () => {
@@ -50,6 +51,14 @@ describe('#CatalogCartsAPI', () => {
     expect(axiosMock.post).toHaveBeenCalledWith(
       '/api/v1/conversations/7/catalog_cart/send_products',
       { variant_ids: [3, 5], text: 'Options' }
+    );
+  });
+
+  it('lists the carts of a contact', () => {
+    catalogContactCartsAPI.get(12);
+
+    expect(axiosMock.get).toHaveBeenCalledWith(
+      '/api/v1/contacts/12/catalog_carts'
     );
   });
 });

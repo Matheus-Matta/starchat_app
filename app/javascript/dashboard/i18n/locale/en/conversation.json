@@ -368,7 +368,8 @@
     },
     "SIDEBAR": {
       "CONTACT": "Contact",
-      "COPILOT": "Cosmos"
+      "COPILOT": "Cosmos",
+      "CATALOG": "Sales"
     },
     "VOICE_WIDGET": {
       "INCOMING_CALL": "Incoming call",
@@ -455,7 +456,8 @@
       "SHARED_FILES": "Attachments",
       "CONTACT_DETAILS": "Contact Details",
       "LINEAR_ISSUES": "Linked Linear Issues",
-      "CATALOG_CART": "Cart"
+      "CATALOG_CART": "Cart",
+      "CATALOG_CUSTOMER": "Sales details"
     },
     "SHARED_FILES": {
       "EMPTY": "No attachments yet",

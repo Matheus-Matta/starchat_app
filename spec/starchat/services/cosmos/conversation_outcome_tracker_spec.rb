@@ -60,6 +60,21 @@ RSpec.describe Cosmos::ConversationOutcomeTracker do
       )
     end
 
+    it 'moves a human reply processed before the reopen into the reopen episode' do
+      boundary_at = 5.minutes.ago.change(usec: 0)
+      human_reply = create(
+        :message,
+        account: account, inbox: inbox, conversation: conversation,
+        sender: create(:user, account: account), message_type: :outgoing, created_at: 2.minutes.ago.change(usec: 0)
+      )
+
+      tracker.record_human_reply(message: human_reply)
+      tracker.record_reopen(at: boundary_at)
+
+      expect(initial.reload.first_human_reply_at).to be_nil
+      expect(episodes.last.first_human_reply_at).to eq(human_reply.created_at)
+    end
+
     it 'creates exactly one episode per boundary regardless of history' do
       tracker.record_reopen(at: 20.minutes.ago)
       tracker.record_reopen(at: 10.minutes.ago)
@@ -146,7 +161,7 @@ RSpec.describe Cosmos::ConversationOutcomeTracker do
         sender: assistant, message_type: :outgoing, created_at: 20.minutes.ago.change(usec: 0)
       )
       agent = create(:user, account: account)
-      create(
+      automation_reply = create(
         :message,
         account: account, inbox: inbox, conversation: conversation,
         sender: agent, message_type: :outgoing, created_at: 15.minutes.ago,
@@ -159,6 +174,9 @@ RSpec.describe Cosmos::ConversationOutcomeTracker do
       )
       resolved_at = 5.minutes.ago.change(usec: 0)
 
+      # The outcome listener runs on the async dispatcher, so record the replies as it would.
+      tracker.record_human_reply(message: automation_reply)
+      tracker.record_human_reply(message: human_reply)
       tracker.record_resolution(at: resolved_at)
 
       expect(initial.reload).to have_attributes(

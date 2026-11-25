@@ -12,7 +12,11 @@ class Messages::AudioTranscriptionService
     @attachment = attachment
   end
 
+  # A stored transcript is reused even when the engine could no longer run (e.g. quota spent).
   def perform
+    transcribed_text = @attachment.meta&.[]('transcribed_text')
+    return { success: true, transcriptions: transcribed_text } if transcribed_text.present?
+
     provider_service.perform
   end
 

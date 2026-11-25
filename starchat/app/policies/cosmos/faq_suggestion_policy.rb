@@ -8,14 +8,14 @@ class Cosmos::FaqSuggestionPolicy < ApplicationPolicy
   end
 
   def update?
-    true
+    @account_user.administrator?
   end
 
   def approve?
-    true
+    update?
   end
 
   def dismiss?
-    true
+    update?
   end
 end

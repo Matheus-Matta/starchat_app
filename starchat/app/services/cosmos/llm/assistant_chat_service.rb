@@ -1,19 +1,15 @@
-require 'openai'
-
 class Cosmos::Llm::AssistantChatService < Llm::BaseOpenAiService
   include Cosmos::ChatHelper
 
-  def initialize(assistant: nil)
-    super()
-  end
-
-  def initialize(assistant: nil, conversation: nil, source: nil)
-    super(account: assistant&.account)
+  def initialize(assistant:, conversation: nil, source: nil)
+    super(feature: 'assistant', account: assistant.account)
 
     @assistant = assistant
+    @conversation = conversation
+    @conversation_id = conversation&.display_id
+    @source = source
     @messages = [system_message]
-    @response = ''
-    register_tools
+    @tools = [Cosmos::Tools::SearchDocumentationService.new(@assistant, user: nil)]
   end
 
   # additional_message: A single message (String) from the user that should be appended to the chat.
@@ -31,11 +27,6 @@ class Cosmos::Llm::AssistantChatService < Llm::BaseOpenAiService
 
   private
 
-  def register_tools
-    @tool_registry = Cosmos::ToolRegistryService.new(@assistant, user: nil)
-    @tool_registry.register_tool(Cosmos::Tools::SearchDocumentationService)
-  end
-
   def system_message
     {
       role: 'system',
@@ -45,5 +36,9 @@ class Cosmos::Llm::AssistantChatService < Llm::BaseOpenAiService
 
   def persist_message(message, message_type = 'assistant')
     # No need to implement
+  end
+
+  def feature_name
+    'assistant'
   end
 end

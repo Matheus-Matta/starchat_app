@@ -30,6 +30,7 @@ const handleButtonClick = button => {
           :key="button.key"
           v-tooltip="button.tooltip"
           :icon="button.icon"
+          :color="button.color || null"
           ghost
           sm
           @click="handleButtonClick(button)"

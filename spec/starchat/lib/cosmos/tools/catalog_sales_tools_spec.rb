@@ -17,6 +17,22 @@ RSpec.describe 'Cosmos catalog sales tools' do
 
   before { account.catalog_rules.create!(kind: 'service', suggested_product: assembly, categories: [category], price: 120) }
 
+  it 'sends at most two photos of a product, the variant photo first, as copies of the catalog files' do
+    gray.image.attach(io: Rails.root.join('spec/assets/avatar.png').open, filename: 'gray.png', content_type: 'image/png')
+    2.times do |index|
+      sofa.images.attach(io: Rails.root.join('spec/assets/sample.png').open, filename: "sofa-#{index}.png", content_type: 'image/png')
+    end
+
+    result = Cosmos::Tools::SendProductPhotosTool.new(assistant).perform(tool_context, variant_id: gray.id)
+
+    message = conversation.messages.last
+    expect(result).to start_with('Sent 2 photos')
+    expect(message.attachments.map { |attachment| attachment.file.filename.to_s }).to eq(%w[gray.png sofa-0.png])
+    expect(message.attachments.map { |attachment| attachment.file.blob_id }).not_to include(gray.image.blob_id)
+    expect(Cosmos::Tools::SendProductPhotosTool.new(assistant).perform(tool_context, variant_id: assembly.default_variant.id))
+      .to start_with('This product has no photos')
+  end
+
   it 'searches products and reports variant stock' do
     embedding_service = instance_double(Cosmos::Llm::EmbeddingService, get_embedding: Array.new(1536, 0.1))
     allow(Cosmos::Llm::EmbeddingService).to receive(:new).and_return(embedding_service)
@@ -25,6 +41,18 @@ RSpec.describe 'Cosmos catalog sales tools' do
     result = JSON.parse(Cosmos::Tools::SearchProductsTool.new(assistant).perform(tool_context, query: 'sofa'))
 
     expect(result.first['variants'].to_h { |variant| [variant['sku'], variant['in_stock']] }).to eq('SOFA-G' => true, 'SOFA-B' => false)
+  end
+
+  it 'puts the variant named by the code the customer sent first, flagged' do
+    sofa.update!(reference: 'SF-100')
+
+    by_sku = JSON.parse(Cosmos::Tools::SearchProductsTool.new(assistant).perform(tool_context, query: 'cód. sofa b'))
+    by_reference = JSON.parse(Cosmos::Tools::SearchProductsTool.new(assistant).perform(tool_context, query: 'ref sf100'))
+
+    expect(by_sku.first['variants'].map { |variant| variant.slice('sku', 'matches_code') })
+      .to eq([{ 'sku' => 'SOFA-B', 'matches_code' => true }, { 'sku' => 'SOFA-G' }])
+    expect(by_reference.first['matches_code']).to be(true)
+    expect(by_reference.first['variants'].pluck('matches_code').compact).to be_empty
   end
 
   it 'describes a product with what to offer with it' do
@@ -51,12 +79,41 @@ RSpec.describe 'Cosmos catalog sales tools' do
     expect(Catalog::Cart.open_for(conversation).items.first.added_by).to eq('ai')
   end
 
-  it 'sends products to the customer as the assistant' do
-    result = Cosmos::Tools::SendProductsTool.new(assistant).perform(tool_context, variant_ids: "#{gray.id}, 0", message: 'Our sofas')
+  it 'sends products to the customer as the assistant, leaving out what is not for sale or out of stock' do
+    blue = sofa.variants.find_by(sku: 'SOFA-B')
+    result = Cosmos::Tools::SendProductsTool.new(assistant).perform(tool_context, variant_ids: "#{gray.id}, #{blue.id}, 0", message: 'Our sofas')
 
-    expect(result).to eq('Sent 1 products to the customer')
+    expect(result).to eq("Sent 1 products to the customer. Not sent because they are not for sale or out of stock: #{blue.id}, 0")
     message = conversation.messages.outgoing.last
     expect([message.sender, message.content]).to eq([assistant, "Our sofas\n• Sofa - Gray — R$ 2.000,00"])
+  end
+
+  it 'refuses to send more products than a customer can compare' do
+    ids = (1..(Cosmos::Tools::SendProductsTool::MAX_PRODUCTS + 1)).to_a.join(',')
+
+    expect(Cosmos::Tools::SendProductsTool.new(assistant).perform(tool_context, variant_ids: ids))
+      .to eq("Send between 1 and #{Cosmos::Tools::SendProductsTool::MAX_PRODUCTS} products at a time")
+    expect(conversation.messages.outgoing).to be_empty
+  end
+
+  it 'answers the reason when the cart refuses a change instead of failing the reply' do
+    add_to_cart = Cosmos::Tools::AddToCartTool.new(assistant)
+
+    expect(add_to_cart.execute(tool_context, variant_id: gray.id, quantity: 3)).to eq('Not done: Only 2 units of Sofa - Gray are in stock')
+    expect(add_to_cart.execute(tool_context, variant_id: gray.id, quantity: 1.5))
+      .to eq('Not done: Sofa - Gray is sold by the unit, so the quantity must be a whole number')
+    expect(add_to_cart.execute(tool_context, variant_id: assembly.default_variant.id, for_variant_id: gray.id))
+      .to eq("Variant #{gray.id} is not a product in the cart; add the product first")
+    expect(Catalog::Cart.open_for(conversation).items).to be_empty
+  end
+
+  it 'reports a kit as out of stock when a component is' do
+    kit = account.catalog_products.create!(name: 'Sofa kit', product_type: 'kit', variants_attributes: [{ sku: 'KIT', price: 2500 }],
+                                           kit_components_attributes: [{ variant_id: sofa.variants.find_by(sku: 'SOFA-B').id, quantity: 1 }])
+
+    result = JSON.parse(Cosmos::Tools::GetProductTool.new(assistant).perform(tool_context, product_id: kit.id))
+
+    expect(result['variants'].sole).to include('in_stock' => false, 'price' => '2500.0')
   end
 
   it 'answers when there is no conversation' do

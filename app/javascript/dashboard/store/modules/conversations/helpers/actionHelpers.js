@@ -30,6 +30,11 @@ export const isOnUnattendedView = ({ route: { name: routeName } }) => {
   return UNATTENDED_ROUTES.includes(routeName);
 };
 
+export const isOnCosmosView = ({ route: { name: routeName } }) => {
+  const COSMOS_ROUTES = ['conversation_cosmos', 'conversation_through_cosmos'];
+  return COSMOS_ROUTES.includes(routeName);
+};
+
 export const isOnParticipatingView = ({ route: { name: routeName } }) => {
   const PARTICIPATING_ROUTES = [
     'conversation_participating',

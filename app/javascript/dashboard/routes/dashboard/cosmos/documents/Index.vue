@@ -8,6 +8,7 @@ import { useAccount } from 'dashboard/composables/useAccount';
 import { useAlert } from 'dashboard/composables';
 import { usePolicy } from 'dashboard/composables/usePolicy';
 import { debounce } from '@chatwoot/utils';
+import { useAbortableRequest } from 'dashboard/composables/useAbortableRequest';
 
 import DeleteDialog from 'dashboard/components-next/cosmos/pageComponents/DeleteDialog.vue';
 import DocumentCard from 'dashboard/components-next/cosmos/assistant/DocumentCard.vue';
@@ -89,12 +90,8 @@ const buildDocumentFilterParams = (page = 1) => {
   return filterParams;
 };
 
-let documentsRequestId = 0;
-let fetchingListRequestId = null;
-
-const isCurrentDocumentRequest = (requestId, filterParams) =>
-  requestId === documentsRequestId &&
-  (filterParams.assistantId || null) === currentAssistantId();
+const { run: runDocumentsRequest, abort: abortDocumentsRequest } =
+  useAbortableRequest();
 
 const pruneSelectionToDocuments = nextDocuments => {
   if (!bulkSelectedIds.value.size) return;
@@ -109,54 +106,45 @@ const pruneSelectionToDocuments = nextDocuments => {
   }
 };
 
+const setFetchingList = isFetchingList =>
+  store.dispatch('cosmosDocuments/setFetchingList', isFetchingList);
+
+// A newer request aborts the previous one, so a superseded response never
+// overwrites fresher data; the request that replaced it owns the loader.
 const fetchDocuments = async (page = 1, { showLoader = true } = {}) => {
-  documentsRequestId += 1;
-  const requestId = documentsRequestId;
   const filterParams = buildDocumentFilterParams(page);
+  if (showLoader) setFetchingList(true);
 
-  if (showLoader) {
-    fetchingListRequestId = requestId;
-    store.dispatch('cosmosDocuments/setFetchingList', true);
-  }
-
+  let response;
   try {
-    const response = await CosmosDocumentAPI.get(filterParams);
-
-    if (!isCurrentDocumentRequest(requestId, filterParams)) {
-      return [];
-    }
-
-    const { payload, meta } = response.data;
-    store.dispatch('cosmosDocuments/setRecords', { records: payload, meta });
-    pruneSelectionToDocuments(payload);
-    syncIntervalHours.value = Number(meta?.sync_interval_hours) || null;
-    return payload;
-  } catch (error) {
-    if (isCurrentDocumentRequest(requestId, filterParams)) {
-      throw error;
-    }
-    return [];
-  } finally {
-    if (showLoader && fetchingListRequestId === requestId) {
-      fetchingListRequestId = null;
-      store.dispatch('cosmosDocuments/setFetchingList', false);
-    }
+    response = await runDocumentsRequest(signal =>
+      CosmosDocumentAPI.get({ ...filterParams, signal })
+    );
+  } catch {
+    setFetchingList(false);
+    if (showLoader) useAlert(t('COSMOS.DOCUMENTS.ERRORS.LOAD'));
+    return;
   }
+  if (!response) return;
+
+  const { payload, meta } = response.data;
+  store.dispatch('cosmosDocuments/setRecords', { records: payload, meta });
+  setFetchingList(false);
+  pruneSelectionToDocuments(payload);
+  syncIntervalHours.value = Number(meta?.sync_interval_hours) || null;
 };
 
-const refreshDocumentsPage = (
-  page = documentsMeta.value?.page || 1,
-  { showLoader = false } = {}
-) => {
-  return fetchDocuments(page, { showLoader }).catch(() => {});
-};
+const refreshDocumentsPage = (page = documentsMeta.value?.page || 1) =>
+  fetchDocuments(page, { showLoader: false });
 
 const onFiltersChanged = () => {
   bulkSelectedIds.value = new Set();
   fetchDocuments(1);
 };
 
+let isUnmounted = false;
 const debouncedSearch = debounce(() => {
+  if (isUnmounted) return;
   bulkSelectedIds.value = new Set();
   fetchDocuments(1);
 }, 300);
@@ -184,11 +172,7 @@ function stopSyncPolling() {
 }
 
 async function pollSyncDocuments() {
-  try {
-    await refreshDocumentsPage();
-  } catch (error) {
-    // Keep the existing polling decision based on the last known sync state.
-  }
+  await refreshDocumentsPage();
 
   if (!shouldContinueSyncPolling()) {
     stopSyncPolling();
@@ -311,8 +295,10 @@ watch(
 );
 
 onUnmounted(() => {
+  isUnmounted = true;
   stopSyncPolling();
-  documentsRequestId += 1;
+  abortDocumentsRequest();
+  setFetchingList(false);
 });
 </script>
 

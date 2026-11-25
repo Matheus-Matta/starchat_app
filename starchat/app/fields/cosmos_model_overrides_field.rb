@@ -42,7 +42,8 @@ class CosmosModelOverridesField < Administrate::Field::Base
   end
 
   def model_options(feature_key)
-    Llm::Models.feature_config(feature_key)[:models].map do |model|
+    # Coming-soon models fail account validation, so they are not offered as overrides.
+    Llm::Models.feature_config(feature_key)[:models].reject { |model| model[:coming_soon] }.map do |model|
       [model[:display_name] || model[:id], model[:id]]
     end
   end

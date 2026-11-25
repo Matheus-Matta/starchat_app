@@ -1,4 +1,4 @@
-import { createStore } from './storeFactory';
+import { createStore } from '../storeFactory';
 import CosmosToolsAPI from '../../api/cosmos/tools';
 import { throwErrorMessage } from 'dashboard/store/utils/api';
 

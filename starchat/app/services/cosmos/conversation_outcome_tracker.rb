@@ -11,8 +11,11 @@ class Cosmos::ConversationOutcomeTracker
     safely_track(:reopen, at: at) do
       next if episodes.none?
 
-      ApplicationRecord.transaction do
+      # Listeners run as parallel async jobs, so the conversation lock serializes concurrent reopens,
+      # and a human reply processed before this reopen moves from the predecessor to the new episode.
+      with_conversation_lock do
         predecessor = episodes.find_by!(ended_at: nil)
+        predecessor.first_human_reply_at = nil if predecessor.first_human_reply_at&.>=(at)
         predecessor.update!(ended_at: at)
         ConversationOutcome.create!(
           account: account,
@@ -20,7 +23,8 @@ class Cosmos::ConversationOutcomeTracker
           conversation: conversation,
           inbox: conversation.inbox,
           episode_trigger: 'reopen',
-          started_at: at
+          started_at: at,
+          first_human_reply_at: first_human_reply_since(at)
         )
       end
     end
@@ -43,12 +47,14 @@ class Cosmos::ConversationOutcomeTracker
     return unless public_human_reply?(message)
 
     safely_track(:human_reply, at: message.created_at) do
-      episode = attributed_episode(message.created_at)
-      next unless episode
-      next episode if episode.first_human_reply_at.present?
+      with_conversation_lock do
+        episode = attributed_episode(message.created_at)
+        next unless episode
+        next episode if episode.first_human_reply_at.present?
 
-      episode.update!(first_human_reply_at: message.created_at)
-      episode
+        episode.update!(first_human_reply_at: message.created_at)
+        episode
+      end
     end
   end
 
@@ -108,12 +114,26 @@ class Cosmos::ConversationOutcomeTracker
     episode.last_cosmos_reply_at = replies.maximum(:created_at)
   end
 
+  def first_human_reply_since(at)
+    conversation.messages.outgoing.where(private: false, created_at: at..).order(:created_at)
+                .find { |message| public_human_reply?(message) }&.created_at
+  end
+
   def public_human_reply?(message)
     return false unless message.outgoing? && !message.private?
     return false if message.content_attributes['automation_rule_id'].present?
     return false if message.additional_attributes['campaign_id'].present?
 
     message.sender.is_a?(User) || message.content_attributes['external_echo'].present?
+  end
+
+  # Locks the row without reloading the in-memory conversation, which may carry unsaved
+  # attributes (with_lock would raise on them, and safely_track would swallow the event).
+  def with_conversation_lock(&)
+    Conversation.transaction do
+      Conversation.lock.find(conversation.id)
+      yield
+    end
   end
 
   def safely_track(action, at:)

@@ -56,7 +56,23 @@ const currentPage = computed(() => meta.value.page || 1);
 const showPaginationFooter = computed(
   () => totalCount.value > RESPONSES_PER_PAGE
 );
-const documentContent = computed(() => documentDetails.value?.content?.trim());
+// The list omits content (it can be large); load it when the panel opens.
+// PDFs never show their extracted text, so they skip the request.
+const fetchedContent = ref(null);
+const isFetchingContent = ref(false);
+const documentContent = computed(() => fetchedContent.value?.trim());
+const fetchContent = async () => {
+  if (props.cosmosDocument.pdf_document) return;
+  isFetchingContent.value = true;
+  try {
+    const { data } = await CosmosDocumentAPI.show(props.cosmosDocument.id);
+    fetchedContent.value = data.content;
+  } catch {
+    useAlert(t('COSMOS.DOCUMENTS.DETAILS.CONTENT_ERROR'));
+  } finally {
+    isFetchingContent.value = false;
+  }
+};
 const documentContentLength = computed(
   () => documentContent.value?.length || 0
 );
@@ -203,6 +219,7 @@ const handlePageChange = page => {
 
 onMounted(() => {
   panelRef.value.open();
+  fetchContent();
   fetchResponses();
 });
 
@@ -347,6 +364,12 @@ onUnmounted(closeUsage);
               <Icon icon="i-ph-file-pdf" class="size-4" />
               {{ displayLink }}
             </span>
+          </div>
+          <div
+            v-else-if="isFetchingContent"
+            class="flex items-center justify-center py-10 text-n-slate-11"
+          >
+            <Spinner />
           </div>
           <template v-else-if="documentContent">
             <div

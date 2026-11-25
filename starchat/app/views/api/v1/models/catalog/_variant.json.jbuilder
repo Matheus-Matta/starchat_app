@@ -6,6 +6,7 @@ json.options variant.options
 json.price variant.price
 json.promotional_price variant.promotional_price
 json.stock_quantity variant.stock_quantity
+json.available_quantity variant.available_quantity
 json.active variant.active
 json.is_default variant.is_default
 json.position variant.position

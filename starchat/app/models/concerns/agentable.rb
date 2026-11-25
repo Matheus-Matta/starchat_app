@@ -22,10 +22,12 @@ module Concerns::Agentable
       config = state[:assistant_config] || {}
       enhanced_context = enhanced_context.merge(
         current_time: format_current_time(state[:timezone]),
-        conversation: state[:conversation] || {},
+        # nil, not {}: an empty hash is truthy in Liquid and would print an empty conversation section.
+        conversation: state[:conversation],
         contact: config['feature_contact_attributes'].present? ? state[:contact] : nil,
         campaign: state[:campaign] || {},
-        message_length_limit: state[:message_length_limit]
+        message_length_limit: state[:message_length_limit],
+        catalog_sales_enabled: enhanced_context[:catalog_sales_enabled] && state[:catalog_sales_channel]
       )
     end
 

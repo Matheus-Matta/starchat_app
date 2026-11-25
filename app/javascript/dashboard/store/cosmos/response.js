@@ -1,5 +1,5 @@
 import CosmosResponseAPI from 'dashboard/api/cosmos/response';
-import { createStore } from './storeFactory';
+import { createStore } from '../storeFactory';
 
 export default createStore({
   name: 'CosmosResponse',

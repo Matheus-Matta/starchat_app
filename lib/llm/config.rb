@@ -2,6 +2,7 @@ require 'ruby_llm'
 
 module Llm::Config
   DEFAULT_MODEL = 'gpt-4.1-mini'.freeze
+  OPENAI_ENDPOINT = 'https://api.openai.com/'.freeze
 
   class << self
     def initialized?
@@ -29,15 +30,26 @@ module Llm::Config
       yield context
     end
 
-    # An account's own key takes precedence over the installation key; the endpoint
-    # always stays the installation one.
+    # An account's own key takes precedence over the installation key.
     def api_key_for(account)
       account&.cosmos_api_key.presence || system_api_key
     end
 
     def context_for(account)
-      initialize!
-      RubyLLM.context { |config| config.openai_api_key = api_key_for(account) }
+      own_key = account&.cosmos_api_key.present?
+      with_api_key(api_key_for(account), api_base: api_base(own_key: own_key)) { |context| context }
+    end
+
+    # The custom installation endpoint only serves the installation key: a key the account
+    # brought itself always goes to OpenAI. Endpoints are configured without the /v1 suffix.
+    def endpoint(own_key:)
+      return OPENAI_ENDPOINT if own_key
+
+      openai_endpoint.presence || OPENAI_ENDPOINT
+    end
+
+    def api_base(own_key:)
+      "#{endpoint(own_key: own_key).chomp('/')}/v1"
     end
 
     private
@@ -45,7 +57,7 @@ module Llm::Config
     def configure_ruby_llm
       RubyLLM.configure do |config|
         config.openai_api_key = system_api_key if system_api_key.present?
-        config.openai_api_base = openai_endpoint.chomp('/') if openai_endpoint.present?
+        config.openai_api_base = api_base(own_key: false)
         config.model_registry_file = Rails.root.join('config/llm_models.json').to_s
         config.logger = Rails.logger
       end

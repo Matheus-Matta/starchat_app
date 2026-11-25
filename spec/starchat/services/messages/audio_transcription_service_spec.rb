@@ -6,8 +6,6 @@ RSpec.describe Messages::AudioTranscriptionService, type: :service do
   let(:message) { create(:message, conversation: conversation, account: account) }
   let(:attachment) { message.attachments.create!(account: account, file_type: :audio) }
   let(:service) { described_class.new(attachment) }
-  let(:message) { create(:message, account: account, conversation: conversation) }
-  let(:attachment) { message.attachments.create!(account: account, file_type: :audio) }
 
   before do
     # Create required installation configs
@@ -25,6 +23,15 @@ RSpec.describe Messages::AudioTranscriptionService, type: :service do
   end
 
   describe '#perform' do
+    context 'when attachment already has transcribed text' do
+      before { attachment.update!(meta: { transcribed_text: 'Existing transcription' }) }
+
+      it 'returns the existing transcription without calling an engine' do
+        expect(Messages::AudioTranscriptionWhisperService).not_to receive(:new)
+        expect(service.perform).to eq({ success: true, transcriptions: 'Existing transcription' })
+      end
+    end
+
     context 'when the account has no provider configured' do
       it 'delegates to the whisper (local, free) engine by default' do
         whisper_service = instance_double(Messages::AudioTranscriptionWhisperService, perform: { success: true, transcriptions: 'hi' })
@@ -57,5 +64,4 @@ RSpec.describe Messages::AudioTranscriptionService, type: :service do
       end
     end
   end
-
 end

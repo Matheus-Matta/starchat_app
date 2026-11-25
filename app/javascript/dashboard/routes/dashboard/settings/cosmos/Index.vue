@@ -10,8 +10,16 @@ import SectionLayout from '../account/components/SectionLayout.vue';
 import Input from 'dashboard/components-next/input/Input.vue';
 import Button from 'dashboard/components-next/button/Button.vue';
 import Select from 'dashboard/components-next/select/Select.vue';
+import Switch from 'dashboard/components-next/switch/Switch.vue';
+import { useAccount } from 'dashboard/composables/useAccount';
+import { FEATURE_FLAGS } from 'dashboard/featureFlags';
 
 const { t } = useI18n();
+const { isCloudFeatureEnabled } = useAccount();
+// The sales options only matter to accounts that sell from the catalog.
+const isCatalogEnabled = computed(() =>
+  isCloudFeatureEnabled(FEATURE_FLAGS.CATALOG)
+);
 
 const isLoading = ref(true);
 const isSavingKey = ref(false);
@@ -19,24 +27,15 @@ const apiKeyConfigured = ref(false);
 const apiKey = ref('');
 const features = ref([]);
 const selectedModels = ref({});
+const sendProductPhotos = ref(false);
 
-const customerFeatures = computed(() =>
-  features.value.filter(feature => !feature.internal)
-);
-const internalFeatures = computed(() =>
-  features.value.filter(feature => feature.internal)
-);
+// The API only lists the features an account may override.
 const featureGroups = computed(() =>
   [
     {
       key: 'customer',
       title: t('COSMOS_SETTINGS.MODEL_CONFIG.CUSTOMER_FEATURES'),
-      features: customerFeatures.value,
-    },
-    {
-      key: 'internal',
-      title: t('COSMOS_SETTINGS.MODEL_CONFIG.INTERNAL_FEATURES'),
-      features: internalFeatures.value,
+      features: features.value,
     },
   ].filter(group => group.features.length)
 );
@@ -64,6 +63,7 @@ const modelOptions = feature => [
 
 const applyPreferences = data => {
   apiKeyConfigured.value = data.api_key_configured;
+  sendProductPhotos.value = data.catalog_send_product_photos;
   features.value = data.features;
   selectedModels.value = Object.fromEntries(
     data.features.map(feature => [feature.key, feature.selected_model || ''])
@@ -103,6 +103,15 @@ const saveModels = () =>
     { cosmos_models: selectedModels.value },
     t('COSMOS_SETTINGS.API.SUCCESS')
   );
+
+const saveSendProductPhotos = async value => {
+  const saved = await savePreferences(
+    { catalog_send_product_photos: value },
+    t('COSMOS_SETTINGS.API.SUCCESS')
+  );
+  // Put the switch back so it keeps matching the saved setting.
+  if (!saved) sendProductPhotos.value = !value;
+};
 
 onMounted(async () => {
   try {
@@ -167,6 +176,28 @@ onMounted(async () => {
               @click="removeApiKey"
             />
           </div>
+        </div>
+      </SectionLayout>
+
+      <SectionLayout
+        v-if="isCatalogEnabled"
+        :title="t('COSMOS_SETTINGS.SALES.TITLE')"
+        :description="t('COSMOS_SETTINGS.SALES.DESCRIPTION')"
+        with-border
+      >
+        <div class="flex items-center justify-between gap-4 py-2">
+          <div class="flex flex-col min-w-0">
+            <span class="text-body-main text-n-slate-12">
+              {{ t('COSMOS_SETTINGS.SALES.SEND_PRODUCT_PHOTOS') }}
+            </span>
+            <span class="text-label-small text-n-slate-11">
+              {{ t('COSMOS_SETTINGS.SALES.SEND_PRODUCT_PHOTOS_HINT') }}
+            </span>
+          </div>
+          <Switch
+            v-model="sendProductPhotos"
+            @update:model-value="saveSendProductPhotos"
+          />
         </div>
       </SectionLayout>
 

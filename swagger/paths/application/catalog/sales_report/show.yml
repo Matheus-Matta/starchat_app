@@ -1,0 +1,313 @@
+tags:
+- Catalog Orders
+operationId: get-catalog-sales-report
+summary: Get the sales report
+security:
+- userApiKey: []
+description: 'Sales of the catalog in a period: totals, average ticket, and the same numbers by day, hour, seller, inbox, source, payment method, category, product, city and delivery. Cancelled orders are counted apart. Administrators only.'
+parameters:
+- name: since
+  in: query
+  required: true
+  schema:
+    type: integer
+  description: Start of the period, unix timestamp
+- name: until
+  in: query
+  required: true
+  schema:
+    type: integer
+  description: End of the period, unix timestamp
+- name: timezone
+  in: query
+  schema:
+    type: string
+  description: Time zone for days and hours, e.g. America/Sao_Paulo
+- name: seller_id
+  in: query
+  schema:
+    type: integer
+- name: inbox_id
+  in: query
+  schema:
+    type: integer
+- name: team_id
+  in: query
+  schema:
+    type: integer
+- name: source
+  in: query
+  schema:
+    type: string
+    enum:
+    - agent
+    - ai
+- name: payment_method
+  in: query
+  schema:
+    type: string
+- name: category_id
+  in: query
+  schema:
+    type: integer
+  description: The category and its subcategories
+responses:
+  '200':
+    description: Success
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            summary:
+              type: object
+              properties:
+                orders:
+                  type: integer
+                revenue:
+                  type: string
+                average_ticket:
+                  type: string
+                subtotal:
+                  type: string
+                discount:
+                  type: string
+                freight:
+                  type: string
+                paid:
+                  type: string
+                balance_due:
+                  type: string
+                customers:
+                  type: integer
+                units:
+                  type: string
+                units_per_order:
+                  type: string
+                revenue_per_customer:
+                  type: string
+            cancelled:
+              type: object
+              properties:
+                orders:
+                  type: integer
+                revenue:
+                  type: string
+            carts:
+              type: object
+              properties:
+                total:
+                  type: integer
+                ordered:
+                  type: integer
+                conversion:
+                  type: number
+            by_day:
+              type: array
+              items:
+                type: object
+                properties:
+                  date:
+                    type: string
+                    format: date
+                  orders:
+                    type: integer
+                  revenue:
+                    type: string
+                  average_ticket:
+                    type: string
+            by_hour:
+              type: array
+              items:
+                type: object
+                properties:
+                  hour:
+                    type: integer
+                  orders:
+                    type: integer
+                  revenue:
+                    type: string
+            by_seller:
+              type: array
+              items:
+                type: object
+                properties:
+                  key:
+                    type: string
+                    description: The id or value grouped by, 'none' when empty
+                  name:
+                    type: string
+                  orders:
+                    type: integer
+                  revenue:
+                    type: string
+                  average_ticket:
+                    type: string
+                  share:
+                    type: string
+                    description: Percentage of the revenue
+            by_inbox:
+              type: array
+              items:
+                type: object
+                properties:
+                  key:
+                    type: string
+                    description: The id or value grouped by, 'none' when empty
+                  name:
+                    type: string
+                  orders:
+                    type: integer
+                  revenue:
+                    type: string
+                  average_ticket:
+                    type: string
+                  share:
+                    type: string
+                    description: Percentage of the revenue
+            by_source:
+              type: array
+              items:
+                type: object
+                properties:
+                  key:
+                    type: string
+                    description: The id or value grouped by, 'none' when empty
+                  name:
+                    type: string
+                  orders:
+                    type: integer
+                  revenue:
+                    type: string
+                  average_ticket:
+                    type: string
+                  share:
+                    type: string
+                    description: Percentage of the revenue
+            by_payment_method:
+              type: array
+              items:
+                type: object
+                properties:
+                  key:
+                    type: string
+                    description: The id or value grouped by, 'none' when empty
+                  name:
+                    type: string
+                  orders:
+                    type: integer
+                  revenue:
+                    type: string
+                  average_ticket:
+                    type: string
+                  share:
+                    type: string
+                    description: Percentage of the revenue
+            by_category:
+              type: array
+              items:
+                type: object
+                properties:
+                  key:
+                    type: string
+                    description: The id or value grouped by, 'none' when empty
+                  name:
+                    type: string
+                  orders:
+                    type: integer
+                  revenue:
+                    type: string
+                  average_ticket:
+                    type: string
+                  share:
+                    type: string
+                    description: Percentage of the revenue
+            by_city:
+              type: array
+              items:
+                type: object
+                properties:
+                  key:
+                    type: string
+                    description: The id or value grouped by, 'none' when empty
+                  name:
+                    type: string
+                  orders:
+                    type: integer
+                  revenue:
+                    type: string
+                  average_ticket:
+                    type: string
+                  share:
+                    type: string
+                    description: Percentage of the revenue
+            by_delivery:
+              type: array
+              items:
+                type: object
+                properties:
+                  key:
+                    type: string
+                    description: The id or value grouped by, 'none' when empty
+                  name:
+                    type: string
+                  orders:
+                    type: integer
+                  revenue:
+                    type: string
+                  average_ticket:
+                    type: string
+                  share:
+                    type: string
+                    description: Percentage of the revenue
+            by_status:
+              type: array
+              items:
+                type: object
+                properties:
+                  key:
+                    type: string
+                    description: The id or value grouped by, 'none' when empty
+                  name:
+                    type: string
+                  orders:
+                    type: integer
+                  revenue:
+                    type: string
+                  average_ticket:
+                    type: string
+                  share:
+                    type: string
+                    description: Percentage of the revenue
+            received_by_method:
+              type: array
+              items:
+                type: object
+                properties:
+                  key:
+                    type: string
+                  payments:
+                    type: integer
+                  amount:
+                    type: string
+            top_products:
+              type: array
+              items:
+                type: object
+                properties:
+                  sku:
+                    type: string
+                  kind:
+                    type: string
+                  name:
+                    type: string
+                  orders:
+                    type: integer
+                  units:
+                    type: string
+                  revenue:
+                    type: string
+                  share:
+                    type: string
+  '401':
+    description: Unauthorized

@@ -14,7 +14,9 @@ If you believe the user's request is not within the scope of your role, you can 
 
 {% render 'core_rules' %}
 
-{% if conversation || contact || campaign.id %}
+{% render 'quick_replies' %}
+
+{% if conversation or contact or campaign.id %}
 # Current Context
 
 Here's the metadata we have about the current conversation and the contact associated with it:

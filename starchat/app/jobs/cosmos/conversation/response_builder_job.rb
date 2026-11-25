@@ -6,8 +6,10 @@ class Cosmos::Conversation::ResponseBuilderJob < ApplicationJob
   include Cosmos::Conversation::ResponseLifecycleLogging
 
   MAX_MESSAGE_LENGTH = 10_000
-  retry_on ActiveStorage::FileNotFoundError, attempts: 3, wait: 2.seconds
-  retry_on Faraday::BadRequestError, attempts: 3, wait: 2.seconds
+  # An attachment can still be uploading when the job runs; hand off only once the retries run out.
+  retry_on ActiveStorage::FileNotFoundError, attempts: 3, wait: 2.seconds do |job, error|
+    job.send(:handle_exhausted_retries, error)
+  end
 
   def perform(conversation, assistant, responding_to_message_id = nil)
     @conversation = conversation
@@ -24,9 +26,8 @@ class Cosmos::Conversation::ResponseBuilderJob < ApplicationJob
     return log_pre_generation_discard if newer_customer_message_arrived?
 
     generate_response_with_v2
-  rescue ActiveStorage::FileNotFoundError, Faraday::BadRequestError => e
-    handle_error(e)
-    raise e
+  rescue ActiveStorage::FileNotFoundError
+    raise
   rescue StandardError => e
     handle_error(e)
   ensure
@@ -39,7 +40,7 @@ class Cosmos::Conversation::ResponseBuilderJob < ApplicationJob
 
   def generate_and_process_response
     message_history = collect_previous_messages
-    @response = Cosmos::Llm::AssistantChatService.new(assistant: @assistant).generate_response(
+    @response = Cosmos::Llm::AssistantChatService.new(assistant: @assistant, conversation: @conversation).generate_response(
       message_history: message_history
     )
     classify_v1_response_action(message_history) if conversation_pending?
@@ -54,7 +55,8 @@ class Cosmos::Conversation::ResponseBuilderJob < ApplicationJob
     @run_result = runner_service.last_run_result
 
     @v2_handoff_tool_completed = runner_service.handoff_completed?
-    return process_response if v2_handoff_tool_completed?
+    # A sales step's message is already out, so its reply is recorded even when the run was discarded.
+    return process_response if v2_handoff_tool_completed? || catalog_step_sent?
     return if runner_service.response_discarded? || newer_customer_message_arrived?
 
     process_response
@@ -94,7 +96,7 @@ class Cosmos::Conversation::ResponseBuilderJob < ApplicationJob
   def process_standard_response
     message = nil
     ActiveRecord::Base.transaction do
-      next if cosmos_v2_enabled? && newer_customer_message_arrived?
+      next if cosmos_v2_enabled? && !catalog_step_sent? && newer_customer_message_arrived?
 
       message = create_messages
       Rails.logger.info("[COSMOS][ResponseBuilderJob] Incrementing response usage for #{account.id}")
@@ -133,6 +135,7 @@ class Cosmos::Conversation::ResponseBuilderJob < ApplicationJob
     @response['response'] == 'conversation_handoff'
   end
 
+  def catalog_step_sent? = @response['catalog_message_id'].present?
   def v2_handoff_tool_fired? = @response['handoff_tool_called']
   def v2_handoff_tool_completed? = @v2_handoff_tool_completed == true
 
@@ -178,6 +181,14 @@ class Cosmos::Conversation::ResponseBuilderJob < ApplicationJob
   def capture_assistant_session(result_message:, credits_consumed:)
     Cosmos::Assistant::SessionCaptureService.new(assistant: @assistant, conversation: @conversation, run_result: @run_result,
                                                  result_message: result_message, credits_consumed: credits_consumed).capture
+  end
+
+  # Runs from retry_on after perform has returned, so the handoff is attributed to the assistant again.
+  def handle_exhausted_retries(error)
+    Current.executed_by = @assistant
+    handle_error(error)
+  ensure
+    Current.executed_by = nil
   end
 
   def handle_error(error)

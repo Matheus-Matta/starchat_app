@@ -58,6 +58,8 @@ const currentPage = defineModel('currentPage', { type: Number, default: 1 });
         <slot v-else />
       </div>
     </main>
+    <!-- Dialogs stay mounted while the page loads, so header actions can open them at once. -->
+    <slot name="dialogs" />
     <footer v-if="showPagination" class="sticky bottom-0">
       <PaginationFooter
         v-model:current-page="currentPage"

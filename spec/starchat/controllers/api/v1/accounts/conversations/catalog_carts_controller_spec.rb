@@ -60,6 +60,13 @@ RSpec.describe 'Conversation catalog cart API', type: :request do
     expect(conversation.messages.outgoing.last.content).to include('Sofa — R$ 2.000,00')
   end
 
+  it 'refuses a quantity the product cannot be sold in and says why' do
+    post "#{cart_url}/items", params: { variant_id: sofa.default_variant.id, quantity: 1.5 }, headers: agent.create_new_auth_token, as: :json
+
+    expect(response).to have_http_status(:unprocessable_entity)
+    expect(response.parsed_body['error']).to eq('Sofa is sold by the unit, so the quantity must be a whole number')
+  end
+
   it 'is not available to agents outside the conversation inbox' do
     outsider = create(:user, account: account, role: :agent)
 

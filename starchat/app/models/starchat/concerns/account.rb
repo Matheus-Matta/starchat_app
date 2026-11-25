@@ -38,7 +38,9 @@ module Starchat::Concerns::Account
 
   included do
     store_accessor :settings, :conversation_required_attributes
-    store_accessor :settings, :cosmos_models, :cosmos_features
+    store_accessor :settings, :catalog_payment_options
+    # Sales option from Settings > Cosmos: an agent sending a product also sends its photos.
+    store_accessor :settings, :catalog_send_product_photos
     encrypts :cosmos_api_key if Starchats.encryption_configured?
 
     before_validation :compact_cosmos_models
@@ -65,6 +67,9 @@ module Starchat::Concerns::Account
     has_many :catalog_brands, dependent: :delete_all, class_name: 'Catalog::Brand'
     has_many :catalog_products, dependent: :destroy_async, class_name: 'Catalog::Product'
     has_many :catalog_rules, dependent: :destroy_async, class_name: 'Catalog::Rule'
+    has_many :catalog_freight_tables, dependent: :destroy_async, class_name: 'Catalog::FreightTable'
+    has_many :catalog_orders, dependent: :destroy_async, class_name: 'Catalog::Order'
+    has_many :catalog_customer_profiles, dependent: :delete_all, class_name: 'Catalog::CustomerProfile'
     has_many :catalog_variants, class_name: 'Catalog::Variant', dependent: nil
     has_many :calls, dependent: :destroy_async
 

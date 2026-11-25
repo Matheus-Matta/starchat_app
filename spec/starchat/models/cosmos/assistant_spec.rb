@@ -47,6 +47,27 @@ RSpec.describe Cosmos::Assistant, type: :model do
     end
   end
 
+  describe 'supervision' do
+    let(:assistant) { create(:cosmos_assistant) }
+
+    it 'supervises only when turned on and with rules to check' do
+      assistant.update!(config: { feature_supervision: true })
+      expect(assistant).not_to be_supervision_enabled
+
+      assistant.update!(supervision_rules: ['Be polite'])
+      expect(assistant).to be_supervision_enabled
+
+      assistant.update!(config: { feature_supervision: false })
+      expect(assistant).not_to be_supervision_enabled
+    end
+
+    it 'stores a cleared rules list as empty' do
+      assistant.update!(supervision_rules: nil)
+
+      expect(assistant.reload.supervision_rules).to eq([])
+    end
+  end
+
   describe '#auto_resolve_mode' do
     let(:account) { create(:account, cosmos_auto_resolve_mode: 'legacy') }
 
@@ -301,14 +322,30 @@ RSpec.describe Cosmos::Assistant, type: :model do
       )
     end
 
-    it 'adds the catalog sales tools and instructions only when the assistant sells from an enabled catalog' do
-      account.enable_features!('catalog')
+    it 'adds the catalog sales tools and instructions only when the assistant sells from an enabled catalog on Cosmos v2' do
+      account.enable_features!('catalog', 'cosmos_integration_v2')
       expect(assistant.send(:agent_tools)).not_to include(an_instance_of(Cosmos::Tools::SearchProductsTool))
 
       assistant.update!(config: assistant.config.merge('feature_catalog_sales' => true))
       expect(assistant.send(:agent_tools).map(&:class)).to include(Cosmos::Tools::SearchProductsTool, Cosmos::Tools::SendProductsTool)
-      expect(assistant.agent_instructions).to include('Selling From the Catalog')
+      expect(assistant.agent_instructions).to include('Selling From the Catalog', '`reason_category` `customer_difficulty`')
 
+      in_channel = ->(sales_channel) { Struct.new(:context).new({ state: { catalog_sales_channel: sales_channel } }) }
+      expect(assistant.agent_instructions(in_channel.call(true))).to include('The Sale, Always in This Order')
+      expect(assistant.agent_instructions(in_channel.call(false))).not_to include('Selling From the Catalog')
+
+      tools_in = lambda do |inbox|
+        conversation = create(:conversation, account: account, inbox: inbox)
+        Cosmos::Assistant::AgentRunnerService.new(assistant: assistant, conversation: conversation).send(:build_and_wire_agents).first.tools
+      end
+      whatsapp = create(:channel_whatsapp, account: account, provider: 'whatsapp_cloud', sync_templates: false, validate_provider_config: false)
+      expect(tools_in.call(whatsapp.inbox).map(&:class)).to include(Cosmos::Tools::StartCheckoutTool)
+      expect(tools_in.call(create(:inbox, account: account)).map(&:class)).not_to include(Cosmos::Tools::SearchProductsTool)
+
+      account.disable_features!('cosmos_integration_v2')
+      expect(assistant.reload.send(:agent_tools)).not_to include(an_instance_of(Cosmos::Tools::SearchProductsTool))
+
+      account.enable_features!('cosmos_integration_v2')
       account.disable_features!('catalog')
       expect(assistant.reload.send(:agent_tools)).not_to include(an_instance_of(Cosmos::Tools::SearchProductsTool))
     end

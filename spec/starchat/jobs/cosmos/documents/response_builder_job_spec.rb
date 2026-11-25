@@ -42,6 +42,25 @@ RSpec.describe Cosmos::Documents::ResponseBuilderJob, type: :job do
         expect(first_response.assistant).to eq(assistant)
         expect(first_response.documentable).to eq(document)
       end
+
+      it 'keeps the FAQs a person edited' do
+        edited_response = create(:cosmos_assistant_response, documentable: document, edited: true)
+
+        described_class.new.perform(document)
+
+        expect(edited_response.reload).to be_present
+      end
+    end
+
+    context 'when the generation returns no FAQs' do
+      before { allow(faq_generator).to receive(:generate).and_return([]) }
+
+      it 'keeps the existing FAQs' do
+        existing_response = create(:cosmos_assistant_response, documentable: document)
+
+        expect { described_class.new.perform(document) }.not_to change(Cosmos::AssistantResponse, :count)
+        expect(existing_response.reload).to be_present
+      end
     end
   end
 end

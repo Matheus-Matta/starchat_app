@@ -6,12 +6,23 @@ class Cosmos::Tools::BasePublicTool < Agents::Tool
     super()
   end
 
+  # Read-only tools still run after the customer wrote again: nothing they do goes stale.
+  def self.read_only!
+    define_method(:safe_to_run_after_new_customer_message?) { true }
+    private :safe_to_run_after_new_customer_message?
+  end
+
   def execute(tool_context, **params)
     return super unless cosmos_v2_enabled?
     return super if safe_to_run_after_new_customer_message?
     return 'Tool skipped because a newer customer message arrived' if newer_customer_message_arrived?(tool_context.state)
 
     super
+  rescue ArgumentError => e
+    # The model left out or made up an argument: it can call again, instead of the reply failing.
+    raise unless e.message.match?(/\A(missing|unknown) keywords?:/)
+
+    "Not done: #{e.message}"
   end
 
   def active?

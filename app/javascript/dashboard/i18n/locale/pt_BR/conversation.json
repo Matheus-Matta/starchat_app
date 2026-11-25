@@ -330,8 +330,8 @@
       },
       "REPORT_MESSAGE": {
         "LABEL": "Reportar mensagem",
-        "TITLE": "Reportar mensagem do Capitão",
-        "DESCRIPTION": "Encontrou algum problema com esta resposta da IA? Conte-nos o que deu errado e nossa equipe irá analisar para ajudar a melhorar a precisão do Capitão.",
+        "TITLE": "Reportar mensagem do Cosmos",
+        "DESCRIPTION": "Encontrou algum problema com esta resposta da IA? Conte-nos o que deu errado e nossa equipe irá analisar para ajudar a melhorar a precisão do Cosmos.",
         "PROBLEM_TYPE": "Tipo de problema",
         "PROBLEM_TYPE_PLACEHOLDER": "Selecione um tipo de problema",
         "DESCRIPTION_LABEL": "Descrição",
@@ -353,7 +353,8 @@
     },
     "SIDEBAR": {
       "CONTACT": "Contatos",
-      "COPILOT": "Copiloto"
+      "COPILOT": "Copiloto",
+      "CATALOG": "Vendas"
     },
     "VOICE_WIDGET": {
       "INCOMING_CALL": "Chamada recebida",
@@ -479,9 +480,11 @@
       "PREVIOUS_CONVERSATION": "Conversas anteriores",
       "MACROS": "Macros",
       "LINEAR_ISSUES": "Problemas do Linear vinculados",
+      "CATALOG_CART": "Carrinho",
       "SHOPIFY_ORDERS": "Pedidos do Shopify",
       "SHARED_FILES": "Anexos",
-      "PROTOCOL": "Protocolo SAC"
+      "PROTOCOL": "Protocolo SAC",
+      "CATALOG_CUSTOMER": "Dados de venda"
     },
     "SHARED_FILES": {
       "EMPTY": "Nenhum anexo ainda",

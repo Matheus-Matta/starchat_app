@@ -1,11 +1,10 @@
 class Cosmos::Llm::AssistantFalsePromiseService < Llm::BaseAiService
-  DETECTOR_MODEL = 'gpt-5.2'.freeze
-
   include Integrations::LlmInstrumentation
   include Cosmos::Llm::AssistantResponseInspectionHelpers
 
   def initialize(assistant:, conversation:)
-    super(account: conversation.account)
+    # Routed through the assistant feature so account-level cosmos_models overrides apply.
+    super(feature: 'assistant', account: conversation.account)
     @assistant = assistant
     @conversation = conversation
     @temperature = 0.0
@@ -36,10 +35,6 @@ class Cosmos::Llm::AssistantFalsePromiseService < Llm::BaseAiService
   end
 
   private
-
-  def setup_model
-    @model = DETECTOR_MODEL
-  end
 
   def normalize_response(parsed, raw_content)
     decision = parsed['decision'].to_s

@@ -275,23 +275,8 @@ RSpec.describe Integrations::Openai::ProcessorService do
           create(:installation_config, name: 'COSMOS_OPEN_AI_ENDPOINT', value: 'https://custom.azure.com/')
         end
 
-        it 'uses custom endpoint' do
-          stub_request(:post, 'https://custom.azure.com/v1/chat/completions')
-            .with(body: anything, headers: expected_headers)
-            .to_return(status: 200, body: openai_response, headers: {})
-
-          result = subject.perform
-          expect(result).to eq({ :message => 'This is a reply from openai.' })
-        end
-      end
-
-      context 'when COSMOS_OPEN_AI_ENDPOINT has trailing slash' do
-        before do
-          create(:installation_config, name: 'COSMOS_OPEN_AI_ENDPOINT', value: 'https://custom.azure.com/')
-        end
-
-        it 'properly handles trailing slash' do
-          stub_request(:post, 'https://custom.azure.com/v1/chat/completions')
+        it 'sends the hook key to OpenAI, not to the installation endpoint' do
+          stub_request(:post, 'https://api.openai.com/v1/chat/completions')
             .with(body: anything, headers: expected_headers)
             .to_return(status: 200, body: openai_response, headers: {})
 

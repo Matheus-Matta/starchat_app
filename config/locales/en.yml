@@ -74,23 +74,178 @@ en:
       cannot_revoke_current: You cannot revoke the current session.
 
   catalog:
+    sales_report:
+      columns:
+        number: 'Order'
+        created_at: 'Date'
+        status: 'Status'
+        payment_status: 'Payment'
+        fulfillment_status: 'Delivery status'
+        source: 'Source'
+        seller: 'Seller'
+        inbox: 'Inbox'
+        customer: 'Customer'
+        document: 'CPF/CNPJ'
+        city: 'City'
+        items: 'Items'
+        subtotal: 'Subtotal'
+        discount: 'Discount'
+        freight: 'Freight'
+        total: 'Total'
+        paid: 'Paid'
+        payment_method: 'Payment method'
+        pay_on_delivery: 'Pay on delivery'
+      values:
+        status:
+          'open': 'Open'
+          'confirmed': 'Confirmed'
+          'cancelled': 'Cancelled'
+        payment_status:
+          'pending': 'Pending'
+          'partial': 'Partly paid'
+          'paid': 'Paid'
+          'cancelled': 'Cancelled'
+        fulfillment_status:
+          'pending': 'Pending'
+          'ready': 'Ready'
+          'shipped': 'Shipped'
+          'delivered': 'Delivered'
+          'picked_up': 'Picked up'
+          'cancelled': 'Cancelled'
+        source:
+          'agent': 'Agent'
+          'ai': 'Cosmos'
+        payment_method:
+          'pix': 'Pix'
+          'cash': 'Cash'
+          'credit_card': 'Credit card'
+          'debit_card': 'Debit card'
+          'bank_slip': 'Bank slip'
+          'bank_transfer': 'Bank transfer'
+          'voucher': 'Meal voucher'
+          'other': 'Other'
+        boolean:
+          'true': 'Yes'
+          'false': 'No'
+    customer:
+      delivery_label: 'Delivery'
+      billing_label: 'Billing'
+    freight:
+      invalid_zip: "CEP '%{zip}' is invalid: type its 8 digits"
+      zip_not_covered: 'CEP %{zip} is in no range of %{table}'
+      range_label: 'Range %{start} to %{end}'
+      too_far: '%{km} km is past the maximum distance of %{max} km'
+      road_km: '%{km} km by road'
+      estimated_km: '%{km} km estimated (straight line × 1.3; route unavailable)'
+      zip_not_found: 'Could not locate CEP %{zip}'
+    order:
+      activity:
+        created: 'Order #%{number} created, total %{total}'
+    flow:
+      confirm_address: "We'll deliver to this address:\n%{address}\n\nIs that right?"
+      confirm_address_button: 'Confirm address'
+      change_address_button: 'Change address'
+      choose_freight: 'Choose how you want to receive your order:'
+      freight_button: 'Delivery options'
+      lead_days:
+        one: '1 business day'
+        other: '%{count} business days'
+      summary_header: 'Order summary:'
+      go_to_payment_button: 'Go to payment'
+      choose_payment: 'How would you like to pay?'
+      choose_delivery_method: 'How will you pay on delivery?'
+      delivery_method_button: 'Ways to pay'
+      pay_button: 'Pay now'
+      placed_online: "Order #%{number} confirmed! Total: %{total}.\nTo pay with %{option}, tap the button below:"
+      placed_without_link: 'Order #%{number} confirmed! Our team will send you the payment link shortly.'
+      placed_on_delivery: "Order #%{number} confirmed!\nTotal: %{total}, paid on delivery with %{method}.\n%{delivery}\nThank you for your purchase!"
+      placed_on_delivery_any: "Order #%{number} confirmed!\nTotal: %{total}, paid on delivery.\n%{delivery}\nThank you for your purchase!"
+      delivery:
+        one: 'Delivery: %{name}, within 1 business day.'
+        other: 'Delivery: %{name}, within %{count} business days.'
+      pickup: 'Pickup at the store.'
+      seller_note_header: 'Sale ready, only the payment is missing. Summary:'
+    payment_options:
+      pix: 'Pix'
+      credit_card: 'Credit card'
+      on_delivery: 'Pay on delivery'
+    checkout:
+      item_title: 'Order #%{number}'
+      message: 'To pay order #%{number} (%{total}) with %{option}, tap the button below or open the link:'
+      button: 'Pay now'
+      paid_message: 'We received your payment of %{amount} for order #%{number}. Thank you!'
+      activity:
+        paid: 'Mercado Pago payment of %{amount} approved for order #%{number}'
+        not_registered: 'Mercado Pago payment %{id} for order #%{number} was not registered: %{reason}'
+    payment_methods:
+      pix: 'Pix'
+      cash: 'Cash'
+      credit_card: 'Credit card'
+      debit_card: 'Debit card'
+      bank_slip: 'Bank slip'
+      bank_transfer: 'Bank transfer'
+      voucher: 'Meal voucher'
+      other: 'Other'
     cart:
       summary_header: 'Your cart:'
       summary_line: '• %{quantity}x %{name} — %{total}'
+      summary_freight:
+        one: 'Delivery (%{name}, 1 business day): %{total}'
+        other: 'Delivery (%{name}, %{count} business days): %{total}'
+      summary_address: 'Delivery to: %{address}'
+      summary_freight_options: 'Delivery options (the total does not include them yet):'
+      summary_freight_option:
+        one: '◦ %{name}, 1 business day: %{total}'
+        other: '◦ %{name}, %{count} business days: %{total}'
       summary_total: 'Total: %{total}'
+      summary_payment: 'Payment: %{method}'
+      summary_payment_on_delivery: 'Payment on delivery: %{method}'
+      summary_change_for: '%{method} (change for %{amount})'
     whatsapp:
       products_header: 'Products'
       products_body: 'Here are some options for you:'
       product_line: '• %{name} — %{price}'
       other_section: 'Other'
+      add_button: 'Add'
+      added_from_button: 'Add: %{name}'
       order_received:
         one: 'Order sent with 1 item'
         other: 'Order sent with %{count} items'
       catalog_not_configured: 'This inbox is not connected to a Meta catalog'
+      setup_failed: 'Meta did not connect the catalog: %{error}'
+      catalog_body: 'Browse our catalog and add what you like to your cart:'
   errors:
     catalog:
       disabled: 'The catalog is not enabled for this account'
       bulk_limit: 'Send at most %{limit} products per request'
+      cart:
+        invalid_quantity: 'The quantity must be greater than zero'
+        whole_quantity: '%{name} is sold by the unit, so the quantity must be a whole number'
+        quantity_limit: 'At most %{limit} units of an item per cart'
+        items_limit: 'The cart can have at most %{limit} items'
+        unavailable: '%{name} is not available for sale'
+        not_enough_stock: 'Only %{available} units of %{name} are in stock'
+        freight_unavailable: 'This delivery option is not available for the address'
+      order:
+        empty_cart: 'Add items to the cart before creating the order'
+        cart_closed: 'This cart already became an order'
+        not_open: 'Only open orders can be confirmed'
+        invalid_step: 'This step does not apply to the order now'
+        cancelled: 'The order is cancelled'
+        locked: 'The discount only changes while the order is open'
+        not_cancellable: 'Delivered or cancelled orders cannot be cancelled'
+        overpaid: 'The amount is more than the %{balance} left to pay'
+      flow:
+        empty_cart: 'The cart is empty: add products first'
+        wrong_step: 'Not now: the sale is at the %{step} step and this needs %{expected}'
+        no_address: 'Save the CPF or CNPJ and the delivery address first'
+        unknown_option: '"%{option}" is not one of the options: %{options}'
+      payment:
+        label_too_long: 'Button names hold at most %{limit} characters'
+        unavailable_option: 'This payment option is off, or Mercado Pago is not connected'
+        nothing_to_pay: 'The order has nothing left to pay'
+        checkout_failed: 'Mercado Pago did not create the payment link: %{message}'
+        invalid_token: 'Mercado Pago refused the access token. Check it in Settings > Integrations > Mercado Pago'
       import:
         invalid_file: 'Upload a CSV, XLSX or XLS file'
     account:
@@ -330,6 +485,9 @@ en:
       sla_missed_first_response: 'SLA target first response missed for conversation (#%{display_id})'
       sla_missed_next_response: 'SLA target next response missed for conversation (#%{display_id})'
       sla_missed_resolution: 'SLA target resolution missed for conversation (#%{display_id})'
+      cosmos_supervision_alert: 'A message in conversation (#%{display_id}) broke the supervision rules'
+    notification_body:
+      cosmos_supervision_alert: 'Message from %{agent}. See the details in Copilot, under Supervision.'
     email_subject:
       conversation_creation: '%{agent_name}, A new conversation [ID - %{display_id}] has been created in %{inbox_name}.'
       conversation_assignment: '%{agent_name}, A new conversation [ID - %{display_id}] has been assigned to you.'
@@ -342,6 +500,7 @@ en:
   conversations:
     cosmos:
       handoff: 'Transferring to another agent for further assistance.'
+      limit_handoff: 'Transferring to another agent due to limit.'
     messages:
       instagram_story_content: '%{story_sender} mentioned you in the story: '
       instagram_deleted_story_content: This story is no longer available.
@@ -460,6 +619,10 @@ en:
       name: 'Google Translate'
       short_description: 'Automatically translate customer messages for agents.'
       description: "Integrate Google Translate to help agents easily translate customer messages. This integration automatically detects the language and converts it to the agent's or admin's preferred language."
+    mercado_pago:
+      name: 'Mercado Pago'
+      short_description: 'Receive Pix and credit card payments for catalog orders.'
+      description: 'Connect your Mercado Pago account with the production access token and the webhook secret of your Checkout Pro app (Your integrations). Orders get a Checkout Pro link for Pix or credit card, sent on WhatsApp with a link button, and approved payments are registered on the order automatically through the Order webhook.'
     openai:
       name: 'OpenAI'
       short_description: 'AI-powered reply suggestions, summarization, and message enhancement.'
@@ -485,14 +648,30 @@ en:
     copilot_message_required: Message is required
     copilot_error: 'Please connect an assistant to this inbox to use Copilot'
     copilot_limit: 'You are out of Copilot credits. You can buy more credits from the billing section.'
+    copilot_failed: 'Copilot could not answer right now. Please try again.'
     upgrade: 'Upgrade your plan to enable Cosmos AI'
     disabled: 'Cosmos AI is disabled for this account.'
     api_key_missing: 'Cosmos AI API key is not configured.'
+    conversation_not_found: 'Conversation not found.'
+    invalid_task_input: 'Enter a message and check the task input.'
+    task_failed: 'Cosmos AI could not answer right now. Please try again.'
+    invalid_operation: 'This rewrite option is not available.'
+    supervision:
+      thread_title: 'Supervision'
+      reply_suggestion_title: 'Automatic reply suggestion'
+      alert_heading: '**%{agent}** broke the supervision rules in [conversation #%{display_id}](%{url}):'
+      broken_rules: 'Rules not followed:'
+      better_reply: 'How it could be written:'
+      sales_rule: 'Tell the customer only prices, totals, discounts and conditions that match the catalog and the order'
+    auto_resolve:
+      resolved_note: 'Auto-resolved: %{reason}'
+      handoff_note: 'Auto-handoff: %{reason}'
+    product_suggestion:
+      no_customer_messages: 'The customer has not said what they are looking for yet.'
+      no_match: 'No catalog product fits this conversation.'
     copilot:
       using_tool: 'Using tool %{function_name}'
       completed_tool_call: 'Completed %{function_name} tool call'
-      invalid_tool_call: 'Invalid tool call'
-      tool_not_available: 'Tool not available'
       reply_suggestion_discarded: 'The conversation changed while Copilot was drafting, so the suggestion was discarded.'
       reply_suggestion_failed: "Copilot couldn't generate a reply. Please try again."
     documents:
@@ -715,6 +894,7 @@ en:
         assistant: 'Assistant'
         copilot: 'Copilot'
         label_suggestion: 'Label suggestion'
+        supervision: 'Agent message supervision'
         document_faq_generation: 'Document FAQ generation'
         conversation_faq_generation: 'Conversation FAQ generation'
         conversation_faq_matching: 'Conversation FAQ matching'

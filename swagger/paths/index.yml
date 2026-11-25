@@ -849,3 +849,337 @@
           application/json:
             schema:
               $ref: '#/components/schemas/conversation_messages'
+
+# Catalog
+/api/v1/accounts/{account_id}/catalog/products:
+  parameters:
+    - $ref: '#/components/parameters/account_id'
+  get:
+    $ref: ./application/catalog/products/index.yml
+  post:
+    $ref: ./application/catalog/products/create.yml
+/api/v1/accounts/{account_id}/catalog/products/{id}:
+  parameters:
+    - $ref: '#/components/parameters/account_id'
+    - name: id
+      in: path
+      required: true
+      schema:
+        type: number
+      description: ID of the product
+  get:
+    $ref: ./application/catalog/products/show.yml
+  patch:
+    $ref: ./application/catalog/products/update.yml
+  delete:
+    $ref: ./application/catalog/products/delete.yml
+/api/v1/accounts/{account_id}/catalog/categories:
+  parameters:
+    - $ref: '#/components/parameters/account_id'
+  get:
+    $ref: ./application/catalog/categories/index.yml
+  post:
+    $ref: ./application/catalog/categories/create.yml
+/api/v1/accounts/{account_id}/catalog/categories/{id}:
+  parameters:
+    - $ref: '#/components/parameters/account_id'
+    - name: id
+      in: path
+      required: true
+      schema:
+        type: number
+      description: ID of the category
+  patch:
+    $ref: ./application/catalog/categories/update.yml
+  delete:
+    $ref: ./application/catalog/categories/delete.yml
+/api/v1/accounts/{account_id}/catalog/brands:
+  parameters:
+    - $ref: '#/components/parameters/account_id'
+  get:
+    $ref: ./application/catalog/brands/index.yml
+  post:
+    $ref: ./application/catalog/brands/create.yml
+/api/v1/accounts/{account_id}/catalog/brands/{id}:
+  parameters:
+    - $ref: '#/components/parameters/account_id'
+    - name: id
+      in: path
+      required: true
+      schema:
+        type: number
+      description: ID of the brand
+  patch:
+    $ref: ./application/catalog/brands/update.yml
+  delete:
+    $ref: ./application/catalog/brands/delete.yml
+/api/v1/accounts/{account_id}/catalog/rules:
+  parameters:
+    - $ref: '#/components/parameters/account_id'
+  get:
+    $ref: ./application/catalog/rules/index.yml
+  post:
+    $ref: ./application/catalog/rules/create.yml
+/api/v1/accounts/{account_id}/catalog/rules/{id}:
+  parameters:
+    - $ref: '#/components/parameters/account_id'
+    - name: id
+      in: path
+      required: true
+      schema:
+        type: number
+      description: ID of the rule
+  patch:
+    $ref: ./application/catalog/rules/update.yml
+  delete:
+    $ref: ./application/catalog/rules/delete.yml
+/api/v1/accounts/{account_id}/catalog/freight_tables:
+  parameters:
+    - $ref: '#/components/parameters/account_id'
+  get:
+    $ref: ./application/catalog/freight_tables/index.yml
+  post:
+    $ref: ./application/catalog/freight_tables/create.yml
+/api/v1/accounts/{account_id}/catalog/freight_tables/{id}:
+  parameters:
+    - $ref: '#/components/parameters/account_id'
+    - name: id
+      in: path
+      required: true
+      schema:
+        type: number
+      description: ID of the freight table
+  patch:
+    $ref: ./application/catalog/freight_tables/update.yml
+  delete:
+    $ref: ./application/catalog/freight_tables/delete.yml
+/api/v1/accounts/{account_id}/catalog/freight_tables/quote:
+  parameters:
+    - $ref: '#/components/parameters/account_id'
+  get:
+    $ref: ./application/catalog/freight_tables/quote.yml
+/api/v1/accounts/{account_id}/catalog/zip_codes/{zip_code}:
+  parameters:
+    - $ref: '#/components/parameters/account_id'
+  get:
+    $ref: ./application/catalog/zip_codes/show.yml
+/api/v1/accounts/{account_id}/catalog/export:
+  parameters:
+    - $ref: '#/components/parameters/account_id'
+  get:
+    $ref: ./application/catalog/spreadsheet/export.yml
+/api/v1/accounts/{account_id}/catalog/imports:
+  parameters:
+    - $ref: '#/components/parameters/account_id'
+  post:
+    $ref: ./application/catalog/spreadsheet/import.yml
+/api/v1/accounts/{account_id}/contacts/{contact_id}/catalog_customer:
+  parameters:
+    - $ref: '#/components/parameters/account_id'
+    - name: contact_id
+      in: path
+      required: true
+      schema:
+        type: number
+      description: ID of the contact
+  get:
+    $ref: ./application/catalog/customer/show.yml
+  patch:
+    $ref: ./application/catalog/customer/update.yml
+/api/v1/accounts/{account_id}/contacts/{contact_id}/catalog_addresses:
+  parameters:
+    - $ref: '#/components/parameters/account_id'
+    - name: contact_id
+      in: path
+      required: true
+      schema:
+        type: number
+      description: ID of the contact
+  get:
+    $ref: ./application/catalog/addresses/index.yml
+  post:
+    $ref: ./application/catalog/addresses/create.yml
+/api/v1/accounts/{account_id}/contacts/{contact_id}/catalog_addresses/{id}:
+  parameters:
+    - $ref: '#/components/parameters/account_id'
+    - name: contact_id
+      in: path
+      required: true
+      schema:
+        type: number
+      description: ID of the contact
+    - name: id
+      in: path
+      required: true
+      schema:
+        type: number
+      description: ID of the address
+  patch:
+    $ref: ./application/catalog/addresses/update.yml
+  delete:
+    $ref: ./application/catalog/addresses/delete.yml
+/api/v1/accounts/{account_id}/contacts/{contact_id}/catalog_carts:
+  parameters:
+    - $ref: '#/components/parameters/account_id'
+    - name: contact_id
+      in: path
+      required: true
+      schema:
+        type: number
+      description: ID of the contact
+  get:
+    $ref: ./application/catalog/carts/contact.yml
+/api/v1/accounts/{account_id}/conversations/{conversation_id}/catalog_cart:
+  parameters:
+    - $ref: '#/components/parameters/account_id'
+    - $ref: '#/components/parameters/conversation_id'
+  get:
+    $ref: ./application/catalog/carts/conversation.yml
+
+# Catalog orders
+/api/v1/accounts/{account_id}/catalog/payment_options:
+  parameters:
+    - $ref: '#/components/parameters/account_id'
+  get:
+    $ref: ./application/catalog/payment_options/show.yml
+  patch:
+    $ref: ./application/catalog/payment_options/update.yml
+/api/v1/accounts/{account_id}/catalog/sales_report:
+  parameters:
+    - $ref: '#/components/parameters/account_id'
+  get:
+    $ref: ./application/catalog/sales_report/show.yml
+/api/v1/accounts/{account_id}/catalog/sales_report/export:
+  parameters:
+    - $ref: '#/components/parameters/account_id'
+  get:
+    $ref: ./application/catalog/sales_report/export.yml
+/api/v1/accounts/{account_id}/catalog/sales_report/breakdown:
+  parameters:
+    - $ref: '#/components/parameters/account_id'
+  get:
+    $ref: ./application/catalog/sales_report/breakdown.yml
+/api/v1/accounts/{account_id}/catalog/orders:
+  parameters:
+    - $ref: '#/components/parameters/account_id'
+  get:
+    $ref: ./application/catalog/orders/index.yml
+/api/v1/accounts/{account_id}/catalog/orders/{id}:
+  parameters:
+    - $ref: '#/components/parameters/account_id'
+    - name: id
+      in: path
+      required: true
+      schema:
+        type: number
+      description: ID of the order
+  get:
+    $ref: ./application/catalog/orders/show.yml
+  patch:
+    $ref: ./application/catalog/orders/update.yml
+/api/v1/accounts/{account_id}/catalog/orders/{id}/confirm:
+  parameters:
+    - $ref: '#/components/parameters/account_id'
+    - name: id
+      in: path
+      required: true
+      schema:
+        type: number
+      description: ID of the order
+  post:
+    $ref: ./application/catalog/orders/confirm.yml
+/api/v1/accounts/{account_id}/catalog/orders/{id}/fulfillment:
+  parameters:
+    - $ref: '#/components/parameters/account_id'
+    - name: id
+      in: path
+      required: true
+      schema:
+        type: number
+      description: ID of the order
+  post:
+    $ref: ./application/catalog/orders/fulfillment.yml
+/api/v1/accounts/{account_id}/catalog/orders/{id}/payment_link:
+  parameters:
+    - $ref: '#/components/parameters/account_id'
+    - name: id
+      in: path
+      required: true
+      schema:
+        type: number
+      description: ID of the order
+  post:
+    $ref: ./application/catalog/orders/payment_link.yml
+/api/v1/accounts/{account_id}/catalog/orders/{id}/payments:
+  parameters:
+    - $ref: '#/components/parameters/account_id'
+    - name: id
+      in: path
+      required: true
+      schema:
+        type: number
+      description: ID of the order
+  post:
+    $ref: ./application/catalog/orders/add_payment.yml
+/api/v1/accounts/{account_id}/catalog/orders/{id}/payments/{payment_id}:
+  parameters:
+    - $ref: '#/components/parameters/account_id'
+    - name: id
+      in: path
+      required: true
+      schema:
+        type: number
+      description: ID of the order
+    - name: payment_id
+      in: path
+      required: true
+      schema:
+        type: number
+      description: ID of the payment
+  delete:
+    $ref: ./application/catalog/orders/remove_payment.yml
+/api/v1/accounts/{account_id}/catalog/orders/{id}/attachments:
+  parameters:
+    - $ref: '#/components/parameters/account_id'
+    - name: id
+      in: path
+      required: true
+      schema:
+        type: number
+      description: ID of the order
+  post:
+    $ref: ./application/catalog/orders/add_attachment.yml
+/api/v1/accounts/{account_id}/catalog/orders/{id}/attachments/{attachment_id}:
+  parameters:
+    - $ref: '#/components/parameters/account_id'
+    - name: id
+      in: path
+      required: true
+      schema:
+        type: number
+      description: ID of the order
+    - name: attachment_id
+      in: path
+      required: true
+      schema:
+        type: number
+      description: ID of the attachment
+  delete:
+    $ref: ./application/catalog/orders/remove_attachment.yml
+/api/v1/accounts/{account_id}/catalog/orders/{id}/cancel:
+  parameters:
+    - $ref: '#/components/parameters/account_id'
+    - name: id
+      in: path
+      required: true
+      schema:
+        type: number
+      description: ID of the order
+  post:
+    $ref: ./application/catalog/orders/cancel.yml
+/api/v1/accounts/{account_id}/conversations/{conversation_id}/catalog_cart/create_order:
+  parameters:
+    - $ref: '#/components/parameters/account_id'
+    - $ref: '#/components/parameters/conversation_id'
+  post:
+    $ref: ./application/catalog/orders/create_from_cart.yml

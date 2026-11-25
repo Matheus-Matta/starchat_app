@@ -8,10 +8,12 @@ module Cosmos::ToolInstrumentation
     return yield unless StarchatsApp.otel_enabled?
 
     response = nil
+    started = false
     executed = false
     with_propagated_langfuse_attributes(params) do
       tracer.in_span(params[:span_name]) do |span|
         set_tool_session_attributes(span, params)
+        started = true
         response = yield
         executed = true
         span.set_attribute(ATTR_LANGFUSE_OBSERVATION_OUTPUT, response[:message] || response.to_json)
@@ -20,6 +22,9 @@ module Cosmos::ToolInstrumentation
     end
     response
   rescue StandardError => e
+    # The session itself failed: running it again would repeat its LLM calls and tools.
+    raise if started && !executed
+
     StarchatsExceptionTracker.new(e, account: account).capture_exception
     executed ? response : yield
   end

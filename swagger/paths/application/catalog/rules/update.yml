@@ -1,0 +1,104 @@
+tags:
+- Catalog
+operationId: update-catalog-rule
+summary: Update a rule
+security:
+- userApiKey: []
+description: Administrators only. Only the keys sent change.
+requestBody:
+  required: true
+  content:
+    application/json:
+      schema:
+        type: object
+        properties:
+          rule:
+            type: object
+            properties:
+              kind: &id001
+                type: string
+              scope: *id001
+              suggested_product_id: &id002
+                type: integer
+              position: *id002
+              price_min: &id003
+                type: string
+                description: Decimal as a string, e.g. "2499.00"
+              price_max: *id003
+              price: *id003
+              active: &id004
+                type: boolean
+              category_ids:
+                type: array
+                items: *id002
+              product_ids:
+                type: array
+                items: *id002
+responses:
+  '200':
+    description: Success
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            id: *id002
+            kind:
+              type: string
+              enum:
+              - service
+              - essential
+              - addon
+            scope:
+              type: string
+              enum:
+              - category
+              - product
+            position: *id002
+            price_min:
+              type: string
+              description: Decimal as a string, e.g. "2499.00"
+              nullable: true
+            price_max:
+              type: string
+              description: Decimal as a string, e.g. "2499.00"
+              nullable: true
+            price:
+              type: string
+              description: Decimal as a string, e.g. "2499.00"
+              nullable: true
+            active: *id004
+            suggested_product:
+              type: object
+              properties:
+                id: *id002
+                name: *id001
+                product_type: *id001
+            categories:
+              type: array
+              items:
+                type: object
+                properties:
+                  id: *id002
+                  name: *id001
+            products:
+              type: array
+              items:
+                type: object
+                properties:
+                  id: *id002
+                  name: *id001
+  '401':
+    description: Unauthorized
+    content:
+      application/json:
+        schema:
+          $ref: '#/components/schemas/bad_request_error'
+  '422':
+    description: Invalid data
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            message: *id001

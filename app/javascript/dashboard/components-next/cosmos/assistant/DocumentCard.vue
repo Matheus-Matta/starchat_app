@@ -173,16 +173,13 @@ const handleRetry = () => {
     @mouseenter="emit('hover', true)"
     @mouseleave="emit('hover', false)"
   >
-    <div
-      v-show="showSelectionControl"
-      class="absolute top-7 ltr:left-3 rtl:right-3"
-    >
+    <div v-show="showSelectionControl" class="absolute top-7 start-3">
       <Checkbox v-model="modelValue" />
     </div>
     <div class="flex gap-1 justify-between w-full">
       <button
         type="button"
-        class="p-0 text-base text-left bg-transparent border-0 outline-transparent text-n-slate-12 line-clamp-1 underline-offset-2 hover:underline focus-visible:underline"
+        class="p-0 text-base text-start bg-transparent border-0 outline-transparent text-n-slate-12 line-clamp-1 underline-offset-2 hover:underline focus-visible:underline"
         @click="handleViewDetails"
       >
         {{ name }}
@@ -202,7 +199,7 @@ const handleRetry = () => {
         <DropdownMenu
           v-if="showActionsDropdown"
           :menu-items="menuItems"
-          class="top-full mt-1 ltr:right-0 rtl:left-0 xl:ltr:right-0 xl:rtl:left-0"
+          class="top-full mt-1 end-0"
           @action="handleAction($event)"
         />
       </div>

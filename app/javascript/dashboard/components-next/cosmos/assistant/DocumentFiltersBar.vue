@@ -143,7 +143,7 @@ const handleMenuAction = ({ action, value }) => {
         v-if="openMenu === menu.key"
         :menu-items="menu.items"
         :class="menu.dropdownClass"
-        class="top-full mt-2 ltr:left-0 rtl:right-0"
+        class="top-full mt-2 start-0"
         @action="handleMenuAction"
       />
     </div>

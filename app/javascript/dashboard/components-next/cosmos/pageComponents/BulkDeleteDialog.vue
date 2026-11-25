@@ -30,13 +30,11 @@ const i18nKey = computed(() => {
 });
 
 const handleBulkDelete = async ids => {
-  if (!ids) return;
-
   try {
-    await store.dispatch(
-      'cosmosBulkActions/handleBulkDelete',
-      Array.from(props.bulkIds)
-    );
+    await store.dispatch('cosmosBulkActions/handleBulkDelete', {
+      ids,
+      type: props.type,
+    });
 
     emit('deleteSuccess');
     useAlert(t(`COSMOS.${i18nKey.value}.BULK_DELETE.SUCCESS_MESSAGE`));

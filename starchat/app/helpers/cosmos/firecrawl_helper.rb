@@ -1,9 +1,8 @@
 module Cosmos::FirecrawlHelper
   def generate_firecrawl_token(assistant_id, account_id)
     api_key = InstallationConfig.find_by(name: 'COSMOS_FIRECRAWL_API_KEY')&.value
-    return nil unless api_key
+    return if api_key.blank?
 
-    token_base = "#{api_key[-4..]}#{assistant_id}#{account_id}"
-    Digest::SHA256.hexdigest(token_base)
+    OpenSSL::HMAC.hexdigest('SHA256', api_key, "#{assistant_id}:#{account_id}")
   end
 end

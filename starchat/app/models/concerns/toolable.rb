@@ -38,16 +38,20 @@ module Concerns::Toolable
     tool_class.new(assistant, self, **)
   end
 
+  # Values come from the model, so each is URL-encoded: it can't add path segments or query
+  # parameters. The scheme and host take no template (SafeEndpointValidatable).
   def build_request_url(params)
     return endpoint_url if endpoint_url.blank? || endpoint_url.exclude?('{{')
 
-    render_template(endpoint_url, params)
+    render_template(endpoint_url, escape_values(params) { |value| ERB::Util.url_encode(value.to_s) })
   end
 
+  # Values come from the model, so strings are JSON-escaped: they can't close the quotes
+  # around them in the template and add fields.
   def build_request_body(params)
     return nil if request_template.blank?
 
-    render_template(request_template, params)
+    render_template(request_template, escape_values(params) { |value| value.is_a?(String) ? value.to_json[1...-1] : value })
   end
 
   def build_auth_headers
@@ -110,6 +114,16 @@ module Concerns::Toolable
   end
 
   private
+
+  # Escapes every value the model sent, also inside array and object parameters, keeping
+  # their shape so a template can still read `{{ obj.field }}`.
+  def escape_values(value, &)
+    case value
+    when Hash then value.transform_values { |item| escape_values(item, &) }
+    when Array then value.map { |item| escape_values(item, &) }
+    else yield value
+    end
+  end
 
   def render_template(template, context)
     liquid_template = Liquid::Template.parse(template, error_mode: :strict)

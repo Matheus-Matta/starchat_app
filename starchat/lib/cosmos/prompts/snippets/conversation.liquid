@@ -2,7 +2,7 @@
 - Conversation ID: {{ conversation.display_id }}
 - Contact ID: {{ conversation.contact_id }}
 - Status: {{ conversation.status }}
-- Priority: {{ conversation.priority || "None" }}
+- Priority: {{ conversation.priority | default: "None" }}
 {% if conversation.label_list.size > 0 -%}
 - Labels: {{ conversation.label_list | join: ", " }}
 {% endif -%}

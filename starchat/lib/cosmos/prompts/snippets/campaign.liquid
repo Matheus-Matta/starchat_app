@@ -1,0 +1,9 @@
+# Campaign Context
+This conversation started with a campaign message sent to the customer, so they may be replying to it.
+- Campaign: {{ campaign.title }}
+{% if campaign.description -%}
+- About the campaign: {{ campaign.description }}
+{% endif -%}
+{% if campaign.message -%}
+- Message the customer received: {{ campaign.message }}
+{% endif -%}

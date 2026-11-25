@@ -7,6 +7,11 @@ class Cosmos::Documents::SyncService
 
   PERMANENT_ERROR_CODES = %w[not_found access_denied content_empty].freeze
 
+  # Shared with the crawl parser jobs so a first sync compares against the crawled baseline.
+  def self.fingerprint(content)
+    Digest::SHA256.hexdigest(content.gsub(/\s+/, ' ').strip)
+  end
+
   def initialize(document)
     @document = document
   end
@@ -18,7 +23,7 @@ class Cosmos::Documents::SyncService
     handle_fetch_error(result.error_code) unless result.success
 
     @document.update!(sync_step: 'comparing')
-    new_fingerprint = compute_fingerprint(result.content)
+    new_fingerprint = self.class.fingerprint(result.content)
     previous_fingerprint = @document.content_fingerprint
 
     if new_fingerprint == previous_fingerprint
@@ -35,10 +40,6 @@ class Cosmos::Documents::SyncService
   end
 
   private
-
-  def compute_fingerprint(content)
-    Digest::SHA256.hexdigest(content.gsub(/\s+/, ' ').strip)
-  end
 
   def mark_failed(error_code)
     @document.update!(

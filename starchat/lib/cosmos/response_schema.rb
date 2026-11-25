@@ -13,4 +13,9 @@ class Cosmos::ResponseSchema < RubyLLM::Schema
       end
     end
   end
+  array :quick_replies,
+        description: 'Up to 3 short answers the customer can tap, when the reply asks them to choose. Empty when it does not.',
+        max_items: 3 do
+    string max_length: 20
+  end
 end

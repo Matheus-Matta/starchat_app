@@ -19,6 +19,10 @@
 #
 #  index_llm_usage_records_on_account_id_and_created_at  (account_id,created_at)
 #
+# Foreign Keys
+#
+#  fk_rails_...  (account_id => accounts.id)
+#
 class LlmUsageRecord < ApplicationRecord
   CREDENTIAL_SOURCES = %w[system account hook].freeze
 

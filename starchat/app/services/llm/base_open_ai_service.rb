@@ -11,7 +11,7 @@ class Llm::BaseOpenAiService < Llm::BaseAiService
     usage_middleware = Llm::UsageTracker.openai_client_middleware(account: account, feature: usage_feature(feature)) if account
     @client = OpenAI::Client.new(
       access_token: account&.cosmos_api_key.presence || InstallationConfig.find_by!(name: 'COSMOS_OPEN_AI_API_KEY').value,
-      uri_base: uri_base,
+      uri_base: Llm::Config.endpoint(own_key: account&.cosmos_api_key.present?),
       log_errors: Rails.env.development?,
       &usage_middleware
     )
@@ -28,11 +28,6 @@ class Llm::BaseOpenAiService < Llm::BaseAiService
   end
 
   private
-
-  def uri_base
-    endpoint = InstallationConfig.find_by(name: 'COSMOS_OPEN_AI_ENDPOINT')&.value
-    endpoint.presence || 'https://api.openai.com/'
-  end
 
   def setup_model
     # When a feature is configured, defer to the parent's routing so account-level

@@ -3,6 +3,10 @@ module Starchat::Concerns::Contact
   included do
     belongs_to :company, optional: true, counter_cache: true
     has_many :campaign_recipients, dependent: :destroy_async
+    has_one :catalog_customer_profile, class_name: 'Catalog::CustomerProfile', dependent: :delete
+    has_many :catalog_addresses, -> { ordered }, class_name: 'Catalog::CustomerAddress', dependent: :delete_all, inverse_of: :contact
+    # A sale stays when the contact goes; it keeps the customer's name and document.
+    has_many :catalog_orders, class_name: 'Catalog::Order', dependent: :nullify
 
     after_commit :associate_company_from_email,
                  on: [:create, :update],

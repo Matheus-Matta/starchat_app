@@ -492,13 +492,13 @@ RSpec.describe 'Api::V1::Accounts::Cosmos::Documents', type: :request do
         expect(response).to have_http_status(:accepted)
       end
 
-      it 'queues documents that already have a sync in progress' do
+      it 'does not queue another sync while one is in progress' do
         document.update!(sync_status: :syncing, last_sync_attempted_at: 1.minute.ago)
 
         expect do
           post "/api/v1/accounts/#{account.id}/cosmos/documents/#{document.id}/sync",
                headers: admin.create_new_auth_token, as: :json
-        end.to have_enqueued_job(Cosmos::Documents::PerformSyncJob).with(document).on_queue('low')
+        end.not_to have_enqueued_job(Cosmos::Documents::PerformSyncJob)
 
         expect(response).to have_http_status(:accepted)
       end

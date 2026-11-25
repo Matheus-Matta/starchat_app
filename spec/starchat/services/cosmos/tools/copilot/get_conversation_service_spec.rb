@@ -36,6 +36,14 @@ RSpec.describe Cosmos::Tools::Copilot::GetConversationService do
   end
 
   describe '#active?' do
+    context 'when user is an agent without a custom role' do
+      let(:user) { create(:user, account: account, role: :agent) }
+
+      it 'returns true, so the agent Copilot can read the conversation' do
+        expect(service.active?).to be true
+      end
+    end
+
     context 'when user is an admin' do
       let(:user) { create(:user, :administrator, account: account) }
       let(:assistant) { create(:cosmos_assistant, account: account) }

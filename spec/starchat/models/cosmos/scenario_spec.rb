@@ -48,7 +48,7 @@ RSpec.describe Cosmos::Scenario, type: :model do
 
     it 'uses id plus readable slug for persisted scenarios' do
       scenario = create(:cosmos_scenario, assistant: assistant, account: account,
-                                           title: 'Handle complex refund requests requiring manager approval steps')
+                                          title: 'Handle complex refund requests requiring manager approval steps')
 
       expect(scenario.handoff_key).to start_with("scenario_#{scenario.id}_")
       expect(scenario.handoff_key).to end_with('_agent')
@@ -57,7 +57,7 @@ RSpec.describe Cosmos::Scenario, type: :model do
 
     it 'uses a truncated slug key for unsaved scenarios' do
       scenario = build(:cosmos_scenario, assistant: assistant, account: account,
-                                          title: 'Troubleshoot payment gateway errors for recurring subscription charges')
+                                         title: 'Troubleshoot payment gateway errors for recurring subscription charges')
 
       expect(scenario.handoff_key).to match(/\Ascenario_draft_[a-z0-9_]+_agent\z/)
       expect("handoff_to_#{scenario.handoff_key}".length).to be <= 60
@@ -65,7 +65,7 @@ RSpec.describe Cosmos::Scenario, type: :model do
 
     it 'stays within length budget even for large ids' do
       scenario = build(:cosmos_scenario, assistant: assistant, account: account,
-                                          title: 'A very long scenario title used only for budget verification')
+                                         title: 'A very long scenario title used only for budget verification')
       allow(scenario).to receive(:id).and_return(1_234_567_890_123_456_789)
 
       expect("handoff_to_#{scenario.handoff_key}".length).to be <= 60

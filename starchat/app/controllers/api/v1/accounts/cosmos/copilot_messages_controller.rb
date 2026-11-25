@@ -15,7 +15,11 @@ class Api::V1::Accounts::Cosmos::CopilotMessagesController < Api::V1::Accounts::
       message: { content: params[:message] },
       message_type: :user
     )
-    @copilot_message.enqueue_response_job(params[:conversation_id], Current.user.id)
+    if Current.account.usage_limits[:cosmos][:responses][:current_available].positive?
+      @copilot_message.enqueue_response_job(params[:conversation_id], Current.user.id)
+    else
+      @copilot_thread.copilot_messages.create!(message_type: :assistant, message: { content: I18n.t('cosmos.copilot_limit') })
+    end
   end
 
   private

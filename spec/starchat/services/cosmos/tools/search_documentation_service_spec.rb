@@ -74,4 +74,12 @@ RSpec.describe Cosmos::Tools::SearchDocumentationService do
       end
     end
   end
+
+  describe '#call' do
+    it 'runs the tool with the arguments RubyLLM passes' do
+      allow(Cosmos::AssistantResponse).to receive(:search).with(question, account: assistant.account).and_return([])
+
+      expect(service.call({ search_query: question })).to eq('No FAQs found for the given query')
+    end
+  end
 end

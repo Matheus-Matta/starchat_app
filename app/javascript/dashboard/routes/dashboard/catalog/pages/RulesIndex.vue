@@ -165,15 +165,17 @@ onMounted(async () => {
       </template>
     </BaseTable>
 
-    <RuleDialog
-      ref="ruleDialogRef"
-      :categories="categories"
-      @saved="fetchRules"
-    />
-    <CatalogDeleteDialog
-      ref="deleteDialogRef"
-      :name="selectedRule?.suggested_product.name"
-      @confirm="deleteRule"
-    />
+    <template #dialogs>
+      <RuleDialog
+        ref="ruleDialogRef"
+        :categories="categories"
+        @saved="fetchRules"
+      />
+      <CatalogDeleteDialog
+        ref="deleteDialogRef"
+        :name="selectedRule?.suggested_product.name"
+        @confirm="deleteRule"
+      />
+    </template>
   </CatalogPageLayout>
 </template>

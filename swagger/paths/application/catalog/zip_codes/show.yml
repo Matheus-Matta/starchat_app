@@ -1,0 +1,34 @@
+tags:
+- Catalog Freight
+operationId: lookup-zip-code
+summary: Look up a CEP
+security:
+- userApiKey: []
+description: Street, district, city, IBGE code and state of a CEP.
+parameters:
+- name: zip_code
+  in: path
+  required: true
+  schema: &id001
+    type: string
+  description: The CEP
+responses:
+  '200':
+    description: Success
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            zip_code: *id001
+            street: *id001
+            district: *id001
+            city: *id001
+            state: *id001
+            city_ibge: *id001
+  '401':
+    description: Unauthorized
+    content:
+      application/json:
+        schema:
+          $ref: '#/components/schemas/bad_request_error'

@@ -1,4 +1,6 @@
 class Cosmos::Tools::FaqLookupTool < Cosmos::Tools::BasePublicTool
+  read_only!
+
   description 'Search FAQ responses using semantic similarity to find relevant answers'
   param :query, type: 'string', desc: 'The question or topic to search for in the FAQ database'
 
@@ -19,10 +21,6 @@ class Cosmos::Tools::FaqLookupTool < Cosmos::Tools::BasePublicTool
   end
 
   private
-
-  def safe_to_run_after_new_customer_message?
-    true
-  end
 
   def record_retrieved_sources(tool_context, responses)
     return if responses.empty?

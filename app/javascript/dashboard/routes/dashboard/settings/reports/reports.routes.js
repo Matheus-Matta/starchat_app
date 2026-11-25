@@ -23,6 +23,9 @@ import TeamReports from './TeamReports.vue';
 import CsatResponses from './CsatResponses.vue';
 import BotReports from './BotReports.vue';
 import WhatsappTemplateReports from './WhatsappTemplateReports.vue';
+import SalesReports from './SalesReports.vue';
+import SalesBreakdownReport from './SalesBreakdownReport.vue';
+import { SALES_BREAKDOWN_NAMES } from 'dashboard/composables/useSalesBreakdowns';
 import LiveReports from './LiveReports.vue';
 import Monitoring from './Monitoring.vue';
 import SLAReports from './SLAReports.vue';
@@ -175,6 +178,25 @@ export default {
           name: 'whatsapp_template_reports',
           meta,
           component: WhatsappTemplateReports,
+        },
+        {
+          path: 'sales',
+          name: 'sales_reports',
+          // Only accounts with the catalog sell, so only they see the report.
+          meta: {
+            featureFlag: FEATURE_FLAGS.CATALOG,
+            permissions: ['administrator'],
+          },
+          component: SalesReports,
+        },
+        {
+          path: `sales/:breakdown(${SALES_BREAKDOWN_NAMES.join('|')})`,
+          name: 'sales_report_breakdown',
+          meta: {
+            featureFlag: FEATURE_FLAGS.CATALOG,
+            permissions: ['administrator'],
+          },
+          component: SalesBreakdownReport,
         },
       ],
     },

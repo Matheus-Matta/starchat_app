@@ -141,8 +141,8 @@ const fetchResponses = async (page = 1) => {
       meta: response.data.meta,
     });
     store.dispatch('cosmosResponses/setFetchingList', false);
-  } catch (error) {
-    useAlert(error?.message || t('COSMOS.RESPONSES.ERRORS.LOAD'));
+  } catch {
+    useAlert(t('COSMOS.RESPONSES.ERRORS.LOAD'));
     store.dispatch('cosmosResponses/setFetchingList', false);
   }
 };
@@ -216,8 +216,11 @@ const onBulkDeleteSuccess = () => {
   fetchResponseAfterBulkAction();
 };
 
-const debouncedSearch = debounce(async () => {
-  fetchResponses(1);
+// The debounce can fire after leaving the page; skip it so it never
+// rewrites the query of another route.
+let isUnmounted = false;
+const debouncedSearch = debounce(() => {
+  if (!isUnmounted) fetchResponses(1);
 }, 500);
 
 const handleSearchInput = () => {
@@ -262,6 +265,7 @@ watch(
 );
 
 onUnmounted(() => {
+  isUnmounted = true;
   store.dispatch('cosmosResponses/setFetchingList', false);
 });
 </script>

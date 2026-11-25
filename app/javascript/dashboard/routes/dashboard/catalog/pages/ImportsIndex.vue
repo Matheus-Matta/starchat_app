@@ -12,6 +12,7 @@ import {
   BaseTableCell,
 } from 'dashboard/components-next/table';
 import { dynamicTime } from 'shared/helpers/timeHelper';
+import { downloadBlobFile } from 'dashboard/helper/downloadHelper';
 import { IMPORT_ACCEPTED_FILES, IMPORT_TEMPLATE_URL } from '../constants';
 
 const { t } = useI18n();
@@ -20,6 +21,7 @@ const imports = ref([]);
 const isLoading = ref(true);
 const isUploading = ref(false);
 const fileInputRef = ref(null);
+const isExporting = ref(false);
 
 const headers = computed(() => [
   t('CATALOG.IMPORTS.TABLE.DATE'),
@@ -56,6 +58,30 @@ const uploadFile = async event => {
   }
 };
 
+const exportWorkbook = async () => {
+  isExporting.value = true;
+  try {
+    const { data } = await CatalogImportsAPI.exportWorkbook();
+    downloadBlobFile(
+      `${t('CATALOG.IMPORTS.EXPORT_FILE_NAME')}-${new Date().toISOString().slice(0, 10)}.xlsx`,
+      data
+    );
+  } catch (error) {
+    useAlert(t('CATALOG.COMMON.ERROR'));
+  } finally {
+    isExporting.value = false;
+  }
+};
+
+const backfillDocuments = async () => {
+  try {
+    await CatalogImportsAPI.backfillDocuments();
+    useAlert(t('CATALOG.IMPORTS.BACKFILL_STARTED'));
+  } catch (error) {
+    useAlert(parseAPIErrorResponse(error) || t('CATALOG.COMMON.ERROR'));
+  }
+};
+
 onMounted(fetchImports);
 </script>
 
@@ -76,12 +102,29 @@ onMounted(fetchImports);
         />
       </a>
       <Button
+        v-tooltip.bottom="t('CATALOG.IMPORTS.BACKFILL_HINT')"
+        icon="i-lucide-id-card"
+        :label="t('CATALOG.IMPORTS.BACKFILL')"
+        variant="faded"
+        color="slate"
+        size="sm"
+        @click="backfillDocuments"
+      />
+      <Button
         icon="i-lucide-refresh-cw"
-        :label="t('CATALOG.IMPORTS.REFRESH')"
+        :aria-label="t('CATALOG.IMPORTS.REFRESH')"
         variant="faded"
         color="slate"
         size="sm"
         @click="fetchImports"
+      />
+      <Button
+        icon="i-lucide-file-spreadsheet"
+        :label="t('CATALOG.IMPORTS.EXPORT')"
+        variant="faded"
+        size="sm"
+        :is-loading="isExporting"
+        @click="exportWorkbook"
       />
       <Button
         icon="i-lucide-upload"

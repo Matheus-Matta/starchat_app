@@ -1,0 +1,83 @@
+tags:
+- Catalog Orders
+operationId: update-catalog-payment-options
+summary: Update the payment options
+security:
+- userApiKey: []
+description: Administrators only. Turns each option on or off and names its button.
+requestBody:
+  required: true
+  content:
+    application/json:
+      schema:
+        type: object
+        properties:
+          options:
+            type: object
+            properties:
+              pix: &id001
+                type: object
+                properties:
+                  enabled:
+                    type: boolean
+                  label:
+                    type: string
+                    maxLength: 20
+                  max_installments:
+                    type: integer
+                    minimum: 1
+                    maximum: 12
+              credit_card: *id001
+              on_delivery: *id001
+responses:
+  '200':
+    description: Success
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            checkout_active:
+              type: boolean
+              description: Mercado Pago is connected
+            webhook_url:
+              type: string
+              description: URL to set as the Order webhook in Mercado Pago
+            options:
+              type: array
+              items:
+                type: object
+                properties:
+                  key:
+                    type: string
+                    enum:
+                    - pix
+                    - credit_card
+                    - on_delivery
+                  label: &id002
+                    type: string
+                  enabled:
+                    type: boolean
+                  requires_checkout:
+                    type: boolean
+                    description: Needs Mercado Pago connected
+                  available:
+                    type: boolean
+                    description: Offered to customers now
+                  max_installments:
+                    type: integer
+                    description: Credit card only
+  '401':
+    description: Unauthorized
+    content:
+      application/json:
+        schema:
+          $ref: '#/components/schemas/bad_request_error'
+  '422':
+    description: The order situation does not allow it
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            error: *id002

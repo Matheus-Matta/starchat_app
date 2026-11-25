@@ -76,6 +76,29 @@ Rails.application.routes.draw do
             resources :brands, only: [:index, :create, :update, :destroy]
             resources :rules, only: [:index, :create, :update, :destroy]
             resources :imports, only: [:index, :create]
+            resources :freight_tables, only: [:index, :create, :update, :destroy] do
+              get :quote, on: :collection
+            end
+            resources :zip_codes, only: [:show]
+            resource :payment_options, only: [:show, :update]
+            resource :sales_report, only: [:show] do
+              get :export
+              get :breakdown
+            end
+            resources :orders, only: [:index, :show, :update] do
+              member do
+                post :confirm
+                post :fulfillment
+                post :payment_link
+                post :payments, action: :add_payment
+                delete 'payments/:payment_id', action: :remove_payment, as: :payment
+                post :attachments, action: :add_attachment
+                delete 'attachments/:attachment_id', action: :remove_attachment, as: :attachment
+                post :cancel
+              end
+            end
+            resource :export, only: [:show]
+            post 'customer_documents/backfill', to: 'customer_documents#backfill'
             resources :whatsapp_inboxes, only: [:index, :update] do
               post :sync, on: :member
             end
@@ -126,6 +149,7 @@ Rails.application.routes.draw do
               post :rewrite
               post :summarize
               post :reply_suggestion
+              post :product_suggestion
               post :label_suggestion
               post :follow_up
             end
@@ -229,6 +253,10 @@ Rails.application.routes.draw do
                 delete 'items/:item_id', action: :remove_item
                 post :send_summary
                 post :send_products
+                post :choose_freight
+                post :choose_payment
+                post :refresh_freight
+                post :create_order
                 post :close
               end
             end
@@ -297,6 +325,9 @@ Rails.application.routes.draw do
             end
             scope module: :contacts do
               resources :conversations, only: [:index]
+              resources :catalog_carts, only: [:index]
+              resource :catalog_customer, only: [:show, :update]
+              resources :catalog_addresses, only: [:index, :create, :update, :destroy]
               resources :contact_inboxes, only: [:create]
               resources :labels, only: [:create, :index]
               resources :notes
@@ -689,6 +720,7 @@ Rails.application.routes.draw do
   post 'webhooks/instagram', to: 'webhooks/instagram#events'
   post 'webhooks/evolution/:inbox_id', to: 'webhooks/evolution#process_payload'
   post 'webhooks/tiktok', to: 'webhooks/tiktok#events'
+  post 'webhooks/mercado_pago/:account_id', to: 'webhooks/mercado_pago#process_payload'
 
   namespace :twitter do
     resource :callback, only: [:show]

@@ -42,6 +42,10 @@ class Cosmos::FaqSuggestion < ApplicationRecord
   scope :ordered, -> { order(source_count: :desc, updated_at: :desc) }
   scope :by_language, ->(language) { where(language: language) }
 
+  def embedding_text
+    "#{question}: #{answer}"
+  end
+
   private
 
   def ensure_account
@@ -53,6 +57,6 @@ class Cosmos::FaqSuggestion < ApplicationRecord
     return unless saved_change_to_question? || saved_change_to_answer? || embedding.nil?
     return if previously_new_record? && embedding.present?
 
-    Cosmos::Llm::UpdateEmbeddingJob.perform_later(self, "#{question}: #{answer}")
+    Cosmos::Llm::UpdateEmbeddingJob.perform_later(self)
   end
 end

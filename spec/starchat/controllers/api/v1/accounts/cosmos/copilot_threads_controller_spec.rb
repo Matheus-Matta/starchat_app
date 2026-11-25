@@ -37,6 +37,20 @@ RSpec.describe 'Api::V1::Accounts::Cosmos::CopilotThreads', type: :request do
         expect(json_response[:payload].map { |thread| thread[:user][:id] }.uniq).to eq([agent.id])
       end
 
+      it 'keeps supervision and automatic suggestion threads out of the chat history' do
+        assistant = create(:cosmos_assistant, account: account)
+        chat = create(:cosmos_copilot_thread, account: account, user: admin, assistant: assistant)
+        supervision = create(:cosmos_copilot_thread, account: account, user: admin, assistant: assistant, thread_type: :supervision)
+        create(:cosmos_copilot_thread, account: account, user: admin, assistant: assistant, thread_type: :reply_suggestion)
+
+        get "/api/v1/accounts/#{account.id}/cosmos/copilot_threads", headers: admin.create_new_auth_token, as: :json
+        expect(json_response[:payload].pluck(:id)).to eq([chat.id])
+
+        get "/api/v1/accounts/#{account.id}/cosmos/copilot_threads",
+            params: { thread_type: 'supervision', assistant_id: assistant.id }, headers: admin.create_new_auth_token
+        expect(json_response[:payload].pluck(:id, :thread_type)).to eq([[supervision.id, 'supervision']])
+      end
+
       it 'returns threads in descending order of creation' do
         threads = create_list(:cosmos_copilot_thread, 3, account: account, user: agent)
 

@@ -1,6 +1,8 @@
 <script setup>
 import { ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
+import { useAlert } from 'dashboard/composables';
+import { useAbortableRequest } from 'dashboard/composables/useAbortableRequest';
 import NextButton from 'dashboard/components-next/button/Button.vue';
 import MessageList from './MessageList.vue';
 import CosmosAssistant from 'dashboard/api/cosmos/assistant';
@@ -15,7 +17,7 @@ const { assistantId } = defineProps({
 const { t } = useI18n();
 const messages = ref([]);
 const newMessage = ref('');
-const isLoading = ref(false);
+const { run, abort, isPending: isLoading } = useAbortableRequest();
 
 const formatMessagesForApi = () => {
   return messages.value.map(message => {
@@ -33,6 +35,7 @@ const formatMessagesForApi = () => {
 };
 
 const resetConversation = () => {
+  abort();
   messages.value = [];
   newMessage.value = '';
 };
@@ -60,24 +63,26 @@ const sendMessage = async () => {
   newMessage.value = '';
 
   try {
-    isLoading.value = true;
-    const { data } = await CosmosAssistant.playground({
-      assistantId,
-      messageContent: currentMessage,
-      messageHistory: formatMessagesForApi(),
-    });
+    // Resolves undefined when a reset or assistant switch aborts the request,
+    // so a stale reply never lands in the new conversation.
+    const response = await run(signal =>
+      CosmosAssistant.playground({
+        assistantId,
+        messageContent: currentMessage,
+        messageHistory: formatMessagesForApi(),
+        signal,
+      })
+    );
+    if (!response) return;
 
     messages.value.push({
-      content: data.response,
+      content: response.data.response,
       sender: 'assistant',
-      agentName: data.agent_name,
+      agentName: response.data.agent_name,
       timestamp: new Date().toISOString(),
     });
-  } catch (error) {
-    // eslint-disable-next-line no-console
-    console.error('Error getting assistant response:', error);
-  } finally {
-    isLoading.value = false;
+  } catch {
+    useAlert(t('COSMOS.PLAYGROUND.ERROR_MESSAGE'));
   }
 };
 

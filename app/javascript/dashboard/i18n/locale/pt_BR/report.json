@@ -853,5 +853,87 @@
     "NO_DATA": "Nenhum dado encontrado para o período selecionado.",
     "NO_DATA_DESCRIPTION": "Ajuste o período ou selecione outro template.",
     "LOADING": "Carregando dados..."
+  },
+  "SALES_REPORTS": {
+    "HEADER": "Vendas",
+    "DESCRIPTION": "Tudo o que foi vendido pelo catálogo no período: faturamento, ticket médio e de onde vieram as vendas. Pedidos cancelados são contados à parte.",
+    "DOWNLOAD": "Baixar pedidos",
+    "LOADING": "Carregando as vendas",
+    "ERROR": "Não foi possível carregar o relatório de vendas.",
+    "NO_DATA": "Nenhuma venda neste período.",
+    "VIEW_ALL": "Ver completo",
+    "PERIOD": "De {since} a {until}",
+    "FILTERS": {
+      "ALL": "{name}: todos",
+      "SELLER_ID": "Vendedor",
+      "INBOX_ID": "Caixa de entrada",
+      "TEAM_ID": "Time",
+      "SOURCE": "Origem",
+      "PAYMENT_METHOD": "Forma de pagamento",
+      "CATEGORY_ID": "Categoria"
+    },
+    "SOURCES": {
+      "agent": "Agentes",
+      "ai": "Cosmos"
+    },
+    "METRICS": {
+      "REVENUE": "Faturamento",
+      "REVENUE_DETAIL": "frete {freight} · desc. {discount}",
+      "ORDERS": "Pedidos",
+      "AVERAGE_TICKET": "Ticket médio",
+      "UNITS": "Itens vendidos",
+      "UNITS_DETAIL": "{value} por pedido",
+      "CUSTOMERS": "Clientes",
+      "CUSTOMERS_DETAIL": "{value} por cliente",
+      "PAID": "Recebido",
+      "PAID_DETAIL": "{value} a receber",
+      "CANCELLED": "Pedidos cancelados",
+      "CONVERSION": "Conversão de carrinhos",
+      "CONVERSION_DETAIL": "{ordered} de {total} carrinhos"
+    },
+    "CHARTS": {
+      "BY_DAY": "Faturamento por dia",
+      "BY_HOUR": "Pedidos por hora",
+      "REVENUE": "Faturamento",
+      "ORDERS": "Pedidos"
+    },
+    "BREAKDOWNS": {
+      "SELLERS": "Por vendedor",
+      "INBOXES": "Por caixa de entrada",
+      "CATEGORIES": "Por categoria",
+      "PRODUCTS": "Mais vendidos",
+      "SOURCES": "Por origem",
+      "PAYMENT_METHODS": "Por forma de pagamento escolhida",
+      "RECEIVED": "Recebido por forma de pagamento",
+      "DELIVERY": "Por entrega",
+      "CITIES": "Por cidade",
+      "STATUSES": "Por situação"
+    },
+    "ROW": {
+      "ORDERS": "{count} pedido | {count} pedidos",
+      "PAYMENTS": "{count} pagamento | {count} pagamentos",
+      "UNITS": "{count} un.",
+      "TICKET": "ticket médio {value}",
+      "SHARE": "{value}% do total"
+    },
+    "TABLE": {
+      "NAME": "Nome",
+      "ORDERS": "Pedidos",
+      "PAYMENTS": "Pagamentos",
+      "UNITS": "Unidades",
+      "REVENUE": "Faturamento",
+      "AVERAGE_TICKET": "Ticket médio",
+      "SHARE": "Participação"
+    },
+    "NO_VALUE": {
+      "SELLER": "Sem vendedor",
+      "INBOX": "Sem caixa de entrada",
+      "CATEGORY": "Sem categoria",
+      "SOURCE": "Não informado",
+      "PAYMENT_METHOD": "Não informada",
+      "DELIVERY": "Retirada na loja",
+      "CITY": "Retirada na loja",
+      "STATUS": "Não informada"
+    }
   }
 }

@@ -8,6 +8,10 @@ import BrandsIndex from './pages/BrandsIndex.vue';
 import RulesIndex from './pages/RulesIndex.vue';
 import ImportsIndex from './pages/ImportsIndex.vue';
 import WhatsappIndex from './pages/WhatsappIndex.vue';
+import PaymentsIndex from './pages/PaymentsIndex.vue';
+import FreightTablesIndex from './pages/FreightTablesIndex.vue';
+import OrdersIndex from './pages/OrdersIndex.vue';
+import OrderShow from './pages/OrderShow.vue';
 
 // Agents browse the catalog to sell; only administrators change it.
 const readMeta = {
@@ -22,6 +26,19 @@ const manageMeta = {
 const catalogURL = path => frontendURL(`accounts/:accountId/catalog/${path}`);
 
 export const routes = [
+  {
+    path: catalogURL('orders'),
+    name: 'catalog_orders_index',
+    component: OrdersIndex,
+    meta: readMeta,
+  },
+  {
+    path: catalogURL('orders/:orderId'),
+    name: 'catalog_order_show',
+    component: OrderShow,
+    props: true,
+    meta: readMeta,
+  },
   {
     path: catalogURL('products'),
     name: 'catalog_products_index',
@@ -71,6 +88,18 @@ export const routes = [
     path: catalogURL('imports'),
     name: 'catalog_imports_index',
     component: ImportsIndex,
+    meta: manageMeta,
+  },
+  {
+    path: catalogURL('freight'),
+    name: 'catalog_freight_index',
+    component: FreightTablesIndex,
+    meta: manageMeta,
+  },
+  {
+    path: catalogURL('payments'),
+    name: 'catalog_payments_index',
+    component: PaymentsIndex,
     meta: manageMeta,
   },
   {

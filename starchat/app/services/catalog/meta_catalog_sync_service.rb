@@ -63,14 +63,14 @@ class Catalog::MetaCatalogSyncService
   end
 
   def image_url(variant)
-    attachment = variant.image.attached? ? variant.image : variant.product.images.first
+    attachment = variant.display_image
     Rails.application.routes.url_helpers.rails_blob_url(attachment) if attachment
   end
 
   def post_batch(requests)
     response = HTTParty.post(
       "#{api_base}/#{catalog_id}/items_batch",
-      headers: { 'Authorization' => "Bearer #{inbox.channel.provider_config['api_key']}", 'Content-Type' => 'application/json' },
+      headers: { 'Authorization' => "Bearer #{inbox.channel.template_access_token}", 'Content-Type' => 'application/json' },
       body: { item_type: 'PRODUCT_ITEM', allow_upsert: true, requests: requests }.to_json
     )
     return if response.success?

@@ -2,7 +2,7 @@
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRoute, useRouter } from 'vue-router';
-import { useMapGetter, useStore } from 'dashboard/composables/store.js';
+import { useMapGetter } from 'dashboard/composables/store.js';
 
 import Button from 'dashboard/components-next/button/Button.vue';
 import Avatar from 'dashboard/components-next/avatar/Avatar.vue';
@@ -12,7 +12,6 @@ const emit = defineEmits(['close', 'createAssistant']);
 const { t } = useI18n();
 const route = useRoute();
 const router = useRouter();
-const store = useStore();
 
 const assistants = useMapGetter('cosmosAssistants/getRecords');
 
@@ -22,42 +21,12 @@ const isAssistantActive = assistant => {
   return assistant.id === Number(currentAssistantId.value);
 };
 
-const fetchDataForRoute = async (routeName, assistantId) => {
-  const dataFetchMap = {
-    cosmos_assistants_documents_index: async () => {
-      await store.dispatch('cosmosDocuments/get', { assistantId });
-    },
-    cosmos_assistants_scenarios_index: async () => {
-      await store.dispatch('cosmosScenarios/get', { assistantId });
-    },
-    cosmos_assistants_playground_index: () => {
-      // Playground doesn't need pre-fetching, it loads on interaction
-    },
-    cosmos_assistants_inboxes_index: async () => {
-      await store.dispatch('cosmosInboxes/get', { assistantId });
-    },
-    cosmos_tools_index: async () => {
-      await store.dispatch('cosmosCustomTools/get', { page: 1 });
-    },
-    cosmos_assistants_settings_index: async () => {
-      await store.dispatch('cosmosAssistants/show', assistantId);
-    },
-  };
-
-  const fetchFn = dataFetchMap[routeName];
-  if (fetchFn) {
-    await fetchFn();
-  }
-};
-
 const handleAssistantChange = async assistant => {
   if (isAssistantActive(assistant)) return;
 
   const currentRouteName = route.name;
   const targetRouteName =
     currentRouteName || 'cosmos_assistants_overview_index';
-
-  await fetchDataForRoute(targetRouteName, assistant.id);
 
   await router.push({
     name: targetRouteName,

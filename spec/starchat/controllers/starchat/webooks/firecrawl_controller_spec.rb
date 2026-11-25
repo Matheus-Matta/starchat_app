@@ -14,10 +14,7 @@ RSpec.describe 'Firecrawl Webhooks', type: :request do
     end
 
     # Generate actual token using the helper
-    let(:valid_token) do
-      token_base = "#{api_key.value[-4..]}#{assistant.id}#{assistant.account_id}"
-      Digest::SHA256.hexdigest(token_base)
-    end
+    let(:valid_token) { OpenSSL::HMAC.hexdigest('SHA256', api_key.value, "#{assistant.id}:#{assistant.account_id}") }
 
     context 'with valid token' do
       context 'with crawl.page event type' do
@@ -111,6 +108,14 @@ RSpec.describe 'Firecrawl Webhooks', type: :request do
 
       it 'returns unauthorized status' do
         post("/starchat/webhooks/firecrawl?assistant_id=#{assistant.id}&token=#{valid_token}",
+             params: { type: 'crawl.page', data: [payload_data] },
+             as: :json)
+
+        expect(response).to have_http_status(:unauthorized)
+      end
+
+      it 'returns unauthorized status without a token' do
+        post("/starchat/webhooks/firecrawl?assistant_id=#{assistant.id}",
              params: { type: 'crawl.page', data: [payload_data] },
              as: :json)
 

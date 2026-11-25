@@ -28,8 +28,9 @@ class Cosmos::Copilot::ChatService < Llm::BaseOpenAiService
     @messages = build_messages
   end
 
+  # A thread already holds the user message that triggered this response in its history.
   def generate_response(input)
-    @messages << { role: 'user', content: input } if input.present?
+    @messages << { role: 'user', content: input } if input.present? && @copilot_thread.blank?
     response = request_chat_completion
 
     Rails.logger.debug { "#{self.class.name} Assistant: #{@assistant.id}, Received response #{response}" }
@@ -85,12 +86,7 @@ class Cosmos::Copilot::ChatService < Llm::BaseOpenAiService
       Cosmos::Tools::Copilot::SearchContactsService,
       Cosmos::Tools::Copilot::SearchConversationsService,
       Cosmos::Tools::Copilot::SearchLinearIssuesService
-    ].map { |klass| klass.new(@assistant) }
-  end
-
-  def register_tools
-    @tool_registry = Cosmos::ToolRegistryService.new(@assistant, user: @user)
-    @tools.each { |tool| @tool_registry.register_tool(tool.class) }
+    ].map { |klass| klass.new(@assistant, user: @user) }.select(&:active?)
   end
 
   def system_message
@@ -138,25 +134,7 @@ class Cosmos::Copilot::ChatService < Llm::BaseOpenAiService
     )
   end
 
-  def build_response(response)
-    parsed = JSON.parse(response.content)
-    persist_message(parsed)
-    parsed
-  rescue JSON::ParseError
-    {}
-  end
-
   def feature_name
     'copilot'
-  end
-
-  def instrumentation_params
-    {
-      span_name: 'llm.cosmos.copilot',
-      model: @model,
-      account_id: @account&.id,
-      feature_name: feature_name,
-      messages: @messages
-    }
   end
 end

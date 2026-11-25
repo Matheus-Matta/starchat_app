@@ -6,9 +6,10 @@ class CosmosScenarios extends ApiClient {
     super('cosmos/assistants', { accountScoped: true });
   }
 
-  get({ assistantId, page = 1, searchKey } = {}) {
+  get({ assistantId, page = 1, searchKey, signal } = {}) {
     return axios.get(`${this.url}/${assistantId}/scenarios`, {
       params: { page, searchKey },
+      signal,
     });
   }
 

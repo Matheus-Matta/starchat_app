@@ -153,6 +153,25 @@
         "REPHRASE": "Improve Writing",
         "SIMPLIFY": "Simplify"
       },
+      "REPLY_OPTIONS": {
+        "IMPROVE_REPLY": "Improve reply",
+        "IMPROVE_REPLY_SELECTION": "Improve the selection",
+        "CHANGE_TONE": {
+          "TITLE": "Change tone",
+          "OPTIONS": {
+            "PROFESSIONAL": "Professional",
+            "CASUAL": "Casual",
+            "STRAIGHTFORWARD": "Straightforward",
+            "CONFIDENT": "Confident",
+            "FRIENDLY": "Friendly"
+          }
+        },
+        "GRAMMAR": "Fix grammar and spelling",
+        "SUGGESTION": "Suggest a reply",
+        "PRODUCT_SUGGESTION": "Suggest a product",
+        "SUMMARIZE": "Summarize the conversation",
+        "ASK_COSMOS": "Ask Cosmos"
+      },
       "WITH_AI": " {option} with AI ",
       "SUBTITLE": "An improved reply will be generated using AI, based on your current draft.",
       "REPLY_TITLE": "Reply suggestion with AI",
@@ -488,6 +507,7 @@
           "PENDING_CLARIFICATION": "Pending customer clarification",
           "PERCENTAGE": "({value}%)",
           "USAGE_LIMIT": "Usage limit",
+          "CUSTOMER_DIFFICULTY": "Customer having difficulty",
           "UNCLASSIFIED": "Unclassified"
         },
         "RESOLUTION_TREND": {
@@ -521,6 +541,9 @@
         "KNOWLEDGE": {
           "REVIEW": "Review FAQs"
         }
+      },
+      "UNITS": {
+        "POINTS": "{value} pts"
       }
     },
     "ASSISTANT_SWITCHER": {
@@ -563,6 +586,20 @@
           "LABEL": "List contacts",
           "CONTENT": "Show me the list of top 10 contacts. Include name, email or phone number (if available), last seen time, tags (if any)."
         }
+      },
+      "SUPERVISION": {
+        "TITLE": "Supervision",
+        "OPEN": "Supervision alerts",
+        "BACK_TO_CHAT": "Back to Copilot",
+        "EMPTY_TITLE": "No alerts yet",
+        "EMPTY_DESCRIPTION": "When an agent message breaks a supervision rule, Cosmos tells you here. You can then ask about it.",
+        "POPUP": "{agent} broke the supervision rules in conversation #{conversationId}",
+        "VIEW_CONVERSATION": "View conversation"
+      },
+      "AUTO_REPLY_SUGGESTION": {
+        "TITLE": "Suggested reply",
+        "USE": "Use",
+        "DISMISS": "Dismiss"
       }
     },
     "PLAYGROUND": {
@@ -571,7 +608,8 @@
       "MESSAGE_PLACEHOLDER": "Type your message...",
       "HEADER": "Playground",
       "DESCRIPTION": "Use this playground to send messages to your assistant and check if it responds accurately, quickly, and in the tone you expect.",
-      "CREDIT_NOTE": "Messages sent here will count toward your Cosmos credits."
+      "CREDIT_NOTE": "Messages sent here will count toward your Cosmos credits.",
+      "ERROR_MESSAGE": "Could not get a response from the assistant, please try again."
     },
     "BANNER": {
       "RESPONSES": "You've used over 80% of your response limit. To continue using Cosmos AI, please upgrade.",
@@ -774,7 +812,8 @@
         },
         "BREADCRUMB": {
           "ASSISTANT": "Assistant"
-        }
+        },
+        "HEADER": "Settings"
       },
       "OPTIONS": {
         "EDIT_ASSISTANT": "Edit Assistant",
@@ -813,8 +852,7 @@
             "TITLE": "Add a guardrail",
             "CREATE": "Create",
             "CANCEL": "Cancel",
-            "PLACEHOLDER": "Type in another guardrail...",
-            "TEST_ALL": "Test all"
+            "PLACEHOLDER": "Type in another guardrail..."
           }
         },
         "LIST": {
@@ -861,8 +899,7 @@
             "TITLE": "Add a response guideline",
             "CREATE": "Create",
             "CANCEL": "Cancel",
-            "PLACEHOLDER": "Type in another response guideline...",
-            "TEST_ALL": "Test all"
+            "PLACEHOLDER": "Type in another response guideline..."
           }
         },
         "LIST": {
@@ -951,6 +988,91 @@
             "ERROR": "There was an error deleting scenarios, please try again."
           }
         }
+      },
+      "RULE_EXAMPLES": {
+        "BLOCK_SENSITIVE_DATA": "Block queries that share or request sensitive personal information (e.g. phone numbers, passwords).",
+        "REJECT_OFFENSIVE_LANGUAGE": "Reject queries that include offensive, discriminatory, or threatening language.",
+        "DEFLECT_LEGAL_MEDICAL": "Deflect when the assistant is asked for legal or medical diagnosis or treatment."
+      },
+      "SUPERVISION_RULES": {
+        "TITLE": "Supervision",
+        "DESCRIPTION": "Rules for the human agents, sales included. Cosmos reviews each message they send to customers and warns the admins when one breaks a rule.",
+        "BREADCRUMB": {
+          "TITLE": "Supervision"
+        },
+        "BULK_ACTION": {
+          "SELECTED": "{count} item selected | {count} items selected",
+          "SELECT_ALL": "Select all ({count})",
+          "UNSELECT_ALL": "Unselect all ({count})",
+          "BULK_DELETE_BUTTON": "Delete"
+        },
+        "ADD": {
+          "SUGGESTED": {
+            "TITLE": "Example supervision rules",
+            "ADD": "Add all",
+            "ADD_SINGLE": "Add this",
+            "SAVE": "Add and save (↵)",
+            "PLACEHOLDER": "Type in another supervision rule..."
+          },
+          "NEW": {
+            "TITLE": "Add a supervision rule",
+            "CREATE": "Create",
+            "CANCEL": "Cancel",
+            "PLACEHOLDER": "Type in another supervision rule..."
+          }
+        },
+        "LIST": {
+          "SEARCH_PLACEHOLDER": "Search..."
+        },
+        "EMPTY_MESSAGE": "No supervision rules yet. Create or add examples to begin.",
+        "SEARCH_EMPTY_MESSAGE": "No supervision rules found for this search.",
+        "API": {
+          "ADD": {
+            "SUCCESS": "Supervision rules added successfully",
+            "ERROR": "There was an error adding supervision rules, please try again."
+          },
+          "UPDATE": {
+            "SUCCESS": "Supervision rules updated successfully",
+            "ERROR": "There was an error updating supervision rules, please try again."
+          },
+          "DELETE": {
+            "SUCCESS": "Supervision rules deleted successfully",
+            "ERROR": "There was an error deleting supervision rules, please try again."
+          }
+        },
+        "EXAMPLES": {
+          "GREET_BY_NAME": "Greet the customer by name in the first reply",
+          "NO_DELIVERY_PROMISES": "Never promise a delivery date the system does not show",
+          "NO_EXTERNAL_PAYMENT": "Never ask the customer to pay outside the official payment links",
+          "POLITE_LANGUAGE": "Keep a polite tone, without slang or irony",
+          "NO_UNAUTHORIZED_DISCOUNT": "Never give a discount above 10% without a manager's approval",
+          "OFFER_COMPLEMENTS": "Offer the complementary items and services of the product being sold",
+          "CONFIRM_ORDER_SUMMARY": "Confirm items, freight and total with the customer before closing the order"
+        },
+        "SETTINGS": {
+          "ANALYSIS": {
+            "TITLE": "Analyse the agents' messages",
+            "DESCRIPTION": "Cosmos reviews each message an agent sends to a customer against the rules below, sales included: prices, discounts and order details are checked against the catalog."
+          },
+          "POPUP": {
+            "TITLE": "Warn on screen at once",
+            "DESCRIPTION": "Admins get an alert on screen as soon as a message breaks a rule, wherever they are in the dashboard."
+          },
+          "BELL": {
+            "TITLE": "Notify in the bell",
+            "DESCRIPTION": "Each alert also becomes a notification in the admins' bell."
+          },
+          "BETTER_REPLY": {
+            "TITLE": "Suggest how the message could be",
+            "DESCRIPTION": "The alert includes the message rewritten to follow the rules."
+          },
+          "AUTO_REPLY": {
+            "TITLE": "Suggest replies to the agent",
+            "DESCRIPTION": "When the customer writes in a conversation an agent handles, Cosmos drafts a reply above the agent's editor. Each draft uses a Cosmos response credit."
+          },
+          "SAVED": "Supervision updated",
+          "ERROR": "Could not update the supervision, please try again."
+        }
       }
     },
     "DOCUMENTS": {
@@ -981,7 +1103,8 @@
       },
       "RELATED_RESPONSES": {
         "TITLE": "Related FAQs",
-        "EMPTY": "No FAQs have been generated from this document yet."
+        "EMPTY": "No FAQs have been generated from this document yet.",
+        "DESCRIPTION": "These FAQs are generated directly from the document."
       },
       "DETAILS": {
         "DESCRIPTION": "Review the crawled content and the FAQs generated from this source.",
@@ -998,6 +1121,7 @@
         "CHARACTER_COUNT": "{count} characters extracted",
         "COPY_CONTENT": "Copy",
         "COPY_SUCCESS": "Crawled content copied to clipboard",
+        "CONTENT_ERROR": "Could not load the document content.",
         "COPY_ERROR": "Could not copy crawled content",
         "VIEW_RAW": "View raw",
         "VIEW_PREVIEW": "View preview",
@@ -1057,7 +1181,9 @@
       "OPTIONS": {
         "VIEW_DETAILS": "View details",
         "DELETE_DOCUMENT": "Delete Document",
-        "VIEW_RELATED_RESPONSES": "View Related Responses"
+        "VIEW_RELATED_RESPONSES": "View Related Responses",
+        "SYNC_NOW": "Refresh now",
+        "RETRY_SYNC": "Retry refresh"
       },
       "EMPTY_STATE": {
         "TITLE": "No documents available",
@@ -1065,7 +1191,50 @@
         "FEATURE_SPOTLIGHT": {
           "TITLE": "Cosmos Document",
           "NOTE": "A document in Cosmos serves as a knowledge resource for the assistant. By connecting your help center or guides, Cosmos can analyze the content and provide accurate responses for customer inquiries."
-        }
+        },
+        "FILTERED_TITLE": "No matching documents",
+        "FILTERED_SUBTITLE": "Try changing the source, status, or search term."
+      },
+      "SELECT_ALL": "Select all ({count})",
+      "UNSELECT_ALL": "Unselect all ({count})",
+      "SELECTED": "{count} selected",
+      "BULK_DELETE_BUTTON": "Delete selected",
+      "BULK_SYNC_BUTTON": "Refresh",
+      "BULK_DELETE": {
+        "TITLE": "Delete documents?",
+        "DESCRIPTION": "Are you sure you want to delete the selected documents? This action cannot be undone.",
+        "CONFIRM": "Yes, delete all",
+        "SUCCESS_MESSAGE": "Documents deleted successfully",
+        "ERROR_MESSAGE": "There was an error deleting the documents, please try again."
+      },
+      "BULK_SYNC": {
+        "SUCCESS_MESSAGE_ONE": "Refresh queued for 1 document",
+        "SUCCESS_MESSAGE": "Refresh queued for {count} documents",
+        "ZERO_MESSAGE": "No documents marked for refresh.",
+        "ERROR_MESSAGE": "There was an error queuing the refresh, please try again."
+      },
+      "SYNC_ERRORS": {
+        "NOT_FOUND": "Page not found",
+        "ACCESS_DENIED": "Access denied",
+        "TIMEOUT": "Page took too long to respond",
+        "CONTENT_EMPTY": "Page returned empty content",
+        "FETCH_FAILED": "Could not fetch page",
+        "SYNC_ERROR": "Unexpected error",
+        "DEFAULT": "Sync error"
+      },
+      "SYNC_STATUS": {
+        "SYNCED": "last updated {time}",
+        "SYNCING": "updating...",
+        "STALE_SYNC": "update stalled",
+        "FAILED": "Failed to sync",
+        "NEVER_SYNCED": "not updated yet"
+      },
+      "SYNC": {
+        "QUEUED_MESSAGE": "Refresh queued. We'll update the document shortly.",
+        "ERROR_MESSAGE": "Could not queue refresh, please try again."
+      },
+      "ERRORS": {
+        "LOAD": "There was an error loading documents. Please try again."
       }
     },
     "CUSTOM_TOOLS": {
@@ -1157,12 +1326,20 @@
         },
         "PARAM_REQUIRED": {
           "LABEL": "Required"
+        },
+        "ERRORS": {
+          "PARAM_NAME_REQUIRED": "Parameter name is required"
         }
       },
       "EMPTY_STATE": {
         "TITLE": "No custom tools available",
-        "SUBTITLE": "Create custom tools to extend your assistant's capabilities with external APIs and services."
-      }
+        "SUBTITLE": "Create custom tools to extend your assistant's capabilities with external APIs and services.",
+        "FEATURE_SPOTLIGHT": {
+          "TITLE": "Custom Tools",
+          "NOTE": "Connect Cosmos AI to external services and APIs with custom tools."
+        }
+      },
+      "SOFT_LIMIT_WARNING": "You are approaching the custom tools limit for your account."
     },
     "RESPONSES": {
       "HEADER": "FAQs",
@@ -1223,8 +1400,7 @@
       "EDIT": {
         "TITLE": "Update the FAQ",
         "SUCCESS_MESSAGE": "The FAQ has been successfully updated",
-        "ERROR_MESSAGE": "There was an error updating the FAQ, please try again",
-        "APPROVE_SUCCESS_MESSAGE": "The FAQ was marked as approved"
+        "ERROR_MESSAGE": "There was an error updating the FAQ, please try again"
       },
       "OPTIONS": {
         "APPROVE": "Mark as approved",
@@ -1241,16 +1417,10 @@
         },
         "NO_PENDING_TITLE": "No pending FAQs"
       },
-      "BULK_APPROVE_BUTTON": "Approve",
-      "BULK_APPROVE": {
-        "SUCCESS_MESSAGE": "FAQs approved successfully",
-        "ERROR_MESSAGE": "There was an error approving the FAQs, please try again."
-      },
       "PENDING_BANNER": {
         "TITLE": "You have {count} pending FAQ suggestions",
         "ACTION": "Review now"
       },
-      "PENDING_FAQS": "Pending FAQs",
       "FILTER": {
         "ASSISTANT": "Assistant: {selected}",
         "STATUS": "Status: {selected}",

@@ -54,6 +54,12 @@ RSpec.describe Cosmos::Copilot::ChatService do
       expect(service.previous_history).to eq(previous_history)
     end
 
+    it 'gives the tools the user so they can check access' do
+      expect(Cosmos::Tools::Copilot::GetConversationService).to receive(:new).with(assistant, user: user).and_call_original
+
+      described_class.new(assistant, config)
+    end
+
     it 'builds messages with system message and account context' do
       service = described_class.new(assistant, config)
       messages = service.messages
@@ -117,13 +123,21 @@ RSpec.describe Cosmos::Copilot::ChatService do
       described_class.new(assistant, config).generate_response('Hello')
     end
 
-    it 'adds user input to messages when present' do
+    it 'adds user input to messages when there is no thread holding it' do
+      service = described_class.new(assistant, config.except(:copilot_thread_id))
+
       expect do
         service.generate_response('Hello')
       end.to(change { service.messages.count }.by(1))
 
-      last_user_message = service.messages.select { |m| m[:role] == 'user' }.last
+      last_user_message = service.messages.reverse.find { |m| m[:role] == 'user' }
       expect(last_user_message[:content]).to eq('Hello')
+    end
+
+    it 'does not repeat the user input already in the thread history' do
+      expect do
+        service.generate_response('This is a test message')
+      end.not_to(change { service.messages.count })
     end
 
     it 'does not add user input to messages when blank' do

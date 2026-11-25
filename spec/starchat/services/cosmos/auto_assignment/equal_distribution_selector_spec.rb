@@ -11,7 +11,7 @@ RSpec.describe Starchat::AutoAssignment::EqualDistributionSelector do
   let(:member3) { create(:inbox_member, inbox: inbox, user: agent3) }
 
   # Round-robin fallback simulado para isolar testes da fila Redis
-  let(:rr_fallback) { instance_double('AutoAssignment::RoundRobinSelector') }
+  let(:rr_fallback) { instance_double(AutoAssignment::RoundRobinSelector) }
 
   # Helper para construir o seletor com parâmetros padrão
   def build_selector(window_hours: 24, threshold: 20)

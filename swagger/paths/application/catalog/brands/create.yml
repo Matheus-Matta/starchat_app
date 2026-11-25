@@ -1,0 +1,47 @@
+tags:
+- Catalog
+operationId: create-catalog-brand
+summary: Create a brand
+security:
+- userApiKey: []
+description: Administrators only.
+requestBody:
+  required: true
+  content:
+    application/json:
+      schema:
+        type: object
+        properties:
+          brand:
+            type: object
+            properties:
+              name: &id001
+                type: string
+              active: &id002
+                type: boolean
+responses:
+  '200':
+    description: Success
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            id:
+              type: integer
+            name: *id001
+            active: *id002
+  '401':
+    description: Unauthorized
+    content:
+      application/json:
+        schema:
+          $ref: '#/components/schemas/bad_request_error'
+  '422':
+    description: Invalid data
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            message: *id001

@@ -1,4 +1,6 @@
 class Cosmos::Tools::GetProductTool < Cosmos::Tools::CatalogBaseTool
+  read_only!
+
   description 'Get a product with its variants, kit contents and what to offer with it: services, essential items and add-ons.'
   param :product_id, type: 'integer', desc: 'The product_id returned by the product search'
 
@@ -12,11 +14,5 @@ class Cosmos::Tools::GetProductTool < Cosmos::Tools::CatalogBaseTool
         { kind: suggestion[:kind], variant_id: suggestion[:variant].id, name: suggestion[:variant].display_name, price: suggestion[:price].to_s }
       end
     ).compact.to_json
-  end
-
-  private
-
-  def safe_to_run_after_new_customer_message?
-    true
   end
 end

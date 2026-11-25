@@ -60,10 +60,6 @@ class Cosmos::AssistantOverviewSummaryService < Cosmos::BaseTaskService
     true
   end
 
-  def counts_toward_usage?
-    false
-  end
-
   def build_follow_up_context?
     false
   end

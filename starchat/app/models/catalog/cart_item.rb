@@ -40,6 +40,12 @@ class Catalog::CartItem < ApplicationRecord
   validates :quantity, numericality: { greater_than: 0 }
   validates :unit_price, numericality: { greater_than_or_equal_to: 0 }
 
+  # A cart that changes goes back to shopping: the freight and the summary no longer hold.
+  # In SQL, so a cart loaded elsewhere with an older step can't keep it.
+  after_commit(on: %i[create update destroy]) do
+    Catalog::Cart.where(id: cart_id).where.not(checkout_step: nil).update_all(checkout_step: nil, updated_at: Time.current)
+  end
+
   def total
     quantity * unit_price
   end

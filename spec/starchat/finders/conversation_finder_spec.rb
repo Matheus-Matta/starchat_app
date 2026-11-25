@@ -1,6 +1,24 @@
 require 'rails_helper'
 
 RSpec.describe ConversationFinder do
+  describe 'cosmos conversations' do
+    let(:account) { create(:account) }
+    let(:admin) { create(:user, account: account, role: :administrator) }
+    let(:inbox) { create(:inbox, account: account) }
+
+    before { Current.account = account }
+
+    it 'lists the pending conversations Cosmos is attending, whatever status the list filters by' do
+      pending_conversation = create(:conversation, account: account, inbox: inbox, status: :pending)
+      create(:conversation, account: account, inbox: inbox, status: :open)
+
+      result = described_class.new(admin, { status: 'open', assignee_type: 'all', conversation_type: 'cosmos' }).perform
+
+      expect(result[:conversations].map(&:id)).to eq([pending_conversation.id])
+      expect(result[:count][:all_count]).to eq(1)
+    end
+  end
+
   describe '#perform_meta_only' do
     let(:account) { create(:account) }
     let(:agent) { create(:user, account: account, role: :agent) }

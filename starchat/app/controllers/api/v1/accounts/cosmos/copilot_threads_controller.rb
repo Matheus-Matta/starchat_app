@@ -6,11 +6,12 @@ class Api::V1::Accounts::Cosmos::CopilotThreadsController < Api::V1::Accounts::B
 
   def index
     @copilot_threads = Current.account.copilot_threads
-                              .where(user_id: Current.user.id)
-                              .includes(:user, :assistant)
+                              .where(user_id: Current.user.id, thread_type: requested_thread_type)
+                              .includes(:user, :assistant, :conversation)
                               .order(created_at: :desc)
                               .page(permitted_params[:page] || 1)
                               .per(5)
+    @copilot_threads = @copilot_threads.where(assistant_id: permitted_params[:assistant_id]) if permitted_params[:assistant_id].present?
   end
 
   def create
@@ -86,6 +87,11 @@ class Api::V1::Accounts::Cosmos::CopilotThreadsController < Api::V1::Accounts::B
   end
 
   def permitted_params
-    params.permit(:page)
+    params.permit(:page, :thread_type, :assistant_id)
+  end
+
+  # The chat history by default; the supervision thread is asked for by its type.
+  def requested_thread_type
+    CopilotThread.thread_types.key?(permitted_params[:thread_type]) ? permitted_params[:thread_type] : 'chat'
   end
 end

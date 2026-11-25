@@ -201,6 +201,19 @@ RSpec.describe 'Api::V1::Accounts::Cosmos::Assistants', type: :request do
         expect(json_response[:guardrails]).to eq(['Updated guardrail'])
       end
 
+      it 'saves the supervision rules and switches' do
+        patch "/api/v1/accounts/#{account.id}/cosmos/assistants/#{assistant.id}",
+              params: { assistant: { supervision_rules: ['Never promise a delivery date'],
+                                     config: { feature_supervision: true, feature_auto_reply_suggestion: true } } },
+              headers: admin.create_new_auth_token,
+              as: :json
+
+        expect(response).to have_http_status(:success)
+        expect(json_response[:supervision_rules]).to eq(['Never promise a delivery date'])
+        expect(json_response[:config]).to include(feature_supervision: true, feature_auto_reply_suggestion: true)
+        expect(assistant.reload).to be_supervision_enabled
+      end
+
       it 'updates only response_guidelines when only that is provided' do
         assistant.update!(response_guidelines: ['Original guideline'], guardrails: ['Original guardrail'])
         original_name = assistant.name

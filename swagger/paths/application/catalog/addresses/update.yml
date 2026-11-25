@@ -1,0 +1,79 @@
+tags:
+- Contact Sales Details
+operationId: update-contact-address
+summary: Update an address of a contact
+security:
+- userApiKey: []
+description: Changing the delivery address quotes the freight of the open carts again.
+requestBody:
+  required: true
+  content:
+    application/json:
+      schema:
+        type: object
+        properties:
+          catalog_address:
+            type: object
+            properties:
+              label: &id001
+                type: string
+              zip_code: *id001
+              street: *id001
+              number: &id003
+                type: string
+                nullable: true
+              complement: &id004
+                type: string
+                nullable: true
+              district: &id005
+                type: string
+                nullable: true
+              city: *id001
+              city_ibge: &id006
+                type: string
+                nullable: true
+              state: &id007
+                type: string
+                description: Two letters, e.g. SP
+              reference: &id008
+                type: string
+                nullable: true
+              is_default: &id002
+                type: boolean
+              is_billing: *id002
+responses:
+  '200':
+    description: Success
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            id:
+              type: integer
+            label: *id001
+            zip_code: *id001
+            street: *id001
+            number: *id003
+            complement: *id004
+            district: *id005
+            city: *id001
+            city_ibge: *id006
+            state: *id007
+            reference: *id008
+            is_default: *id002
+            is_billing: *id002
+  '401':
+    description: Unauthorized
+    content:
+      application/json:
+        schema:
+          $ref: '#/components/schemas/bad_request_error'
+  '422':
+    description: Invalid data
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            message: *id001

@@ -8,6 +8,7 @@
 #  guardrails          :jsonb
 #  name                :string           not null
 #  response_guidelines :jsonb
+#  supervision_rules   :jsonb            not null
 #  created_at          :datetime         not null
 #  updated_at          :datetime         not null
 #  account_id          :bigint           not null
@@ -50,10 +51,13 @@ class Cosmos::Assistant < ApplicationRecord
 
   store_accessor :config, :temperature, :feature_faq, :feature_memory, :feature_contact_attributes, :product_name,
                  :auto_resolve_mode, :auto_resolve_after, :send_inactivity_resolution_message, :response_window,
-                 :feature_catalog_sales
+                 :feature_catalog_sales, :feature_supervision, :feature_auto_reply_suggestion,
+                 :supervision_popup, :supervision_bell, :supervision_better_reply
 
   before_validation :set_default_auto_resolve_mode, on: :create
   before_validation :normalize_auto_resolve_after
+  # The column is required: a cleared list is stored empty.
+  before_validation { self.supervision_rules ||= [] }
 
   validates :name, presence: true
   validates :description, presence: true, length: { maximum: DESCRIPTION_LENGTH_LIMIT }
@@ -76,6 +80,11 @@ class Cosmos::Assistant < ApplicationRecord
 
   def available_name
     name
+  end
+
+  # The agent's name, and so the `handoff_to_` tool scenarios use to hand the conversation back.
+  def agent_name
+    name.parameterize(separator: '_')
   end
 
   def engages?(contact, conversation)
@@ -137,6 +146,26 @@ class Cosmos::Assistant < ApplicationRecord
 
   def available_tool_ids
     available_agent_tools.pluck(:id)
+  end
+
+  # Reviews human agents' messages against the supervision rules and warns the admins.
+  def supervision_enabled?
+    ActiveModel::Type::Boolean.new.cast(feature_supervision).present? && supervision_rules.present?
+  end
+
+  # How a supervision alert reaches the admins, each switched on its own; on until turned off.
+  # popup: shown at once on their screen. bell: a notification. better_reply: how the message could be written.
+  SUPERVISION_OPTIONS = %w[supervision_popup supervision_bell supervision_better_reply].freeze
+
+  def supervision_option?(option)
+    raise ArgumentError, "Unknown supervision option: #{option}" unless SUPERVISION_OPTIONS.include?(option.to_s)
+
+    ActiveModel::Type::Boolean.new.cast(config.fetch(option.to_s, true)).present?
+  end
+
+  # Drafts a reply for the assignee when the customer writes in a conversation a human handles.
+  def auto_reply_suggestion_enabled?
+    ActiveModel::Type::Boolean.new.cast(feature_auto_reply_suggestion).present?
   end
 
   def push_event_data
@@ -203,10 +232,6 @@ class Cosmos::Assistant < ApplicationRecord
     self.auto_resolve_mode = account&.cosmos_auto_resolve_mode || 'evaluated'
   end
 
-  def agent_name
-    name.parameterize(separator: '_')
-  end
-
   def agent_tools
     [
       self.class.resolve_tool_class('faq_lookup').new(self),
@@ -217,13 +242,19 @@ class Cosmos::Assistant < ApplicationRecord
   end
 
   def catalog_sales_tool_classes
-    [Cosmos::Tools::SearchProductsTool, Cosmos::Tools::GetProductTool, Cosmos::Tools::AddToCartTool,
-     Cosmos::Tools::RemoveFromCartTool, Cosmos::Tools::ViewCartTool, Cosmos::Tools::SendProductsTool]
+    [Cosmos::Tools::SearchProductsTool, Cosmos::Tools::GetProductTool, Cosmos::Tools::CatalogOverviewTool, Cosmos::Tools::AddToCartTool,
+     Cosmos::Tools::RemoveFromCartTool, Cosmos::Tools::ViewCartTool, Cosmos::Tools::SendProductsTool, Cosmos::Tools::SendProductPhotosTool,
+     Cosmos::Tools::QuoteFreightTool, Cosmos::Tools::StartCheckoutTool, Cosmos::Tools::SaveCustomerDocumentTool, Cosmos::Tools::LookupZipTool,
+     Cosmos::Tools::SaveCustomerAddressTool, Cosmos::Tools::ConfirmAddressTool, Cosmos::Tools::ChooseFreightTool,
+     Cosmos::Tools::GoToPaymentTool, Cosmos::Tools::ChoosePaymentTool, Cosmos::Tools::ChooseDeliveryMethodTool,
+     Cosmos::Tools::ViewOrdersTool]
   end
 
   # Selling from the catalog is a per-assistant choice on top of the account catalog module.
+  # Only the v2 agent has the catalog tools.
   def catalog_sales_enabled?
-    account.feature_enabled?('catalog') && ActiveModel::Type::Boolean.new.cast(feature_catalog_sales).present?
+    account.feature_enabled?('catalog') && account.feature_enabled?('cosmos_integration_v2') &&
+      ActiveModel::Type::Boolean.new.cast(feature_catalog_sales).present?
   end
 
   def prompt_context
@@ -241,7 +272,9 @@ class Cosmos::Assistant < ApplicationRecord
       end,
       response_guidelines: response_guidelines || [],
       guardrails: guardrails || [],
-      catalog_sales_enabled: catalog_sales_enabled?
+      catalog_sales_enabled: catalog_sales_enabled?,
+      # What a tap on a product card's Add button sends, in the account language, so the model knows it is already in the cart.
+      catalog_add_tap: I18n.with_locale(account.locale) { I18n.t('catalog.whatsapp.added_from_button', name: '<product>') }
     }
   end
 

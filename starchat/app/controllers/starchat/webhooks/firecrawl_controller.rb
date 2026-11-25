@@ -16,7 +16,10 @@ class Starchat::Webhooks::FirecrawlController < ActionController::API
   end
 
   def validate_token
-    render json: { error: 'Invalid access_token' }, status: :unauthorized if assistant_token != permitted_params[:token]
+    token = assistant_token
+    return if token && ActiveSupport::SecurityUtils.secure_compare(token, permitted_params[:token].to_s)
+
+    render json: { error: 'Invalid access_token' }, status: :unauthorized
   end
 
   def assistant

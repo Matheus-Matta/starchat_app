@@ -185,7 +185,8 @@
       "conversation_mention": "Menção",
       "sla_missed_first_response": "SLA não alcançado",
       "sla_missed_next_response": "SLA não alcançado",
-      "sla_missed_resolution": "SLA não alcançado"
+      "sla_missed_resolution": "SLA não alcançado",
+      "cosmos_supervision_alert": "Supervisão"
     }
   },
   "NETWORK": {

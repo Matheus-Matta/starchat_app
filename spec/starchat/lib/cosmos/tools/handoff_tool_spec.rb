@@ -204,11 +204,13 @@ RSpec.describe Cosmos::Tools::HandoffTool, type: :model do
             inbox: inbox
           )
 
-          tool.perform(
-            tool_context,
-            reason: 'Customer needs specialized support',
-            reason_category: 'unsupported_request'
-          )
+          perform_enqueued_jobs do
+            tool.perform(
+              tool_context,
+              reason: 'Customer needs specialized support',
+              reason_category: 'unsupported_request'
+            )
+          end
 
           expect(ConversationOutcome.last).to have_attributes(
             handoff_reason_category: 'unsupported_request',

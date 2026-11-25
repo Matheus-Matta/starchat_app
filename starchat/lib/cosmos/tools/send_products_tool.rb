@@ -1,20 +1,34 @@
 class Cosmos::Tools::SendProductsTool < Cosmos::Tools::CatalogBaseTool
+  # Fewer than a WhatsApp list allows: more options at once don't help the customer choose.
+  MAX_PRODUCTS = 10
+
   description 'Show products to the customer as WhatsApp product cards they can add to their WhatsApp cart (a text list on other ' \
               'channels). Use it to present options; do not repeat the product list in your reply afterwards.'
-  param :variant_ids, type: 'string', desc: 'Comma-separated variant_ids to show, at most 30'
+  param :variant_ids, type: 'string', desc: "Comma-separated variant_ids to show, at most #{MAX_PRODUCTS}"
   param :message, type: 'string', desc: 'A short message shown with the products', required: false
 
   def perform(tool_context, variant_ids:, message: nil)
     conversation = find_conversation(tool_context.state)
     return 'Conversation not found' unless conversation
 
-    ids = variant_ids.to_s.split(',').map(&:strip).compact_blank.map(&:to_i)
-    variants = catalog_variants.includes(product: :category).where(id: ids).index_by(&:id).values_at(*ids).compact
-    return 'None of these variants are available' if variants.empty?
+    ids = variant_ids.to_s.split(',').filter_map { |id| Integer(id.strip, exception: false) }.uniq
+    return "Send between 1 and #{MAX_PRODUCTS} products at a time" unless ids.size.between?(1, MAX_PRODUCTS)
 
-    Catalog::ProductMessageService.new(conversation: conversation, variants: variants.first(Catalog::ProductMessageService::MAX_PRODUCTS),
-                                       sender: @assistant, text: message).perform
+    # A repeated call in the same reply would send the same cards twice.
+    sent = tool_context.state[:sent_variant_ids] ||= []
+    ids -= sent
+    return 'These products were already sent to the customer in this reply' if ids.empty?
+
+    variants = catalog_variants.includes(product: :category).where(id: ids).index_by(&:id).values_at(*ids).compact
+    variants = variants.select { |variant| in_stock?(variant) }
+    return 'None of these variants are for sale and in stock' if variants.empty?
+
+    Catalog::ProductMessageService.new(conversation: conversation, variants: variants, sender: @assistant, text: message).perform
+    sent.concat(ids)
     log_tool_usage('sent_products', conversation_id: conversation.id, count: variants.size)
-    "Sent #{variants.size} products to the customer"
+
+    skipped = ids - variants.map(&:id)
+    result = "Sent #{variants.size} products to the customer"
+    skipped.empty? ? result : "#{result}. Not sent because they are not for sale or out of stock: #{skipped.join(', ')}"
   end
 end

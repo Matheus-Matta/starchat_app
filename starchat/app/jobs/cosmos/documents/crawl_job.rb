@@ -2,7 +2,8 @@ class Cosmos::Documents::CrawlJob < ApplicationJob
   queue_as :low
 
   def perform(document)
-    if document.file_document?
+    # A link that ends in .pdf or .csv has no file to process: it is crawled like any page.
+    if document.pdf_file.attached?
       perform_file_processing(document)
     elsif InstallationConfig.find_by(name: 'COSMOS_FIRECRAWL_API_KEY')&.value.present?
       perform_firecrawl_crawl(document)
@@ -16,8 +17,13 @@ class Cosmos::Documents::CrawlJob < ApplicationJob
   include Cosmos::FirecrawlHelper
 
   def perform_file_processing(document)
-    Cosmos::Llm::FileProcessingService.new(document).process
-    document.update!(status: :available)
+    # The model reads only PDFs as files, so a spreadsheet goes in as text.
+    if Cosmos::Documents::SpreadsheetTextService.spreadsheet?(document)
+      document.update!(content: Cosmos::Documents::SpreadsheetTextService.new(document).text, status: :available)
+    else
+      Cosmos::Llm::FileProcessingService.new(document).process
+      document.update!(status: :available)
+    end
   rescue StandardError => e
     Rails.logger.error I18n.t('cosmos.documents.file_processing_failed', document_id: document.id, error: e.message)
     raise # Re-raise to let job framework handle retry logic

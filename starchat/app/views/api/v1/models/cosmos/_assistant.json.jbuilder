@@ -10,4 +10,5 @@ json.guardrails resource.guardrails
 json.id resource.id
 json.name resource.name
 json.response_guidelines resource.response_guidelines
+json.supervision_rules resource.supervision_rules
 json.updated_at resource.updated_at.to_i

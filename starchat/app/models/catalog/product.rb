@@ -70,10 +70,22 @@ class Catalog::Product < ApplicationRecord
   scope :ordered, -> { order(:name) }
   scope :services, -> { where(product_type: 'service') }
   scope :goods, -> { where.not(product_type: 'service') }
+  # Everything a customer or agent may type to find the product: names, codes, description,
+  # variants, category with its parent, and brand.
+  SEARCH_DOCUMENT_SQL = <<~SQL.squish.freeze
+    unaccent(concat_ws(' ', catalog_products.name, catalog_products.reference, catalog_products.description,
+      (SELECT concat_ws(' ', c.name, parent.name) FROM catalog_categories c
+        LEFT JOIN catalog_categories parent ON parent.id = c.parent_id WHERE c.id = catalog_products.category_id),
+      (SELECT b.name FROM catalog_brands b WHERE b.id = catalog_products.brand_id),
+      (SELECT string_agg(concat_ws(' ', v.sku, v.name, v.options::text), ' ') FROM catalog_variants v
+        WHERE v.product_id = catalog_products.id)))
+  SQL
+
+  # Every word must appear somewhere in the product, ignoring case and accents.
   scope :search, lambda { |query|
-    pattern = "%#{sanitize_sql_like(query)}%"
-    where('catalog_products.name ILIKE :pattern OR catalog_products.reference ILIKE :pattern OR EXISTS (' \
-          'SELECT 1 FROM catalog_variants v WHERE v.product_id = catalog_products.id AND v.sku ILIKE :pattern)', pattern: pattern)
+    query.to_s.split.reduce(all) do |products, word|
+      products.where("#{SEARCH_DOCUMENT_SQL} ILIKE unaccent(?)", "%#{sanitize_sql_like(word)}%")
+    end
   }
 
   PRODUCT_TYPES.each { |type| define_method(:"#{type}?") { product_type == type } }

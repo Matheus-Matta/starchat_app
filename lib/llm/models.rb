@@ -25,8 +25,9 @@ module Llm::Models
       features.dig(feature.to_s, 'models') || []
     end
 
+    # Coming-soon models are listed for display only; their providers are not wired yet.
     def valid_model_for?(feature, model_name)
-      models_for(feature).include?(model_name.to_s)
+      models_for(feature).include?(model_name.to_s) && !model_config(model_name)&.dig('coming_soon')
     end
 
     def model_config(model_name)

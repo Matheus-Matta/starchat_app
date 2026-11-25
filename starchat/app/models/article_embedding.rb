@@ -20,11 +20,15 @@ class ArticleEmbedding < ApplicationRecord
 
   after_commit :update_response_embedding
 
+  def embedding_text
+    term
+  end
+
   private
 
   def update_response_embedding
     return unless saved_change_to_term? || embedding.nil?
 
-    Cosmos::Llm::UpdateEmbeddingJob.perform_later(self, term)
+    Cosmos::Llm::UpdateEmbeddingJob.perform_later(self)
   end
 end

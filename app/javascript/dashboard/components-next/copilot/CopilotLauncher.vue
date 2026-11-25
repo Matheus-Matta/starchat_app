@@ -19,6 +19,7 @@ const isConversationRoute = computed(() => {
     'conversations_through_folders',
     'conversation_through_mentions',
     'conversation_through_unattended',
+    'conversation_through_cosmos',
     'conversation_through_participating',
     'inbox_view_conversation',
   ];
@@ -45,15 +46,13 @@ const toggleSidebar = () => {
   updateUISettings({
     is_copilot_panel_open: !uiSettings.value.is_copilot_panel_open,
     is_contact_sidebar_open: false,
+    is_catalog_panel_open: false,
   });
 };
 </script>
 
 <template>
-  <div
-    v-if="showCopilotLauncher"
-    class="fixed bottom-4 ltr:right-4 rtl:left-4 z-50"
-  >
+  <div v-if="showCopilotLauncher" class="fixed bottom-4 end-4 z-50">
     <ButtonGroup
       class="rounded-full bg-n-alpha-2 backdrop-blur-lg p-1 shadow hover:shadow-md"
     >

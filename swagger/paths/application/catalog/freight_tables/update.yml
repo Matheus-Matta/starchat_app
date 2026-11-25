@@ -1,0 +1,104 @@
+tags:
+- Catalog Freight
+operationId: update-catalog-freight-table
+summary: Update a freight table
+security:
+- userApiKey: []
+description: Administrators only. Only the keys sent change.
+requestBody:
+  required: true
+  content:
+    application/json:
+      schema:
+        type: object
+        properties:
+          freight_table:
+            type: object
+            properties:
+              name: &id001
+                type: string
+              kind: *id001
+              lead_days: &id003
+                type: integer
+              origin_zip: *id001
+              price_per_km: &id002
+                type: string
+                description: Decimal as a string, e.g. "2499.00"
+              fixed_fee: *id002
+              min_value: *id002
+              max_distance_km: *id002
+              position: *id003
+              active: &id004
+                type: boolean
+              zip_ranges_attributes:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    id: *id003
+                    zip_start: *id001
+                    zip_end: *id001
+                    value: *id002
+                    lead_days: *id003
+                    label: *id001
+                    _destroy: *id004
+responses:
+  '200':
+    description: Success
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            id: *id003
+            name: *id001
+            kind:
+              type: string
+              enum:
+              - zip_range
+              - distance
+            lead_days: *id003
+            origin_zip:
+              type: string
+              nullable: true
+            price_per_km:
+              type: string
+              description: Decimal as a string, e.g. "2499.00"
+              nullable: true
+            fixed_fee: *id002
+            min_value: *id002
+            max_distance_km:
+              type: string
+              description: Decimal as a string, e.g. "2499.00"
+              nullable: true
+            position: *id003
+            active: *id004
+            zip_ranges:
+              type: array
+              items:
+                type: object
+                properties:
+                  id: *id003
+                  zip_start: *id001
+                  zip_end: *id001
+                  value: *id002
+                  lead_days:
+                    type: integer
+                    nullable: true
+                  label:
+                    type: string
+                    nullable: true
+  '401':
+    description: Unauthorized
+    content:
+      application/json:
+        schema:
+          $ref: '#/components/schemas/bad_request_error'
+  '422':
+    description: Invalid data
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            message: *id001

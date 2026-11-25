@@ -1,6 +1,9 @@
 class Cosmos::Tools::Copilot::SearchConversationsService < Cosmos::Tools::BaseService
   include Cosmos::Copilot::ConversationAccess
 
+  # Each conversation goes with its whole message history, so a few already fill the model context.
+  MAX_CONVERSATIONS = 20
+
   def name
     'search_conversations'
   end
@@ -28,10 +31,10 @@ class Cosmos::Tools::Copilot::SearchConversationsService < Cosmos::Tools::BaseSe
     return 'No conversations found' unless conversations.exists?
 
     total_count = conversations.count
-    conversations = conversations.limit(100)
+    conversations = conversations.includes(:contact, inbox: :channel).limit(MAX_CONVERSATIONS)
 
     <<~RESPONSE
-      #{total_count > 100 ? "Found #{total_count} conversations (showing first 100)" : "Total number of conversations: #{total_count}"}
+      #{total_count > MAX_CONVERSATIONS ? "Found #{total_count} conversations (showing first #{MAX_CONVERSATIONS})" : "Total number of conversations: #{total_count}"}
       #{conversations.map { |conversation| conversation.to_llm_text(include_contact_details: true) }.join("\n---\n")}
     RESPONSE
   end

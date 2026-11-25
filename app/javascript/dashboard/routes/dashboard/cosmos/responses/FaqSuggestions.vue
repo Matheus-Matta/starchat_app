@@ -6,6 +6,7 @@ import { debounce } from '@chatwoot/utils';
 import { useAlert } from 'dashboard/composables';
 import { useMapGetter, useStore } from 'dashboard/composables/store';
 import { useAbortableRequest } from 'dashboard/composables/useAbortableRequest';
+import { usePolicy } from 'dashboard/composables/usePolicy';
 import { FEATURE_FLAGS } from 'dashboard/featureFlags';
 import CosmosFaqSuggestionsAPI from 'dashboard/api/cosmos/faqSuggestions';
 
@@ -20,6 +21,11 @@ const route = useRoute();
 const router = useRouter();
 const store = useStore();
 const { t } = useI18n();
+const { checkPermissions } = usePolicy();
+// Editing, approving and dismissing suggestions is administrator-only.
+const canManageSuggestions = computed(() =>
+  checkPermissions(['administrator'])
+);
 
 const suggestions = useMapGetter('cosmosFaqSuggestions/getRecords');
 const suggestionMeta = useMapGetter('cosmosFaqSuggestions/getMeta');
@@ -236,6 +242,7 @@ onUnmounted(() => {
           :key="suggestion.id"
           :suggestion="suggestion"
           :is-loading="isMutating && activeSuggestionId === suggestion.id"
+          :can-manage="canManageSuggestions"
           @approve="handleApprove"
           @dismiss="handleDismiss"
           @review="handleReview"
@@ -244,7 +251,7 @@ onUnmounted(() => {
     </template>
 
     <FaqSuggestionReviewDialog
-      v-if="selectedSuggestion"
+      v-if="canManageSuggestions && selectedSuggestion"
       ref="reviewDialog"
       :suggestion="selectedSuggestion"
       @close="handleReviewClose"

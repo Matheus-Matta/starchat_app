@@ -58,12 +58,6 @@ class Cosmos::Llm::WidgetTaglineService < Cosmos::BaseTaskService
     true
   end
 
-  # Tagline generation runs on the operator's OpenAI key during onboarding;
-  # the customer should not have cosmos_responses quota deducted for it.
-  def counts_toward_usage?
-    false
-  end
-
   def build_follow_up_context?
     false
   end

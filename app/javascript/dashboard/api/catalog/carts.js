@@ -43,6 +43,36 @@ class CatalogCarts extends ApiClient {
     });
   }
 
+  // Opens the WhatsApp catalog where the inbox has one; elsewhere, lists these products.
+  sendCatalog(conversationId, variantIds) {
+    return axios.post(`${this.cartUrl(conversationId)}/send_products`, {
+      variant_ids: variantIds,
+      whole_catalog: true,
+    });
+  }
+
+  chooseFreight(conversationId, tableId) {
+    return axios.post(`${this.cartUrl(conversationId)}/choose_freight`, {
+      table_id: tableId,
+    });
+  }
+
+  choosePayment(conversationId, { paymentMethod, payOnDelivery, changeFor }) {
+    return axios.post(`${this.cartUrl(conversationId)}/choose_payment`, {
+      payment_method: paymentMethod,
+      pay_on_delivery: payOnDelivery,
+      change_for: changeFor,
+    });
+  }
+
+  refreshFreight(conversationId) {
+    return axios.post(`${this.cartUrl(conversationId)}/refresh_freight`);
+  }
+
+  createOrder(conversationId) {
+    return axios.post(`${this.cartUrl(conversationId)}/create_order`);
+  }
+
   close(conversationId) {
     return axios.post(`${this.cartUrl(conversationId)}/close`);
   }

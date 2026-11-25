@@ -1,6 +1,7 @@
 json.payload do
   json.array! @documents do |document|
-    json.partial! 'api/v1/models/cosmos/document', formats: [:json], resource: document
+    # Content can reach 200k characters; the details panel fetches it on open.
+    json.partial! 'api/v1/models/cosmos/document', formats: [:json], resource: document, include_content: false
     json.used_in_conversations_count @document_usage_counts.fetch(document.id, 0) if @document_usage_counts
   end
 end

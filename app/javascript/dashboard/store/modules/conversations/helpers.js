@@ -48,7 +48,11 @@ export const applyPageFilters = (conversation, filters) => {
   const team = meta.team || {};
   const { id: chatTeamId } = team;
 
-  let shouldFilter = filterByStatus(chatStatus, status);
+  // The Cosmos list shows the pending conversations, whatever status the list filters by.
+  let shouldFilter = filterByStatus(
+    chatStatus,
+    conversationType === 'cosmos' ? 'pending' : status
+  );
   shouldFilter = filterByInbox(shouldFilter, inboxId, chatInboxId);
   shouldFilter = filterByTeam(shouldFilter, teamId, chatTeamId);
   shouldFilter = filterByLabel(shouldFilter, labels, chatLabels);
@@ -95,10 +99,7 @@ export const applyRoleFilter = (
 
   // Views that rely on server-side filtering (participating, mentions) bypass
   // the local role filter to avoid incorrectly hiding those conversations.
-  if (
-    conversationType === 'participating' ||
-    conversationType === 'mention'
-  ) {
+  if (conversationType === 'participating' || conversationType === 'mention') {
     return true;
   }
 
@@ -116,8 +117,7 @@ export const applyRoleFilter = (
   // isAssignedToUser is always allowed regardless of inbox.
   if (permissions.includes('conversation_unassigned_manage')) {
     const inboxAccessible =
-      userInboxIds.length === 0 ||
-      userInboxIds.includes(conversation.inbox_id);
+      userInboxIds.length === 0 || userInboxIds.includes(conversation.inbox_id);
     return (isUnassigned && inboxAccessible) || isAssignedToUser;
   }
 

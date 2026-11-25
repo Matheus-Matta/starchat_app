@@ -1,0 +1,96 @@
+tags:
+- Contact Sales Details
+operationId: update-contact-sales-details
+summary: Update the sales details of a contact
+security:
+- userApiKey: []
+description: Saves the person type, the CPF or CNPJ (refused without valid check digits) and whether billing goes to the delivery address.
+requestBody:
+  required: true
+  content:
+    application/json:
+      schema:
+        type: object
+        properties:
+          catalog_customer:
+            type: object
+            properties:
+              person_type: &id001
+                type: string
+              document: *id001
+              billing_same_as_delivery: &id002
+                type: boolean
+responses:
+  '200':
+    description: Success
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            contact_id: &id003
+              type: integer
+            person_type:
+              type: string
+              enum:
+              - individual
+              - company
+            document:
+              type: string
+              nullable: true
+            document_formatted:
+              type: string
+              nullable: true
+            document_source:
+              type: string
+              enum:
+              - agent
+              - cosmos
+              - api
+              - backfill
+              nullable: true
+            billing_same_as_delivery: *id002
+            addresses:
+              type: array
+              items:
+                type: object
+                properties:
+                  id: *id003
+                  label: *id001
+                  zip_code: *id001
+                  street: *id001
+                  number:
+                    type: string
+                    nullable: true
+                  complement:
+                    type: string
+                    nullable: true
+                  district:
+                    type: string
+                    nullable: true
+                  city: *id001
+                  city_ibge:
+                    type: string
+                    nullable: true
+                  state:
+                    type: string
+                    description: Two letters, e.g. SP
+                  reference:
+                    type: string
+                    nullable: true
+                  is_default: *id002
+                  is_billing: *id002
+  '401':
+    description: Unauthorized
+    content:
+      application/json:
+        schema:
+          $ref: '#/components/schemas/bad_request_error'
+  '422':
+    description: Invalid data
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            message: *id001

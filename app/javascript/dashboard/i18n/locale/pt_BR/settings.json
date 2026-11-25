@@ -318,6 +318,7 @@
     "CONVERSATIONS": "Conversas",
     "INBOX": "Caixa de Entrada",
     "ALL_CONVERSATIONS": "Todas as conversas",
+    "COSMOS_CONVERSATIONS": "Cosmos",
     "MENTIONED_CONVERSATIONS": "Menções",
     "PARTICIPATING_CONVERSATIONS": "Participantes",
     "UNATTENDED_CONVERSATIONS": "Não atendidas",
@@ -326,8 +327,19 @@
     "CONTACTS": "Contatos",
     "ACTIVE": "Ativo",
     "COMPANIES": "Empresas",
+    "CATALOG": "Catálogo",
+    "CATALOG_ORDERS": "Pedidos",
+    "CATALOG_PRODUCTS": "Produtos",
+    "CATALOG_SERVICES": "Serviços",
+    "CATALOG_CATEGORIES": "Categorias",
+    "CATALOG_BRANDS": "Marcas",
+    "CATALOG_RULES": "Regras",
+    "CATALOG_IMPORTS": "Planilhas",
+    "CATALOG_FREIGHT": "Frete",
+    "CATALOG_PAYMENTS": "Pagamentos",
+    "CATALOG_WHATSAPP": "WhatsApp",
     "ALL_COMPANIES": "Todas as empresas",
-    "COSMOS": "Capitão",
+    "COSMOS": "Cosmos",
     "CALLS": "Chamadas",
     "COSMOS_ASSISTANTS": "Assistentes",
     "COSMOS_OVERVIEW": "Visão geral",
@@ -416,9 +428,10 @@
     },
     "DOCS": "Ler documentos",
     "SECURITY": "Segurança",
-    "COSMOS_AI": "Capitão",
+    "COSMOS_AI": "Cosmos",
     "CONVERSATION_WORKFLOW": "Fluxo de Conversa",
     "REPORTS_WHATSAPP_TEMPLATES": "Modelos do WhatsApp",
+    "REPORTS_SALES": "Vendas",
     "REPORTS_MONITORING": "Monitoramento",
     "CONVERSATION_FLOWS": "Fluxos de conversa",
     "PROTOCOL_POLICIES": "Protocolos",
@@ -536,53 +549,56 @@
     }
   },
   "COSMOS_SETTINGS": {
-    "TITLE": "Configurações do Capitão",
-    "DESCRIPTION": "Configure seus modelos e recursos de IA para o Capitão. O Capitão utiliza um modelo de cobrança baseado em créditos; você será cobrado em créditos por cada ação que o Capitão realizar, dependendo do modelo selecionado.",
-    "LOADING": "Carregando configurações do Capitão...",
-    "LINK_TEXT": "Saiba mais sobre os Créditos do Capitão",
-    "NOT_ENABLED": "O Capitão não está habilitado para a sua conta. Atualize seu plano para acessar os recursos do Capitão.",
-    "MODEL_CONFIG": {
-      "TITLE": "Configuração do Modelo",
-      "DESCRIPTION": "Selecione modelos de IA para diferentes recursos.",
-      "SELECT_MODEL": "Selecionar modelo",
-      "CREDITS_PER_MESSAGE": "{credits} crédito/mensagem",
-      "COMING_SOON": "Em breve",
-      "EDITOR": {
-        "TITLE": "Recursos do Editor",
-        "DESCRIPTION": "Potencializa a escrita inteligente, correções gramaticais, ajustes de tom e aprimoramento de conteúdo no editor de mensagens."
-      },
-      "ASSISTANT": {
-        "TITLE": "Assistente",
-        "DESCRIPTION": "Gerencia respostas automatizadas, resumos de conversas e sugestões inteligentes de resposta para interações com clientes."
-      },
-      "COPILOT": {
-        "TITLE": "Copiloto",
-        "DESCRIPTION": "Fornece sugestões contextuais em tempo real, recomendações da base de conhecimento e insights proativos durante as conversas."
-      }
+    "TITLE": "Cosmos",
+    "DESCRIPTION": "Configure a chave de API e os modelos de IA que o Cosmos usa nesta conta. Deixe um modelo no padrão para seguir as configurações da instalação.",
+    "LOADING": "Carregando configurações do Cosmos...",
+    "API_KEY": {
+      "TITLE": "Chave de API da OpenAI",
+      "DESCRIPTION": "Use sua própria chave de API da OpenAI em todos os recursos do Cosmos desta conta. As requisições feitas com sua chave são cobradas pela OpenAI e não consomem créditos do Cosmos.",
+      "CONFIGURED": "Esta conta está usando a própria chave de API.",
+      "NOT_CONFIGURED": "Esta conta está usando a chave de API padrão da instalação.",
+      "PLACEHOLDER": "sk-...",
+      "REPLACE_PLACEHOLDER": "Informe uma nova chave para substituir a atual",
+      "SAVE": "Salvar chave",
+      "REMOVE": "Remover chave",
+      "SAVE_SUCCESS": "Chave de API salva com sucesso.",
+      "REMOVE_SUCCESS": "Chave de API removida. O Cosmos vai usar a chave padrão da instalação."
     },
-    "FEATURES": {
-      "TITLE": "Funcionalidades",
-      "DESCRIPTION": "Ative ou desative recursos com tecnologia de IA.",
-      "AUDIO_TRANSCRIPTION": {
-        "TITLE": "Transcrição de Áudio",
-        "DESCRIPTION": "Converte automaticamente mensagens de voz e gravações de chamadas em transcrições de texto pesquisáveis.",
-        "MODEL_TITLE": "Modelo de Transcrição de Áudio",
-        "MODEL_DESCRIPTION": "Selecione o modelo de IA que será usado para converter mensagens de áudio em transcrições de texto"
-      },
-      "HELP_CENTER_SEARCH": {
-        "TITLE": "Indexação de Pesquisa da Central de Ajuda",
-        "DESCRIPTION": "Use IA para realizar buscas com reconhecimento de contexto nos artigos da sua central de ajuda."
-      },
-      "LABEL_SUGGESTION": {
-        "TITLE": "Sugestão de Etiquetas",
-        "DESCRIPTION": "Sugere automaticamente rótulos e etiquetas relevantes para as conversas, com base na análise de conteúdo e no contexto.",
-        "MODEL_TITLE": "Modelo de Sugestão de Etiquetas",
-        "MODEL_DESCRIPTION": "Selecione o modelo de IA a ser utilizado para analisar as conversas e sugerir etiquetas apropriadas"
+    "SALES": {
+      "TITLE": "Vendas",
+      "DESCRIPTION": "Como os produtos são enviados aos clientes quando a conta vende pelo catálogo.",
+      "SEND_PRODUCT_PHOTOS": "Enviar fotos do produto",
+      "SEND_PRODUCT_PHOTOS_HINT": "Quando um agente envia um produto, as fotos dele vão junto, no máximo 2."
+    },
+    "MODEL_CONFIG": {
+      "TITLE": "Configuração de modelos",
+      "DESCRIPTION": "Escolha o modelo de IA usado por cada recurso do Cosmos.",
+      "CUSTOMER_FEATURES": "Recursos de atendimento",
+      "INTERNAL_FEATURES": "Recursos internos",
+      "USE_DEFAULT": "Usar padrão: {model}",
+      "COMING_SOON": "Em breve",
+      "FEATURES": {
+        "editor": "Editor",
+        "assistant": "Assistente",
+        "copilot": "Copiloto",
+        "label_suggestion": "Sugestão de etiquetas",
+        "supervision": "Supervisão das mensagens dos atendentes",
+        "document_faq_generation": "Geração de FAQs a partir de documentos",
+        "conversation_faq_generation": "Geração de FAQs a partir de conversas",
+        "conversation_faq_matching": "Correspondência de FAQs em conversas",
+        "pdf_faq_generation": "Geração de FAQs a partir de PDFs",
+        "help_center_article_generation": "Geração de artigos da central de ajuda",
+        "onboarding_content_generation": "Geração de conteúdo de onboarding",
+        "help_center_query_translation": "Tradução de buscas da central de ajuda",
+        "audio_transcription": "Transcrição de áudio",
+        "help_center_search": "Busca na central de ajuda",
+        "conversation_completion": "Avaliação de conversas inativas para encerramento"
       }
     },
     "API": {
-      "SUCCESS": "Configurações do Capitão atualizadas com sucesso.",
-      "ERROR": "Falha ao atualizar as configurações do Capitão. Por favor, tente novamente."
+      "SUCCESS": "Configurações do Cosmos atualizadas com sucesso.",
+      "ERROR": "Não foi possível atualizar as configurações do Cosmos. Tente novamente.",
+      "LOAD_ERROR": "Não foi possível carregar as configurações do Cosmos."
     }
   },
   "BILLING_SETTINGS": {
@@ -612,12 +628,12 @@
       "BUTTON_TXT": "Ir para o portal de cobrança"
     },
     "COSMOS": {
-      "TITLE": "Capitão",
+      "TITLE": "Cosmos",
       "DESCRIPTION": "Gerenciar uso e créditos para o Cosmos AI.",
       "BUTTON_TXT": "Comprar mais créditos",
       "DOCUMENTS": "Documentos",
       "RESPONSES": "Respostas",
-      "UPGRADE": "O capitão não está disponível no plano gratuito, faça o upgrade para ter acesso aos assistentes, co-piloto e muito mais.",
+      "UPGRADE": "O Cosmos não está disponível no plano gratuito, faça o upgrade para ter acesso aos assistentes, co-piloto e muito mais.",
       "REFRESH_CREDITS": "Atualizar"
     },
     "CHAT_WITH_US": {
@@ -629,7 +645,7 @@
     "TOPUP": {
       "BUY_CREDITS": "Comprar mais créditos",
       "MODAL_TITLE": "Comprar Créditos de IA",
-      "MODAL_DESCRIPTION": "Comprar créditos adicionais para o Capitão IA.",
+      "MODAL_DESCRIPTION": "Comprar créditos adicionais para o Cosmos AI.",
       "CREDITS": "CRÉDITOS",
       "ONE_TIME": "único",
       "POPULAR": "Mais populares",

@@ -42,4 +42,3 @@ class Cosmos::Llm::FileProcessingService < Llm::BaseOpenAiService
     end
   end
 end
-

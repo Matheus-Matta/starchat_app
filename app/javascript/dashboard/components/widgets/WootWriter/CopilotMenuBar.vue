@@ -3,6 +3,8 @@ import { computed, useTemplateRef } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useElementSize, useWindowSize } from '@vueuse/core';
 import { useMapGetter } from 'dashboard/composables/store';
+import { useAccount } from 'dashboard/composables/useAccount';
+import { FEATURE_FLAGS } from 'dashboard/featureFlags';
 import { REPLY_EDITOR_MODES } from 'dashboard/components/widgets/WootWriter/constants';
 import Button from 'dashboard/components-next/button/Button.vue';
 import DropdownBody from 'next/dropdown-menu/base/DropdownBody.vue';
@@ -35,6 +37,7 @@ const emit = defineEmits(['executeCopilotAction']);
 const { t } = useI18n();
 
 const replyMode = useMapGetter('draftMessages/getReplyEditorMode');
+const { isCloudFeatureEnabled } = useAccount();
 
 // Selection-based menu items (when text is selected)
 const menuItems = computed(() => {
@@ -123,12 +126,19 @@ const generalMenuItems = computed(() => {
       key: 'reply_suggestion',
       icon: 'i-fluent-chat-sparkle-16-regular',
     });
+    // Sells from the catalog: Cosmos reads the conversation and offers the product that fits.
+    if (isCloudFeatureEnabled(FEATURE_FLAGS.CATALOG)) {
+      items.push({
+        label: t(
+          'INTEGRATION_SETTINGS.OPEN_AI.REPLY_OPTIONS.PRODUCT_SUGGESTION'
+        ),
+        key: 'product_suggestion',
+        icon: 'i-lucide-shopping-bag',
+      });
+    }
   }
 
-  if (
-    props.conversationId &&
-    (replyMode.value === REPLY_EDITOR_MODES.NOTE || true)
-  ) {
+  if (props.conversationId) {
     items.push({
       label: t('INTEGRATION_SETTINGS.OPEN_AI.REPLY_OPTIONS.SUMMARIZE'),
       key: 'summarize',
@@ -137,9 +147,9 @@ const generalMenuItems = computed(() => {
   }
 
   items.push({
-    label: t('INTEGRATION_SETTINGS.OPEN_AI.REPLY_OPTIONS.ASK_COPILOT'),
+    label: t('INTEGRATION_SETTINGS.OPEN_AI.REPLY_OPTIONS.ASK_COSMOS'),
     key: 'ask_copilot',
-    icon: 'i-fluent-circle-sparkle-24-regular',
+    icon: 'i-woot-cosmos',
   });
 
   return items;

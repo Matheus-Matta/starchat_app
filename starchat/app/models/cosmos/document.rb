@@ -29,8 +29,6 @@
 #  index_cosmos_documents_on_status                            (status)
 #
 class Cosmos::Document < ApplicationRecord
-  include Rails.application.routes.url_helpers
-
   class LimitExceededError < StandardError; end
   self.table_name = 'cosmos_documents'
   SYNC_STALE_TIMEOUT = 2.hours
@@ -44,7 +42,9 @@ class Cosmos::Document < ApplicationRecord
 
   validates :external_link, presence: true
   validates :external_link, uniqueness: { scope: :assistant_id }
-  validates :content, length: { maximum: 200_000 }
+  CONTENT_LIMIT = 200_000
+
+  validates :content, length: { maximum: CONTENT_LIMIT }
 
   before_validation :ensure_account_id
   before_validation :set_external_link_for_file
@@ -85,14 +85,6 @@ class Cosmos::Document < ApplicationRecord
     'text/html'
   end
 
-  # For uploaded PDFs external_link only holds a "PDF: <filename>" placeholder, so
-  # resolve the blob itself — callers linking to a document need a real URL.
-  def display_url
-    return external_link unless pdf_file.attached?
-
-    url_for(pdf_file)
-  end
-
   def file_size
     return pdf_file.blob.byte_size if pdf_file.attached?
 
@@ -109,6 +101,8 @@ class Cosmos::Document < ApplicationRecord
   # Deprecated alias
   alias pdf_document? file_document?
 
+  # For uploaded files external_link only holds a "PDF: <filename>" placeholder, so
+  # resolve the blob itself — callers linking to a document need a real URL.
   def display_url
     return external_link if external_link.present? && !external_link.start_with?('PDF:')
 
@@ -148,10 +142,6 @@ class Cosmos::Document < ApplicationRecord
 
   def sync_in_progress?
     sync_syncing? && !sync_stale?
-  end
-
-  def to_llm_metadata
-    { document_id: id, assistant_id: assistant_id, external_link: external_link }
   end
 
   def store_openai_file_id(file_id)
@@ -218,8 +208,12 @@ class Cosmos::Document < ApplicationRecord
   end
 
   def ensure_within_plan_limit
-    limits = account.usage_limits[:cosmos][:documents]
-    raise LimitExceededError, I18n.t('cosmos.documents.limit_exceeded') unless limits[:current_available].positive?
+    # Lock the account row so concurrent crawl jobs can't all pass the check, and count the
+    # rows directly because the cached usage counter only refreshes after commit.
+    Account.lock.find(account_id)
+    return if account.cosmos_documents.count < account.cosmos_monthly_limit[:documents].to_i
+
+    raise LimitExceededError, I18n.t('cosmos.documents.limit_exceeded')
   end
 
   def validate_file_format

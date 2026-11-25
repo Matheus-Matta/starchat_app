@@ -5,8 +5,17 @@ class Api::V1::Accounts::Cosmos::PreferencesController < Api::V1::Accounts::Base
 
   def update
     Current.account.cosmos_api_key = params[:api_key].presence if params.key?(:api_key)
-    Current.account.cosmos_models = params.require(:cosmos_models).permit(*Llm::Models.model_feature_keys).to_h if params.key?(:cosmos_models)
+    Current.account.cosmos_models = cosmos_models if params.key?(:cosmos_models)
+    Current.account.catalog_send_product_photos = ActiveModel::Type::Boolean.new.cast(params[:catalog_send_product_photos]) if params.key?(:catalog_send_product_photos)
     Current.account.save!
     render :show
+  end
+
+  private
+
+  # Account admins manage only the public features; internal overrides stay with Super Admin.
+  def cosmos_models
+    internal_overrides = (Current.account.cosmos_models || {}).slice(*Llm::Models.internal_feature_keys)
+    internal_overrides.merge(params.permit(cosmos_models: Llm::Models.feature_keys)[:cosmos_models].to_h)
   end
 end

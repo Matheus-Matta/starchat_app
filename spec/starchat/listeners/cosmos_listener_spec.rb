@@ -24,14 +24,12 @@ describe CosmosListener do
         assistant.save!
       end
 
-      it 'generates and updates notes' do
-        expect(Cosmos::Llm::ContactNotesService)
-          .to receive(:new)
-          .with(assistant, conversation)
-          .and_return(instance_double(Cosmos::Llm::ContactNotesService, generate_and_update_notes: nil))
+      it 'queues the notes instead of calling the model inside the listener' do
+        allow(Cosmos::Llm::ContactNotesService).to receive(:new)
         expect(Cosmos::Llm::ConversationFaqJob).not_to receive(:perform_later)
 
-        listener.conversation_resolved(event)
+        expect { listener.conversation_resolved(event) }.to have_enqueued_job(Cosmos::Llm::ContactNotesJob).with(conversation, assistant)
+        expect(Cosmos::Llm::ContactNotesService).not_to have_received(:new)
       end
     end
 
@@ -44,7 +42,7 @@ describe CosmosListener do
 
       it 'enqueues FAQ suggestion generation' do
         expect(Cosmos::Llm::ConversationFaqJob).to receive(:perform_later).with(conversation, assistant)
-        expect(Cosmos::Llm::ContactNotesService).not_to receive(:new)
+        expect(Cosmos::Llm::ContactNotesJob).not_to receive(:perform_later)
 
         listener.conversation_resolved(event)
       end
@@ -88,7 +86,8 @@ describe CosmosListener do
         account: account,
         assistant: assistant,
         conversation: conversation,
-        inbox: inbox
+        inbox: inbox,
+        started_at: 10.minutes.ago
       )
     end
 
@@ -99,7 +98,8 @@ describe CosmosListener do
         inbox: inbox,
         conversation: conversation,
         content_type: :input_csat,
-        message_type: :outgoing
+        message_type: :outgoing,
+        created_at: 5.minutes.ago
       )
       response = create(
         :csat_survey_response,

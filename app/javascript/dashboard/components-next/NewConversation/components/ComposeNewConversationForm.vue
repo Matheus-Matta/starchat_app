@@ -56,7 +56,7 @@ const emit = defineEmits([
 
 const DEFAULT_FORMATTING = 'Context::Default';
 
-const copilot = useCopilotReply();
+const copilot = useCopilotReply({ withConversation: false });
 
 const showContactsDropdown = ref(false);
 const showInboxesDropdown = ref(false);

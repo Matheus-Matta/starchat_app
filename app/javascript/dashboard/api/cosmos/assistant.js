@@ -19,11 +19,15 @@ class CosmosAssistant extends ApiClient {
     });
   }
 
-  playground({ assistantId, messageContent, messageHistory }) {
-    return axios.post(`${this.url}/${assistantId}/playground`, {
-      message_content: messageContent,
-      message_history: messageHistory,
-    });
+  playground({ assistantId, messageContent, messageHistory, signal }) {
+    return axios.post(
+      `${this.url}/${assistantId}/playground`,
+      {
+        message_content: messageContent,
+        message_history: messageHistory,
+      },
+      { signal }
+    );
   }
 
   getMetrics({ assistantId, range, signal }) {

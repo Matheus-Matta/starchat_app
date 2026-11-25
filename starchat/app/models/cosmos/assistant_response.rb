@@ -37,22 +37,33 @@ class Cosmos::AssistantResponse < ApplicationRecord
 
   before_validation :ensure_account
   before_validation :ensure_status
-  after_commit :update_response_embedding
+  after_commit :update_response_embedding, on: [:create, :update]
 
   scope :ordered, -> { order(created_at: :desc) }
   scope :by_account, ->(account_id) { where(account_id: account_id) }
   scope :by_assistant, ->(assistant_id) { where(assistant_id: assistant_id) }
-  scope :with_document, ->(document_id) { where(document_id: document_id) }
 
   enum status: { approved: 1 }
 
+  # Cosine distance beyond which an FAQ no longer relates to the query, the cutoff catalog search uses too.
+  # Without it the nearest FAQs come back even when none is about the question, and the model answers from them.
+  MAX_SEARCH_DISTANCE = 0.7
+  SEARCH_LIMIT = 5
+
   def self.search(query, account:)
     embedding = Cosmos::Llm::EmbeddingService.new(account: account).get_embedding(query)
-    nearest_neighbors(:embedding, embedding, distance: 'cosine').limit(5)
+    return none if embedding.blank?
+
+    distance = sanitize_sql_array(["(#{table_name}.embedding <=> ?::vector)", "[#{embedding.join(',')}]"])
+    nearest_neighbors(:embedding, embedding, distance: 'cosine').where("#{distance} < ?", MAX_SEARCH_DISTANCE).limit(SEARCH_LIMIT)
   end
 
   def customer_visible_source_url
     documentable.customer_visible_source_url if documentable.is_a?(Cosmos::Document)
+  end
+
+  def embedding_text
+    "#{question}: #{answer}"
   end
 
   private
@@ -72,8 +83,9 @@ class Cosmos::AssistantResponse < ApplicationRecord
   end
 
   def update_response_embedding
+    return if previously_new_record? && embedding.present?
     return unless saved_change_to_question? || saved_change_to_answer? || embedding.nil?
 
-    Cosmos::Llm::UpdateEmbeddingJob.perform_later(self, "#{question}: #{answer}")
+    Cosmos::Llm::UpdateEmbeddingJob.perform_later(self)
   end
 end

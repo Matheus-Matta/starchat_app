@@ -12,6 +12,8 @@ module Concerns::SafeEndpointValidatable
 
   def validate_safe_endpoint_url
     return if endpoint_url.blank?
+    # Templates are filled by the model: in the scheme or host they could send the request, and its credentials, anywhere.
+    return errors.add(:endpoint_url, 'cannot use a template in the scheme or host') if endpoint_url[%r{\A[^/]*//[^/?#]*}].to_s.include?('{{')
 
     uri = parse_endpoint_uri
     return errors.add(:endpoint_url, 'must be a valid URL') unless uri

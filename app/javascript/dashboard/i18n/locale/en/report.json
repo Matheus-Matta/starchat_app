@@ -853,5 +853,87 @@
     "NO_DATA": "No data found for the selected period.",
     "NO_DATA_DESCRIPTION": "Adjust the date range or pick another template.",
     "LOADING": "Loading data..."
+  },
+  "SALES_REPORTS": {
+    "HEADER": "Sales",
+    "DESCRIPTION": "Everything sold through the catalog in the period: revenue, average ticket and where the sales came from. Cancelled orders are counted apart.",
+    "DOWNLOAD": "Download orders",
+    "LOADING": "Loading the sales",
+    "ERROR": "Could not load the sales report.",
+    "NO_DATA": "No sales in this period.",
+    "VIEW_ALL": "See all",
+    "PERIOD": "From {since} to {until}",
+    "FILTERS": {
+      "ALL": "{name}: all",
+      "SELLER_ID": "Seller",
+      "INBOX_ID": "Inbox",
+      "TEAM_ID": "Team",
+      "SOURCE": "Source",
+      "PAYMENT_METHOD": "Payment method",
+      "CATEGORY_ID": "Category"
+    },
+    "SOURCES": {
+      "agent": "Agents",
+      "ai": "Cosmos"
+    },
+    "METRICS": {
+      "REVENUE": "Revenue",
+      "REVENUE_DETAIL": "freight {freight} · disc. {discount}",
+      "ORDERS": "Orders",
+      "AVERAGE_TICKET": "Average ticket",
+      "UNITS": "Items sold",
+      "UNITS_DETAIL": "{value} per order",
+      "CUSTOMERS": "Customers",
+      "CUSTOMERS_DETAIL": "{value} per customer",
+      "PAID": "Received",
+      "PAID_DETAIL": "{value} to receive",
+      "CANCELLED": "Cancelled orders",
+      "CONVERSION": "Cart conversion",
+      "CONVERSION_DETAIL": "{ordered} of {total} carts"
+    },
+    "CHARTS": {
+      "BY_DAY": "Revenue by day",
+      "BY_HOUR": "Orders by hour",
+      "REVENUE": "Revenue",
+      "ORDERS": "Orders"
+    },
+    "BREAKDOWNS": {
+      "SELLERS": "By seller",
+      "INBOXES": "By inbox",
+      "CATEGORIES": "By category",
+      "PRODUCTS": "Best sellers",
+      "SOURCES": "By source",
+      "PAYMENT_METHODS": "By chosen payment method",
+      "RECEIVED": "Received by payment method",
+      "DELIVERY": "By delivery",
+      "CITIES": "By city",
+      "STATUSES": "By status"
+    },
+    "ROW": {
+      "ORDERS": "{count} order | {count} orders",
+      "PAYMENTS": "{count} payment | {count} payments",
+      "UNITS": "{count} un.",
+      "TICKET": "average ticket {value}",
+      "SHARE": "{value}% of the total"
+    },
+    "TABLE": {
+      "NAME": "Name",
+      "ORDERS": "Orders",
+      "PAYMENTS": "Payments",
+      "UNITS": "Units",
+      "REVENUE": "Revenue",
+      "AVERAGE_TICKET": "Average ticket",
+      "SHARE": "Share"
+    },
+    "NO_VALUE": {
+      "SELLER": "No seller",
+      "INBOX": "No inbox",
+      "CATEGORY": "No category",
+      "SOURCE": "Not informed",
+      "PAYMENT_METHOD": "Not informed",
+      "DELIVERY": "Store pickup",
+      "CITY": "Store pickup",
+      "STATUS": "Not informed"
+    }
   }
 }

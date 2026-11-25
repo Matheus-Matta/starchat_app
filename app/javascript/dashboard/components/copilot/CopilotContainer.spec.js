@@ -1,6 +1,7 @@
 import { nextTick, ref } from 'vue';
 import { flushPromises, shallowMount } from '@vue/test-utils';
 import CopilotContainer from './CopilotContainer.vue';
+import { useAlert } from 'dashboard/composables';
 
 const testState = vi.hoisted(() => ({
   dispatch: vi.fn(),
@@ -8,6 +9,7 @@ const testState = vi.hoisted(() => ({
 }));
 
 vi.mock('dashboard/composables', () => ({ useAlert: vi.fn() }));
+vi.mock('vue-i18n', () => ({ useI18n: () => ({ t: key => key }) }));
 vi.mock('dashboard/composables/useConfig', () => ({
   useConfig: () => ({ isEnterprise: true }),
 }));
@@ -27,6 +29,7 @@ vi.mock('dashboard/composables/store', async () => {
   const { ref: createRef } = await import('vue');
   const refs = {
     getCurrentUser: createRef({ id: 1 }),
+    getCurrentRole: createRef('agent'),
     'cosmosAssistants/getRecords': createRef([{ id: 7 }]),
     'cosmosAssistants/getUIFlags': createRef({ fetchingList: false }),
     getCopilotAssistant: createRef(null),
@@ -36,6 +39,7 @@ vi.mock('dashboard/composables/store', async () => {
     'accounts/isFeatureEnabledonAccount': createRef(() => true),
   };
   testState.refs = refs;
+  testState.records = createRef([]);
 
   return {
     useMapGetter: key => refs[key],
@@ -44,6 +48,9 @@ vi.mock('dashboard/composables/store', async () => {
       getters: {
         'copilotMessages/getMessagesByThreadId': threadId =>
           threadId ? [{ id: threadId }] : [],
+        get 'copilotMessages/getRecords'() {
+          return testState.records.value;
+        },
       },
     }),
   };
@@ -68,6 +75,47 @@ describe('CopilotContainer', () => {
     testState.dispatch.mockReset();
     testState.dispatch.mockResolvedValue(undefined);
     testState.refs.getSelectedChat.value = { id: 1 };
+    testState.records.value = [];
+    useAlert.mockClear();
+  });
+
+  const supervisionAlert = (createdAt, popup = true) => ({
+    id: 50,
+    message_type: 'assistant',
+    created_at: createdAt,
+    copilot_thread: { id: 8, thread_type: 'supervision' },
+    message: {
+      content: 'Alert',
+      supervision: { conversation_id: 12, agent_name: 'Bruno', popup },
+    },
+  });
+
+  it('warns the admin on screen as soon as a supervision alert arrives', async () => {
+    mountComponent();
+
+    testState.records.value = [supervisionAlert(Date.now() / 1000 + 5)];
+    await nextTick();
+
+    expect(useAlert).toHaveBeenCalledWith(
+      'COSMOS.COPILOT.SUPERVISION.POPUP',
+      expect.objectContaining({
+        type: 'link',
+        to: expect.stringContaining('/conversations/12'),
+      })
+    );
+  });
+
+  it('stays quiet for alerts from before the page loaded or with the warning off', async () => {
+    mountComponent();
+
+    testState.records.value = [supervisionAlert(0)];
+    await nextTick();
+    testState.records.value = [
+      { ...supervisionAlert(Date.now() / 1000 + 5, false), id: 51 },
+    ];
+    await nextTick();
+
+    expect(useAlert).not.toHaveBeenCalled();
   });
 
   it('clears the selected thread when the conversation changes', async () => {

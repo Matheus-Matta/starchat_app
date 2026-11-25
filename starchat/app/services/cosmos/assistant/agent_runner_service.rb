@@ -27,6 +27,12 @@ class Cosmos::Assistant::AgentRunnerService
     message_to_process, context = run_payload(message_history)
     @last_run_result = runner.run(message_to_process, context: context, max_turns: 10)
     record_turn_start(@last_run_result)
+    # A sales step already sent its message, which stands for the reply even when the run failed after it.
+    return process_agent_result(@last_run_result) if @last_run_result.context&.dig(:state, :catalog_message_id).present?
+
+    # The runner returns failures (provider errors, max turns) as a result instead of raising.
+    raise @last_run_result.error || 'Cosmos agent run returned no output' if @last_run_result.failed?
+
     @last_run_result = rewrite_oversized_response(@last_run_result) if response_too_long?(@last_run_result)
 
     raise "Cosmos response exceeds the channel limit of #{message_length_limit} characters" if response_too_long?(@last_run_result)
@@ -105,6 +111,8 @@ class Cosmos::Assistant::AgentRunnerService
     return [reply_suggestion_agent] if reply_suggestion?
 
     assistant_agent = @assistant.agent
+    # Selling runs on WhatsApp Cloud buttons and lists; on other channels Cosmos only answers.
+    assistant_agent = assistant_agent.clone(tools: assistant_agent.tools.reject { |tool| tool.is_a?(Cosmos::Tools::CatalogBaseTool) }) unless Catalog.sales_channel?(@conversation&.inbox)
     scenario_agents = @assistant.scenarios.enabled.map(&:agent)
 
     assistant_agent.register_handoffs(*scenario_agents) if scenario_agents.any?

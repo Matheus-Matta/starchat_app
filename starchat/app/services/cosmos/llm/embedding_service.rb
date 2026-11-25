@@ -1,13 +1,14 @@
 class Cosmos::Llm::EmbeddingService < Llm::BaseOpenAiService
   class EmbeddingsError < StandardError; end
 
-  def initialize(account:)
+  # Embeddings go through RubyLLM, so the parent's OpenAI client (and the installation key it requires) is skipped.
+  def initialize(account:) # rubocop:disable Lint/MissingSuper
     @account = account
     @embedding_model = self.class.embedding_model
   end
 
   def self.embedding_model
-    @embedding_model = InstallationConfig.find_by(name: 'COSMOS_EMBEDDING_MODEL')&.value.presence || LlmConstants::DEFAULT_EMBEDDING_MODEL
+    InstallationConfig.find_by(name: 'COSMOS_EMBEDDING_MODEL')&.value.presence || LlmConstants::DEFAULT_EMBEDDING_MODEL
   end
 
   def get_embedding(content, model: @embedding_model)

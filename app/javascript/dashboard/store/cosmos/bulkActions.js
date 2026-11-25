@@ -1,5 +1,5 @@
 import CosmosBulkActionsAPI from 'dashboard/api/cosmos/bulkActions';
-import { createStore } from './storeFactory';
+import { createStore } from '../storeFactory';
 import { throwErrorMessage } from 'dashboard/store/utils/api';
 
 export default createStore({
@@ -35,10 +35,11 @@ export default createStore({
         ids,
       });
 
-      // Update the response store after successful API call
-      await dispatch('cosmosResponses/removeBulkResponses', ids, {
-        root: true,
-      });
+      const removeAction =
+        type === 'AssistantDocument'
+          ? 'cosmosDocuments/removeBulkRecords'
+          : 'cosmosResponses/removeBulkResponses';
+      await dispatch(removeAction, ids, { root: true });
       return response;
     },
 

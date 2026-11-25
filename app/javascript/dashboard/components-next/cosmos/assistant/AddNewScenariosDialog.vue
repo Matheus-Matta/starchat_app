@@ -88,7 +88,7 @@ const onClickCancel = () => {
 
     <div
       v-if="showPopover"
-      class="w-[31.25rem] absolute top-10 ltr:left-0 rtl:right-0 bg-n-alpha-3 backdrop-blur-[100px] p-6 rounded-xl border border-n-weak shadow-md flex flex-col gap-6 z-50"
+      class="w-[31.25rem] absolute top-10 start-0 bg-n-alpha-3 backdrop-blur-[100px] p-6 rounded-xl border border-n-weak shadow-md flex flex-col gap-6 z-50"
     >
       <h3 class="text-base font-medium text-n-slate-12">
         {{ t(`COSMOS.ASSISTANTS.SCENARIOS.ADD.NEW.TITLE`) }}

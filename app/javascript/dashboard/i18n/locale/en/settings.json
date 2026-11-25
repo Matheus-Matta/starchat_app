@@ -318,6 +318,7 @@
     "CONVERSATIONS": "Conversations",
     "INBOX": "My Inbox",
     "ALL_CONVERSATIONS": "All Conversations",
+    "COSMOS_CONVERSATIONS": "Cosmos",
     "MENTIONED_CONVERSATIONS": "Mentions",
     "PARTICIPATING_CONVERSATIONS": "Participating",
     "UNATTENDED_CONVERSATIONS": "Unattended",
@@ -327,12 +328,15 @@
     "ACTIVE": "Active",
     "COMPANIES": "Companies",
     "CATALOG": "Catalog",
+    "CATALOG_ORDERS": "Orders",
     "CATALOG_PRODUCTS": "Products",
     "CATALOG_SERVICES": "Services",
     "CATALOG_CATEGORIES": "Categories",
     "CATALOG_BRANDS": "Brands",
     "CATALOG_RULES": "Rules",
-    "CATALOG_IMPORTS": "Imports",
+    "CATALOG_IMPORTS": "Spreadsheets",
+    "CATALOG_FREIGHT": "Freight",
+    "CATALOG_PAYMENTS": "Payments",
     "CATALOG_WHATSAPP": "WhatsApp",
     "ALL_COMPANIES": "All Companies",
     "COSMOS": "Cosmos",
@@ -427,6 +431,7 @@
     "COSMOS_AI": "Cosmos",
     "CONVERSATION_WORKFLOW": "Conversation Workflow",
     "REPORTS_WHATSAPP_TEMPLATES": "WhatsApp Templates",
+    "REPORTS_SALES": "Sales",
     "REPORTS_MONITORING": "Monitoring",
     "CONVERSATION_FLOWS": "Conversation Flows",
     "PROTOCOL_POLICIES": "Protocols",
@@ -543,52 +548,58 @@
       "IMPORT_FAILED": "Could not start the import."
     }
   },
-    "COSMOS_SETTINGS": {
-      "TITLE": "Cosmos",
-      "DESCRIPTION": "Configure the API key and AI models Cosmos uses for this account. Leave a model on its default to follow the installation settings.",
-      "LOADING": "Loading Cosmos configuration...",
-      "API_KEY": {
-        "TITLE": "OpenAI API key",
-        "DESCRIPTION": "Use your own OpenAI API key for every Cosmos feature in this account. Requests made with your key are billed by OpenAI and do not consume Cosmos credits.",
-        "CONFIGURED": "This account is using its own API key.",
-        "NOT_CONFIGURED": "This account is using the installation's default API key.",
-        "PLACEHOLDER": "sk-...",
-        "REPLACE_PLACEHOLDER": "Enter a new key to replace the current one",
-        "SAVE": "Save key",
-        "REMOVE": "Remove key",
-        "SAVE_SUCCESS": "API key saved successfully.",
-        "REMOVE_SUCCESS": "API key removed. Cosmos will use the installation's default key."
-      },
-      "MODEL_CONFIG": {
-        "TITLE": "Model configuration",
-        "DESCRIPTION": "Choose the AI model used by each Cosmos feature.",
-        "CUSTOMER_FEATURES": "Customer features",
-        "INTERNAL_FEATURES": "Internal features",
-        "USE_DEFAULT": "Use default: {model}",
-        "COMING_SOON": "Coming soon",
-        "FEATURES": {
-          "editor": "Editor",
-          "assistant": "Assistant",
-          "copilot": "Copilot",
-          "label_suggestion": "Label suggestion",
-          "document_faq_generation": "Document FAQ generation",
-          "conversation_faq_generation": "Conversation FAQ generation",
-          "conversation_faq_matching": "Conversation FAQ matching",
-          "pdf_faq_generation": "PDF FAQ generation",
-          "help_center_article_generation": "Help center article generation",
-          "onboarding_content_generation": "Onboarding content generation",
-          "help_center_query_translation": "Help center query translation",
-          "audio_transcription": "Audio transcription",
-          "help_center_search": "Help center search",
-          "conversation_completion": "Inactive conversation completion evaluator"
-        }
-      },
-      "API": {
-        "SUCCESS": "Cosmos settings updated successfully.",
-        "ERROR": "Failed to update Cosmos settings. Please try again.",
-        "LOAD_ERROR": "Could not load Cosmos settings."
+  "COSMOS_SETTINGS": {
+    "TITLE": "Cosmos",
+    "DESCRIPTION": "Configure the API key and AI models Cosmos uses for this account. Leave a model on its default to follow the installation settings.",
+    "LOADING": "Loading Cosmos configuration...",
+    "API_KEY": {
+      "TITLE": "OpenAI API key",
+      "DESCRIPTION": "Use your own OpenAI API key for every Cosmos feature in this account. Requests made with your key are billed by OpenAI and do not consume Cosmos credits.",
+      "CONFIGURED": "This account is using its own API key.",
+      "NOT_CONFIGURED": "This account is using the installation's default API key.",
+      "PLACEHOLDER": "sk-...",
+      "REPLACE_PLACEHOLDER": "Enter a new key to replace the current one",
+      "SAVE": "Save key",
+      "REMOVE": "Remove key",
+      "SAVE_SUCCESS": "API key saved successfully.",
+      "REMOVE_SUCCESS": "API key removed. Cosmos will use the installation's default key."
+    },
+    "SALES": {
+      "TITLE": "Sales",
+      "DESCRIPTION": "How products are sent to customers when the account sells from the catalog.",
+      "SEND_PRODUCT_PHOTOS": "Send product photos",
+      "SEND_PRODUCT_PHOTOS_HINT": "When an agent sends a product, its photos go too, at most 2."
+    },
+    "MODEL_CONFIG": {
+      "TITLE": "Model configuration",
+      "DESCRIPTION": "Choose the AI model used by each Cosmos feature.",
+      "CUSTOMER_FEATURES": "Customer features",
+      "USE_DEFAULT": "Use default: {model}",
+      "COMING_SOON": "Coming soon",
+      "FEATURES": {
+        "editor": "Editor",
+        "assistant": "Assistant",
+        "copilot": "Copilot",
+        "label_suggestion": "Label suggestion",
+        "supervision": "Agent message supervision",
+        "document_faq_generation": "Document FAQ generation",
+        "conversation_faq_generation": "Conversation FAQ generation",
+        "conversation_faq_matching": "Conversation FAQ matching",
+        "pdf_faq_generation": "PDF FAQ generation",
+        "help_center_article_generation": "Help center article generation",
+        "onboarding_content_generation": "Onboarding content generation",
+        "help_center_query_translation": "Help center query translation",
+        "audio_transcription": "Audio transcription",
+        "help_center_search": "Help center search",
+        "conversation_completion": "Inactive conversation completion evaluator"
       }
     },
+    "API": {
+      "SUCCESS": "Cosmos settings updated successfully.",
+      "ERROR": "Failed to update Cosmos settings. Please try again.",
+      "LOAD_ERROR": "Could not load Cosmos settings."
+    }
+  },
   "BILLING_SETTINGS": {
     "TITLE": "Billing",
     "DESCRIPTION": "Manage your subscription here, upgrade your plan and get more for your team.",

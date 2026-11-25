@@ -6,11 +6,9 @@ class CatalogWhatsappInboxes extends ApiClient {
     super('catalog/whatsapp_inboxes', { accountScoped: true });
   }
 
-  update(id, { catalogId, productUrl }) {
-    return axios.patch(`${this.url}/${id}`, {
-      catalog_id: catalogId,
-      catalog_product_url: productUrl,
-    });
+  // enabled: true creates or connects the Meta catalog; catalog_product_url sets the item links.
+  update(id, params) {
+    return axios.patch(`${this.url}/${id}`, params);
   }
 
   sync(id) {

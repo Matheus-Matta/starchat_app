@@ -23,10 +23,10 @@
     "SEARCH_PLACEHOLDER": "Pesquisar integrações...",
     "NO_RESULTS": "Nenhuma integração encontrada correspondente à sua busca",
     "COSMOS": {
-      "DISABLED": "O capitão não está ativado na sua conta.",
+      "DISABLED": "O Cosmos não está ativado na sua conta.",
       "CLICK_HERE_TO_CONFIGURE": "Clique aqui para configurar",
-      "LOADING_CONSOLE": "Carregando console do Capitão...",
-      "FAILED_TO_LOAD_CONSOLE": "Falha ao carregar o Console do Capitão. Atualize e tente novamente."
+      "LOADING_CONSOLE": "Carregando console do Cosmos...",
+      "FAILED_TO_LOAD_CONSOLE": "Falha ao carregar o Console do Cosmos. Atualize e tente novamente."
     },
     "WEBHOOK": {
       "SUBSCRIBED_EVENTS": "Eventos Inscritos",
@@ -190,8 +190,9 @@
         },
         "GRAMMAR": "Corrigir gramática e ortografia",
         "SUGGESTION": "Sugerir uma resposta",
+        "PRODUCT_SUGGESTION": "Sugerir produto",
         "SUMMARIZE": "Resumir a conversa",
-        "ASK_COPILOT": "Perguntar ao Copiloto"
+        "ASK_COSMOS": "Perguntar ao Cosmos"
       },
       "ASSISTANCE_MODAL": {
         "DRAFT_TITLE": "Conteúdo do rascunho",
@@ -398,12 +399,12 @@
     }
   },
   "COSMOS": {
-    "NAME": "Capitão",
+    "NAME": "Cosmos",
     "HEADER_KNOW_MORE": "Saiba mais",
     "OVERVIEW": {
       "HEADER": "Visão geral",
       "WELCOME": {
-        "LABEL": "Resumo do Capitão",
+        "LABEL": "Resumo do Cosmos",
         "LOADING": "Gerando resumo…"
       },
       "INBOX_BANNER": {
@@ -532,6 +533,7 @@
           "PENDING_CLARIFICATION": "Aguardando esclarecimento do cliente",
           "PERCENTAGE": "({value}%)",
           "USAGE_LIMIT": "Limite de uso",
+          "CUSTOMER_DIFFICULTY": "Cliente com dificuldade",
           "UNCLASSIFIED": "Não classificado"
         },
         "RESOLUTION_TREND": {
@@ -565,6 +567,9 @@
         "KNOWLEDGE": {
           "REVIEW": "Revisar FAQs"
         }
+      },
+      "UNITS": {
+        "POINTS": "{value} pts"
       }
     },
     "ASSISTANT_SWITCHER": {
@@ -580,7 +585,7 @@
       "KICK_OFF_MESSAGE": "Precisa de um resumo rápido, quer verificar conversas passadas ou redigir uma resposta melhor? O Copiloto está aqui para acelerar as coisas.",
       "SEND_MESSAGE": "Enviar mensagem...",
       "EMPTY_MESSAGE": "Houve um erro ao gerar a resposta. Por favor, tente novamente.",
-      "LOADER": "Capitão está pensando",
+      "LOADER": "Cosmos está pensando",
       "YOU": "Você",
       "USE": "Use isto",
       "RESET": "Reiniciar",
@@ -607,6 +612,20 @@
           "LABEL": "Listar contatos",
           "CONTENT": "Mostre-me a lista dos 10 contatos mais frequentes. Inclua nome, e-mail ou número de telefone (se disponível), visto por última vez, etiquetas (se houver)."
         }
+      },
+      "SUPERVISION": {
+        "TITLE": "Supervisão",
+        "OPEN": "Alertas de supervisão",
+        "BACK_TO_CHAT": "Voltar ao Copilot",
+        "EMPTY_TITLE": "Nenhum alerta ainda",
+        "EMPTY_DESCRIPTION": "Quando a mensagem de um atendente sair das regras de supervisão, o Cosmos avisa aqui. Depois você pode perguntar sobre ela.",
+        "POPUP": "{agent} saiu das regras de supervisão na conversa #{conversationId}",
+        "VIEW_CONVERSATION": "Ver conversa"
+      },
+      "AUTO_REPLY_SUGGESTION": {
+        "TITLE": "Sugestão de resposta",
+        "USE": "Usar",
+        "DISMISS": "Dispensar"
       }
     },
     "PLAYGROUND": {
@@ -615,23 +634,24 @@
       "MESSAGE_PLACEHOLDER": "Digite sua mensagem...",
       "HEADER": "Área de testes",
       "DESCRIPTION": "Use este playground para enviar mensagens para seu assistente e verificar se ele responde com precisão, rápido e no tom que você espera.",
-      "CREDIT_NOTE": "As mensagens enviadas aqui usam os créditos do seu Capitão."
+      "CREDIT_NOTE": "As mensagens enviadas aqui usam os créditos do seu Cosmos.",
+      "ERROR_MESSAGE": "Não foi possível obter uma resposta do assistente. Tente novamente."
     },
     "PAYWALL": {
-      "TITLE": "Atualize para usar o Capitão IA",
-      "AVAILABLE_ON": "O Capitão não está disponível no plano gratuito.",
+      "TITLE": "Atualize para usar o Cosmos AI",
+      "AVAILABLE_ON": "O Cosmos não está disponível no plano gratuito.",
       "UPGRADE_PROMPT": "Atualize seu plano para ter acesso aos nossos assistentes, copilotos e muito mais.",
       "UPGRADE_NOW": "Atualizar agora",
       "CANCEL_ANYTIME": "Você pode alterar ou cancelar seu plano a qualquer momento"
     },
     "ENTERPRISE_PAYWALL": {
-      "AVAILABLE_ON": "O Capitão IA está disponível apenas nos planos Enterprise.",
+      "AVAILABLE_ON": "O Cosmos AI está disponível apenas nos planos Enterprise.",
       "UPGRADE_PROMPT": "Atualize seu plano para ter acesso aos nossos assistentes, copilotos e muito mais.",
       "ASK_ADMIN": "Entre em contato com seu administrador para fazer a atualização."
     },
     "BANNER": {
-      "RESPONSES": "Você usou mais de 80% do seu limite de respostas. Para continuar usando o Capitão AI, faça o upgrade.",
-      "DOCUMENTS": "Limite de documentos atingido. Atualize para continuar usando o Capitão AI."
+      "RESPONSES": "Você usou mais de 80% do seu limite de respostas. Para continuar usando o Cosmos AI, faça o upgrade.",
+      "DOCUMENTS": "Limite de documentos atingido. Atualize para continuar usando o Cosmos AI."
     },
     "FORM": {
       "CANCEL": "Cancelar",
@@ -700,7 +720,8 @@
           "ALLOW_CONVERSATION_FAQS": "Gerar perguntas frequentes a partir de conversas resolvidas",
           "ALLOW_MEMORIES": "Capture os principais detalhes como memórias de interações do cliente.",
           "ALLOW_CITATIONS": "Incluir fonte de citações nas respostas",
-          "ALLOW_CONTACT_ATTRIBUTES": "Permitir acesso às informações do contato"
+          "ALLOW_CONTACT_ATTRIBUTES": "Permitir acesso às informações do contato",
+          "ALLOW_CATALOG_SALES": "Vender pelo catálogo: recomendar produtos, montar o carrinho e oferecer serviços e itens indispensáveis"
         },
         "INACTIVITY_RESOLUTION": {
           "TITLE": "Quando os clientes param de responder",
@@ -841,8 +862,8 @@
         "TITLE": "Não há assistentes disponíveis",
         "SUBTITLE": "Crie um assistente para fornecer respostas rápidas e precisas aos seus usuários. Ele pode aprender com seus artigos de ajuda e conversas passadas.",
         "FEATURE_SPOTLIGHT": {
-          "TITLE": "Assistente Capitão",
-          "NOTE": "O Assistente Capitão interage diretamente com os clientes, aprende com seus documentos de ajuda e conversas anteriores e fornece respostas instantâneas e precisas. Ele lida com as solicitações iniciais, oferecendo resoluções rápidas antes de transferir para um agente quando necessário."
+          "TITLE": "Assistente Cosmos",
+          "NOTE": "O Assistente Cosmos interage diretamente com os clientes, aprende com seus documentos de ajuda e conversas anteriores e fornece respostas instantâneas e precisas. Ele lida com as solicitações iniciais, oferecendo resoluções rápidas antes de transferir para um agente quando necessário."
         }
       },
       "GUARDRAILS": {
@@ -1007,34 +1028,99 @@
         "BREADCRUMB": {
           "TITLE": "Cenários"
         }
+      },
+      "SUPERVISION_RULES": {
+        "TITLE": "Supervisão",
+        "DESCRIPTION": "Regras para os atendentes humanos, vendas incluídas. O Cosmos revisa cada mensagem que eles enviam aos clientes e avisa os administradores quando uma sai das regras.",
+        "BREADCRUMB": {
+          "TITLE": "Supervisão"
+        },
+        "BULK_ACTION": {
+          "SELECTED": "{count} item selecionado | {count} itens selecionados",
+          "SELECT_ALL": "Selecionar todos ({count})",
+          "UNSELECT_ALL": "Desmarcar todos ({count})",
+          "BULK_DELETE_BUTTON": "Excluir"
+        },
+        "ADD": {
+          "SUGGESTED": {
+            "TITLE": "Exemplos de regras de supervisão",
+            "ADD": "Adicionar todas",
+            "ADD_SINGLE": "Adicionar esta",
+            "SAVE": "Adicionar e salvar (↵)",
+            "PLACEHOLDER": "Digite outra regra de supervisão..."
+          },
+          "NEW": {
+            "TITLE": "Adicionar regra de supervisão",
+            "CREATE": "Criar",
+            "CANCEL": "Cancelar",
+            "PLACEHOLDER": "Digite outra regra de supervisão..."
+          }
+        },
+        "LIST": {
+          "SEARCH_PLACEHOLDER": "Pesquisar..."
+        },
+        "EMPTY_MESSAGE": "Nenhuma regra de supervisão ainda. Crie ou adicione exemplos para começar.",
+        "SEARCH_EMPTY_MESSAGE": "Nenhuma regra de supervisão encontrada para esta pesquisa.",
+        "API": {
+          "ADD": {
+            "SUCCESS": "Regras de supervisão adicionadas com sucesso",
+            "ERROR": "Erro ao adicionar as regras de supervisão. Tente novamente."
+          },
+          "UPDATE": {
+            "SUCCESS": "Regras de supervisão atualizadas com sucesso",
+            "ERROR": "Erro ao atualizar as regras de supervisão. Tente novamente."
+          },
+          "DELETE": {
+            "SUCCESS": "Regras de supervisão excluídas com sucesso",
+            "ERROR": "Erro ao excluir as regras de supervisão. Tente novamente."
+          }
+        },
+        "EXAMPLES": {
+          "GREET_BY_NAME": "Cumprimentar o cliente pelo nome na primeira resposta",
+          "NO_DELIVERY_PROMISES": "Nunca prometer prazo de entrega que o sistema não mostra",
+          "NO_EXTERNAL_PAYMENT": "Nunca pedir pagamento fora dos links oficiais",
+          "POLITE_LANGUAGE": "Manter tom educado, sem gírias nem ironia",
+          "NO_UNAUTHORIZED_DISCOUNT": "Nunca dar desconto acima de 10% sem aprovação do gerente",
+          "OFFER_COMPLEMENTS": "Oferecer os itens e serviços complementares do produto vendido",
+          "CONFIRM_ORDER_SUMMARY": "Confirmar itens, frete e total com o cliente antes de fechar o pedido"
+        },
+        "SETTINGS": {
+          "ANALYSIS": {
+            "TITLE": "Analisar as mensagens dos atendentes",
+            "DESCRIPTION": "O Cosmos revisa cada mensagem que um atendente envia ao cliente com as regras abaixo, vendas incluídas: preços, descontos e dados do pedido são conferidos com o catálogo."
+          },
+          "POPUP": {
+            "TITLE": "Avisar na hora na tela",
+            "DESCRIPTION": "Os administradores recebem um alerta na tela assim que uma mensagem sai das regras, em qualquer página do painel."
+          },
+          "BELL": {
+            "TITLE": "Notificar no sino",
+            "DESCRIPTION": "Cada alerta também vira uma notificação no sino dos administradores."
+          },
+          "BETTER_REPLY": {
+            "TITLE": "Sugerir como a mensagem poderia ser",
+            "DESCRIPTION": "O alerta traz a mensagem reescrita seguindo as regras."
+          },
+          "AUTO_REPLY": {
+            "TITLE": "Sugerir respostas ao atendente",
+            "DESCRIPTION": "Quando o cliente escreve numa conversa com atendente, o Cosmos prepara uma resposta acima do editor do atendente. Cada sugestão usa um crédito de resposta do Cosmos."
+          },
+          "SAVED": "Supervisão atualizada",
+          "ERROR": "Não foi possível atualizar a supervisão. Tente novamente."
+        }
+      },
+      "RULE_EXAMPLES": {
+        "BLOCK_SENSITIVE_DATA": "Bloquear perguntas que compartilhem ou peçam dados pessoais sensíveis (ex.: telefones, senhas).",
+        "REJECT_OFFENSIVE_LANGUAGE": "Recusar perguntas com linguagem ofensiva, discriminatória ou ameaçadora.",
+        "DEFLECT_LEGAL_MEDICAL": "Desviar quando pedirem ao assistente diagnóstico ou tratamento jurídico ou médico."
       }
     },
     "DOCUMENTS": {
       "HEADER": "Documentos",
       "ADD_NEW": "Criar um novo documento",
       "FAQ_COUNT": "{n} FAQ | {n} FAQs",
-      "SELECTED": "{count} selecionado",
-      "SELECT_ALL": "Selecionar todos ({count})",
-      "UNSELECT_ALL": "Desmarcar todos ({count})",
-      "BULK_DELETE_BUTTON": "Excluir",
-      "BULK_SYNC_BUTTON": "Atualizar",
-      "BULK_DELETE": {
-        "TITLE": "Excluir documentos?",
-        "DESCRIPTION": "Você tem certeza que deseja excluir os documentos selecionados? Esta ação não pode ser desfeita.",
-        "CONFIRM": "Sim, excluir todas",
-        "SUCCESS_MESSAGE": "Documentos excluídos com sucesso",
-        "ERROR_MESSAGE": "Ocorreu um erro ao excluir os documentos, por favor novamente."
-      },
-      "BULK_SYNC": {
-        "SUCCESS_MESSAGE_ONE": "Atualização enfileirada para 1 documento",
-        "SUCCESS_MESSAGE": "Atualização enfileirada para {count} documentos",
-        "ZERO_MESSAGE": "Nenhum documento selecionado para atualização.",
-        "ERROR_MESSAGE": "Ocorreu um erro ao enfileirar a atualização. Por favor, tente novamente."
-      },
-      "SYNC": {
-        "QUEUED_MESSAGE": "Atualização enfileirada. O documento será atualizado em breve.",
-        "ERROR_MESSAGE": "Não foi possível enfileirar a atualização. Por favor, tente novamente."
-      },
+      "USED_IN_CONVERSATIONS": "Usado em {n} conversa | Usado em {n} conversas",
+      "NO_USED_CONVERSATIONS": "Nenhuma conversa encontrada para este documento.",
       "FILTERS": {
         "SOURCE": {
           "ALL": "Todas as fontes",
@@ -1055,30 +1141,16 @@
         },
         "SEARCH_PLACEHOLDER": "Pesquisar..."
       },
-      "SYNC_STATUS": {
-        "SYNCED": "última atualização em {time}",
-        "SYNCING": "atualizando...",
-        "STALE_SYNC": "atualização travada",
-        "FAILED": "Falha ao sincronizar",
-        "NEVER_SYNCED": "ainda não atualizado"
-      },
-      "SYNC_ERRORS": {
-        "NOT_FOUND": "Página não encontrada",
-        "ACCESS_DENIED": "Acesso negado",
-        "TIMEOUT": "A página demorou muito para responder",
-        "CONTENT_EMPTY": "A página retornou conteúdo vazio",
-        "FETCH_FAILED": "Não foi possível recuperar a página",
-        "SYNC_ERROR": "Erro inesperado",
-        "DEFAULT": "Erro na sincronização"
-      },
       "RELATED_RESPONSES": {
         "TITLE": "FAQs Relacionadas",
-        "EMPTY": "Ainda não foram geradas FAQs a partir deste documento."
+        "EMPTY": "Ainda não foram geradas FAQs a partir deste documento.",
+        "DESCRIPTION": "Estas FAQs são geradas diretamente a partir do documento."
       },
       "DETAILS": {
         "DESCRIPTION": "Revise o conteúdo coletado e as FAQs geradas a partir desta fonte.",
         "SOURCE": "Fonte",
         "GENERATED_FAQS": "FAQs Geradas",
+        "USED_IN_CONVERSATIONS": "Usado em conversas",
         "LAST_UPDATED": "Última atualização",
         "NOT_AVAILABLE": "Indisponível",
         "CONTENT_TAB": "Conteúdo coletado",
@@ -1089,12 +1161,12 @@
         "CHARACTER_COUNT": "{count} caracteres extraídos",
         "COPY_CONTENT": "Copiar",
         "COPY_SUCCESS": "Conteúdo coletado copiado para a área de transferência",
+        "CONTENT_ERROR": "Não foi possível carregar o conteúdo do documento.",
         "COPY_ERROR": "Não foi possível copiar o conteúdo coletado",
         "VIEW_RAW": "Ver conteúdo bruto",
         "VIEW_PREVIEW": "Ver pré-visualização",
         "UNREADABLE_CONTENT": "Não foi possível extrair um conteúdo legível deste documento. Você pode visualizar o conteúdo bruto extraído.",
-        "EMPTY_CONTENT": "Ainda não há conteúdo coletado disponível para este documento.",
-        "USED_IN_CONVERSATIONS": "Usado em conversas"
+        "EMPTY_CONTENT": "Ainda não há conteúdo coletado disponível para este documento."
       },
       "FORM_DESCRIPTION": "Digite o URL do documento para adicioná-lo como fonte de conhecimento e escolha o assistente para associá-lo.",
       "CREATE": {
@@ -1159,12 +1231,51 @@
         "FILTERED_TITLE": "Nenhum documento correspondente",
         "FILTERED_SUBTITLE": "Tente alterar a origem, o status ou o termo de pesquisa.",
         "FEATURE_SPOTLIGHT": {
-          "TITLE": "Documento do Capitão",
-          "NOTE": "Um documento no Capitão serve como um recurso de conhecimento para o assistente. Ao conectar sua central de ajuda ou guias, o Capitão pode analisar o conteúdo e fornecer respostas precisas para as dúvidas dos clientes."
+          "TITLE": "Documento do Cosmos",
+          "NOTE": "Um documento no Cosmos serve como um recurso de conhecimento para o assistente. Ao conectar sua central de ajuda ou guias, o Cosmos pode analisar o conteúdo e fornecer respostas precisas para as dúvidas dos clientes."
         }
       },
-      "USED_IN_CONVERSATIONS": "Usado em {n} conversa | Usado em {n} conversas",
-      "NO_USED_CONVERSATIONS": "Nenhuma conversa encontrada para este documento."
+      "SELECT_ALL": "Selecionar todos ({count})",
+      "UNSELECT_ALL": "Desmarcar todos ({count})",
+      "SELECTED": "{count} selecionado",
+      "BULK_DELETE_BUTTON": "Excluir",
+      "BULK_SYNC_BUTTON": "Atualizar",
+      "BULK_DELETE": {
+        "TITLE": "Excluir documentos?",
+        "DESCRIPTION": "Você tem certeza que deseja excluir os documentos selecionados? Esta ação não pode ser desfeita.",
+        "CONFIRM": "Sim, excluir todas",
+        "SUCCESS_MESSAGE": "Documentos excluídos com sucesso",
+        "ERROR_MESSAGE": "Ocorreu um erro ao excluir os documentos, por favor novamente."
+      },
+      "BULK_SYNC": {
+        "SUCCESS_MESSAGE_ONE": "Atualização enfileirada para 1 documento",
+        "SUCCESS_MESSAGE": "Atualização enfileirada para {count} documentos",
+        "ZERO_MESSAGE": "Nenhum documento selecionado para atualização.",
+        "ERROR_MESSAGE": "Ocorreu um erro ao enfileirar a atualização. Por favor, tente novamente."
+      },
+      "SYNC_ERRORS": {
+        "NOT_FOUND": "Página não encontrada",
+        "ACCESS_DENIED": "Acesso negado",
+        "TIMEOUT": "A página demorou muito para responder",
+        "CONTENT_EMPTY": "A página retornou conteúdo vazio",
+        "FETCH_FAILED": "Não foi possível recuperar a página",
+        "SYNC_ERROR": "Erro inesperado",
+        "DEFAULT": "Erro na sincronização"
+      },
+      "SYNC_STATUS": {
+        "SYNCED": "última atualização em {time}",
+        "SYNCING": "atualizando...",
+        "STALE_SYNC": "atualização travada",
+        "FAILED": "Falha ao sincronizar",
+        "NEVER_SYNCED": "ainda não atualizado"
+      },
+      "SYNC": {
+        "QUEUED_MESSAGE": "Atualização enfileirada. O documento será atualizado em breve.",
+        "ERROR_MESSAGE": "Não foi possível enfileirar a atualização. Por favor, tente novamente."
+      },
+      "ERRORS": {
+        "LOAD": "Ocorreu um erro ao carregar os documentos. Tente novamente."
+      }
     },
     "CUSTOM_TOOLS": {
       "HEADER": "Ferramentas",
@@ -1201,14 +1312,14 @@
         "ERROR_MESSAGE": "Falha ao excluir a ferramenta personalizada"
       },
       "PAYWALL": {
-        "TITLE": "Atualize para usar ferramentas com o Capitão",
-        "AVAILABLE_ON": "As ferramentas do Capitão estão disponíveis apenas nos planos Business e Enterprise. Faça upgrade para o plano Business para utilizar esse recurso.",
+        "TITLE": "Atualize para usar ferramentas com o Cosmos",
+        "AVAILABLE_ON": "As ferramentas do Cosmos estão disponíveis apenas nos planos Business e Enterprise. Faça upgrade para o plano Business para utilizar esse recurso.",
         "UPGRADE_PROMPT": "",
         "UPGRADE_NOW": "Abrir faturamento",
         "CANCEL_ANYTIME": ""
       },
       "ENTERPRISE_PAYWALL": {
-        "AVAILABLE_ON": "Ferramentas do Capitão estão disponíveis apenas nos planos pagos.",
+        "AVAILABLE_ON": "Ferramentas do Cosmos estão disponíveis apenas nos planos pagos.",
         "UPGRADE_PROMPT": "Por favor, faça o upgrade para um plano pago para utilizar este recurso.",
         "ASK_ADMIN": "Entre em contato com seu administrador para fazer a atualização."
       },
@@ -1367,8 +1478,8 @@
         "SUBTITLE": "Perguntas Frequentes ajudam seu assistente a fornecer respostas rápidas e precisas para perguntas de seus clientes. Eles podem ser gerados automaticamente a partir do seu conteúdo ou podem ser adicionados manualmente.",
         "CLEAR_SEARCH": "Limpar filtros ativos",
         "FEATURE_SPOTLIGHT": {
-          "TITLE": "FAQ do Capitão",
-          "NOTE": "As FAQs do Capitão identificam as perguntas mais comuns dos clientes — tanto as que ainda não existem na sua base de conhecimento quanto as mais recorrentes — e gera FAQs relevantes para melhorar o atendimento. Você pode revisar cada sugestão e decidir se aprova ou rejeita."
+          "TITLE": "FAQ do Cosmos",
+          "NOTE": "As FAQs do Cosmos identificam as perguntas mais comuns dos clientes — tanto as que ainda não existem na sua base de conhecimento quanto as mais recorrentes — e gera FAQs relevantes para melhorar o atendimento. Você pode revisar cada sugestão e decidir se aprova ou rejeita."
         },
         "NO_PENDING_TITLE": "Nenhuma FAQ pendente"
       },

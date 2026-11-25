@@ -141,12 +141,6 @@ class Cosmos::Llm::HelpCenterCurationService < Cosmos::BaseTaskService
     true
   end
 
-  # Onboarding curation runs on the operator's OpenAI key; it should not
-  # debit the customer's cosmos_responses quota.
-  def counts_toward_usage?
-    false
-  end
-
   def build_follow_up_context?
     false
   end

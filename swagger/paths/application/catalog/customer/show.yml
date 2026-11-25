@@ -1,0 +1,75 @@
+tags:
+- Contact Sales Details
+operationId: get-contact-sales-details
+summary: Get the sales details of a contact
+security:
+- userApiKey: []
+description: Person type, CPF or CNPJ and addresses of the contact.
+responses:
+  '200':
+    description: Success
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            contact_id: &id001
+              type: integer
+            person_type:
+              type: string
+              enum:
+              - individual
+              - company
+            document:
+              type: string
+              nullable: true
+            document_formatted:
+              type: string
+              nullable: true
+            document_source:
+              type: string
+              enum:
+              - agent
+              - cosmos
+              - api
+              - backfill
+              nullable: true
+            billing_same_as_delivery: &id003
+              type: boolean
+            addresses:
+              type: array
+              items:
+                type: object
+                properties:
+                  id: *id001
+                  label: &id002
+                    type: string
+                  zip_code: *id002
+                  street: *id002
+                  number:
+                    type: string
+                    nullable: true
+                  complement:
+                    type: string
+                    nullable: true
+                  district:
+                    type: string
+                    nullable: true
+                  city: *id002
+                  city_ibge:
+                    type: string
+                    nullable: true
+                  state:
+                    type: string
+                    description: Two letters, e.g. SP
+                  reference:
+                    type: string
+                    nullable: true
+                  is_default: *id003
+                  is_billing: *id003
+  '401':
+    description: Unauthorized
+    content:
+      application/json:
+        schema:
+          $ref: '#/components/schemas/bad_request_error'

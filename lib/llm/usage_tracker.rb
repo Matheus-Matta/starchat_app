@@ -2,6 +2,8 @@
 # paid the provider, so AI usage can be metered and billed per account.
 module Llm::UsageTracker
   class << self
+    # Runs after the provider has answered, so a metering failure is reported instead of
+    # discarding a response that was already paid for.
     def record(account:, feature:, model:, input_tokens:, output_tokens: 0, cached_tokens: 0, source: nil)
       account.llm_usage_records.create!(
         feature: feature.to_s,
@@ -11,6 +13,8 @@ module Llm::UsageTracker
         output_tokens: output_tokens.to_i,
         cached_tokens: cached_tokens.to_i
       )
+    rescue StandardError => e
+      StarchatsExceptionTracker.new(e, account: account).capture_exception
     end
 
     # Fires once per provider response, tool-call rounds included.

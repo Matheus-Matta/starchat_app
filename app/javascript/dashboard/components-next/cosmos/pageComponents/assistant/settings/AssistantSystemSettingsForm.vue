@@ -37,7 +37,9 @@ const initialState = {
   handoffMessage: '',
   resolutionMessage: '',
   instructions: '',
-  autoResolveMode: 'evaluated',
+  // Set from the API, which returns the effective mode (the account's when
+  // the assistant has none), so the UI never guesses one.
+  autoResolveMode: null,
   inactivityThresholdMinutes: 60,
   sendInactivityResolutionMessage: true,
 };
@@ -110,7 +112,7 @@ const updateStateFromAssistant = assistant => {
   state.handoffMessage = config.handoff_message;
   state.resolutionMessage = config.resolution_message;
   state.instructions = config.instructions;
-  state.autoResolveMode = config.auto_resolve_mode ?? 'evaluated';
+  state.autoResolveMode = config.auto_resolve_mode;
   state.inactivityThresholdMinutes = config.auto_resolve_after ?? 60;
   state.sendInactivityResolutionMessage =
     config.send_inactivity_resolution_message ?? true;

@@ -1,0 +1,87 @@
+tags:
+- Catalog Orders
+operationId: get-catalog-sales-report-breakdown
+summary: Get one breakdown of the sales report whole
+security:
+- userApiKey: []
+description: Every row of one breakdown of the sales report, without the top limit of the report. Administrators only.
+parameters:
+- name: name
+  in: query
+  required: true
+  schema:
+    type: string
+    enum:
+    - by_category
+    - top_products
+    - by_seller
+    - by_inbox
+    - by_payment_method
+    - received_by_method
+    - by_source
+    - by_status
+    - by_delivery
+    - by_city
+  description: The breakdown, as named in the sales report
+- name: since
+  in: query
+  required: true
+  schema:
+    type: integer
+  description: Start of the period, unix timestamp
+- name: until
+  in: query
+  required: true
+  schema:
+    type: integer
+  description: End of the period, unix timestamp
+- name: timezone
+  in: query
+  schema:
+    type: string
+  description: Time zone for days and hours, e.g. America/Sao_Paulo
+- name: seller_id
+  in: query
+  schema:
+    type: integer
+- name: inbox_id
+  in: query
+  schema:
+    type: integer
+- name: team_id
+  in: query
+  schema:
+    type: integer
+- name: source
+  in: query
+  schema:
+    type: string
+    enum:
+    - agent
+    - ai
+- name: payment_method
+  in: query
+  schema:
+    type: string
+- name: category_id
+  in: query
+  schema:
+    type: integer
+  description: The category and its subcategories
+responses:
+  '200':
+    description: Success
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            rows:
+              type: array
+              description: The rows of the breakdown, in the same shape as in the sales report
+              items:
+                type: object
+  '400':
+    description: Unknown breakdown
+  '401':
+    description: Unauthorized

@@ -81,6 +81,18 @@ tags:
     description: Workflow automation rules
   - name: Help Center
     description: Knowledge base management
+  - name: Catalog
+    description: Products, services, categories, brands and the rules of what to offer with what
+  - name: Catalog Freight
+    description: Freight tables, delivery quotes and CEP lookup
+  - name: Catalog Spreadsheets
+    description: Import and export the whole catalog as a spreadsheet
+  - name: Contact Sales Details
+    description: CPF/CNPJ and delivery and billing addresses of a contact
+  - name: Catalog Orders
+    description: Orders closed from carts, from confirmation to delivery
+  - name: Catalog Carts
+    description: The carts customers build, read only
   - name: Contacts API
     description: Public contact APIs
   - name: Conversations API
@@ -119,6 +131,12 @@ x-tagGroups:
       - Webhooks
       - Automation Rule
       - Help Center
+      - Catalog
+      - Catalog Freight
+      - Catalog Spreadsheets
+      - Contact Sales Details
+      - Catalog Orders
+      - Catalog Carts
   - name: Client
     tags:
       - Contacts API

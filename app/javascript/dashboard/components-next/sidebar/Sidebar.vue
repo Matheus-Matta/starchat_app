@@ -385,6 +385,13 @@ const menuItems = computed(() => {
           to: accountScopedRoute('home'),
         },
         {
+          name: 'Cosmos Conversations',
+          label: t('SIDEBAR.COSMOS_CONVERSATIONS'),
+          icon: 'i-woot-cosmos',
+          activeOn: ['conversation_through_cosmos'],
+          to: accountScopedRoute('conversation_cosmos'),
+        },
+        {
           name: 'Mentions',
           label: t('SIDEBAR.MENTIONED_CONVERSATIONS'),
           icon: 'i-lucide-at-sign',
@@ -554,6 +561,7 @@ const menuItems = computed(() => {
             'cosmos_assistants_settings_schedule_index',
             'cosmos_assistants_guidelines_index',
             'cosmos_assistants_guardrails_index',
+            'cosmos_assistants_supervision_index',
           ],
           to: accountScopedRoute('cosmos_assistants_index', {
             navigationPath: 'cosmos_assistants_settings_index',
@@ -662,6 +670,12 @@ const menuItems = computed(() => {
       icon: 'i-lucide-package',
       children: [
         {
+          name: 'Catalog Orders',
+          label: t('SIDEBAR.CATALOG_ORDERS'),
+          to: accountScopedRoute('catalog_orders_index'),
+          activeOn: ['catalog_orders_index', 'catalog_order_show'],
+        },
+        {
           name: 'Catalog Products',
           label: t('SIDEBAR.CATALOG_PRODUCTS'),
           to: accountScopedRoute('catalog_products_index'),
@@ -695,6 +709,16 @@ const menuItems = computed(() => {
           name: 'Catalog Imports',
           label: t('SIDEBAR.CATALOG_IMPORTS'),
           to: accountScopedRoute('catalog_imports_index'),
+        },
+        {
+          name: 'Catalog Freight',
+          label: t('SIDEBAR.CATALOG_FREIGHT'),
+          to: accountScopedRoute('catalog_freight_index'),
+        },
+        {
+          name: 'Catalog Payments',
+          label: t('SIDEBAR.CATALOG_PAYMENTS'),
+          to: accountScopedRoute('catalog_payments_index'),
         },
         {
           name: 'Catalog Whatsapp',
@@ -748,6 +772,11 @@ const menuItems = computed(() => {
           name: 'Reports WhatsApp Templates',
           label: t('SIDEBAR.REPORTS_WHATSAPP_TEMPLATES'),
           to: accountScopedRoute('whatsapp_template_reports'),
+        },
+        {
+          name: 'Reports Sales',
+          label: t('SIDEBAR.REPORTS_SALES'),
+          to: accountScopedRoute('sales_reports'),
         },
       ],
     },

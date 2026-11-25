@@ -44,6 +44,7 @@ class ConversationOutcome < ApplicationRecord
     tool_failure
     pending_clarification
     usage_limit
+    customer_difficulty
   ].freeze
 
   EPISODE_TRIGGERS = %w[

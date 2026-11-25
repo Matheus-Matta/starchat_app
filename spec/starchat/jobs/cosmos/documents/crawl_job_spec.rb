@@ -9,7 +9,7 @@ RSpec.describe Cosmos::Documents::CrawlJob, type: :job do
     context 'when COSMOS_FIRECRAWL_API_KEY is configured' do
       let(:firecrawl_service) { instance_double(Cosmos::Tools::FirecrawlService) }
       let(:account) { document.account }
-      let(:token) { Digest::SHA256.hexdigest("-key#{document.assistant_id}#{document.account_id}") }
+      let(:token) { OpenSSL::HMAC.hexdigest('SHA256', 'test-key', "#{document.assistant_id}:#{document.account_id}") }
 
       before do
         allow(Cosmos::Tools::FirecrawlService).to receive(:new).and_return(firecrawl_service)
@@ -103,6 +103,56 @@ RSpec.describe Cosmos::Documents::CrawlJob, type: :job do
       it 'uses SimplePageCrawlService to discover page links' do
         expect(simple_crawler).to receive(:page_links)
         described_class.perform_now(document)
+      end
+    end
+
+    context 'when the document is an uploaded file' do
+      let(:assistant) { create(:cosmos_assistant) }
+
+      def file_document(content, filename, content_type)
+        build(:cosmos_document, assistant: assistant, external_link: nil, status: :in_progress).tap do |document|
+          document.pdf_file.attach(io: StringIO.new(content), filename: filename, content_type: content_type)
+          document.save!
+        end
+      end
+
+      it 'reads a CSV as its rows instead of sending it to the model as a PDF' do
+        allow(Cosmos::Llm::FileProcessingService).to receive(:new)
+        document = file_document("Plano,Preço\nBásico,10.0\nPro,25.5\n", 'planos.csv', 'text/csv')
+
+        described_class.perform_now(document)
+
+        document.reload
+        expect(document).to be_available
+        expect(document.content).to include('Plano | Preço', 'Básico | 10', 'Pro | 25.5')
+        expect(Cosmos::Llm::FileProcessingService).not_to have_received(:new)
+      end
+
+      it 'sends a PDF to the model as a file' do
+        processor = instance_double(Cosmos::Llm::FileProcessingService, process: nil)
+        allow(Cosmos::Llm::FileProcessingService).to receive(:new).and_return(processor)
+        document = file_document('%PDF-1.4', 'manual.pdf', 'application/pdf')
+
+        described_class.perform_now(document)
+
+        expect(processor).to have_received(:process)
+        expect(document.reload).to be_available
+      end
+    end
+
+    context 'when a link ends in .pdf but no file was uploaded' do
+      let(:document) { create(:cosmos_document, external_link: 'https://example.com/manual.pdf') }
+
+      it 'crawls the link instead of processing a missing file' do
+        allow(Cosmos::Llm::FileProcessingService).to receive(:new)
+        simple_crawler = instance_double(Cosmos::Tools::SimplePageCrawlService, page_links: [])
+        allow(Cosmos::Tools::SimplePageCrawlService).to receive(:new).and_return(simple_crawler)
+
+        described_class.perform_now(document)
+
+        expect(Cosmos::Llm::FileProcessingService).not_to have_received(:new)
+        expect(Cosmos::Tools::SimplePageCrawlParserJob).to have_been_enqueued.with(assistant_id: document.assistant_id,
+                                                                                   page_link: document.external_link)
       end
     end
   end

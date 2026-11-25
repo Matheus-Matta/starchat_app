@@ -34,14 +34,14 @@ class Cosmos::OpenAiMessageBuilderService
     { type: 'image_url', image_url: { url: image_url } }
   end
 
+  # Filters in memory so a history built with preloaded attachments runs no query per message.
   def attachment_parts(attachments)
-    image_attachments = attachments.where(file_type: :image)
-    image_content = image_parts(image_attachments)
+    image_content = image_parts(attachments.select(&:image?))
 
-    transcription = extract_audio_transcriptions(attachments)
+    transcription = extract_audio_transcriptions(attachments.select(&:audio?))
     transcription_part = text_part(transcription) if transcription.present?
 
-    attachment_part = text_part('User has shared an attachment') if attachments.where.not(file_type: %i[image audio]).exists?
+    attachment_part = text_part('User has shared an attachment') if attachments.any? { |attachment| !attachment.image? && !attachment.audio? }
 
     [image_content, transcription_part, attachment_part].flatten.compact
   end
@@ -60,10 +60,7 @@ class Cosmos::OpenAiMessageBuilderService
     attachment.file.attached? ? attachment.file_url : nil
   end
 
-  def extract_audio_transcriptions(attachments)
-    audio_attachments = attachments.where(file_type: :audio)
-    return '' if audio_attachments.blank?
-
+  def extract_audio_transcriptions(audio_attachments)
     audio_attachments.map do |attachment|
       result = Messages::AudioTranscriptionService.new(attachment).perform
       result[:success] ? result[:transcriptions] : ''

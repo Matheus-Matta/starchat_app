@@ -54,6 +54,11 @@ const tabs = computed(() => {
       icon: 'i-lucide-calendar-clock',
       label: t('COSMOS.ASSISTANTS.SETTINGS.SCHEDULE.TITLE'),
     },
+    {
+      id: 'cosmos_assistants_supervision_index',
+      icon: 'i-lucide-eye',
+      label: t('COSMOS.ASSISTANTS.SUPERVISION_RULES.TITLE'),
+    },
   ];
 
   if (isCosmosV2Enabled.value) {

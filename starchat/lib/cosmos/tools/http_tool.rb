@@ -15,9 +15,14 @@ class Cosmos::Tools::HttpTool < Cosmos::Tools::BasePublicTool
     body = @custom_tool.build_request_body(params)
 
     response_body = execute_http_request(url, body, tool_context)
-    @custom_tool.format_response(response_body)
+    @custom_tool.format_response(response_body).truncate(MAX_OUTPUT_LENGTH, omission: "\n[response cut at #{MAX_OUTPUT_LENGTH} characters]")
+  rescue SafeFetch::Error => e
+    # The endpoint failed or refused: the model can tell the customer, retry or hand off.
+    Rails.logger.error("HttpTool execution error for #{@custom_tool.slug}: #{e.class} - #{e.message}")
+    "The request failed: #{e.message}"
   rescue StandardError => e
     Rails.logger.error("HttpTool execution error for #{@custom_tool.slug}: #{e.class} - #{e.message}")
+    StarchatsExceptionTracker.new(e, account: @assistant.account).capture_exception
     'An error occurred while executing the request'
   end
 
@@ -31,9 +36,11 @@ class Cosmos::Tools::HttpTool < Cosmos::Tools::BasePublicTool
     @custom_tool.http_method == 'GET'
   end
 
-  # Limit response size to prevent memory exhaustion and match LLM token limits
-  # 1MB of text ≈ 250K tokens, which exceeds most LLM context windows
+  # Limit response size to prevent memory exhaustion; the whole body is read so a response
+  # template can pick fields from it.
   MAX_RESPONSE_SIZE = 1.megabyte
+  # What reaches the model: a few KB keep a large API response from filling its context.
+  MAX_OUTPUT_LENGTH = 8_000
 
   # Route through SafeFetch so custom tool requests share the app's centralized HTTP
   # fetching (resolution, timeouts, response size limits, and redirect handling).

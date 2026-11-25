@@ -75,10 +75,4 @@ class Cosmos::OverviewSummaryService < Cosmos::BaseTaskService
   def use_account_openai_hook?
     true
   end
-
-  # The overview summary is an internal analytics readout, not a customer-facing
-  # response, so it should not consume or be blocked by the cosmos_responses quota.
-  def counts_toward_usage?
-    false
-  end
 end

@@ -72,9 +72,6 @@ class Messages::AudioTranscriptionOpenaiService < Llm::BaseOpenAiService
   end
 
   def transcribe_audio
-    transcribed_text = attachment.meta&.[]('transcribed_text') || ''
-    return transcribed_text if transcribed_text.present?
-
     temp_file_path = fetch_audio_file
     transcribed_text = nil
 

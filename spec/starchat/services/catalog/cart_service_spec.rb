@@ -6,7 +6,9 @@ RSpec.describe Catalog::CartService do
   let(:account) { create(:account) }
   let(:conversation) { create(:conversation, account: account) }
   let(:category) { account.catalog_categories.create!(name: 'Furniture') }
-  let(:sofa) { account.catalog_products.create!(name: 'Sofa', category: category, variants_attributes: [{ sku: 'SOFA', price: 2000 }]) }
+  let(:sofa) do
+    account.catalog_products.create!(name: 'Sofa', category: category, variants_attributes: [{ sku: 'SOFA', price: 2000, stock_quantity: 10 }])
+  end
   let(:assembly) { account.catalog_products.create!(name: 'Assembly', product_type: 'service', variants_attributes: [{ sku: 'MONT', price: 150 }]) }
 
   before { account.catalog_rules.create!(kind: 'service', suggested_product: assembly, categories: [category], price: 120) }
@@ -51,5 +53,53 @@ RSpec.describe Catalog::CartService do
 
     service.update_quantity(item, 0)
     expect(service.cart.items).to be_empty
+  end
+
+  describe 'limits' do
+    let(:ai_service) { described_class.new(conversation: conversation, added_by: 'ai') }
+    let(:chair) { account.catalog_products.create!(name: 'Chair', variants_attributes: [{ sku: 'CHAIR', price: 100, stock_quantity: 3 }]) }
+
+    it 'refuses quantities the product cannot be sold in' do
+      variant = sofa.default_variant
+
+      expect { service.add_item(variant: variant, quantity: 0) }
+        .to raise_error(an_object_having_attributes(message: 'The quantity must be greater than zero'))
+      expect { service.add_item(variant: variant, quantity: '1.5') }
+        .to raise_error(an_object_having_attributes(message: 'Sofa is sold by the unit, so the quantity must be a whole number'))
+      expect { service.add_item(variant: variant, quantity: described_class::MAX_QUANTITY + 1) }
+        .to raise_error(an_object_having_attributes(message: "At most #{described_class::MAX_QUANTITY} units of an item per cart"))
+    end
+
+    it 'refuses products that are no longer for sale' do
+      sofa.update!(active: false)
+
+      expect { service.add_item(variant: sofa.default_variant) }
+        .to raise_error(an_object_having_attributes(message: 'Sofa is not available for sale'))
+    end
+
+    it 'keeps Cosmos within the stock, counting what the cart already has, while agents can sell to order' do
+      ai_service.add_item(variant: chair.default_variant, quantity: 2)
+
+      expect { ai_service.add_item(variant: chair.default_variant, quantity: 2) }
+        .to raise_error(an_object_having_attributes(message: 'Only 3 units of Chair are in stock'))
+      expect(service.add_item(variant: chair.default_variant, quantity: 2).quantity).to eq(4)
+    end
+
+    it 'holds a kit to what the stock of its components allows' do
+      kit = account.catalog_products.create!(name: 'Chair pair', product_type: 'kit', variants_attributes: [{ sku: 'PAIR', price: 180 }],
+                                             kit_components_attributes: [{ variant_id: chair.default_variant.id, quantity: 2 }])
+
+      expect(kit.default_variant.available_quantity).to eq(1)
+      expect { ai_service.add_item(variant: kit.default_variant, quantity: 2) }
+        .to raise_error(an_object_having_attributes(message: 'Only 1 units of Chair pair are in stock'))
+    end
+
+    it 'caps the number of items in the cart' do
+      stub_const("#{described_class}::MAX_ITEMS", 1)
+      service.add_item(variant: sofa.default_variant)
+
+      expect { service.add_item(variant: chair.default_variant) }
+        .to raise_error(an_object_having_attributes(message: 'The cart can have at most 1 items'))
+    end
   end
 end

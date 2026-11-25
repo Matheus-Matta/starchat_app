@@ -2,6 +2,7 @@
 import { frontendURL } from '../../../helper/URLHelper';
 import store from '../../../store';
 import ConversationView from './ConversationView.vue';
+import { FEATURE_FLAGS } from '../../../featureFlags';
 
 const CONVERSATION_PERMISSIONS = [
   'administrator',
@@ -187,6 +188,32 @@ export default {
         conversationType: 'mention',
       }),
     },
+    // What Cosmos is attending, for administrators to follow without filtering by pending.
+    {
+      path: frontendURL('accounts/:accountId/cosmos/conversations'),
+      name: 'conversation_cosmos',
+      meta: {
+        featureFlag: FEATURE_FLAGS.COSMOS,
+        permissions: ['administrator'],
+      },
+      component: ConversationView,
+      props: () => ({ conversationType: 'cosmos' }),
+    },
+    {
+      path: frontendURL(
+        'accounts/:accountId/cosmos/conversations/:conversationId'
+      ),
+      name: 'conversation_through_cosmos',
+      meta: {
+        featureFlag: FEATURE_FLAGS.COSMOS,
+        permissions: ['administrator'],
+      },
+      component: ConversationView,
+      props: route => ({
+        conversationId: route.params.conversationId,
+        conversationType: 'cosmos',
+      }),
+    },
     {
       path: frontendURL('accounts/:accountId/unattended/conversations'),
       name: 'conversation_unattended',
@@ -214,7 +241,11 @@ export default {
       path: frontendURL('accounts/:accountId/participating/conversations'),
       name: 'conversation_participating',
       meta: {
-        permissions: ['administrator', 'conversation_participating_manage', 'conversation_participating_view'],
+        permissions: [
+          'administrator',
+          'conversation_participating_manage',
+          'conversation_participating_view',
+        ],
       },
       component: ConversationView,
       props: () => ({ conversationType: 'participating' }),
@@ -225,7 +256,11 @@ export default {
       ),
       name: 'conversation_through_participating',
       meta: {
-        permissions: ['administrator', 'conversation_participating_manage', 'conversation_participating_view'],
+        permissions: [
+          'administrator',
+          'conversation_participating_manage',
+          'conversation_participating_view',
+        ],
       },
       component: ConversationView,
       props: route => ({

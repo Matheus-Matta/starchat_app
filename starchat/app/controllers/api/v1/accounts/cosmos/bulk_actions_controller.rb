@@ -70,6 +70,7 @@ class Api::V1::Accounts::Cosmos::BulkActionsController < Api::V1::Accounts::Base
     Current.account.cosmos_documents.where(id: params[:ids]).find_each(batch_size: 100) do |document|
       next unless document.syncable?
       next unless document.available?
+      next if document.sync_in_progress?
 
       document.update!(
         sync_status: :syncing,

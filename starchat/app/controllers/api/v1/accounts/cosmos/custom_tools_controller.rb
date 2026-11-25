@@ -27,6 +27,10 @@ class Api::V1::Accounts::Cosmos::CustomToolsController < Api::V1::Accounts::Base
 
   def test
     tool = account_custom_tools.new(custom_tool_params)
+    # A test request goes only where a saved tool could: the endpoint rules apply even while the rest of the form is unfinished.
+    tool.send(:validate_safe_endpoint_url)
+    return render json: { error: tool.errors.full_messages.to_sentence }, status: :unprocessable_content if tool.errors.any?
+
     body = execute_test_request(tool)
     render json: { status: 200, body: body.to_s.truncate(500) }
   rescue StandardError => e

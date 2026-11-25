@@ -1,5 +1,7 @@
 class Cosmos::Conversation::MessageHistoryBuilderService
   RESOLUTION_MARKER = '<conversation_boundary status="resolved" />'.freeze
+  # Only the latest messages go to the model, so long threads don't grow the prompt on every turn.
+  MAX_MESSAGES = 100
 
   pattr_initialize [:conversation!]
 
@@ -18,7 +20,10 @@ class Cosmos::Conversation::MessageHistoryBuilderService
   def conversation_messages_for_context
     conversation.messages
                 .where(private: false, message_type: [:incoming, :outgoing, :activity])
-                .reorder(created_at: :asc, id: :asc)
+                .reorder(created_at: :desc, id: :desc)
+                .limit(MAX_MESSAGES)
+                .includes(attachments: { file_attachment: :blob })
+                .reverse
   end
 
   def message_hash_for_context(message)
@@ -51,9 +56,7 @@ class Cosmos::Conversation::MessageHistoryBuilderService
     if message.outgoing? && message.sender_type == 'Cosmos::Assistant' && !message.deleted
       message_attributes = message.additional_attributes.to_h
       response_parts_attribute = Cosmos::Assistant::ResponseParts::MESSAGE_ATTRIBUTE_KEY
-      if message_attributes.key?(response_parts_attribute)
-        return Cosmos::Assistant::ResponseParts.new(message_attributes[response_parts_attribute]).plain_text.presence
-      end
+      return Cosmos::Assistant::ResponseParts.new(message_attributes[response_parts_attribute]).plain_text.presence if message_attributes.key?(response_parts_attribute)
     end
 
     Cosmos::OpenAiMessageBuilderService.new(message: message).generate_content

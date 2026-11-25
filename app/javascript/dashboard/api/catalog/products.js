@@ -6,8 +6,8 @@ class CatalogProducts extends ApiClient {
     super('catalog/products', { accountScoped: true });
   }
 
-  get(params = {}) {
-    return axios.get(this.url, { params });
+  get(params = {}, { signal } = {}) {
+    return axios.get(this.url, { params, signal });
   }
 
   suggestions(id) {

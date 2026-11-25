@@ -1,6 +1,4 @@
 module Starchat::MessageTemplates::HookExecutionService
-  MAX_ATTACHMENT_WAIT_SECONDS = 4
-
   private
 
   def trigger_templates
@@ -16,25 +14,7 @@ module Starchat::MessageTemplates::HookExecutionService
     end
 
     Rails.logger.info "[Cosmos] Scheduling response for conv #{conversation.id}" if Rails.env.development?
-    schedule_cosmos_response
-  end
-
-  def schedule_cosmos_response
-    job_args = [conversation, conversation.inbox.cosmos_assistant]
-
-    if message.attachments.blank?
-      Cosmos::Conversation::ResponseBuilderJob.perform_later(*job_args)
-    else
-      wait_time = calculate_attachment_wait_time
-      Cosmos::Conversation::ResponseBuilderJob.set(wait: wait_time).perform_later(*job_args)
-    end
-  end
-
-  def calculate_attachment_wait_time
-    attachment_count = message.attachments.size
-    base_wait = 1.second
-    additional_wait = [attachment_count * 1, MAX_ATTACHMENT_WAIT_SECONDS].min.seconds
-    base_wait + additional_wait
+    Cosmos::Conversation::ResponseSchedulerService.new(message: message).perform
   end
 
   def should_process_cosmos_response?
@@ -58,7 +38,7 @@ module Starchat::MessageTemplates::HookExecutionService
       message_type: :outgoing,
       account_id: conversation.account.id,
       inbox_id: conversation.inbox.id,
-      content: 'Transferring to another agent due to limit.'
+      content: I18n.with_locale(conversation.account.locale) { I18n.t('conversations.cosmos.limit_handoff') }
     )
     conversation.bot_handoff!
   end

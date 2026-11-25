@@ -56,18 +56,6 @@ RSpec.describe Messages::AudioTranscriptionOpenaiService, type: :service do
       end
     end
 
-    context 'when attachment already has transcribed text' do
-      before do
-        attachment.update!(meta: { transcribed_text: 'Existing transcription' })
-        allow(service).to receive(:can_transcribe?).and_return(true)
-      end
-
-      it 'returns existing transcription without calling API' do
-        result = service.perform
-        expect(result).to eq({ success: true, transcriptions: 'Existing transcription' })
-      end
-    end
-
     context 'when the audio exceeds Whisper byte limit' do
       before do
         attachment.file.attach(

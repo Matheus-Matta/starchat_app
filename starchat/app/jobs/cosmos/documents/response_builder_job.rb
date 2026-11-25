@@ -1,11 +1,25 @@
-class Cosmos::Documents::ResponseBuilderJob < ApplicationJob
+class Cosmos::Documents::ResponseBuilderJob < MutexApplicationJob
   queue_as :low
 
-  def perform(document, options = {})
-    reset_previous_responses(document)
+  LOCK_KEY = 'COSMOS_DOCUMENT_RESPONSE_BUILDER::%<document_id>d'.freeze
+  # Paginated PDF generation runs several LLM calls in a row.
+  LOCK_TIMEOUT = 15.minutes
 
-    faqs = generate_faqs(document, options)
-    create_responses_from_faqs(faqs, document)
+  # A run for the same document is in flight; retry so the newest content still gets its FAQs.
+  retry_on_lock_conflict wait: 1.minute, attempts: 15
+
+  def perform(document, options = {})
+    with_lock(format(LOCK_KEY, document_id: document.id), LOCK_TIMEOUT) do
+      faqs = generate_faqs(document, options)
+      # The generators return no FAQs when the LLM call fails, so keep the current ones rather than leave the document empty.
+      next log_empty_generation(document) if faqs.blank?
+
+      # Swap in one transaction so the assistant never searches a document with its FAQs half replaced.
+      ActiveRecord::Base.transaction do
+        reset_previous_responses(document)
+        create_responses_from_faqs(faqs, document)
+      end
+    end
   end
 
   private
@@ -60,6 +74,10 @@ class Cosmos::Documents::ResponseBuilderJob < ApplicationJob
     # Auto-detect when to use pagination
     # For now, use pagination for PDFs with OpenAI file ID
     document.pdf_document? && document.openai_file_id.present?
+  end
+
+  def log_empty_generation(document)
+    Rails.logger.warn("[COSMOS][Documents::ResponseBuilderJob] No FAQs generated for document=#{document.id}; keeping the existing ones")
   end
 
   def reset_previous_responses(response_document)

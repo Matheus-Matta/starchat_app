@@ -158,6 +158,17 @@ RSpec.describe Cosmos::Llm::ConversationFaqService do
           [conversation.id, 'en'], [conversation.id, 'en']
         )
       end
+
+      context 'when the model returns an entry without its answer' do
+        let(:sample_faqs) do
+          [{ 'question' => 'What is the purpose?', 'answer' => 'To help users.' }, { 'question' => 'How does it work?' }, 'loose text']
+        end
+
+        it 'skips that entry and keeps the others' do
+          expect { service.generate_suggestions }.to change(cosmos_assistant.faq_suggestions, :count).by(1)
+          expect(cosmos_assistant.faq_suggestions.pluck(:question)).to eq(['What is the purpose?'])
+        end
+      end
     end
 
     context 'without human interaction' do
@@ -176,7 +187,7 @@ RSpec.describe Cosmos::Llm::ConversationFaqService do
     context 'when finding duplicates' do
       let(:existing_response) do
         create(:cosmos_assistant_response, assistant: cosmos_assistant, account: cosmos_assistant.account,
-                                            question: 'Similar question', answer: 'Similar answer', embedding: embedding_one)
+                                           question: 'Similar question', answer: 'Similar answer', embedding: embedding_one)
       end
       let(:match_response) { instance_double(RubyLLM::Message, content: { same_faq: true }.to_json) }
 
@@ -225,7 +236,7 @@ RSpec.describe Cosmos::Llm::ConversationFaqService do
     context 'when FAQ comparison cannot be completed' do
       let(:existing_response) do
         create(:cosmos_assistant_response, assistant: cosmos_assistant, account: cosmos_assistant.account,
-                                            question: 'Similar question', answer: 'Similar answer', embedding: embedding_one)
+                                           question: 'Similar question', answer: 'Similar answer', embedding: embedding_one)
       end
       let(:comparison_response) { instance_double(RubyLLM::Message, content: comparison_response_content) }
       let(:comparison_response_content) { 'invalid json' }
@@ -292,8 +303,8 @@ RSpec.describe Cosmos::Llm::ConversationFaqService do
 
       before do
         create(:cosmos_assistant_response, assistant: cosmos_assistant, account: cosmos_assistant.account,
-                                            question: 'How do I enable the feature?', answer: 'Turn it on in settings.',
-                                            embedding: embedding_one)
+                                           question: 'How do I enable the feature?', answer: 'Turn it on in settings.',
+                                           embedding: embedding_one)
         allow(embedding_service).to receive(:get_embedding).and_return(embedding_one)
         allow(mock_chat).to receive(:ask) do |input|
           input.start_with?('{') ? match_response : mock_response
@@ -364,7 +375,7 @@ RSpec.describe Cosmos::Llm::ConversationFaqService do
       let(:sample_faqs) { [{ 'question' => 'Como ativo o recurso?', 'answer' => 'Ative nas configuracoes.' }] }
       let!(:existing_suggestion) do
         cosmos_assistant.faq_suggestions.create!(question: 'How do I enable the feature?', answer: 'Turn it on in settings.',
-                                                  embedding: embedding_one, language: 'en', source_count: 1)
+                                                 embedding: embedding_one, language: 'en', source_count: 1)
       end
 
       before do
@@ -423,8 +434,8 @@ RSpec.describe Cosmos::Llm::ConversationFaqService do
 
       before do
         create(:cosmos_assistant_response, assistant: cosmos_assistant, account: cosmos_assistant.account,
-                                            question: 'How do I enable the feature?', answer: 'Turn it on in settings.',
-                                            embedding: embedding_one)
+                                           question: 'How do I enable the feature?', answer: 'Turn it on in settings.',
+                                           embedding: embedding_one)
         conversation.update!(additional_attributes: { conversation_language: 'pt-BR' })
         allow(embedding_service).to receive(:get_embedding).and_return(embedding_one)
         allow(mock_chat).to receive(:ask) do |input|
@@ -449,8 +460,8 @@ RSpec.describe Cosmos::Llm::ConversationFaqService do
       end
       let!(:existing_response) do
         create(:cosmos_assistant_response, assistant: cosmos_assistant, account: account,
-                                            question: 'Como ativo o recurso?', answer: 'Ative nas configuracoes.',
-                                            embedding: embedding_one)
+                                           question: 'Como ativo o recurso?', answer: 'Ative nas configuracoes.',
+                                           embedding: embedding_one)
       end
       let(:match_response) { instance_double(RubyLLM::Message, content: { same_faq: true }.to_json) }
 

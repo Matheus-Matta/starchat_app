@@ -82,12 +82,6 @@ class Cosmos::Llm::ArticleWriterService < Cosmos::BaseTaskService
     true
   end
 
-  # Rewrite runs on the operator's OpenAI key during onboarding; should not
-  # debit the customer's cosmos_responses quota.
-  def counts_toward_usage?
-    false
-  end
-
   def build_follow_up_context?
     false
   end

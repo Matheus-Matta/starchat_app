@@ -1,0 +1,134 @@
+tags:
+- Catalog Carts
+operationId: list-contact-carts
+summary: List the carts of a contact
+security:
+- userApiKey: []
+description: Read only. The carts the contact built, in the conversations the user can see, newest first.
+responses:
+  '200':
+    description: Success
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            payload:
+              type: array
+              items:
+                type: object
+                properties:
+                  id: &id002
+                    type: integer
+                  source: &id003
+                    type: string
+                  customer_ordered_at:
+                    type: string
+                    nullable: true
+                  sent_at:
+                    type: string
+                    nullable: true
+                  items_total: &id001
+                    type: string
+                    description: Decimal as a string, e.g. "2499.00"
+                  total: *id001
+                  customer_document:
+                    type: string
+                    nullable: true
+                  delivery_address:
+                    type: object
+                    properties:
+                      id: *id002
+                      label: *id003
+                      zip_code: *id003
+                      street: *id003
+                      number: &id004
+                        type: string
+                        nullable: true
+                      complement: &id005
+                        type: string
+                        nullable: true
+                      district: &id006
+                        type: string
+                        nullable: true
+                      city: *id003
+                      city_ibge: &id007
+                        type: string
+                        nullable: true
+                      state: &id008
+                        type: string
+                        description: Two letters, e.g. SP
+                      reference: &id009
+                        type: string
+                        nullable: true
+                    nullable: true
+                  billing_address:
+                    type: object
+                    properties:
+                      id: *id002
+                      label: *id003
+                      zip_code: *id003
+                      street: *id003
+                      number: *id004
+                      complement: *id005
+                      district: *id006
+                      city: *id003
+                      city_ibge: *id007
+                      state: *id008
+                      reference: *id009
+                    nullable: true
+                  freight_options:
+                    type: array
+                    items:
+                      type: object
+                      properties: &id010
+                        table_id: *id002
+                        name: *id003
+                        value:
+                          type: string
+                          description: Decimal as a string, e.g. "2499.00"
+                          nullable: true
+                        lead_days:
+                          type: integer
+                          nullable: true
+                        detail:
+                          type: string
+                          nullable: true
+                        error:
+                          type: string
+                          nullable: true
+                  freight:
+                    type: object
+                    properties: *id010
+                    nullable: true
+                  freight_quoted_at:
+                    type: string
+                    nullable: true
+                  items:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        id: *id002
+                        variant_id:
+                          type: integer
+                          nullable: true
+                        image_url:
+                          type: string
+                          nullable: true
+                        parent_item_id:
+                          type: integer
+                          nullable: true
+                        kind: *id003
+                        sku: *id003
+                        name: *id003
+                        quantity: *id001
+                        unit_price: *id001
+                        total: *id001
+                        added_by: *id003
+  '401':
+    description: Unauthorized
+    content:
+      application/json:
+        schema:
+          $ref: '#/components/schemas/bad_request_error'

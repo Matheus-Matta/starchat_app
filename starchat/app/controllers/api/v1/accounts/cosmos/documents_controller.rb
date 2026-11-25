@@ -34,6 +34,7 @@ class Api::V1::Accounts::Cosmos::DocumentsController < Api::V1::Accounts::BaseCo
   def sync
     return render_could_not_create_error(I18n.t('cosmos.documents.sync_not_supported_for_pdf')) unless @document.syncable?
     return render_could_not_create_error(I18n.t('cosmos.documents.sync_only_available_documents')) unless @document.available?
+    return head :accepted if @document.sync_in_progress?
 
     @document.update!(
       sync_status: :syncing,

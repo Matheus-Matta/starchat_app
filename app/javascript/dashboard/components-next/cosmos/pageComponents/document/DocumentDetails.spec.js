@@ -1,9 +1,10 @@
 import { flushPromises, shallowMount } from '@vue/test-utils';
 import DocumentDetails from './DocumentDetails.vue';
 
-const { dispatch, getDrilldown, getterValues } = vi.hoisted(() => ({
+const { dispatch, getDrilldown, show, getterValues } = vi.hoisted(() => ({
   dispatch: vi.fn(),
   getDrilldown: vi.fn(),
+  show: vi.fn(),
   getterValues: {
     'cosmosResponses/getUIFlags': { value: { fetchingList: false } },
     'cosmosResponses/getRecords': { value: [] },
@@ -25,7 +26,7 @@ vi.mock('dashboard/composables/usePolicy', () => ({
   usePolicy: () => ({ checkPermissions }),
 }));
 vi.mock('dashboard/api/cosmos/document', () => ({
-  default: { getDrilldown },
+  default: { getDrilldown, show },
 }));
 
 vi.mock('vue-i18n', () => ({
@@ -88,6 +89,7 @@ describe('DocumentDetails', () => {
   beforeEach(() => {
     vi.clearAllMocks();
     dispatch.mockResolvedValue([]);
+    show.mockResolvedValue({ data: { content: 'Document content' } });
     getDrilldown.mockResolvedValue({
       data: {
         meta: { current_page: 1, total_count: 1, conversation_count: 1 },

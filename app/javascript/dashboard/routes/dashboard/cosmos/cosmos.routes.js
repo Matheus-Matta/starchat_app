@@ -18,6 +18,7 @@ import AssistantScheduleSettingsIndex from './assistants/settings/Schedule.vue';
 import AssistantInboxesIndex from './assistants/inboxes/Index.vue';
 import AssistantPlaygroundIndex from './assistants/playground/Index.vue';
 import AssistantGuardrailsIndex from './assistants/guardrails/Index.vue';
+import AssistantSupervisionIndex from './assistants/supervision/Index.vue';
 import AssistantGuidelinesIndex from './assistants/guidelines/Index.vue';
 import AssistantScenariosIndex from './assistants/scenarios/Index.vue';
 import DocumentsIndex from './documents/Index.vue';
@@ -136,6 +137,14 @@ const assistantRoutes = [
     ),
     component: AssistantScheduleSettingsIndex,
     name: 'cosmos_assistants_settings_schedule_index',
+    meta,
+  },
+  {
+    path: frontendURL(
+      'accounts/:accountId/cosmos/:assistantId/settings/supervision'
+    ),
+    component: AssistantSupervisionIndex,
+    name: 'cosmos_assistants_supervision_index',
     meta,
   },
   {

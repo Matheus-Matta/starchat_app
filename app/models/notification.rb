@@ -45,7 +45,8 @@ class Notification < ApplicationRecord
     sla_missed_next_response: 7,
     sla_missed_resolution: 8,
     inbox_connection_update: 9,
-    incoming_call: 10
+    incoming_call: 10,
+    cosmos_supervision_alert: 11
   }.freeze
 
   enum notification_type: NOTIFICATION_TYPES
@@ -98,7 +99,8 @@ class Notification < ApplicationRecord
     'sla_missed_next_response' => 'notifications.notification_title.sla_missed_next_response',
     'sla_missed_resolution' => 'notifications.notification_title.sla_missed_resolution',
     'inbox_connection_update' => 'notifications.notification_title.inbox_connection_update',
-    'incoming_call' => 'notifications.notification_title.incoming_call'
+    'incoming_call' => 'notifications.notification_title.incoming_call',
+    'cosmos_supervision_alert' => 'notifications.notification_title.cosmos_supervision_alert'
   }.freeze
 
   def push_message_title
@@ -135,6 +137,8 @@ class Notification < ApplicationRecord
         I18n.t('notifications.notification_body.inbox_connection_update', inbox_name: primary_actor.name, status: status_from_meta)
       when 'incoming_call'
         I18n.t('notifications.notification_body.incoming_call', from_number: meta&.dig('from_number'))
+      when 'cosmos_supervision_alert'
+        I18n.t('notifications.notification_body.cosmos_supervision_alert', agent: secondary_actor.try(:name))
       else
         ''
       end

@@ -17,6 +17,7 @@ import NextButton from 'dashboard/components-next/button/Button.vue';
 import TextArea from 'next/textarea/TextArea.vue';
 import { sanitizeAllowedDomains } from 'dashboard/helper/URLHelper';
 import WhatsappBusinessManagementToken from './WhatsappBusinessManagementToken.vue';
+import WhatsappCatalogSettings from 'dashboard/components-next/Catalog/WhatsappCatalogSettings.vue';
 
 export default {
   components: {
@@ -29,6 +30,7 @@ export default {
     NextButton,
     TextArea,
     WhatsappBusinessManagementToken,
+    WhatsappCatalogSettings,
   },
   mixins: [inboxMixin],
   props: {
@@ -67,6 +69,23 @@ export default {
         this.accountId,
         FEATURE_FLAGS.CHANNEL_YCLOUD
       );
+    },
+    isCatalogEnabled() {
+      return this.isFeatureEnabledonAccount(
+        this.accountId,
+        FEATURE_FLAGS.CATALOG
+      );
+    },
+    // The inbox as the catalog settings expect it.
+    whatsappCatalogInbox() {
+      const { catalog_id, catalog_product_url, catalog_sync } =
+        this.inbox.provider_config;
+      return {
+        id: this.inbox.id,
+        catalog_id,
+        catalog_product_url,
+        catalog_sync,
+      };
     },
     isEmbeddedSignupWhatsApp() {
       return this.inbox.provider_config?.source === 'embedded_signup';
@@ -525,6 +544,11 @@ export default {
           isEmbeddedSignupWhatsApp
         "
         :inbox="inbox"
+      />
+      <WhatsappCatalogSettings
+        v-if="isCatalogEnabled && isAWhatsAppCloudChannel"
+        :inbox="whatsappCatalogInbox"
+        class="mb-6"
       />
       <SettingsFieldSection
         :label="$t('INBOX_MGMT.SETTINGS_POPUP.WHATSAPP_TEMPLATES_SYNC_TITLE')"

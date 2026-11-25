@@ -13,7 +13,6 @@ class Api::V1::Accounts::Cosmos::MessageReportsController < Api::V1::Accounts::B
 
   private
 
-
   def set_message
     @message = Current.account.messages.find(permitted_params[:message_id])
   end

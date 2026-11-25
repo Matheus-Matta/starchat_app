@@ -41,6 +41,30 @@ RSpec.describe Starchat::Whatsapp::IncomingMessageBaseService do
 
     expect(other_recipient.reload).to be_sent
   end
+
+  describe 'the Add button of a product card' do
+    let(:sofa) { channel.account.catalog_products.create!(name: 'Sofa', variants_attributes: [{ sku: 'SOFA', price: 2000 }]) }
+    let(:tap_params) do
+      {
+        'contacts' => [{ 'profile' => { 'name' => 'Ana' }, 'wa_id' => '5511999999999' }],
+        'messages' => [{
+          'from' => '5511999999999', 'id' => 'wamid.tap', 'timestamp' => '1700000000', 'type' => 'interactive',
+          'interactive' => { 'type' => 'button_reply', 'button_reply' => { 'id' => "catalog_add:#{sofa.default_variant.id}", 'title' => 'Add' } }
+        }]
+      }.with_indifferent_access
+    end
+
+    it 'puts the product in the cart and says so in the message' do
+      channel.account.enable_features!('catalog')
+
+      Whatsapp::IncomingMessageService.new(inbox: channel.inbox, params: tap_params).perform
+
+      conversation = channel.inbox.conversations.last
+      expect(conversation.messages.last.content).to eq('Add: Sofa')
+      expect(Catalog::Cart.open_for(conversation).items.map { |item| [item.sku, item.added_by] }).to eq([%w[SOFA customer]])
+    end
+  end
+
   describe 'catalog orders' do
     let(:order_params) do
       {
@@ -72,8 +96,9 @@ RSpec.describe Starchat::Whatsapp::IncomingMessageBaseService do
     it 'records the order without a cart when the catalog module is off' do
       Whatsapp::IncomingMessageService.new(inbox: channel.inbox, params: order_params).perform
 
-      expect(channel.inbox.messages.last.content_attributes['catalog_order']).to be_present
-      expect(Catalog::Cart.count).to eq(0)
+      message = channel.inbox.messages.last
+      expect(message.content_attributes['catalog_order']).to be_present
+      expect(Catalog::Cart.open_for(message.conversation)).to be_nil
     end
   end
 end

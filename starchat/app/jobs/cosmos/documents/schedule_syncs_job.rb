@@ -4,9 +4,10 @@ class Cosmos::Documents::ScheduleSyncsJob < ApplicationJob
   DEFAULT_PER_ACCOUNT_BATCH_LIMIT = 50
   DEFAULT_GLOBAL_BATCH_LIMIT = 1000
   SYNC_STALE_TIMEOUT = Cosmos::Document::SYNC_STALE_TIMEOUT
+  # The scheduler runs daily and nothing marks a document when its sync is queued, so a
+  # delay reaching the next run would queue the same document again. Keep every jitter under a day.
   DAILY_SYNC_JITTER = 4.hours
-  WEEKLY_SYNC_JITTER = 1.day
-  MONTHLY_SYNC_JITTER = 4.days
+  LONG_INTERVAL_SYNC_JITTER = 20.hours
 
   def perform
     @per_account_batch_limit = configured_sync_limit('COSMOS_DOCUMENT_AUTO_SYNC_PER_ACCOUNT_BATCH_LIMIT', DEFAULT_PER_ACCOUNT_BATCH_LIMIT)
@@ -78,13 +79,7 @@ class Cosmos::Documents::ScheduleSyncsJob < ApplicationJob
   end
 
   def sync_jitter(interval)
-    jitter_window = if interval <= 1.day
-                      DAILY_SYNC_JITTER
-                    elsif interval <= 1.week
-                      WEEKLY_SYNC_JITTER
-                    else
-                      MONTHLY_SYNC_JITTER
-                    end
+    jitter_window = interval <= 1.day ? DAILY_SYNC_JITTER : LONG_INTERVAL_SYNC_JITTER
 
     rand(0..jitter_window.to_i).seconds
   end

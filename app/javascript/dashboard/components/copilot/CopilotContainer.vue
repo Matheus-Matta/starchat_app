@@ -11,6 +11,10 @@ import { vOnClickOutside } from '@vueuse/components';
 import { FEATURE_FLAGS } from 'dashboard/featureFlags';
 import wootConstants from 'dashboard/constants/globals';
 import { MESSAGE_TYPE } from 'shared/constants/messages';
+import { useI18n } from 'vue-i18n';
+import { frontendURL } from 'dashboard/helper/URLHelper';
+import CopilotThreadsAPI from 'dashboard/api/cosmos/copilotThreads';
+import CopilotMessagesAPI from 'dashboard/api/cosmos/copilotMessages';
 
 defineProps({
   conversationInboxType: {
@@ -20,6 +24,10 @@ defineProps({
 });
 
 const store = useStore();
+const { t } = useI18n();
+// Alerts created before the dashboard loaded were already seen, or are in the thread.
+const loadedAt = Math.floor(Date.now() / 1000);
+const POPUP_DURATION = 10000;
 const { uiSettings, updateUISettings } = useUISettings();
 const { width: windowWidth } = useWindowSize();
 
@@ -39,9 +47,20 @@ const isSmallScreen = computed(
 );
 
 const selectedCopilotThreadId = ref(null);
+
+// Supervision: admins read here the alerts Cosmos writes when an agent message breaks the
+// supervision rules, and can ask Cosmos about them in the same thread.
+const currentRole = useMapGetter('getCurrentRole');
+const isAdmin = computed(() => currentRole.value === 'administrator');
+const isSupervisionMode = ref(false);
+const supervisionThreadId = ref(null);
+const hasUnseenAlerts = ref(false);
+
 const messages = computed(() =>
   store.getters['copilotMessages/getMessagesByThreadId'](
-    selectedCopilotThreadId.value
+    isSupervisionMode.value
+      ? supervisionThreadId.value
+      : selectedCopilotThreadId.value
   )
 );
 
@@ -49,8 +68,6 @@ const currentAccountId = useMapGetter('getCurrentAccountId');
 const isFeatureEnabledonAccount = useMapGetter(
   'accounts/isFeatureEnabledonAccount'
 );
-
-const selectedAssistantId = ref(null);
 
 const activeAssistant = computed(() => {
   const preferredId = uiSettings.value.preferred_cosmos_assistant_id;
@@ -83,7 +100,6 @@ const closeCopilotPanel = () => {
 };
 
 const setAssistant = async assistant => {
-  selectedAssistantId.value = assistant.id;
   await updateUISettings({
     preferred_cosmos_assistant_id: assistant.id,
   });
@@ -104,13 +120,90 @@ const handleReset = () => {
 
 watch(() => currentChat.value?.id, handleReset);
 
+const loadSupervisionThread = async () => {
+  if (!activeAssistant.value) return;
+  try {
+    const { data } = await CopilotThreadsAPI.getSupervisionThread(
+      activeAssistant.value.id
+    );
+    const thread = data.payload?.[0];
+    supervisionThreadId.value = thread?.id || null;
+    if (!thread) return;
+
+    const { data: messagesData } = await CopilotMessagesAPI.get(thread.id);
+    messagesData.payload.forEach(message =>
+      store.dispatch('copilotMessages/upsert', message)
+    );
+  } catch (error) {
+    useAlert(error.message);
+  }
+};
+
+const toggleSupervision = () => {
+  isSupervisionMode.value = !isSupervisionMode.value;
+  if (!isSupervisionMode.value) return;
+
+  hasUnseenAlerts.value = false;
+  loadSupervisionThread();
+};
+
+watch(
+  () => activeAssistant.value?.id,
+  () => {
+    if (isSupervisionMode.value) loadSupervisionThread();
+  }
+);
+
+// A new alert arrives over the websocket: flag it unless the admin is reading the alerts.
+const latestSupervisionAlert = computed(() =>
+  store.getters['copilotMessages/getRecords']
+    .filter(
+      record =>
+        record.copilot_thread?.thread_type === 'supervision' &&
+        record.message_type === 'assistant'
+    )
+    .reduce(
+      (latest, record) => (record.id > (latest?.id || 0) ? record : latest),
+      null
+    )
+);
+
+// Warns the admin at once, wherever they are in the dashboard, without them asking.
+const popUpAlert = ({ conversation_id: conversationId, agent_name: agent }) => {
+  useAlert(t('COSMOS.COPILOT.SUPERVISION.POPUP', { agent, conversationId }), {
+    type: 'link',
+    to: frontendURL(
+      `accounts/${currentAccountId.value}/conversations/${conversationId}`
+    ),
+    message: t('COSMOS.COPILOT.SUPERVISION.VIEW_CONVERSATION'),
+    duration: POPUP_DURATION,
+  });
+};
+
+watch(latestSupervisionAlert, (alert, previous) => {
+  if (!alert || alert.id === previous?.id) return;
+
+  supervisionThreadId.value ||= alert.copilot_thread.id;
+  if (alert.created_at < loadedAt) return;
+
+  if (!isSupervisionMode.value) hasUnseenAlerts.value = true;
+  if (alert.message?.supervision?.popup) popUpAlert(alert.message.supervision);
+});
+
 const sendMessage = async payload => {
   const message = typeof payload === 'string' ? payload : payload.message;
   const requestType =
     typeof payload === 'string' ? undefined : payload.requestType;
 
   try {
-    if (selectedCopilotThreadId.value) {
+    if (isSupervisionMode.value) {
+      if (!supervisionThreadId.value) return;
+      await store.dispatch('copilotMessages/create', {
+        assistant_id: activeAssistant.value.id,
+        threadId: supervisionThreadId.value,
+        message,
+      });
+    } else if (selectedCopilotThreadId.value) {
       await store.dispatch('copilotMessages/create', {
         assistant_id: activeAssistant.value.id,
         conversation_id: currentChat.value?.id,
@@ -158,9 +251,14 @@ onMounted(() => {
       :assistants="assistants"
       :active-assistant="activeAssistant"
       :can-suggest-reply="canSuggestReply"
+      :can-supervise="isAdmin"
+      :is-supervision-mode="isSupervisionMode"
+      :has-unseen-alerts="hasUnseenAlerts"
+      :has-supervision-thread="!!supervisionThreadId"
       @set-assistant="setAssistant"
       @send-message="sendMessage"
       @reset="handleReset"
+      @toggle-supervision="toggleSupervision"
     />
   </div>
   <template v-else />

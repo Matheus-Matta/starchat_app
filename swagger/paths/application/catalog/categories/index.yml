@@ -1,0 +1,40 @@
+tags:
+- Catalog
+operationId: list-catalog-categories
+summary: List Categorys
+security:
+- userApiKey: []
+description: Categorys of the catalog. Agents can read; only administrators change it.
+responses:
+  '200':
+    description: Success
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            payload:
+              type: array
+              items:
+                type: object
+                properties:
+                  id: &id002
+                    type: integer
+                  name: &id001
+                    type: string
+                  parent_id:
+                    type: integer
+                    nullable: true
+                  path: *id001
+                  description:
+                    type: string
+                    nullable: true
+                  position: *id002
+                  active:
+                    type: boolean
+  '401':
+    description: Unauthorized
+    content:
+      application/json:
+        schema:
+          $ref: '#/components/schemas/bad_request_error'

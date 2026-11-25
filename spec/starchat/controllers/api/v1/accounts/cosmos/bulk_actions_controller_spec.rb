@@ -177,7 +177,7 @@ RSpec.describe 'Api::V1::Accounts::Cosmos::BulkActions', type: :request do
         expect(response).to have_http_status(:ok)
       end
 
-      it 'queues documents that already have a sync in progress' do
+      it 'skips documents that already have a sync in progress' do
         syncing_document = create(:cosmos_document, assistant: assistant, account: account, status: :available)
         syncing_document.update!(sync_status: :syncing, last_sync_attempted_at: 1.minute.ago)
 
@@ -186,10 +186,10 @@ RSpec.describe 'Api::V1::Accounts::Cosmos::BulkActions', type: :request do
                params: sync_params.merge(ids: [syncing_document.id]),
                headers: admin.create_new_auth_token,
                as: :json
-        end.to have_enqueued_job(Cosmos::Documents::PerformSyncJob).with(syncing_document).on_queue('low')
+        end.not_to have_enqueued_job(Cosmos::Documents::PerformSyncJob)
 
         expect(response).to have_http_status(:ok)
-        expect(json_response).to eq({ ids: [syncing_document.id], count: 1 })
+        expect(json_response).to eq({ ids: [], count: 0 })
       end
 
       it 'queues stale syncing documents again' do

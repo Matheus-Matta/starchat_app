@@ -195,49 +195,51 @@ RSpec.describe Cosmos::Tools::HttpTool, type: :model do
     end
 
     context 'when handling errors' do
-      it 'returns generic error message on network failure' do
+      it 'tells the model the request failed on network failure' do
         custom_tool.update!(endpoint_url: 'https://example.com/data')
         stub_request(:get, 'https://example.com/data').to_raise(SocketError.new('Failed to connect'))
 
         result = tool.perform(tool_context)
 
-        expect(result).to eq('An error occurred while executing the request')
+        expect(result).to eq('The request failed: Failed to connect')
       end
 
-      it 'returns generic error message on timeout' do
+      it 'tells the model the request failed on timeout' do
         custom_tool.update!(endpoint_url: 'https://example.com/data')
         stub_request(:get, 'https://example.com/data').to_timeout
 
         result = tool.perform(tool_context)
 
-        expect(result).to eq('An error occurred while executing the request')
+        expect(result).to start_with('The request failed:')
       end
 
-      it 'returns generic error message on HTTP 404' do
+      it 'tells the model the HTTP status on 404' do
         custom_tool.update!(endpoint_url: 'https://example.com/data')
         stub_request(:get, 'https://example.com/data').to_return(status: 404, body: 'Not found')
 
         result = tool.perform(tool_context)
 
-        expect(result).to eq('An error occurred while executing the request')
+        expect(result).to start_with('The request failed: 404')
       end
 
-      it 'returns generic error message on HTTP 500' do
+      it 'tells the model the HTTP status on 500' do
         custom_tool.update!(endpoint_url: 'https://example.com/data')
         stub_request(:get, 'https://example.com/data').to_return(status: 500, body: 'Server error')
 
         result = tool.perform(tool_context)
 
-        expect(result).to eq('An error occurred while executing the request')
+        expect(result).to start_with('The request failed: 500')
       end
 
       it 'logs error details' do
         custom_tool.update!(endpoint_url: 'https://example.com/data')
         stub_request(:get, 'https://example.com/data').to_raise(StandardError.new('Test error'))
 
-        expect(Rails.logger).to receive(:error).with(/HttpTool execution error.*Test error/)
+        allow(Rails.logger).to receive(:error)
 
         tool.perform(tool_context)
+
+        expect(Rails.logger).to have_received(:error).with(/HttpTool execution error.*Test error/)
       end
     end
 

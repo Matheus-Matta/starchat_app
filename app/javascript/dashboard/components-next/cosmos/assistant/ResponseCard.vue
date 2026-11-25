@@ -164,7 +164,7 @@ const handleViewConversations = () => {
     @mouseenter="emit('hover', true)"
     @mouseleave="emit('hover', false)"
   >
-    <div v-show="selectable" class="absolute top-7 ltr:left-3 rtl:right-3">
+    <div v-show="selectable" class="absolute top-7 start-3">
       <Checkbox v-model="modelValue" />
     </div>
     <div class="flex relative justify-between w-full gap-1">
@@ -187,7 +187,7 @@ const handleViewConversations = () => {
           <DropdownMenu
             v-if="showActionsDropdown"
             :menu-items="menuItems"
-            class="mt-1 ltr:right-0 rtl:right-0 top-full"
+            class="mt-1 end-0 top-full"
             @action="handleAssistantAction($event)"
           />
         </Policy>

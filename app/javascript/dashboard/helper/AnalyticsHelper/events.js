@@ -101,6 +101,9 @@ export const COSMOS_EVENTS = Object.freeze({
   REPLY_SUGGESTION_USED: 'Cosmos: Reply suggestion used',
   REPLY_SUGGESTION_APPLIED: 'Cosmos: Reply suggestion applied',
   REPLY_SUGGESTION_DISMISSED: 'Cosmos: Reply suggestion dismissed',
+  PRODUCT_SUGGESTION_USED: 'Cosmos: Product suggestion used',
+  PRODUCT_SUGGESTION_APPLIED: 'Cosmos: Product suggestion applied',
+  PRODUCT_SUGGESTION_DISMISSED: 'Cosmos: Product suggestion dismissed',
 
   // Follow-up events
   FOLLOW_UP_SENT: 'Cosmos: Follow-up sent',

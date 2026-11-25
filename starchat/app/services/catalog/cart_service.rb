@@ -1,6 +1,13 @@
 # Builds the open cart of a conversation. Items offered alongside a product keep the
-# price and kind their rule gives them.
+# price and kind their rule gives them. Agents and Cosmos change the cart through here,
+# so the limits below hold for both; Cosmos also can't sell beyond the stock.
 class Catalog::CartService
+  MAX_ITEMS = 50
+  MAX_QUANTITY = 1000
+  MAX_SUGGESTIONS = 3
+  CONVERSATION_MESSAGES_FOR_RANKING = 20
+  CONVERSATION_EMBEDDING_TTL = 1.hour
+
   pattr_initialize [:conversation!, :added_by!]
 
   def cart
@@ -10,9 +17,15 @@ class Catalog::CartService
   end
 
   def add_item(variant:, quantity: 1, parent_item: nil)
-    existing = cart.items.find { |item| item.variant_id == variant.id && item.parent_item_id == parent_item&.id }
-    return existing.tap { |item| item.update!(quantity: item.quantity + quantity.to_d) } if existing
+    quantity = quantity.to_d
+    raise cart_error(:invalid_quantity) unless quantity.positive?
 
+    existing = cart.items.find { |item| item.variant_id == variant.id && item.parent_item_id == parent_item&.id }
+    return existing.tap { |item| update_quantity(item, item.quantity + quantity) } if existing
+
+    raise cart_error(:items_limit, limit: MAX_ITEMS) if cart.items.size >= MAX_ITEMS
+
+    validate_quantity!(variant, quantity)
     suggestion = suggestion_for(variant, parent_item)
     cart.items.create!(
       variant: variant, parent_item: parent_item, sku: variant.sku, name: variant.display_name, quantity: quantity,
@@ -22,13 +35,24 @@ class Catalog::CartService
   end
 
   def update_quantity(item, quantity)
-    quantity.to_d.positive? ? item.update!(quantity: quantity) : remove_item(item)
+    quantity = quantity.to_d
+    return remove_item(item) unless quantity.positive?
+
+    # Items from a WhatsApp order may have a SKU the catalog no longer has.
+    validate_quantity!(item.variant, quantity, replacing: item) if item.variant
+    item.update!(quantity: quantity)
   end
 
   # Removing an item also removes what was offered with it, so the loaded items are reset.
   def remove_item(item)
     item.destroy!
     cart.items.reset
+  end
+
+  # How the customer will pay; the change only matters in cash.
+  def choose_payment(payment_method:, pay_on_delivery: false, change_for: nil)
+    cart.update!(payment_method: payment_method.presence, pay_on_delivery: ActiveModel::Type::Boolean.new.cast(pay_on_delivery) || false,
+                 change_for: (change_for.presence if payment_method == 'cash'))
   end
 
   # The customer sent their WhatsApp cart: it replaces ours, at the prices they saw.
@@ -46,25 +70,110 @@ class Catalog::CartService
     cart
   end
 
-  # What the rules offer with each product in the cart that the cart doesn't have yet.
+  # What the rules offer with the products in the cart that the cart doesn't have yet, the
+  # ones closest to what the conversation is about first.
   def suggestions
     in_cart = cart.items.to_set(&:variant_id)
-    cart.items.select { |item| item.parent_item_id.nil? && item.variant&.product }.flat_map do |item|
-      Catalog::SuggestionsService.new(product: item.variant.product).perform
+    ActiveRecord::Associations::Preloader.new(records: cart.items.to_a, associations: { variant: { product: :default_variant } }).call
+    rules = Catalog::SuggestionsService.rules_for(conversation.account)
+    candidates = cart.items.select { |item| item.parent_item_id.nil? && item.variant&.product }.flat_map do |item|
+      Catalog::SuggestionsService.new(product: item.variant.product, rules: rules).perform
                                  .reject { |suggestion| in_cart.include?(suggestion[:variant].id) }
                                  .map { |suggestion| suggestion.merge(parent_item: item) }
     end
+    candidates = candidates.uniq { |suggestion| suggestion[:variant].id }
+                           .sort_by.with_index { |suggestion, index| [Catalog::Rule::KINDS.index(suggestion[:kind]), index] }
+    rank_by_conversation(candidates).first(MAX_SUGGESTIONS)
   end
 
-  def summary_text
+  def summary_text(header: I18n.t('catalog.cart.summary_header'))
     lines = cart.items.map do |item|
       I18n.t('catalog.cart.summary_line', quantity: item.quantity.to_s('F').delete_suffix('.0'), name: item.name,
                                           total: Catalog.format_price(item.total))
     end
-    [I18n.t('catalog.cart.summary_header'), *lines, I18n.t('catalog.cart.summary_total', total: Catalog.format_price(cart.total))].join("\n")
+    [header, *lines, *delivery_lines,
+     I18n.t('catalog.cart.summary_total', total: Catalog.format_price(cart.total)), payment_line].compact.join("\n")
   end
 
   private
+
+  # The chosen freight, or every option that delivers so the customer can choose one.
+  def delivery_lines
+    lines = []
+    freight = cart.freight
+    if freight
+      lines << I18n.t('catalog.cart.summary_freight', name: freight['name'], total: Catalog.format_price(freight['value']),
+                                                      count: freight['lead_days'].to_i)
+    elsif (options = cart.freight_options.select { |option| option['value'] }).any?
+      lines << I18n.t('catalog.cart.summary_freight_options')
+      options.each do |option|
+        lines << I18n.t('catalog.cart.summary_freight_option', name: option['name'], total: Catalog.format_price(option['value']),
+                                                               count: option['lead_days'].to_i)
+      end
+    end
+    lines << I18n.t('catalog.cart.summary_address', address: Catalog.format_address(cart.delivery_address)) if cart.delivery_address
+    lines
+  end
+
+  def payment_line
+    return unless cart.payment_method
+
+    method = I18n.t("catalog.payment_methods.#{cart.payment_method}")
+    method = I18n.t('catalog.cart.summary_change_for', method: method, amount: Catalog.format_price(cart.change_for)) if cart.change_for
+    I18n.t(cart.pay_on_delivery ? 'catalog.cart.summary_payment_on_delivery' : 'catalog.cart.summary_payment', method: method)
+  end
+
+  def validate_quantity!(variant, quantity, replacing: nil)
+    name = variant.display_name
+    raise cart_error(:unavailable, name: name) unless variant.active && variant.product.active
+    raise cart_error(:whole_quantity, name: name) if variant.product.sale_method == 'unit' && quantity.frac.nonzero?
+    raise cart_error(:quantity_limit, limit: MAX_QUANTITY) if quantity > MAX_QUANTITY
+
+    validate_stock!(variant, quantity, replacing) if added_by == 'ai'
+  end
+
+  # Counts the units of the variant already in the cart, offered with any product.
+  def validate_stock!(variant, quantity, replacing)
+    available = variant.available_quantity
+    return if available.nil?
+
+    in_cart = cart.items.select { |item| item.variant_id == variant.id && item != replacing }.sum(&:quantity)
+    return if in_cart + quantity <= available
+
+    left = [available - in_cart, 0].max
+    raise cart_error(:not_enough_stock, name: variant.display_name, available: ActiveSupport::NumberHelper.number_to_rounded(
+      left, precision: 3, strip_insignificant_zeros: true
+    ))
+  end
+
+  def cart_error(reason, **details)
+    CustomExceptions::Catalog::CartError.new(reason: reason, **details)
+  end
+
+  # Keeps services, then essentials, then add-ons when there is nothing to compare: products not embedded, or the provider is down.
+  def rank_by_conversation(candidates)
+    product_ids = candidates.map { |suggestion| suggestion[:product].id }
+    return candidates if candidates.size <= MAX_SUGGESTIONS || !Catalog::Product.where(id: product_ids).where.not(embedding: nil).exists?
+
+    vector = conversation_vector
+    return candidates if vector.blank?
+
+    ranked_ids = Catalog::Product.where(id: product_ids).nearest_neighbors(:embedding, vector, distance: 'cosine').pluck(:id)
+    candidates.sort_by.with_index { |suggestion, index| [ranked_ids.index(suggestion[:product].id) || ranked_ids.size, index] }
+  end
+
+  # What was said lately, embedded once per new message.
+  def conversation_vector
+    messages = conversation.messages.where(message_type: %i[incoming outgoing], private: false).where.not(content: [nil, ''])
+                           .reorder(id: :desc).limit(CONVERSATION_MESSAGES_FOR_RANKING).to_a
+    return if messages.empty?
+
+    Rails.cache.fetch(['catalog_cart_conversation_embedding', conversation.id, messages.first.id], expires_in: CONVERSATION_EMBEDDING_TTL) do
+      Cosmos::Llm::EmbeddingService.new(account: conversation.account).get_embedding(messages.reverse.map(&:content).join("\n"))
+    end
+  rescue Cosmos::Llm::EmbeddingService::EmbeddingsError
+    nil
+  end
 
   def suggestion_for(variant, parent_item)
     product = parent_item&.variant&.product

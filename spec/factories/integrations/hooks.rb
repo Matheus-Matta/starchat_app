@@ -22,6 +22,11 @@ FactoryBot.define do
       settings { { project_id: 'test', credentials: {} } }
     end
 
+    trait :mercado_pago do
+      app_id { 'mercado_pago' }
+      settings { { access_token: 'APP_USR-token', webhook_secret: 'mp-secret' } }
+    end
+
     trait :openai do
       app_id { 'openai' }
       settings { { api_key: 'api_key' } }

@@ -1,11 +1,12 @@
 <script setup>
-import { computed, h, ref, onMounted } from 'vue';
+import { computed, h, ref, onMounted, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRoute } from 'vue-router';
 import { picoSearch } from '@chatwoot/pico-search';
 import { useStore, useMapGetter } from 'dashboard/composables/store';
 import { useAlert } from 'dashboard/composables';
 import { useUISettings } from 'dashboard/composables/useUISettings';
+import { useAbortableRequest } from 'dashboard/composables/useAbortableRequest';
 import { useMessageFormatter } from 'shared/composables/useMessageFormatter';
 import Button from 'dashboard/components-next/button/Button.vue';
 import Input from 'dashboard/components-next/input/Input.vue';
@@ -136,7 +137,7 @@ const deleteScenario = async id => {
 // TODO: Add bulk delete endpoint
 const bulkDeleteScenarios = async ids => {
   const idsArray = ids || Array.from(bulkSelectedIds.value);
-  await Promise.all(
+  const results = await Promise.allSettled(
     idsArray.map(id =>
       store.dispatch('cosmosScenarios/delete', {
         id,
@@ -144,8 +145,18 @@ const bulkDeleteScenarios = async ids => {
       })
     )
   );
-  bulkSelectedIds.value = new Set();
-  useAlert(t('COSMOS.ASSISTANTS.SCENARIOS.API.DELETE.SUCCESS'));
+  // Scenarios that could not be deleted stay selected, so the user can retry them.
+  const failedIds = idsArray.filter(
+    (_id, index) => results[index].status === 'rejected'
+  );
+  bulkSelectedIds.value = new Set(failedIds);
+  useAlert(
+    t(
+      failedIds.length
+        ? 'COSMOS.ASSISTANTS.SCENARIOS.API.DELETE.ERROR'
+        : 'COSMOS.ASSISTANTS.SCENARIOS.API.DELETE.SUCCESS'
+    )
+  );
 };
 
 const addScenario = async scenario => {
@@ -181,12 +192,18 @@ const addAllExampleScenarios = async () => {
   }
 };
 
-onMounted(() => {
-  store.dispatch('cosmosScenarios/get', {
-    assistantId: assistantId.value,
-  });
-  store.dispatch('cosmosTools/getTools');
-});
+// Switching assistants cancels the previous fetch so its reply can't
+// overwrite the new assistant's scenarios.
+const { run: runScenariosRequest } = useAbortableRequest();
+watch(
+  assistantId,
+  id =>
+    runScenariosRequest(signal =>
+      store.dispatch('cosmosScenarios/get', { assistantId: id, signal })
+    ),
+  { immediate: true }
+);
+onMounted(() => store.dispatch('cosmosTools/getTools'));
 </script>
 
 <template>

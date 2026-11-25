@@ -15,9 +15,7 @@ class Cosmos::Assistant::InstrumentationAttributeProvider
     attributes = {
       format(ATTR_LANGFUSE_OBSERVATION_METADATA, 'generation_stage') => generation_stage(message)
     }
-    if @service.send(:message_burst_protection_active?)
-      attributes[format(ATTR_LANGFUSE_OBSERVATION_METADATA, 'discarded')] = @service.send(:newer_customer_message_arrived?).to_s
-    end
+    attributes[format(ATTR_LANGFUSE_OBSERVATION_METADATA, 'discarded')] = @service.send(:newer_customer_message_arrived?).to_s if @service.send(:message_burst_protection_active?)
     attributes
   end
 

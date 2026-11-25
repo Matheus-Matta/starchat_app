@@ -6,8 +6,14 @@ class Api::V1::Accounts::Catalog::ProductsController < Api::V1::Accounts::Catalo
                                        :destroy_variant_image]
 
   def index
-    @products = filtered_products.includes(:category, :brand, { variants: { image_attachment: :blob } }, images_attachments: :blob)
-                                 .ordered.page(params[:page] || 1).per(RESULTS_PER_PAGE)
+    products = if params[:q].present?
+                 Catalog::ProductSearchService.new(account: Current.account, query: params[:q], products: filtered_products).perform
+               else
+                 filtered_products.ordered
+               end
+    @products = products.includes(:category, :brand, { variants: { image_attachment: :blob } }, { kit_components: :variant },
+                                  images_attachments: :blob)
+                        .page(params[:page] || 1).per(RESULTS_PER_PAGE)
   end
 
   def show; end
@@ -82,7 +88,6 @@ class Api::V1::Accounts::Catalog::ProductsController < Api::V1::Accounts::Catalo
     products = Current.account.catalog_products
     products = products.services if params[:kind] == 'services'
     products = products.goods if params[:kind] == 'goods'
-    products = products.search(params[:q]) if params[:q].present?
     products = products.where(category_id: Catalog::Category.with_descendant_ids([params[:category_id].to_i])) if params[:category_id].present?
     products = products.where(active: ActiveModel::Type::Boolean.new.cast(params[:active])) if params.key?(:active)
     products

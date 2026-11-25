@@ -87,7 +87,7 @@ class Api::V1::Accounts::Cosmos::AssistantsController < Api::V1::Accounts::BaseC
   end
 
   def cached_or_generated_summary(window, stats)
-    cache_key = summary_cache_key(window.range)
+    cache_key = summary_cache_key(window)
     cached = Rails.cache.read(cache_key)
     return cached if cached
 
@@ -114,8 +114,8 @@ class Api::V1::Accounts::Cosmos::AssistantsController < Api::V1::Accounts::BaseC
     ).to_h.deep_symbolize_keys
   end
 
-  def summary_cache_key(range)
-    "cosmos_overview_summary/#{@assistant.id}/#{Current.user.id}/#{range}/#{Date.current}"
+  def summary_cache_key(window)
+    "cosmos_overview_summary/#{@assistant.id}/#{Current.user.id}/#{window.range}/#{window.timezone}/#{Date.current}"
   end
 
   def set_assistant
@@ -130,18 +130,21 @@ class Api::V1::Accounts::Cosmos::AssistantsController < Api::V1::Accounts::BaseC
     config_attributes = [
       :product_name, :feature_faq, :feature_memory, :feature_citation,
       :welcome_message, :handoff_message, :resolution_message,
-      :instructions, :temperature, :auto_resolve_mode, :response_window
+      :instructions, :temperature, :auto_resolve_mode, :response_window,
+      :feature_supervision, :feature_auto_reply_suggestion,
+      *Cosmos::Assistant::SUPERVISION_OPTIONS.map(&:to_sym)
     ]
     if Current.account.feature_enabled?('cosmos_integration_v2')
       config_attributes += [:auto_resolve_after, :send_inactivity_resolution_message]
+      config_attributes << :feature_catalog_sales if Current.account.feature_enabled?('catalog')
     end
-    config_attributes << :feature_catalog_sales if Current.account.feature_enabled?('catalog')
 
     permitted = params.require(:assistant).permit(
       :name, :description,
       config: config_attributes,
       response_guidelines: [],
-      guardrails: []
+      guardrails: [],
+      supervision_rules: []
     )
 
     permit_audience_config(permitted)

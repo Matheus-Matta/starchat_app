@@ -1,0 +1,69 @@
+tags:
+- Catalog Freight
+operationId: list-catalog-freight_tables
+summary: List Freight tables
+security:
+- userApiKey: []
+description: Freight tables of the catalog. Agents can read; only administrators change it.
+responses:
+  '200':
+    description: Success
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            payload:
+              type: array
+              items:
+                type: object
+                properties:
+                  id: &id001
+                    type: integer
+                  name: &id003
+                    type: string
+                  kind:
+                    type: string
+                    enum:
+                    - zip_range
+                    - distance
+                  lead_days: *id001
+                  origin_zip:
+                    type: string
+                    nullable: true
+                  price_per_km:
+                    type: string
+                    description: Decimal as a string, e.g. "2499.00"
+                    nullable: true
+                  fixed_fee: &id002
+                    type: string
+                    description: Decimal as a string, e.g. "2499.00"
+                  min_value: *id002
+                  max_distance_km:
+                    type: string
+                    description: Decimal as a string, e.g. "2499.00"
+                    nullable: true
+                  position: *id001
+                  active:
+                    type: boolean
+                  zip_ranges:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        id: *id001
+                        zip_start: *id003
+                        zip_end: *id003
+                        value: *id002
+                        lead_days:
+                          type: integer
+                          nullable: true
+                        label:
+                          type: string
+                          nullable: true
+  '401':
+    description: Unauthorized
+    content:
+      application/json:
+        schema:
+          $ref: '#/components/schemas/bad_request_error'
