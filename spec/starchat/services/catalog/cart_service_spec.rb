@@ -1,7 +1,7 @@
 require 'rails_helper'
 
-RSpec.describe Catalog::CartService do
-  subject(:service) { described_class.new(conversation: conversation, added_by: 'agent') }
+RSpec.describe 'Catalog::CartService' do
+  subject(:service) { Catalog::CartService.new(conversation: conversation, added_by: 'agent') }
 
   let(:account) { create(:account) }
   let(:conversation) { create(:conversation, account: account) }
@@ -15,7 +15,7 @@ RSpec.describe Catalog::CartService do
 
   it 'keeps one open cart per conversation and merges repeated items' do
     service.add_item(variant: sofa.default_variant)
-    described_class.new(conversation: conversation, added_by: 'ai').add_item(variant: sofa.default_variant, quantity: 2)
+    Catalog::CartService.new(conversation: conversation, added_by: 'ai').add_item(variant: sofa.default_variant, quantity: 2)
 
     expect(Catalog::Cart.where(conversation: conversation).count).to eq(1)
     expect(service.cart.items.reload.sole.quantity).to eq(3)
@@ -56,7 +56,7 @@ RSpec.describe Catalog::CartService do
   end
 
   describe 'limits' do
-    let(:ai_service) { described_class.new(conversation: conversation, added_by: 'ai') }
+    let(:ai_service) { Catalog::CartService.new(conversation: conversation, added_by: 'ai') }
     let(:chair) { account.catalog_products.create!(name: 'Chair', variants_attributes: [{ sku: 'CHAIR', price: 100, stock_quantity: 3 }]) }
 
     it 'refuses quantities the product cannot be sold in' do
@@ -66,8 +66,8 @@ RSpec.describe Catalog::CartService do
         .to raise_error(an_object_having_attributes(message: 'The quantity must be greater than zero'))
       expect { service.add_item(variant: variant, quantity: '1.5') }
         .to raise_error(an_object_having_attributes(message: 'Sofa is sold by the unit, so the quantity must be a whole number'))
-      expect { service.add_item(variant: variant, quantity: described_class::MAX_QUANTITY + 1) }
-        .to raise_error(an_object_having_attributes(message: "At most #{described_class::MAX_QUANTITY} units of an item per cart"))
+      expect { service.add_item(variant: variant, quantity: Catalog::CartService::MAX_QUANTITY + 1) }
+        .to raise_error(an_object_having_attributes(message: "At most #{Catalog::CartService::MAX_QUANTITY} units of an item per cart"))
     end
 
     it 'refuses products that are no longer for sale' do
@@ -95,7 +95,7 @@ RSpec.describe Catalog::CartService do
     end
 
     it 'caps the number of items in the cart' do
-      stub_const("#{described_class}::MAX_ITEMS", 1)
+      stub_const('Catalog::CartService::MAX_ITEMS', 1)
       service.add_item(variant: sofa.default_variant)
 
       expect { service.add_item(variant: chair.default_variant) }
