@@ -29,10 +29,10 @@ class Cosmos::Supervision::AutoReplySuggestionJob < ApplicationJob
     # Each draft uses a Cosmos response credit.
     return false unless message.inbox.cosmos_active?
 
-    latest_public_message(conversation)&.id == message.id
+    latest_public_message_id(conversation) == message.id
   end
 
-  def latest_public_message(conversation)
-    conversation.messages.where(message_type: [:incoming, :outgoing], private: false).reorder(id: :desc).first
+  def latest_public_message_id(conversation)
+    conversation.messages.where(message_type: [:incoming, :outgoing], private: false).reorder(created_at: :desc, id: :desc).pick(:id)
   end
 end

@@ -30,6 +30,23 @@ RSpec.describe Catalog::MercadoPagoPaymentJob do
     expect(conversation.messages.outgoing.last.content).to eq('We received your payment of R$ 2.000,00 for order #1. Thank you!')
   end
 
+  it 'rolls back the payment if saving the customer confirmation fails, then registers it once on retry' do
+    allow(Account).to receive(:find).with(account.id).and_return(account)
+    allow(account.catalog_orders).to receive(:find_by).with(id: order.id).and_return(order)
+    allow(order).to receive(:conversation).and_return(conversation)
+    allow(conversation.messages).to receive(:create!).and_raise(ActiveRecord::RecordInvalid.new(Message.new))
+
+    expect { described_class.perform_now(account.id, 'ORD01') }.to raise_error(ActiveRecord::RecordInvalid)
+    expect(order.reload.paid_amount).to eq(0)
+    expect(order.payments).to be_empty
+
+    allow(conversation.messages).to receive(:create!).and_call_original
+    2.times { described_class.perform_now(account.id, 'ORD01') }
+
+    expect(order.reload.payments.sole.amount).to eq(2000)
+    expect(conversation.messages.outgoing.count).to eq(1)
+  end
+
   it 'ignores an external reference with trailing data after a valid order ID' do
     mp_order[:external_reference] = "starchats-order-#{order.id}-legacy"
 

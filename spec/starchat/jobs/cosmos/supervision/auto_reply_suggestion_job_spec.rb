@@ -29,6 +29,15 @@ RSpec.describe Cosmos::Supervision::AutoReplySuggestionJob, type: :job do
     expect(agent.copilot_threads).to be_empty
   end
 
+  it 'uses message chronology when an older customer message arrives late' do
+    older_message = create(:message, account: account, inbox: inbox, conversation: conversation, message_type: :incoming,
+                                     content: 'An older message', created_at: message.created_at - 1.minute)
+
+    expect { described_class.perform_now(older_message) }.not_to have_enqueued_job(Cosmos::Copilot::ReplySuggestionJob)
+    expect { described_class.perform_now(message) }.to have_enqueued_job(Cosmos::Copilot::ReplySuggestionJob)
+    expect(agent.copilot_threads.sole.conversation).to eq(conversation)
+  end
+
   it 'skips a conversation nobody is assigned to anymore' do
     conversation.update!(assignee: nil)
 

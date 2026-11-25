@@ -24,25 +24,30 @@ class Catalog::MercadoPagoPaymentJob < ApplicationJob
   def register(order, payment)
     reference = "Mercado Pago #{payment['id']}"
     amount = (payment['paid_amount'] || payment['amount']).to_d
-    order.with_lock do
-      return if order.payments.exists?(reference: reference)
+    registered = order.with_lock do
+      next false if order.payments.exists?(reference: reference)
 
       Catalog::OrderService.new(order: order).add_payment(
         payment_method: PAYMENT_METHODS.fetch(payment.dig('payment_method', 'type'), 'other'), amount: amount.to_s, reference: reference
       )
+      notify_customer(order, amount)
+      true
     end
-    notify(order, amount)
+    return unless registered
+
+    I18n.with_locale(order.account.locale) do
+      activity(order, I18n.t('catalog.checkout.activity.paid', number: order.number, amount: Catalog.format_price(amount)))
+    end
   rescue CustomExceptions::Catalog::OrderError => e
     activity(order, I18n.t('catalog.checkout.activity.not_registered', id: payment['id'], number: order.number, reason: e.message))
   end
 
-  def notify(order, amount)
+  def notify_customer(order, amount)
     conversation = order.conversation
     return unless conversation
 
     I18n.with_locale(order.account.locale) do
       amount = Catalog.format_price(amount)
-      activity(order, I18n.t('catalog.checkout.activity.paid', number: order.number, amount: amount))
       conversation.messages.create!(message_type: :outgoing, account_id: order.account_id, inbox_id: conversation.inbox_id,
                                     content: I18n.t('catalog.checkout.paid_message', number: order.number, amount: amount))
     end
