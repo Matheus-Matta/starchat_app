@@ -2,7 +2,8 @@ class Cosmos::LabelSuggestionService < Cosmos::BaseTaskService
   pattr_initialize [:account!, :conversation_display_id!]
 
   def perform
-    # Check cache first
+    return { error: I18n.t('cosmos.disabled'), error_code: 403 } unless cosmos_tasks_enabled?
+
     cached_response = read_from_cache
     return cached_response if cached_response.present?
 
@@ -34,19 +35,18 @@ class Cosmos::LabelSuggestionService < Cosmos::BaseTaskService
   def cache_key
     return nil unless conversation
 
-    format(
-      ::Redis::Alfred::OPENAI_CONVERSATION_KEY,
-      event_name: 'label_suggestion',
-      conversation_id: conversation.id,
-      updated_at: conversation.last_activity_at.to_i
-    )
+    labels_digest = Digest::SHA256.hexdigest(label_titles.to_json)
+    "COSMOS_LABEL_SUGGESTION::#{conversation.id}::#{conversation.last_activity_at.to_f}::#{labels_digest}"
   end
 
   def read_from_cache
     return nil unless cache_key
 
     cached = Redis::Alfred.get(cache_key)
-    JSON.parse(cached, symbolize_names: true) if cached.present?
+    return if cached.blank?
+
+    result = JSON.parse(cached, symbolize_names: true)
+    result if result.is_a?(Hash) && result[:message].is_a?(String)
   rescue JSON::ParserError
     nil
   end
@@ -58,12 +58,16 @@ class Cosmos::LabelSuggestionService < Cosmos::BaseTaskService
   def labels_with_messages
     return nil unless valid_conversation?(conversation)
 
-    labels = account.labels.pluck(:title).join(', ')
+    labels = label_titles.join(', ')
     messages = format_messages_as_string(start_from: labels.length)
 
     return nil if messages.blank? || labels.blank?
 
     "Messages:\n#{messages}\nLabels:\n#{labels}"
+  end
+
+  def label_titles
+    @label_titles ||= account.labels.order(:title).pluck(:title)
   end
 
   def format_messages_as_string(start_from: 0)

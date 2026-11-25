@@ -9,12 +9,11 @@ class Catalog::OrderCreationService
   pattr_initialize [:cart!, :source!, { user: nil }]
 
   def perform
-    raise CustomExceptions::Catalog::OrderError.new(reason: :empty_cart) if cart.items.empty?
-
     order = Catalog::Order.transaction do
       # Two requests closing the same cart at once: the second finds it closed.
       cart.lock!
       raise CustomExceptions::Catalog::OrderError.new(reason: :cart_closed) unless cart.status == 'open'
+      raise CustomExceptions::Catalog::OrderError.new(reason: :empty_cart) if cart.items.empty?
 
       cart.account.catalog_orders.create!(order_attributes).tap do |created|
         copy_items(created)

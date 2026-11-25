@@ -4,9 +4,9 @@ plugins:
   - rubocop-rspec
   - rubocop-factory_bot
 
-# require:
-#   - ./rubocop/use_from_email.rb
-#   - ./rubocop/custom_cop_location.rb
+require:
+  - ./rubocop/attachment_download.rb
+  - ./rubocop/one_class_per_file.rb
 
 Layout/LineLength:
   Max: 150

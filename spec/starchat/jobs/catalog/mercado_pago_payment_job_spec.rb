@@ -30,6 +30,13 @@ RSpec.describe Catalog::MercadoPagoPaymentJob do
     expect(conversation.messages.outgoing.last.content).to eq('We received your payment of R$ 2.000,00 for order #1. Thank you!')
   end
 
+  it 'ignores an external reference with trailing data after a valid order ID' do
+    mp_order[:external_reference] = "starchats-order-#{order.id}-legacy"
+
+    expect { described_class.perform_now(account.id, 'ORD01') }.not_to change(order.payments, :count)
+    expect(order.reload.paid_amount).to eq(0)
+  end
+
   it 'ignores payments that are not accredited' do
     payment.merge!(status: 'action_required', status_detail: 'waiting_transfer')
 

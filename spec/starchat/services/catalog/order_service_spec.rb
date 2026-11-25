@@ -32,6 +32,42 @@ RSpec.describe Catalog::OrderService do
     expect(order.history.pluck('event')).to eq(%w[created confirmed cancelled])
   end
 
+  it 'rejects a second confirmation from a request that loaded the open order earlier' do
+    stale_service = described_class.new(order: Catalog::Order.find(order.id), user: agent)
+    service.confirm
+
+    expect { stale_service.confirm }.to raise_error(CustomExceptions::Catalog::OrderError)
+    expect(chair.default_variant.reload.stock_quantity).to eq(5)
+    expect(order.reload.history.pluck('event')).to eq(%w[created confirmed])
+  end
+
+  it 'restores stock only once for repeated cancellation' do
+    service.confirm
+    stale_service = described_class.new(order: Catalog::Order.find(order.id), user: agent)
+    service.cancel(nil)
+
+    expect { stale_service.cancel(nil) }.to raise_error(CustomExceptions::Catalog::OrderError)
+    expect(chair.default_variant.reload.stock_quantity).to eq(10)
+  end
+
+  it 'rejects a payment from a request that loaded the order before cancellation' do
+    stale_service = described_class.new(order: Catalog::Order.find(order.id), user: agent)
+    service.cancel(nil)
+
+    expect { stale_service.add_payment(payment_method: 'pix', amount: '50') }.to raise_error(CustomExceptions::Catalog::OrderError)
+    expect(order.payments).to be_empty
+  end
+
+  it 'deducts a removed payment only once when another payment still exists' do
+    first = service.add_payment(payment_method: 'pix', amount: '50')
+    stale_payment = order.payments.find(first.id)
+    service.add_payment(payment_method: 'cash', amount: '100')
+    service.remove_payment(first)
+
+    expect { service.remove_payment(stale_payment) }.to raise_error(ActiveRecord::RecordNotFound)
+    expect(order.reload.paid_amount).to eq(100)
+  end
+
   it 'leaves the stock alone when an open order is cancelled' do
     service.cancel(nil)
 

@@ -46,7 +46,7 @@ class Cosmos::Supervision::MessageReviewService < Cosmos::BaseTaskService
   def system_prompt
     <<~PROMPT
       You supervise the human support agents of a company. You receive the company's supervision rules,
-      the latest messages of a conversation and the agent message to review, which is the last one.
+      the latest messages of a conversation and the agent message to review in a separate section.
 
       Check only the agent message to review, using the earlier messages as context.
       A rule is broken only when the message clearly goes against it. Do not flag style preferences the
@@ -109,7 +109,7 @@ class Cosmos::Supervision::MessageReviewService < Cosmos::BaseTaskService
 
   def transcript
     conversation.messages.where(message_type: [:incoming, :outgoing], private: false)
-                .where(id: ..message.id).reorder(id: :desc).limit(CONTEXT_MESSAGES).to_a.reverse
+                .where('id < ?', message.id).reorder(id: :desc).limit(CONTEXT_MESSAGES).includes(:sender).to_a.reverse
                 .map { |item| "#{sender_label(item)}: #{item.content}" }.join("\n")
   end
 

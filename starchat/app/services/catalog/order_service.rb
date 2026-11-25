@@ -13,26 +13,26 @@ class Catalog::OrderService
   pattr_initialize [:order!, { user: nil }]
 
   def confirm
-    raise order_error(:not_open) unless order.status == 'open'
+    order.with_lock do
+      raise order_error(:not_open) unless order.status == 'open'
 
-    Catalog::Order.transaction do
       move_stock(-1)
       order.update!(status: 'confirmed', confirmed_at: Time.current, history: order.history + [event('confirmed')])
     end
   end
 
   def advance(step)
-    raise order_error(:invalid_step) unless step_allowed?(step)
+    order.with_lock do
+      raise order_error(:invalid_step) unless step_allowed?(step)
 
-    order.update!(:fulfillment_status => step, STEP_TIMESTAMPS.fetch(step) => Time.current, :history => order.history + [event(step)])
+      order.update!(:fulfillment_status => step, STEP_TIMESTAMPS.fetch(step) => Time.current, :history => order.history + [event(step)])
+    end
   end
 
   # A payment can't go past what is left to pay; in cash the rest of what was handed over is change.
   def add_payment(payment_method:, amount:, tendered_amount: nil, reference: nil, receipt: nil)
-    raise order_error(:cancelled) if order.status == 'cancelled'
-
-    Catalog::Order.transaction do
-      order.lock!
+    order.with_lock do
+      raise order_error(:cancelled) if order.status == 'cancelled'
       raise order_error(:overpaid, balance: Catalog.format_price(order.balance_due)) if amount.to_d > order.balance_due
 
       payment = order.payments.create!(payment_method: payment_method, amount: amount, tendered_amount: tendered_amount.presence,
@@ -43,11 +43,10 @@ class Catalog::OrderService
   end
 
   def remove_payment(payment)
-    raise order_error(:cancelled) if order.status == 'cancelled'
+    order.with_lock do
+      raise order_error(:cancelled) if order.status == 'cancelled'
 
-    Catalog::Order.transaction do
-      order.lock!
-      payment.destroy!
+      payment.reload.destroy!
       order.update!(paid_amount: order.paid_amount - payment.amount,
                     history: order.history + [event('payment_removed', detail: payment_detail(payment))])
     end
@@ -65,15 +64,17 @@ class Catalog::OrderService
 
   # Discount changes the total, so it only changes while the order is open; notes always can.
   def update_details(attributes)
-    raise order_error(:locked) if attributes.key?(:discount) && order.status != 'open'
+    order.with_lock do
+      raise order_error(:locked) if attributes.key?(:discount) && order.status != 'open'
 
-    order.update!(attributes)
+      order.update!(attributes)
+    end
   end
 
   def cancel(reason)
-    raise order_error(:not_cancellable) if order.status == 'cancelled' || %w[delivered picked_up].include?(order.fulfillment_status)
+    order.with_lock do
+      raise order_error(:not_cancellable) if order.status == 'cancelled' || %w[delivered picked_up].include?(order.fulfillment_status)
 
-    Catalog::Order.transaction do
       move_stock(1) if order.confirmed_at
       order.update!(status: 'cancelled', cancelled_at: Time.current, cancel_reason: reason.presence,
                     history: order.history + [event('cancelled', detail: reason.presence)])

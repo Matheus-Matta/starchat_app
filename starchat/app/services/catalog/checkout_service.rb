@@ -3,6 +3,7 @@
 # payment comes back through the Mercado Pago order webhook (Catalog::MercadoPagoPaymentJob).
 class Catalog::CheckoutService
   EXTERNAL_REFERENCE_PREFIX = 'starchats-order-'.freeze
+  ORDER_REFERENCE_PATTERN = /\A#{EXTERNAL_REFERENCE_PREFIX}([1-9][0-9]*)\z/
   # Each option shows only its payment types on the checkout; Pix is a bank transfer there.
   EXCLUDED_PAYMENT_TYPES = {
     'pix' => %w[credit_card debit_card ticket atm prepaid_card],
@@ -24,7 +25,8 @@ class Catalog::CheckoutService
   end
 
   def self.order_id_from(external_reference)
-    external_reference.to_s.delete_prefix(EXTERNAL_REFERENCE_PREFIX).to_i if external_reference.to_s.start_with?(EXTERNAL_REFERENCE_PREFIX)
+    match = ORDER_REFERENCE_PATTERN.match(external_reference.to_s)
+    match[1].to_i if match
   end
 
   private

@@ -27,8 +27,10 @@ RSpec.describe Cosmos::Supervision::MessageReviewService do
 
     expect(service).to have_received(:make_api_call) do |args|
       expect(args[:feature]).to eq('supervision')
-      expect(args[:messages].last[:content]).to include('- Never promise a delivery date', 'Customer: When does my order arrive?',
-                                                        'Agent (Bruno): It arrives tomorrow', '# Agent message to review')
+      prompt = args[:messages].last[:content]
+      expect(prompt).to include('- Never promise a delivery date', 'Customer: When does my order arrive?',
+                                "# Agent message to review\n#{message.content}")
+      expect(prompt.scan(message.content).size).to eq(1)
     end
   end
 

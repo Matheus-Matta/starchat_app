@@ -131,7 +131,7 @@ RSpec.describe Cosmos::LabelSuggestionService do
         service.perform
       end
 
-      it 'returns nil for invalid cached JSON' do
+      it 'regenerates the suggestion for invalid cached JSON' do
         # Set invalid JSON in cache
         cache_key = service.send(:cache_key)
         Redis::Alfred.set(cache_key, 'invalid json')
@@ -140,6 +140,32 @@ RSpec.describe Cosmos::LabelSuggestionService do
 
         # Should make API call since cache read failed
         expect(result[:message]).to eq('bug, feature-request')
+      end
+
+      it 'regenerates a suggestion after the labels change without a new message' do
+        service.perform
+        label2.update!(title: 'billing')
+        allow(mock_response).to receive(:content).and_return('bug, billing')
+
+        result = described_class.new(account: account, conversation_display_id: conversation.display_id).perform
+
+        expect(result[:message]).to eq('bug, billing')
+        expect(mock_chat).to have_received(:ask).twice
+      end
+
+      it 'discards cached JSON with an unexpected shape' do
+        Redis::Alfred.set(service.send(:cache_key), '[123]')
+
+        expect(service.perform[:message]).to eq('bug, feature-request')
+        expect(mock_chat).to have_received(:ask).once
+      end
+
+      it 'rejects cached suggestions when tasks are disabled' do
+        service.perform
+        allow(account).to receive(:feature_enabled?).with('cosmos_tasks').and_return(false)
+
+        expect(service.perform).to include(error_code: 403)
+        expect(mock_chat).to have_received(:ask).once
       end
 
       it 'does not cache error responses' do
