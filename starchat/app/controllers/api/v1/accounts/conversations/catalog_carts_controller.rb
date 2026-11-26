@@ -37,9 +37,7 @@ class Api::V1::Accounts::Conversations::CatalogCartsController < Api::V1::Accoun
     whole_catalog = ActiveModel::Type::Boolean.new.cast(params[:whole_catalog])
     Catalog::ProductMessageService.new(conversation: @conversation, variants: variants, sender: Current.user, text: params[:text],
                                        whole_catalog: whole_catalog).perform
-    if Current.account.catalog_send_product_photos && !whole_catalog
-      variants.each { |variant| Catalog::ProductPhotosService.new(conversation: @conversation, variant: variant, sender: Current.user).perform }
-    end
+    variants.each { |variant| Catalog::ProductPhotosService.new(conversation: @conversation, variant: variant, sender: Current.user).perform } if Current.account.catalog_send_product_photos && !whole_catalog
     head :ok
   rescue ArgumentError => e
     render json: { error: e.message }, status: :unprocessable_entity
@@ -73,7 +71,7 @@ class Api::V1::Accounts::Conversations::CatalogCartsController < Api::V1::Accoun
   end
 
   def close
-    cart_service.cart.update!(status: 'closed')
+    Catalog::Cart.open_for(@conversation)&.update!(status: 'closed')
     render_cart
   end
 
@@ -90,6 +88,7 @@ class Api::V1::Accounts::Conversations::CatalogCartsController < Api::V1::Accoun
   end
 
   def fetch_item
-    @item = cart_service.cart.items.find(params[:item_id])
+    cart = Catalog::Cart.open_for(@conversation) || raise(ActiveRecord::RecordNotFound)
+    @item = cart.items.find(params[:item_id])
   end
 end

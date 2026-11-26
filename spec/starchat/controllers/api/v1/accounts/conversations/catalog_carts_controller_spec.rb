@@ -22,6 +22,23 @@ RSpec.describe 'Conversation catalog cart API', type: :request do
     expect(response.parsed_body).to be_nil
   end
 
+  it 'does not create a cart when closing a conversation cart that is already absent' do
+    expect { post "#{cart_url}/close", headers: agent.create_new_auth_token }.not_to change(Catalog::Cart, :count)
+
+    expect(response.parsed_body).to be_nil
+  end
+
+  it 'does not create a cart when removing an item from an already closed cart' do
+    service = Catalog::CartService.new(conversation: conversation, added_by: 'agent')
+    item = service.add_item(variant: sofa.default_variant)
+    service.cart.update!(status: 'closed')
+
+    expect { delete "#{cart_url}/items/#{item.id}", headers: agent.create_new_auth_token }.not_to change(Catalog::Cart, :count)
+
+    expect(response).to have_http_status(:not_found)
+    expect(item.reload.quantity).to eq(1)
+  end
+
   it 'adds products, offers what goes with them and adds the offer under its product' do
     post "#{cart_url}/items", params: { variant_id: sofa.default_variant.id }, headers: agent.create_new_auth_token, as: :json
     cart = response.parsed_body

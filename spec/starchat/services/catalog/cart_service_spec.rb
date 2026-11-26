@@ -21,6 +21,52 @@ RSpec.describe 'Catalog::CartService' do
     expect(service.cart.items.reload.sole.quantity).to eq(3)
   end
 
+  it 'reuses the cart when another request creates it after the initial lookup' do
+    existing = service.cart
+    allow(Catalog::Cart).to receive(:open_for).with(conversation).and_return(nil)
+    concurrent_service = Catalog::CartService.new(conversation: conversation, added_by: 'agent')
+
+    expect(concurrent_service.cart).to eq(existing)
+    expect(Catalog::Cart.where(conversation: conversation).count).to eq(1)
+  end
+
+  it 'merges an addition made after another request loaded the empty cart' do
+    stale_service = Catalog::CartService.new(conversation: conversation, added_by: 'agent')
+    stale_service.cart.items.load
+    service.add_item(variant: sofa.default_variant)
+
+    stale_service.add_item(variant: sofa.default_variant, quantity: 2)
+
+    expect(service.cart.items.reload.sole.quantity).to eq(3)
+  end
+
+  it 'rejects writes from a request that loaded the cart before it became an order' do
+    item = service.add_item(variant: sofa.default_variant)
+    cart = service.cart
+    Catalog::OrderCreationService.new(cart: Catalog::Cart.find(cart.id), source: 'agent').perform
+
+    expect { service.update_quantity(item, 2) }.to raise_error(CustomExceptions::Catalog::OrderError)
+    expect { service.choose_payment(payment_method: 'cash') }.to raise_error(CustomExceptions::Catalog::OrderError)
+    expect(cart.reload.payment_method).to be_nil
+    expect(item.reload.quantity).to eq(1)
+  end
+
+  it 'invalidates checkout in the same transaction as an item change' do
+    item = service.add_item(variant: sofa.default_variant)
+    cart = service.cart
+    cart.update!(checkout_step: 'payment')
+
+    Catalog::Cart.transaction(requires_new: true) do
+      service.update_quantity(item, 2)
+
+      expect(Catalog::Cart.find(cart.id).checkout_step).to be_nil
+      raise ActiveRecord::Rollback
+    end
+
+    expect(cart.reload.checkout_step).to eq('payment')
+    expect(item.reload.quantity).to eq(1)
+  end
+
   it 'prices and labels an item offered with a product by its rule' do
     product_item = service.add_item(variant: sofa.default_variant)
     service_item = service.add_item(variant: assembly.default_variant, parent_item: product_item)

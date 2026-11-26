@@ -79,6 +79,20 @@ RSpec.describe 'Cosmos catalog sales tools' do
     expect(Catalog::Cart.open_for(conversation).items.first.added_by).to eq('ai')
   end
 
+  it 'sets the same total quantity on repeated tool calls and reports the restarted checkout' do
+    service = Catalog::CartService.new(conversation: conversation, added_by: 'agent')
+    service.add_item(variant: gray)
+    service.cart.update!(checkout_step: 'payment')
+    tool = Cosmos::Tools::AddToCartTool.new(assistant)
+
+    first_reply = JSON.parse(tool.perform(tool_context, variant_id: gray.id, quantity: 2))
+    second_reply = JSON.parse(tool.perform(tool_context, variant_id: gray.id, quantity: 2))
+
+    expect(first_reply['checkout_step']).to eq('shopping')
+    expect(second_reply['items'].sole['quantity']).to eq('2.0')
+    expect(service.cart.items.reload.sole.quantity).to eq(2)
+  end
+
   it 'sends products to the customer as the assistant, leaving out what is not for sale or out of stock' do
     blue = sofa.variants.find_by(sku: 'SOFA-B')
     result = Cosmos::Tools::SendProductsTool.new(assistant).perform(tool_context, variant_ids: "#{gray.id}, #{blue.id}, 0", message: 'Our sofas')

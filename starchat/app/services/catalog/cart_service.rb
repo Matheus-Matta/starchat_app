@@ -11,48 +11,52 @@ class Catalog::CartService
   pattr_initialize [:conversation!, :added_by!]
 
   def cart
-    @cart ||= Catalog::Cart.open_for(conversation) ||
-              Catalog::Cart.create!(account_id: conversation.account_id, conversation: conversation, contact: conversation.contact,
-                                    inbox: conversation.inbox, source: added_by)
+    @cart ||= Catalog::Cart.open_for(conversation) || Catalog::Cart.create_or_find_by!(conversation: conversation, status: 'open') do |new_cart|
+      new_cart.assign_attributes(account_id: conversation.account_id, contact: conversation.contact, inbox: conversation.inbox, source: added_by)
+    end
   end
 
-  def add_item(variant:, quantity: 1, parent_item: nil)
+  def add_item(variant:, quantity: 1, parent_item: nil, replace_quantity: false)
     quantity = quantity.to_d
-    raise cart_error(:invalid_quantity) unless quantity.positive?
+    raise cart_error(:invalid_quantity) unless quantity.positive? || replace_quantity
 
-    existing = cart.items.find { |item| item.variant_id == variant.id && item.parent_item_id == parent_item&.id }
-    return existing.tap { |item| update_quantity(item, item.quantity + quantity) } if existing
+    mutate_items do |current_cart|
+      parent_item = cart_item!(current_cart, parent_item) if parent_item
+      existing = current_cart.items.find { |item| item.variant_id == variant.id && item.parent_item_id == parent_item&.id }
+      raise cart_error(:invalid_quantity) unless quantity.positive? || existing
 
-    raise cart_error(:items_limit, limit: MAX_ITEMS) if cart.items.size >= MAX_ITEMS
+      if existing
+        change_quantity(existing, replace_quantity ? quantity : existing.quantity + quantity)
+        next existing
+      end
 
-    validate_quantity!(variant, quantity)
-    suggestion = suggestion_for(variant, parent_item)
-    cart.items.create!(
-      variant: variant, parent_item: parent_item, sku: variant.sku, name: variant.display_name, quantity: quantity,
-      kind: suggestion&.dig(:kind) || (variant.product.service? ? 'service' : 'product'),
-      unit_price: suggestion&.dig(:price) || variant.effective_price, added_by: added_by
-    )
+      raise cart_error(:items_limit, limit: MAX_ITEMS) if current_cart.items.size >= MAX_ITEMS
+
+      validate_quantity!(variant, quantity)
+      suggestion = suggestion_for(variant, parent_item)
+      current_cart.items.create!(
+        variant: variant, parent_item: parent_item, sku: variant.sku, name: variant.display_name, quantity: quantity,
+        kind: suggestion&.dig(:kind) || (variant.product.service? ? 'service' : 'product'),
+        unit_price: suggestion&.dig(:price) || variant.effective_price, added_by: added_by
+      )
+    end
   end
 
   def update_quantity(item, quantity)
-    quantity = quantity.to_d
-    return remove_item(item) unless quantity.positive?
-
-    # Items from a WhatsApp order may have a SKU the catalog no longer has.
-    validate_quantity!(item.variant, quantity, replacing: item) if item.variant
-    item.update!(quantity: quantity)
+    mutate_items(item.cart) { |current_cart| change_quantity(cart_item!(current_cart, item), quantity.to_d) }
   end
 
-  # Removing an item also removes what was offered with it, so the loaded items are reset.
+  # Removing an item also removes what was offered with it.
   def remove_item(item)
-    item.destroy!
-    cart.items.reset
+    mutate_items(item.cart) { |current_cart| cart_item!(current_cart, item).destroy! }
   end
 
   # How the customer will pay; the change only matters in cash.
   def choose_payment(payment_method:, pay_on_delivery: false, change_for: nil)
-    cart.update!(payment_method: payment_method.presence, pay_on_delivery: ActiveModel::Type::Boolean.new.cast(pay_on_delivery) || false,
-                 change_for: (change_for.presence if payment_method == 'cash'))
+    with_open_cart(cart) do |current_cart|
+      current_cart.update!(payment_method: payment_method.presence, pay_on_delivery: ActiveModel::Type::Boolean.new.cast(pay_on_delivery) || false,
+                           change_for: (change_for.presence if payment_method == 'cash'))
+    end
   end
 
   # The customer sent their WhatsApp cart: it replaces ours, at the prices they saw.
@@ -98,6 +102,35 @@ class Catalog::CartService
   end
 
   private
+
+  def with_open_cart(current_cart)
+    current_cart.with_lock do
+      raise CustomExceptions::Catalog::OrderError.new(reason: :cart_closed) unless current_cart.status == 'open'
+
+      yield current_cart
+    end
+  end
+
+  def mutate_items(current_cart = cart)
+    with_open_cart(current_cart) do
+      result = yield current_cart
+      current_cart.reload if current_cart.checkout_step.present?
+      current_cart.items.reset
+      result
+    end
+  end
+
+  def cart_item!(current_cart, item)
+    current_cart.items.find_by(id: item.id) || raise(cart_error(:item_missing))
+  end
+
+  def change_quantity(item, quantity)
+    return item.destroy! unless quantity.positive?
+
+    # Items from a WhatsApp order may have a SKU the catalog no longer has.
+    validate_quantity!(item.variant, quantity, replacing: item) if item.variant
+    item.update!(quantity: quantity)
+  end
 
   def replace_cart_items(current_cart, order_items)
     current_cart.items.destroy_all
@@ -149,7 +182,8 @@ class Catalog::CartService
     available = variant.available_quantity
     return if available.nil?
 
-    in_cart = cart.items.select { |item| item.variant_id == variant.id && item != replacing }.sum(&:quantity)
+    current_cart = replacing ? replacing.cart : cart
+    in_cart = current_cart.items.select { |item| item.variant_id == variant.id && item != replacing }.sum(&:quantity)
     return if in_cart + quantity <= available
 
     left = [available - in_cart, 0].max

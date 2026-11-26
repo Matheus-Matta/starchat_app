@@ -221,6 +221,7 @@ en:
       bulk_limit: 'Send at most %{limit} products per request'
       cart:
         invalid_quantity: 'The quantity must be greater than zero'
+        item_missing: 'The item is no longer in the cart'
         whole_quantity: '%{name} is sold by the unit, so the quantity must be a whole number'
         quantity_limit: 'At most %{limit} units of an item per cart'
         items_limit: 'The cart can have at most %{limit} items'

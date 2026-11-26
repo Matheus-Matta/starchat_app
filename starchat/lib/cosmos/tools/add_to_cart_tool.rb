@@ -22,8 +22,7 @@ class Cosmos::Tools::AddToCartTool < Cosmos::Tools::CatalogBaseTool
 
     service = cart_service(conversation)
     quantity = quantity.presence || 1
-    existing = service.cart.items.find { |item| item.variant_id == variant.id && item.parent_item_id == parent_item&.id }
-    existing ? service.update_quantity(existing, quantity) : service.add_item(variant: variant, quantity: quantity, parent_item: parent_item)
+    service.add_item(variant: variant, quantity: quantity, parent_item: parent_item, replace_quantity: true)
     log_tool_usage('added_to_cart', conversation_id: conversation.id, variant_id: variant.id)
     cart_payload(service).to_json
   end
