@@ -53,6 +53,30 @@ RSpec.describe Cosmos::ProductSuggestionService do
     expect(service.perform[:error]).to eq(I18n.t('cosmos.product_suggestion.no_match'))
   end
 
+  it 'skips the second model call when the matching product is out of stock' do
+    account.catalog_products.find_by!(name: 'Sofá Cinza').default_variant.update!(stock_quantity: 0)
+    create(:message, conversation: conversation, account: account, inbox: inbox, message_type: :incoming, content: 'Quero um sofá')
+    expect(mock_chat).to receive(:ask).once.and_return(llm_message({ 'terms' => ['sofá'] }))
+
+    expect(service.perform[:error]).to eq(I18n.t('cosmos.product_suggestion.no_match'))
+  end
+
+  it 'filters unavailable variants before applying the limit sent to the model' do
+    product = account.catalog_products.find_by!(name: 'Sofá Cinza')
+    product.update!(product_type: 'variable')
+    product.default_variant.update!(stock_quantity: 0)
+    10.times do |index|
+      product.variants.create!(sku: "SOFA-DRY-#{index}", name: "Sold out #{index}", price: 1950, stock_quantity: 0, position: index + 1)
+    end
+    product.variants.create!(sku: 'SOFA-AVAILABLE', name: 'Grafite', price: 2000, stock_quantity: 3, position: 11)
+    create(:message, conversation: conversation, account: account, inbox: inbox, message_type: :incoming, content: 'Quero um sofá')
+    allow(mock_chat).to receive(:ask).and_return(llm_message({ 'terms' => ['sofá'] }), llm_message(offer))
+
+    expect(service.perform[:message]).to eq(offer)
+    expect(mock_chat).to have_received(:ask).with(include('Grafite'))
+    expect(mock_chat).not_to have_received(:ask).with(include('Sold out'))
+  end
+
   it 'stops after a provider timeout and returns a safe error' do
     create(:message, conversation: conversation, account: account, inbox: inbox, message_type: :incoming, content: 'Oi, quero um sofá')
     expect(mock_chat).to receive(:ask).once.and_raise(Faraday::TimeoutError, 'Private upstream details')

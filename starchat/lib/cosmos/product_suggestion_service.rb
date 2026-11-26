@@ -58,17 +58,20 @@ class Cosmos::ProductSuggestionService < Cosmos::BaseTaskService
     products = terms.flat_map do |term|
       Catalog::ProductSearchService.new(account: account, query: term).perform.includes(:category, :brand, :variants).limit(RESULTS_PER_TERM).to_a
     end
-    products.uniq.map { |product| product_payload(product) }
+    products.uniq.filter_map { |product| product_payload(product) }
   end
 
   # `price` is what the customer pays; `regular_price` only shows when there is a promotion.
   def product_payload(product)
+    variants = product.variants.lazy.select { |variant| variant.active? && variant_in_stock?(variant) }.first(MAX_VARIANTS)
+    return if variants.empty?
+
     {
       name: product.name, category: product.category&.path, brand: product.brand&.name,
       description: ActionController::Base.helpers.strip_tags(product.description).to_s.truncate(200).presence,
-      variants: product.variants.select(&:active).first(MAX_VARIANTS).map do |variant|
+      variants: variants.map do |variant|
         { name: variant.name.presence, options: variant.options.presence, price: variant.effective_price.to_s,
-          regular_price: (variant.price.to_s if variant.promotional_price), in_stock: variant_in_stock?(variant) }.compact
+          regular_price: (variant.price.to_s if variant.promotional_price) }.compact
       end
     }.compact
   end
@@ -100,7 +103,7 @@ class Cosmos::ProductSuggestionService < Cosmos::BaseTaskService
       - End with a question that moves the sale forward.
 
       Rules:
-      - Offer only products from the list, prefer variants in stock and never offer one marked out of stock.
+      - Offer only products and variants from the list.
       - Never invent features, prices, deadlines or links that are not in the data.
       - If no product in the list fits what the customer wants, output exactly #{NO_MATCH}.
 

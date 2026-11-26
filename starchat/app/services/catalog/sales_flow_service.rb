@@ -131,8 +131,12 @@ class Catalog::SalesFlowService
   end
 
   def place_order(payment_method:, pay_on_delivery:)
-    cart.update!(payment_method: payment_method, pay_on_delivery: pay_on_delivery, change_for: nil, checkout_step: nil)
-    Catalog::OrderCreationService.new(cart: cart, source: 'ai').perform
+    expected_step = cart.checkout_step
+    cart.with_lock do
+      require_step!(expected_step)
+      cart.update!(payment_method: payment_method, pay_on_delivery: pay_on_delivery, change_for: nil, checkout_step: nil)
+      Catalog::OrderCreationService.new(cart: cart, source: 'ai').perform
+    end
   end
 
   def delivery_text(order)

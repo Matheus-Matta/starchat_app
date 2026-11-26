@@ -125,6 +125,29 @@ RSpec.describe 'Cosmos catalog delivery tools' do
       expect(account.catalog_orders.last.checkout).to include('option' => 'pix')
     end
 
+    it 'refuses a payment selection after another request changes the cart' do
+      cart = Catalog::Cart.open_for(conversation)
+      cart.update!(checkout_step: 'delivery_method')
+      flow = Catalog::SalesFlowService.new(conversation: conversation, sender: assistant)
+      flow.cart
+      Catalog::CartService.new(conversation: conversation, added_by: 'agent').add_item(variant: sofa.default_variant)
+
+      expect { flow.choose_delivery_method('cash') }.to raise_error(CustomExceptions::Catalog::FlowError, /shopping step/)
+      expect(account.catalog_orders).to be_empty
+      expect(cart.reload.payment_method).to be_nil
+    end
+
+    it 'preserves the checkout step when creating the order fails' do
+      cart = Catalog::Cart.open_for(conversation)
+      cart.items.destroy_all
+      cart.update!(checkout_step: 'delivery_method')
+      flow = Catalog::SalesFlowService.new(conversation: conversation, sender: assistant)
+
+      expect { flow.choose_delivery_method('cash') }.to raise_error(CustomExceptions::Catalog::OrderError, /Add items/)
+      expect(cart.reload).to have_attributes(checkout_step: 'delivery_method', payment_method: nil, pay_on_delivery: false)
+      expect(account.catalog_orders).to be_empty
+    end
+
     it 'hands the ready sale to a seller when online payment is not set up' do
       Cosmos::Tools::SaveCustomerDocumentTool.new(assistant).perform(tool_context, document: '529.982.247-25')
       Cosmos::Tools::SaveCustomerAddressTool.new(assistant).perform(tool_context, zip_code: '04538133', number: '1')
