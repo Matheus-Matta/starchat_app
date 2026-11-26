@@ -17,7 +17,7 @@ class Catalog::FreightQuoteService
 
   class Unavailable < StandardError; end
 
-  Quote = Struct.new(:table, :value, :lead_days, :distance_km, :detail, :error, keyword_init: true)
+  Quote = Struct.new(:table, :value, :lead_days, :distance_km, :detail, :error, :retryable, keyword_init: true)
 
   pattr_initialize [:account!, :zip_code!]
 
@@ -25,6 +25,8 @@ class Catalog::FreightQuoteService
     zip = valid_zip
     quotes = account.catalog_freight_tables.where(active: true).includes(:zip_ranges).ordered.map do |table|
       quote(table, zip)
+    rescue Catalog::GeoClient::Error => e
+      Quote.new(table: table, error: e.message, retryable: true)
     rescue Unavailable => e
       Quote.new(table: table, error: e.message)
     end
@@ -59,8 +61,6 @@ class Catalog::FreightQuoteService
     value = [table.fixed_fee + (km * table.price_per_km).round(2), table.min_value].max
     Quote.new(table: table, value: value, lead_days: table.lead_days, distance_km: km,
               detail: I18n.t(exact ? 'catalog.freight.road_km' : 'catalog.freight.estimated_km', km: format_km(km)))
-  rescue Catalog::GeoClient::Error => e
-    raise Unavailable, e.message
   end
 
   # [road km with one decimal, whether it came from a route rather than an estimate]
@@ -75,8 +75,12 @@ class Catalog::FreightQuoteService
 
   def road_km(from, to)
     route = Catalog::GeoClient.get_json(format(ROUTE_URL, lat1: from[0], lng1: from[1], lat2: to[0], lng2: to[1]))
-    [(route.dig('routes', 0, 'distance').to_d / 1000).round(1), true]
-  rescue Catalog::GeoClient::Error, NoMethodError, ArgumentError
+    leg = route['routes'].first if route['routes'].is_a?(Array)
+    distance = leg['distance'] if leg.is_a?(Hash)
+    raise Catalog::GeoClient::Error unless distance.is_a?(Numeric) && distance.finite? && distance >= 0
+
+    [(distance.to_d / 1000).round(1), true]
+  rescue Catalog::GeoClient::Error
     [(straight_km(from, to) * ROAD_FACTOR).to_d.round(1), false]
   end
 

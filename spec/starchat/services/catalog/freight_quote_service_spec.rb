@@ -42,6 +42,16 @@ RSpec.describe Catalog::FreightQuoteService do
     expect(Catalog::ZipDistance.count).to eq(0)
   end
 
+  it 'estimates without caching a road distance when a successful response contains no route' do
+    stub_request(:get, route_url).to_return(json.merge(body: { code: 'NoRoute', routes: [] }.to_json))
+
+    quote = described_class.new(account: account, zip_code: '04538133').perform.find { |item| item.table.name == 'Own delivery' }
+
+    expect(quote.detail).to start_with('8,3 km estimated')
+    expect(quote.value).to eq(30.75)
+    expect(Catalog::ZipDistance.count).to eq(0)
+  end
+
   it 'falls back to BrasilAPI and says why a table does not deliver' do
     stub_request(:get, 'https://cep.awesomeapi.com.br/json/20040020').to_return(status: 404)
     stub_request(:get, 'https://brasilapi.com.br/api/cep/v2/20040020')

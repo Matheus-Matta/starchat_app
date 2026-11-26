@@ -46,7 +46,7 @@ RSpec.describe Catalog::CartDeliveryService do
     expect(cart.total).to eq(1049.9)
   end
 
-  it 'keeps the chosen freight and the checkout step when the table fails to quote the same CEP' do
+  it 'clears the chosen freight and restarts checkout when the table no longer covers the CEP' do
     service = described_class.new(cart: cart)
     service.refresh
     service.choose(express.id)
@@ -55,8 +55,46 @@ RSpec.describe Catalog::CartDeliveryService do
 
     service.refresh
 
+    expect(cart.freight).to be_nil
+    expect(cart.checkout_step).to eq('address')
+  end
+
+  it 'keeps a chosen quote for the same CEP during a temporary lookup failure' do
+    service = described_class.new(cart: cart)
+    service.refresh
+    service.choose(express.id)
+    cart.update!(checkout_step: 'review')
+    quote = Catalog::FreightQuoteService::Quote.new(table: express, error: 'CEP provider unavailable', retryable: true)
+    quote_service = instance_double(Catalog::FreightQuoteService, perform: [quote])
+    allow(Catalog::FreightQuoteService).to receive(:new).and_return(quote_service)
+
+    service.refresh
+
     expect(cart.freight).to include('name' => 'Express', 'value' => '59.9')
     expect(cart.checkout_step).to eq('review')
+  end
+
+  it 'requires a fresh confirmation when the agent changes freight after the customer saw the total' do
+    service = described_class.new(cart: cart)
+    service.refresh
+    service.choose(carrier.id)
+    cart.update!(checkout_step: 'payment')
+
+    service.choose(express.id)
+
+    expect(cart).to have_attributes(checkout_step: 'address', freight: include('table_id' => express.id))
+  end
+
+  it 'does not restart checkout from a cart snapshot loaded before the customer resumed shopping' do
+    described_class.new(cart: cart).refresh
+    cart.update!(checkout_step: 'review')
+    stale_cart = Catalog::Cart.find(cart.id)
+    contact.catalog_addresses.first.update!(number: '100')
+    cart.update!(checkout_step: nil)
+
+    described_class.new(cart: stale_cart).refresh
+
+    expect(cart.reload).to have_attributes(checkout_step: nil, delivery_address: include('number' => '100'))
   end
 
   it 'bills to the billing address when the customer asked for it' do
