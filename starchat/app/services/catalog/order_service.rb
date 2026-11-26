@@ -16,8 +16,9 @@ class Catalog::OrderService
     order.with_lock do
       raise order_error(:not_open) unless order.status == 'open'
 
-      move_stock(-1)
-      order.update!(status: 'confirmed', confirmed_at: Time.current, history: order.history + [event('confirmed')])
+      reserved = move_stock(stock_requirements, -1)
+      confirmation = event('confirmed').merge('reserved_stock' => reserved)
+      order.update!(status: 'confirmed', confirmed_at: Time.current, history: order.history + [confirmation])
     end
   end
 
@@ -53,13 +54,17 @@ class Catalog::OrderService
   end
 
   def add_attachment(file)
-    order.attachments.attach(file)
-    order.update!(history: order.history + [event('attachment', detail: file.original_filename)])
+    order.with_lock do
+      order.attachments.attach(file)
+      order.update!(history: order.history + [event('attachment', detail: file.original_filename)])
+    end
   end
 
   def remove_attachment(attachment)
-    attachment.purge_later
-    order.update!(history: order.history + [event('attachment_removed', detail: attachment.filename.to_s)])
+    order.with_lock do
+      attachment.purge_later
+      order.update!(history: order.history + [event('attachment_removed', detail: attachment.filename.to_s)])
+    end
   end
 
   # Discount changes the total, so it only changes while the order is open; notes always can.
@@ -80,7 +85,7 @@ class Catalog::OrderService
     order.with_lock do
       raise order_error(:not_cancellable) if order.status == 'cancelled' || %w[delivered picked_up].include?(order.fulfillment_status)
 
-      move_stock(1) if order.confirmed_at
+      move_stock(reserved_stock, 1) if order.confirmed_at
       order.update!(status: 'cancelled', cancelled_at: Time.current, cancel_reason: reason.presence,
                     history: order.history + [event('cancelled', detail: reason.presence)])
     end
@@ -95,22 +100,36 @@ class Catalog::OrderService
     DELIVERY_STEPS.exclude?(step) || order.delivers?
   end
 
+  def reserved_stock
+    confirmation = order.history.reverse_each.find { |entry| entry['event'] == 'confirmed' }
+    return confirmation['reserved_stock'] if confirmation&.key?('reserved_stock')
+
+    # Confirmations made before stock snapshots used the current catalog when cancelled.
+    stock_requirements
+  end
+
   # Kits take stock from their components and services hold none, as the cart counts it.
-  def move_stock(direction)
-    order.items.includes(variant: { product: { kit_components: :variant } }).each do |item|
+  def stock_requirements
+    order.items.includes(variant: { product: :kit_components }).each_with_object(Hash.new(0)) do |item, stock|
       product = item.variant&.product
       next unless product
 
       if product.keeps_stock?
-        adjust_stock(item.variant, direction * item.quantity)
+        stock[item.variant_id.to_s] += item.quantity
       elsif product.kit? && product.track_stock
-        product.kit_components.each { |component| adjust_stock(component.variant, direction * item.quantity * component.quantity) }
+        product.kit_components.each { |component| stock[component.variant_id.to_s] += item.quantity * component.quantity }
       end
     end
   end
 
-  def adjust_stock(variant, quantity)
-    variant.with_lock { variant.update!(stock_quantity: variant.stock_quantity + quantity) }
+  def move_stock(stock, direction)
+    # Orders sharing variants acquire their locks in the same order.
+    order.account.catalog_variants.where(id: stock.keys).order(:id).lock.to_h do |variant|
+      key = variant.id.to_s
+      previous_quantity = variant.stock_quantity
+      variant.update!(stock_quantity: previous_quantity + (direction * stock.fetch(key).to_d))
+      [key, ((variant.stock_quantity - previous_quantity) * direction).to_s('F')]
+    end
   end
 
   def payment_detail(payment)

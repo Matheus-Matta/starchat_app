@@ -32,6 +32,56 @@ RSpec.describe Catalog::OrderService do
     expect(order.history.pluck('event')).to eq(%w[created confirmed cancelled])
   end
 
+  it 'restores the original component stock when the kit changes after confirmation' do
+    service.confirm
+    replacement = account.catalog_products.create!(
+      name: 'New chair', variants_attributes: [{ sku: 'NEW-CHAIR', price: 100, stock_quantity: 20 }]
+    ).default_variant
+    pair.kit_components.sole.update!(variant: replacement, quantity: 4)
+
+    service.cancel(nil)
+
+    expect(chair.default_variant.reload.stock_quantity).to eq(10)
+    expect(replacement.reload.stock_quantity).to eq(20)
+  end
+
+  it 'does not restore stock for products that only started tracking stock after confirmation' do
+    order
+    chair.update!(track_stock: false)
+    pair.update!(track_stock: false)
+    service.confirm
+    chair.update!(track_stock: true)
+    pair.update!(track_stock: true)
+
+    service.cancel(nil)
+
+    expect(chair.default_variant.reload.stock_quantity).to eq(10)
+  end
+
+  it 'returns the exact stock deducted for a fractional kit after rounding' do
+    pair.update!(sale_method: 'fraction')
+    pair.kit_components.sole.update!(quantity: '0.333')
+    order.items.find_by!(variant: pair.default_variant).update!(quantity: '0.5')
+
+    service.confirm
+
+    expect(chair.default_variant.reload.stock_quantity).to eq(BigDecimal('6.834'))
+    expect(order.history.last.fetch('reserved_stock')).to eq(chair.default_variant.id.to_s => '3.166')
+
+    service.cancel(nil)
+
+    expect(chair.default_variant.reload.stock_quantity).to eq(10)
+  end
+
+  it 'still cancels a legacy order with no stock snapshot in its confirmation history' do
+    service.confirm
+    order.update!(history: order.history.map { |entry| entry.except('reserved_stock') })
+
+    service.cancel(nil)
+
+    expect(chair.default_variant.reload.stock_quantity).to eq(10)
+  end
+
   it 'rejects a second confirmation from a request that loaded the open order earlier' do
     stale_service = described_class.new(order: Catalog::Order.find(order.id), user: agent)
     service.confirm
@@ -94,6 +144,17 @@ RSpec.describe Catalog::OrderService do
 
     service.remove_attachment(order.attachments.first)
     expect(order.history.pluck('event', 'detail').last).to eq(%w[attachment_removed avatar.png])
+  end
+
+  it 'appends attachments to the latest history even when the order was loaded before confirmation' do
+    stale_service = described_class.new(order: Catalog::Order.find(order.id), user: agent)
+    service.confirm
+
+    stale_service.add_attachment(Rack::Test::UploadedFile.new(Rails.root.join('spec/assets/avatar.png'), 'image/png'))
+
+    expect(order.reload.history.pluck('event')).to eq(%w[created confirmed attachment])
+    expect(order.history.find { |entry| entry['event'] == 'confirmed' }['reserved_stock'])
+      .to eq(chair.default_variant.id.to_s => '5.0')
   end
 
   it 'changes the discount only while the order is open' do

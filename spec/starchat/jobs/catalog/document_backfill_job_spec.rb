@@ -17,8 +17,10 @@ RSpec.describe 'Catalog::DocumentBackfillJob' do
     known_order = Catalog::Cart.create!(account: account, conversation: create(:conversation, account: account, contact: known),
                                         contact: known, source: 'customer', status: 'closed')
 
-    perform_enqueued_jobs(only: [Catalog::DocumentBackfillJob, Catalog::DocumentBackfillBatchJob]) do
-      Catalog::DocumentBackfillJob.perform_later(account)
+    # Rails can reload the batch job class after the filter is built.
+    batch_job = ->(job) { job.class.name == 'Catalog::DocumentBackfillBatchJob' } # rubocop:disable Style/ClassEqualityComparison
+    perform_enqueued_jobs(only: batch_job) do
+      Catalog::DocumentBackfillJob.perform_now(account)
     end
 
     expect(found.reload.catalog_customer_profile).to have_attributes(document: '52998224725', document_source: 'backfill')
