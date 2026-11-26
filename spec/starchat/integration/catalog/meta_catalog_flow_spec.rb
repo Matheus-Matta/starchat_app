@@ -11,7 +11,10 @@ RSpec.describe 'Meta catalog synced with WhatsApp', type: :request do
   let(:graph_url) { 'https://graph.facebook.com' }
   let(:json_headers) { { 'Content-Type' => 'application/json' } }
   # Only the jobs of the flow run, so the fake Meta sees exactly what the catalog sends.
-  let(:flow_jobs) { [Catalog::MetaCatalogSyncJob, Catalog::MetaCatalogDeleteJob, SendReplyJob] }
+  let(:flow_jobs) do
+    names = %w[Catalog::MetaCatalogSyncJob Catalog::MetaCatalogDeleteJob SendReplyJob]
+    ->(job) { names.include?(job.class.name) }
+  end
   # What the fake Meta holds: the catalog items by retailer id and the messages sent through it.
   let(:meta_items) { {} }
   let(:sent_messages) { [] }

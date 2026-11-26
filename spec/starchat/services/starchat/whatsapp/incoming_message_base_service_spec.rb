@@ -93,6 +93,59 @@ RSpec.describe Starchat::Whatsapp::IncomingMessageBaseService do
       expect(cart.items.map { |item| [item.name, item.quantity, item.unit_price, item.added_by] }).to eq([['Sofa', 2, 1990, 'customer']])
     end
 
+    it 'does not replay an already stored order after the agent edits the cart' do
+      channel.account.enable_features!('catalog')
+      Whatsapp::IncomingMessageService.new(inbox: channel.inbox, params: order_params).perform
+      cart = Catalog::Cart.open_for(channel.inbox.conversations.sole)
+      cart.items.sole.update!(quantity: 3)
+
+      Whatsapp::IncomingMessageService.new(inbox: channel.inbox, params: order_params).perform
+
+      expect(cart.items.reload.sole.quantity).to eq(3)
+      expect(channel.inbox.messages.where(source_id: order_params[:messages].first[:id]).count).to eq(1)
+    end
+
+    [false, true].each do |closed|
+      it "records an older order without replacing the newer cart (closed: #{closed})" do
+        channel.account.enable_features!('catalog')
+        Whatsapp::IncomingMessageService.new(inbox: channel.inbox, params: order_params).perform
+        conversation = channel.inbox.conversations.sole
+        cart = Catalog::Cart.open_for(conversation)
+        cart.update!(status: 'closed') if closed
+        delayed = order_params.deep_dup
+        delayed_id = "#{order_params[:messages].first[:id]}.delayed"
+        delayed[:messages].first.merge!(id: delayed_id, timestamp: '1699999900')
+        delayed[:messages].first[:order][:product_items].first[:quantity] = '1'
+
+        Whatsapp::IncomingMessageService.new(inbox: channel.inbox, params: delayed).perform
+
+        expect(channel.inbox.messages.exists?(source_id: delayed_id)).to be(true)
+        expect(Catalog::Cart.where(conversation: conversation)).to contain_exactly(cart)
+        expect(cart.items.reload.sole.quantity).to eq(2)
+        expect(cart.reload.customer_ordered_at.to_i).to eq(1_700_000_000)
+      end
+    end
+
+    [{ item_price: 'unavailable' }, { quantity: '0' }, { currency: 'USD' }].each do |invalid_fields|
+      it "keeps the cart and records the message when an order contains #{invalid_fields.inspect}" do
+        channel.account.enable_features!('catalog')
+        Whatsapp::IncomingMessageService.new(inbox: channel.inbox, params: order_params).perform
+        cart = Catalog::Cart.open_for(channel.inbox.conversations.sole)
+        invalid_order = order_params.deep_dup
+        invalid_id = "#{order_params[:messages].first[:id]}.invalid"
+        invalid_order[:messages].first.merge!(id: invalid_id, timestamp: '1700000100')
+        order = invalid_order[:messages].first[:order]
+        order.delete(:text)
+        order[:product_items] << order[:product_items].first.merge(invalid_fields)
+
+        Whatsapp::IncomingMessageService.new(inbox: channel.inbox, params: invalid_order).perform
+
+        expect(channel.inbox.messages.find_by!(source_id: invalid_id).content).to eq(I18n.t('catalog.whatsapp.order_unusable'))
+        expect(cart.items.reload.sole.quantity).to eq(2)
+        expect(cart.reload.customer_ordered_at.to_i).to eq(1_700_000_000)
+      end
+    end
+
     it 'records the order without a cart when the catalog module is off' do
       Whatsapp::IncomingMessageService.new(inbox: channel.inbox, params: order_params).perform
 

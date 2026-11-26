@@ -56,18 +56,20 @@ class Catalog::CartService
   end
 
   # The customer sent their WhatsApp cart: it replaces ours, at the prices they saw.
-  def replace_with_order(order_items)
+  def replace_with_order(order_items, ordered_at: Time.current)
     Catalog::Cart.transaction do
-      cart.items.destroy_all
-      variants = conversation.account.catalog_variants.where(sku: order_items.pluck(:sku)).includes(:product).index_by(&:sku)
-      order_items.each do |order_item|
-        variant = variants[order_item[:sku]]
-        cart.items.create!(variant: variant, sku: order_item[:sku], name: variant&.display_name || order_item[:sku],
-                           quantity: order_item[:quantity], unit_price: order_item[:price], added_by: 'customer')
+      Conversation.lock.find(conversation.id)
+      next if Catalog::Cart.where(conversation: conversation).exists?(['customer_ordered_at > ?', ordered_at])
+
+      current_cart = cart
+      current_cart.with_lock do
+        next unless current_cart.status == 'open'
+
+        replace_cart_items(current_cart, order_items)
+        current_cart.update!(customer_ordered_at: ordered_at)
+        current_cart
       end
-      cart.update!(customer_ordered_at: Time.current)
     end
-    cart
   end
 
   # What the rules offer with the products in the cart that the cart doesn't have yet, the
@@ -96,6 +98,16 @@ class Catalog::CartService
   end
 
   private
+
+  def replace_cart_items(current_cart, order_items)
+    current_cart.items.destroy_all
+    variants = conversation.account.catalog_variants.where(sku: order_items.pluck(:sku)).includes(:product).index_by(&:sku)
+    order_items.each do |item|
+      variant = variants[item[:sku]]
+      current_cart.items.create!(variant: variant, sku: item[:sku], name: variant&.display_name || item[:sku],
+                                 quantity: item[:quantity], unit_price: item[:price], added_by: 'customer')
+    end
+  end
 
   # The chosen freight, or every option that delivers so the customer can choose one.
   def delivery_lines
