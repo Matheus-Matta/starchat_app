@@ -3,6 +3,7 @@
 # whose product has no image stay out and are reported back.
 class Catalog::MetaCatalogSyncService
   BATCH_SIZE = 1000
+  REQUEST_TIMEOUT = 15
   SKU_PLACEHOLDER = '{sku}'.freeze
 
   class Error < StandardError; end
@@ -10,27 +11,31 @@ class Catalog::MetaCatalogSyncService
   pattr_initialize [:inbox!]
 
   def perform
-    variants = inbox.account.catalog_variants.includes(:image_attachment, product: [:brand, { images_attachments: :blob }])
+    target_catalog_id = catalog_id
+    variants = inbox.account.catalog_variants.includes(
+      image_attachment: :blob, product: [:brand, { images_attachments: :blob, kit_components: :variant }]
+    )
     sellable, unsellable = variants.partition { |variant| variant.active && variant.product.active }
-    with_image, without_image = sellable.partition { |variant| image_url(variant) }
+    with_image, without_image = sellable.map { |variant| [variant, image_url(variant)] }.partition { |_variant, url| url.present? }
 
-    requests = with_image.map { |variant| { method: 'UPDATE', data: item_data(variant) } } +
+    requests = with_image.map { |variant, url| { method: 'UPDATE', data: item_data(variant, url) } } +
                unsellable.map { |variant| { method: 'DELETE', data: { id: variant.sku } } }
-    requests.each_slice(BATCH_SIZE) { |batch| post_batch(batch) }
+    requests.each_slice(BATCH_SIZE) { |batch| post_batch(target_catalog_id, batch) }
 
-    record_result(synced: with_image.size, skipped_without_image: without_image.map(&:sku))
+    record_result(target_catalog_id, synced: with_image.size, skipped_without_image: without_image.map { |variant, _url| variant.sku })
   rescue Error => e
-    record_result(error: e.message)
+    record_result(target_catalog_id, error: e.message)
     raise
   end
 
   def delete(skus)
-    skus.each_slice(BATCH_SIZE) { |batch| post_batch(batch.map { |sku| { method: 'DELETE', data: { id: sku } } }) }
+    target_catalog_id = catalog_id
+    skus.each_slice(BATCH_SIZE) { |batch| post_batch(target_catalog_id, batch.map { |sku| { method: 'DELETE', data: { id: sku } } }) }
   end
 
   private
 
-  def item_data(variant)
+  def item_data(variant, url)
     product = variant.product
     {
       id: variant.sku,
@@ -41,21 +46,22 @@ class Catalog::MetaCatalogSyncService
       price: meta_price(variant.price),
       sale_price: variant.promotional_price && meta_price(variant.promotional_price),
       brand: product.brand&.name || inbox.account.name,
-      image_link: image_url(variant),
-      link: product_link(variant),
+      image_link: url,
+      link: product_link(variant, url),
       item_group_id: product.variable? ? "product-#{product.id}" : nil
     }.compact
   end
 
   # Meta requires a link per item: the inbox product URL template, or the item image
   # when the business has no storefront.
-  def product_link(variant)
+  def product_link(variant, url)
     template = inbox.channel.provider_config['catalog_product_url'].presence
-    template ? template.gsub(SKU_PLACEHOLDER, ERB::Util.url_encode(variant.sku)) : image_url(variant)
+    template ? template.gsub(SKU_PLACEHOLDER, ERB::Util.url_encode(variant.sku)) : url
   end
 
   def available?(variant)
-    !variant.product.keeps_stock? || variant.stock_quantity.positive?
+    quantity = variant.available_quantity
+    quantity.nil? || quantity.positive?
   end
 
   def meta_price(value)
@@ -67,22 +73,32 @@ class Catalog::MetaCatalogSyncService
     Rails.application.routes.url_helpers.rails_blob_url(attachment) if attachment
   end
 
-  def post_batch(requests)
+  def post_batch(target_catalog_id, requests)
     response = HTTParty.post(
-      "#{api_base}/#{catalog_id}/items_batch",
+      "#{api_base}/#{target_catalog_id}/items_batch",
+      timeout: REQUEST_TIMEOUT,
       headers: { 'Authorization' => "Bearer #{inbox.channel.template_access_token}", 'Content-Type' => 'application/json' },
       body: { item_type: 'PRODUCT_ITEM', allow_upsert: true, requests: requests }.to_json
     )
     return if response.success?
 
-    raise Error, response.parsed_response.is_a?(Hash) ? response.parsed_response.dig('error', 'message') : response.body
+    message = response.parsed_response.dig('error', 'message') if response.parsed_response.is_a?(Hash)
+    raise Error, message.presence || response.body
+  rescue Timeout::Error, SocketError, Errno::ECONNREFUSED, Errno::ECONNRESET, OpenSSL::SSL::SSLError => e
+    raise Error, e.message
   end
 
-  def record_result(result)
+  def record_result(target_catalog_id, result)
+    return unless target_catalog_id
+
     channel = inbox.channel
-    channel.provider_config = channel.provider_config.merge('catalog_sync' => result.merge(at: Time.current.iso8601))
-    # Saved without validation: provider config validation calls Meta to check the credentials.
-    channel.save!(validate: false)
+    channel.with_lock do
+      next unless Catalog.whatsapp_catalog_id(inbox) == target_catalog_id
+
+      channel.provider_config = channel.provider_config.merge('catalog_sync' => result.merge(at: Time.current.iso8601))
+      # Saved without validation: provider config validation calls Meta to check the credentials.
+      channel.save!(validate: false)
+    end
   end
 
   def catalog_id

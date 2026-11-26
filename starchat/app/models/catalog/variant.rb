@@ -28,6 +28,8 @@
 class Catalog::Variant < ApplicationRecord
   self.table_name = 'catalog_variants'
 
+  META_CATALOG_ATTRIBUTES = %w[sku name price promotional_price stock_quantity active].freeze
+
   belongs_to :account
   belongs_to :product, class_name: 'Catalog::Product', inverse_of: :variants
   has_many :kit_components, class_name: 'Catalog::KitComponent', dependent: :restrict_with_error, inverse_of: :variant
@@ -43,6 +45,7 @@ class Catalog::Variant < ApplicationRecord
   validate :image_is_supported
 
   before_validation :inherit_account_from_product
+  after_update_commit :sync_meta_catalog
   after_destroy_commit { Catalog::MetaCatalogDeleteJob.perform_later(account, [sku]) }
   before_validation { self.sku = sku&.strip }
 
@@ -67,6 +70,13 @@ class Catalog::Variant < ApplicationRecord
   end
 
   private
+
+  def sync_meta_catalog
+    return unless META_CATALOG_ATTRIBUTES.intersect?(saved_changes.keys)
+
+    Catalog::MetaCatalogDeleteJob.perform_later(account, [sku_before_last_save]) if saved_change_to_sku?
+    Catalog::MetaCatalogSyncJob.schedule(account)
+  end
 
   def inherit_account_from_product
     self.account_id ||= product&.account_id

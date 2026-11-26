@@ -76,15 +76,21 @@ RSpec.describe 'Meta catalog synced with WhatsApp', type: :request do
   it 'keeps Meta in step with catalog edits' do
     perform_enqueued_jobs(only: flow_jobs) do
       sofa.variants.find_by(sku: 'SOFA-CINZA').update!(promotional_price: nil, price: 2399)
-      sofa.touch
-      lamp.update!(active: false)
     end
     expect(meta_items['SOFA-CINZA']).to include('price' => '2399.00 BRL')
     expect(meta_items['SOFA-CINZA']).not_to have_key('sale_price')
+    perform_enqueued_jobs(only: flow_jobs) { lamp.update!(active: false) }
     expect(meta_items).not_to have_key('LAMP')
 
     perform_enqueued_jobs(only: flow_jobs) { sofa.variants.find_by(sku: 'SOFA-AZUL').destroy! }
     expect(meta_items.keys).to eq(['SOFA-CINZA'])
+  end
+
+  it 'replaces the old retailer ID after a SKU is renamed' do
+    perform_enqueued_jobs(only: flow_jobs) { lamp.default_variant.update!(sku: 'LAMP-NEW') }
+
+    expect(meta_items).to have_key('LAMP-NEW')
+    expect(meta_items).not_to have_key('LAMP')
   end
 
   context 'when selling in the conversation' do

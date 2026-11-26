@@ -46,6 +46,51 @@ RSpec.describe Catalog::MetaCatalogSyncService do
     expect(request).to have_been_made
   end
 
+  it 'reports a kit as unavailable when one of its components is out of stock' do
+    kit = account.catalog_products.create!(
+      name: 'Sofa kit', product_type: 'kit',
+      variants_attributes: [{ sku: 'SOFA-KIT', price: 3500 }],
+      kit_components_attributes: [{ variant_id: sofa.default_variant.id, quantity: 2 }]
+    )
+    kit.images.attach(io: Rails.root.join('spec/assets/avatar.png').open, filename: 'kit.png', content_type: 'image/png')
+    request = stub_request(:post, batch_url).with do |req|
+      item = JSON.parse(req.body)['requests'].find { |entry| entry['data']['id'] == 'SOFA-KIT' }
+      item['data']['availability'] == 'out of stock'
+    end.to_return(status: 200, body: '{}', headers: { 'Content-Type' => 'application/json' })
+
+    service.perform
+
+    expect(request).to have_been_made.once
+  end
+
+  it 'does not restore a disconnected catalog when an in-flight sync finishes' do
+    stub_request(:post, batch_url).to_return do
+      live_channel = Channel::Whatsapp.find(channel.id)
+      live_channel.update_columns(provider_config: live_channel.provider_config.except('catalog_id').merge('catalog_product_url' => 'https://shop.test/new'))
+      { status: 200, body: '{}', headers: { 'Content-Type' => 'application/json' } }
+    end
+
+    service.perform
+
+    expect(channel.reload.provider_config).to include('catalog_product_url' => 'https://shop.test/new')
+    expect(channel.provider_config).not_to include('catalog_id', 'catalog_sync')
+  end
+
+  it 'records a timeout as a sync error' do
+    stub_request(:post, batch_url).to_timeout
+
+    expect { service.perform }.to raise_error(described_class::Error)
+    expect(channel.reload.provider_config['catalog_sync']['error']).to be_present
+  end
+
+  it 'ignores a queued deletion after the SKU is back in the local catalog' do
+    request = stub_request(:post, batch_url)
+
+    Catalog::MetaCatalogDeleteJob.perform_now(account, ['SOFA'])
+
+    expect(request).not_to have_been_requested
+  end
+
   it 'records and raises the error Meta returns' do
     stub_request(:post, batch_url).to_return(status: 400, body: { error: { message: 'Invalid catalog' } }.to_json,
                                              headers: { 'Content-Type' => 'application/json' })
