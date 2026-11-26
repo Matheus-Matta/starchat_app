@@ -40,6 +40,21 @@ RSpec.describe 'Catalog orders API', type: :request do
     expect(response.parsed_body['error']).to eq('This step does not apply to the order now')
   end
 
+  it 'hides an existing payment link once a partial payment changes its amount' do
+    order_id = create_order(admin).fetch('id')
+    order = account.catalog_orders.find(order_id)
+    link = { 'amount' => '2000.00', 'url' => 'https://mp.test/pay' }
+    order.update!(checkout: link)
+
+    get "#{base_url}/#{order.id}", headers: admin.create_new_auth_token, as: :json
+    expect(response.parsed_body['checkout']).to eq(link)
+
+    post "#{base_url}/#{order.id}/payments", params: { payment_method: 'cash', amount: '500' }, headers: admin.create_new_auth_token, as: :json
+
+    expect(response.parsed_body).to include('checkout' => nil, 'balance_due' => '1500.0')
+    expect(order.reload.checkout).to eq(link)
+  end
+
   it 'lists orders by status and finds them by number, CPF or name' do
     create_order(admin)
 

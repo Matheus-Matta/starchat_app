@@ -1,6 +1,6 @@
 require 'rails_helper'
 
-RSpec.describe Catalog::DocumentBackfillJob do
+RSpec.describe 'Catalog::DocumentBackfillJob' do
   let(:account) { create(:account) }
   let(:found) { create(:contact, account: account, custom_attributes: { 'cpf' => '52998224725' }) }
   let(:typed) { create(:contact, account: account, custom_attributes: { 'cpf' => '52998224725' }) }
@@ -17,7 +17,9 @@ RSpec.describe Catalog::DocumentBackfillJob do
     known_order = Catalog::Cart.create!(account: account, conversation: create(:conversation, account: account, contact: known),
                                         contact: known, source: 'customer', status: 'closed')
 
-    perform_enqueued_jobs(only: [described_class, Catalog::DocumentBackfillBatchJob]) { described_class.perform_later(account) }
+    perform_enqueued_jobs(only: [Catalog::DocumentBackfillJob, Catalog::DocumentBackfillBatchJob]) do
+      Catalog::DocumentBackfillJob.perform_later(account)
+    end
 
     expect(found.reload.catalog_customer_profile).to have_attributes(document: '52998224725', document_source: 'backfill')
     expect(typed.reload.catalog_customer_profile.document).to eq('11222333000181')

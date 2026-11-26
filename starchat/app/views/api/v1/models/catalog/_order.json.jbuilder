@@ -22,7 +22,7 @@ json.paid_amount order.paid_amount
 json.payment_method order.payment_method
 json.pay_on_delivery order.pay_on_delivery
 json.change_for order.change_for
-json.checkout order.checkout
+json.checkout order.current_checkout
 json.balance_due order.balance_due
 json.notes order.notes
 json.cancel_reason order.cancel_reason

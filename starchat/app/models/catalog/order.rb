@@ -102,6 +102,12 @@ class Catalog::Order < ApplicationRecord
     [total - paid_amount, 0].max
   end
 
+  def current_checkout
+    return if status == 'cancelled' || !balance_due.positive?
+
+    checkout if checkout&.dig('amount').to_d == balance_due
+  end
+
   def items_and_freight
     subtotal + freight_value
   end

@@ -67,7 +67,12 @@ class Catalog::OrderService
     order.with_lock do
       raise order_error(:locked) if attributes.key?(:discount) && order.status != 'open'
 
-      order.update!(attributes)
+      order.assign_attributes(attributes)
+      paid = order.paid_amount
+      new_total = order.items_and_freight - order.discount.to_d
+      raise order_error(:discount_exceeds_unpaid, paid: Catalog.format_price(paid)) if order.discount_changed? && paid.positive? && new_total < paid
+
+      order.save!
     end
   end
 

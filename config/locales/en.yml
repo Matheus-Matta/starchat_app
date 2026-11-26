@@ -235,6 +235,7 @@ en:
         locked: 'The discount only changes while the order is open'
         not_cancellable: 'Delivered or cancelled orders cannot be cancelled'
         overpaid: 'The amount is more than the %{balance} left to pay'
+        discount_exceeds_unpaid: 'The discount cannot reduce the total below the %{paid} already paid'
       flow:
         empty_cart: 'The cart is empty: add products first'
         wrong_step: 'Not now: the sale is at the %{step} step and this needs %{expected}'
@@ -244,6 +245,7 @@ en:
         label_too_long: 'Button names hold at most %{limit} characters'
         unavailable_option: 'This payment option is off, or Mercado Pago is not connected'
         nothing_to_pay: 'The order has nothing left to pay'
+        balance_changed: 'The balance changed while creating the payment link. Generate a new link for the updated amount.'
         checkout_failed: 'Mercado Pago did not create the payment link: %{message}'
         invalid_token: 'Mercado Pago refused the access token. Check it in Settings > Integrations > Mercado Pago'
       import:

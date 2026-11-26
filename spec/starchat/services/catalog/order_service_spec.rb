@@ -106,6 +106,18 @@ RSpec.describe Catalog::OrderService do
     expect(order.reload.notes).to eq('Call before delivering')
   end
 
+  it 'rejects discounts that would reduce the total below payments already recorded' do
+    service.add_payment(payment_method: 'pix', amount: '100')
+
+    expect { service.update_details(discount: '381') }
+      .to raise_error(CustomExceptions::Catalog::OrderError, /already paid/)
+    expect(order.reload).to have_attributes(total: 480, paid_amount: 100, discount: 0)
+
+    service.update_details(discount: '380')
+
+    expect(order.reload).to have_attributes(total: 100, payment_status: 'paid')
+  end
+
   context 'when the customer picks the order up' do
     it 'goes from picked to picked up, and can no longer be cancelled' do
       service.confirm
