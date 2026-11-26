@@ -28,8 +28,16 @@ class Catalog::WorkbookImportService
   def read_sheets
     @read_sheets ||= begin
       book = Roo::Spreadsheet.open(path, extension: extension)
-      sheets = book.sheets.to_h { |name| [Catalog::Workbook.sheet_key(name), rows_of(book.sheet(name))] }.except(nil)
+      sheets = book.sheets.each_with_object({}) do |name, found|
+        key = Catalog::Workbook.sheet_key(name)
+        next unless key
+        raise ArgumentError, I18n.t('errors.catalog.import.duplicate_sheet', sheet: name) if found.key?(key)
+
+        found[key] = rows_of(book.sheet(name))
+      end
       sheets.presence || { 'products' => rows_of(book.sheet(0)) }
+    ensure
+      book&.close
     end
   end
 
@@ -37,6 +45,9 @@ class Catalog::WorkbookImportService
     return [] if sheet.last_row.to_i < 2
 
     headers = sheet.row(1).map { |header| header.to_s.delete_prefix(BYTE_ORDER_MARK).strip.downcase }
+    named_headers = headers.compact_blank
+    raise ArgumentError, I18n.t('errors.catalog.import.duplicate_column') if named_headers.uniq.size != named_headers.size
+
     (2..sheet.last_row).map { |index| headers.zip(sheet.row(index).map { |value| cell(value) }).to_h }
                        .reject { |row| row.values.all?(&:blank?) }
   end
@@ -130,11 +141,13 @@ class Catalog::WorkbookImportService
   end
 
   def variant_payload(row)
-    {
-      'sku' => row['sku'], 'name' => row['variant_name'].presence, 'options' => options(row['options']),
-      'price' => decimal(row['price']), 'promotional_price' => decimal(row['promotional_price']),
-      'stock_quantity' => decimal(row['stock_quantity']) || 0
-    }.tap { |variant| variant['active'] = boolean(row['variant_active']) if row['variant_active'].present? }
+    variant = { 'sku' => row['sku'], 'price' => decimal(row['price']) }
+    variant['name'] = row['variant_name'].presence if row.key?('variant_name')
+    variant['options'] = options(row['options']) if row.key?('options')
+    variant['promotional_price'] = decimal(row['promotional_price']) if row.key?('promotional_price')
+    variant['stock_quantity'] = decimal(row['stock_quantity']) || 0 if row.key?('stock_quantity')
+    variant['active'] = boolean(row['variant_active']) if row['variant_active'].present?
+    variant
   end
 
   def categories_by_path(value)

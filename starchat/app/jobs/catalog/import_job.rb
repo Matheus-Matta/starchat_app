@@ -4,12 +4,15 @@ class Catalog::ImportJob < ApplicationJob
   queue_as :low
 
   def perform(data_import)
+    data_import.reload
+    return if data_import.completed? || data_import.completed_with_errors?
+
     data_import.update!(status: :processing)
     failed_rows, total = import(data_import)
+    attach_failed_rows(data_import, failed_rows) if failed_rows.any?
 
     data_import.update!(status: failed_rows.empty? ? :completed : :completed_with_errors,
                         total_records: total, processed_records: total - failed_rows.size)
-    attach_failed_rows(data_import, failed_rows) if failed_rows.any?
   rescue CSV::MalformedCSVError, Roo::Error, ArgumentError, Zip::Error => e
     data_import.update!(status: :failed, processing_errors: e.message)
   end
