@@ -63,6 +63,61 @@ RSpec.describe 'Catalog sales report API', type: :request do
     expect(response).to have_http_status(:bad_request)
   end
 
+  ['', '/breakdown', '/export'].each do |path|
+    it "rejects missing, invalid and reversed periods on #{path.presence || '/'}" do
+      headers = admin.create_new_auth_token
+      [
+        { since: nil },
+        { until: 'invalid' },
+        { since: '123.45' },
+        { since: [period[:since]] },
+        { until: 10**20 },
+        { since: period[:until] + 1 }
+      ].each do |invalid|
+        get "#{url}#{path}", params: period.merge(name: 'by_city').merge(invalid).compact, headers: headers
+
+        expect(response).to have_http_status(:bad_request)
+      end
+    end
+  end
+
+  it 'includes the whole final second and uses the same period in the dashboard, breakdown and CSV' do
+    first = sell(lamp.default_variant)
+    last = sell(sofa.default_variant)
+    outside = sell(lamp.default_variant)
+    start_at = Time.utc(2026, 1, 1, 3)
+    end_at = start_at + 1.day
+    first.update_columns(created_at: start_at)
+    last.update_columns(created_at: end_at - 0.001)
+    outside.update_columns(created_at: end_at)
+    params = period.merge(since: start_at.to_i, until: end_at.to_i - 1)
+    headers = admin.create_new_auth_token
+
+    get url, params: params, headers: headers
+    expect(response.parsed_body['summary']).to include('orders' => 2, 'revenue' => '2100.0')
+    expect(response.parsed_body['by_day'].pluck('date')).to eq(['2026-01-01'])
+
+    get "#{url}/breakdown", params: params.merge(name: 'top_products'), headers: headers
+    expect(response.parsed_body['rows'].pluck('sku')).to eq(%w[SOFA LAMP])
+
+    get "#{url}/export", params: params, headers: headers
+    expect(CSV.parse(response.body, headers: true).map { |row| row[0] }).to eq([first.number.to_s, last.number.to_s])
+  end
+
+  it 'limits and orders city rankings in the dashboard while keeping all cities in the breakdown' do
+    stub_const('Catalog::SalesReportService::TOP_LIMIT', 1)
+    sell(lamp.default_variant).update!(delivery_address: { city: 'Zurich' })
+    sell(lamp.default_variant).update!(delivery_address: { city: 'Amsterdam' })
+    sell(sofa.default_variant).update!(delivery_address: { city: 'Sao Paulo', state: 'SP' })
+    headers = admin.create_new_auth_token
+
+    get url, params: period, headers: headers
+    expect(response.parsed_body['by_city']).to contain_exactly(include('key' => 'Sao Paulo/SP', 'share' => '90.9'))
+
+    get "#{url}/breakdown", params: period.merge(name: 'by_city'), headers: headers
+    expect(response.parsed_body['rows'].pluck('key')).to eq(['Sao Paulo/SP', 'Amsterdam', 'Zurich'])
+  end
+
   it 'exports the orders of the period as CSV' do
     sell(lamp.default_variant)
 

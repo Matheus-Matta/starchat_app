@@ -7,13 +7,16 @@ class CatalogSalesReport extends ApiClient {
     super('catalog/sales_report', { accountScoped: true });
   }
 
-  get(params) {
-    return axios.get(this.url, { params });
+  get(params, { signal } = {}) {
+    return axios.get(this.url, { params, signal });
   }
 
   // Every row of one breakdown (by_category, top_products...), without the top limit.
-  breakdown(name, params) {
-    return axios.get(`${this.url}/breakdown`, { params: { ...params, name } });
+  breakdown(name, params, { signal } = {}) {
+    return axios.get(`${this.url}/breakdown`, {
+      params: { ...params, name },
+      signal,
+    });
   }
 
   export(params) {

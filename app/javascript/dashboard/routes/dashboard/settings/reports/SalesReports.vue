@@ -5,6 +5,7 @@ import { useStore } from 'vuex';
 import { useRoute, useRouter } from 'vue-router';
 import { subDays, format } from 'date-fns';
 import { useAlert } from 'dashboard/composables';
+import { useAbortableRequest } from 'dashboard/composables/useAbortableRequest';
 import { useMapGetter } from 'dashboard/composables/store';
 import WootDatePicker from 'dashboard/components/ui/DatePicker/DatePicker.vue';
 import ComboBox from 'dashboard/components-next/combobox/ComboBox.vue';
@@ -62,7 +63,7 @@ const filters = ref(
 );
 const categories = ref([]);
 const report = ref(null);
-const isLoading = ref(false);
+const { run, isPending: isLoading } = useAbortableRequest();
 
 const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
 
@@ -126,14 +127,14 @@ const fetchReport = async () => {
   router.replace({
     query: { ...filterParams(), range: selectedDateRange.value },
   });
-  isLoading.value = true;
   try {
-    const { data } = await CatalogSalesReportAPI.get(params());
-    report.value = data;
+    const result = await run(signal =>
+      CatalogSalesReportAPI.get(params(), { signal })
+    );
+    if (result) report.value = result.data;
   } catch (error) {
+    report.value = null;
     useAlert(t('SALES_REPORTS.ERROR'));
-  } finally {
-    isLoading.value = false;
   }
 };
 
@@ -326,7 +327,7 @@ onMounted(async () => {
     </div>
 
     <div
-      v-if="!report"
+      v-if="!report && isLoading"
       class="flex items-center justify-center gap-2 py-16 text-body-main text-n-slate-11"
     >
       <span class="text-lg i-lucide-loader-2 animate-spin" />
@@ -334,7 +335,7 @@ onMounted(async () => {
     </div>
 
     <div
-      v-else
+      v-else-if="report"
       class="flex flex-col gap-4 transition-opacity"
       :class="{ 'opacity-60': isLoading }"
     >

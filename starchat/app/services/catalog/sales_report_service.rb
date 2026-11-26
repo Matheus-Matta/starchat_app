@@ -2,7 +2,7 @@
 # the same numbers by day, hour, seller, inbox, source, payment method, category, product,
 # city and delivery. Cancelled orders stay out of the sales and are counted apart.
 #
-# Filters: since/until (unix), timezone, seller_id, inbox_id, team_id, source,
+# Filters: period, timezone, seller_id, inbox_id, team_id, source,
 # payment_method and category_id (with its subcategories).
 class Catalog::SalesReportService
   TOP_LIMIT = 20
@@ -11,7 +11,7 @@ class Catalog::SalesReportService
   BREAKDOWNS = %w[by_category top_products by_seller by_inbox by_payment_method received_by_method by_source by_status by_delivery
                   by_city].freeze
 
-  pattr_initialize [:account!, :params!]
+  pattr_initialize [:account!, :period!, :params!]
 
   def perform
     {
@@ -54,6 +54,7 @@ class Catalog::SalesReportService
       Arel.sql('COALESCE(SUM(discount), 0)'), Arel.sql('COALESCE(SUM(freight_value), 0)'), Arel.sql('COALESCE(SUM(paid_amount), 0)'),
       Arel.sql('COUNT(DISTINCT contact_id)')
     )
+    @revenue_total = revenue
     units = Catalog::OrderItem.where(order_id: sales.select(:id)).sum(:quantity)
     { orders: count, revenue: revenue, average_ticket: average(revenue, count), subtotal: subtotal, discount: discount,
       freight: freight, paid: paid, balance_due: revenue - paid, customers: customers, units: units,
@@ -150,13 +151,12 @@ class Catalog::SalesReportService
 
   def by_city
     city = "NULLIF(CONCAT_WS('/', catalog_orders.delivery_address->>'city', catalog_orders.delivery_address->>'state'), '')"
-    rows = breakdown(city)
-    @full ? rows : rows.first(TOP_LIMIT)
+    breakdown(city, limit: top_limit)
   end
 
   # Orders, revenue and average ticket of the sales grouped by a column; empty values come as 'none'.
-  def breakdown(column)
-    sales.group(Arel.sql(column)).order(Arel.sql('SUM(catalog_orders.total) DESC'))
+  def breakdown(column, limit: nil)
+    sales.group(Arel.sql(column)).order(Arel.sql("SUM(catalog_orders.total) DESC, #{column}")).limit(limit)
          .pluck(Arel.sql(column), Arel.sql('COUNT(*)'), Arel.sql('SUM(catalog_orders.total)'))
          .map do |key, count, revenue|
       { key: key.nil? ? NO_VALUE : key.to_s, orders: count, revenue: revenue, average_ticket: average(revenue, count), share: share(revenue) }
@@ -197,10 +197,6 @@ class Catalog::SalesReportService
 
   def average(total, count)
     count.to_i.zero? ? 0 : (total / count).round(2)
-  end
-
-  def period
-    Time.zone.at(params.fetch(:since).to_i)..Time.zone.at(params.fetch(:until).to_i)
   end
 
   def quoted_timezone

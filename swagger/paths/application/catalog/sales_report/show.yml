@@ -17,7 +17,7 @@ parameters:
   required: true
   schema:
     type: integer
-  description: End of the period, unix timestamp
+  description: Last second included in the period, unix timestamp
 - name: timezone
   in: query
   schema:
@@ -309,5 +309,7 @@ responses:
                     type: string
                   share:
                     type: string
+  '400':
+    description: Invalid period
   '401':
     description: Unauthorized
