@@ -38,7 +38,7 @@ class Catalog::CustomerProfile < ApplicationRecord
     self.document = Catalog::Document.normalize(document)
     self.person_type = Catalog::Document.person_type(document) if document_changed? && document
   end
-  after_update_commit :copy_document_to_open_carts, if: :saved_change_to_document?
+  after_save_commit :copy_document_to_open_carts, if: :saved_change_to_document?, unless: -> { document_source == 'backfill' }
 
   private
 

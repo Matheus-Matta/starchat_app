@@ -4,8 +4,9 @@
 # or next to "CPF", "CNPJ" or "documento"), so a phone number never passes for one.
 class Catalog::DocumentFinderService
   ATTRIBUTE_KEY = /\A(cpf|cnpj|cpf_?cnpj|documento|document|tax_?id)\z/i
-  FORMATTED = %r{\b(\d{3}\.\d{3}\.\d{3}-\d{2}|\d{2}\.\d{3}\.\d{3}/\d{4}-\d{2})\b}
-  BARE = /\b(\d{11}|\d{14})\b/
+  FORMATTED = %r{\b(?:\d{3}\.\d{3}\.\d{3}-\d{2}|\d{2}\.\d{3}\.\d{3}/\d{4}-\d{2})\b}
+  BARE = /\b(?:\d{11}|\d{14})\b/
+  DOCUMENT_CANDIDATES = Regexp.union(FORMATTED, BARE).freeze
   KEYWORD = /\b(cpf|cnpj|documento)\b/i
   MESSAGES_SCANNED = 200
 
@@ -29,9 +30,8 @@ class Catalog::DocumentFinderService
   # The latest document the customer sent wins.
   def from_messages
     contact_messages.each do |content|
-      candidates = content.scan(FORMATTED).flatten
-      candidates += content.scan(BARE).flatten if content.match?(KEYWORD)
-      found = candidates.reverse.find { |candidate| document?(candidate) }
+      pattern = content.match?(KEYWORD) ? DOCUMENT_CANDIDATES : FORMATTED
+      found = content.scan(pattern).reverse.find { |candidate| document?(candidate) }
       return Catalog::Document.normalize(found) if found
     end
     nil
@@ -39,7 +39,7 @@ class Catalog::DocumentFinderService
 
   def contact_messages
     Message.where(sender: contact, message_type: :incoming).where.not(content: [nil, ''])
-           .reorder(id: :desc).limit(MESSAGES_SCANNED).pluck(:content)
+           .reorder(created_at: :desc, id: :desc).limit(MESSAGES_SCANNED).pluck(:content)
   end
 
   def document?(value)

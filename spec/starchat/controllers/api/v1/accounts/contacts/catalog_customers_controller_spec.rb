@@ -25,6 +25,19 @@ RSpec.describe 'Contact catalog customer API', type: :request do
       .to eq([['A1', true, 'SP'], ['A0', false, 'SP']])
   end
 
+  it 'copies the first explicit document to open carts and preserves historical carts' do
+    conversation = create(:conversation, account: account, contact: contact)
+    open_cart = Catalog::Cart.create!(account: account, contact: contact, conversation: conversation, source: 'agent')
+    closed_cart = Catalog::Cart.create!(account: account, contact: contact, conversation: conversation, source: 'agent', status: 'closed')
+
+    patch "#{base_url}/catalog_customer", params: { catalog_customer: { document: '52998224725' } },
+                                          headers: agent.create_new_auth_token, as: :json
+
+    expect(response).to have_http_status(:ok)
+    expect(open_cart.reload.customer_document).to eq('52998224725')
+    expect(closed_cart.reload.customer_document).to be_nil
+  end
+
   it 'refuses an invalid document' do
     patch "#{base_url}/catalog_customer", params: { catalog_customer: { document: '123.456.789-00' } },
                                           headers: agent.create_new_auth_token, as: :json
@@ -48,7 +61,7 @@ RSpec.describe 'Contact catalog customer API', type: :request do
     headers = { api_access_token: admin.access_token.token }
 
     post "#{base_url}/catalog_addresses", params: { catalog_address: { zip_code: '01001000', street: 'Praça da Sé', city: 'São Paulo',
-                                                                        state: 'SP' } }, headers: headers, as: :json
+                                                                       state: 'SP' } }, headers: headers, as: :json
     patch "#{base_url}/catalog_customer", params: { catalog_customer: { document: '52998224725' } }, headers: headers, as: :json
     post "/api/v1/accounts/#{account.id}/catalog/products", params: { product: { name: 'Sofa', variants_attributes: [{ sku: 'SOFA', price: 10 }] } },
                                                             headers: headers, as: :json
