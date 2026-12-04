@@ -77,6 +77,7 @@
 - If a new incoming item depends on a divergent incoming change that was rejected, adapt it to the current implementation. If that cannot be done safely, leave it out and report the dependency instead of changing the current behavior.
 - Apply this policy during both automatic and manual conflict resolution. Review non-conflicting incoming changes too, because Git may apply a divergent change without producing a conflict marker.
 - For `db/schema.rb` and lockfiles, preserve the current project state and regenerate only the effects required by accepted new migrations or manifest entries.
+- Every upstream merge must leave `pt_BR` complete: any key the merge adds or changes in `en.yml`/`en.json` (or in the incoming code) that has no `pt_BR` value in `config/locales/pt_BR.yml` / `app/javascript/**/i18n/locale/pt_BR/*.json` gets one in the same merge commit. This overrides the en-only translation rule for merges; other languages still come through Crowdin.
 
 ## Commit Messages
 
