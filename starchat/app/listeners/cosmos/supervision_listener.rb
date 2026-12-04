@@ -1,5 +1,5 @@
-# Cosmos supervision of the conversations human agents handle: it reviews each public agent
-# message against the supervision rules, and drafts a reply when the customer writes.
+# Cosmos supervision of the conversations human agents handle: it reviews the public agent
+# messages against the supervision rules, once the agent pauses, and drafts a reply when the customer writes.
 class Cosmos::SupervisionListener < BaseListener
   def message_created(event)
     message = event.data[:message]
@@ -13,10 +13,9 @@ class Cosmos::SupervisionListener < BaseListener
   private
 
   def review_agent_message(message, assistant)
-    return unless message.sender.is_a?(User) && message.content.present?
-    return unless assistant.supervision_enabled?
+    return unless Cosmos::Supervision::MessageReviewJob.run_member?(message) && assistant.supervision_enabled?
 
-    Cosmos::Supervision::MessageReviewJob.perform_later(message)
+    Cosmos::Supervision::MessageReviewJob.set(wait: Cosmos::Supervision::MessageReviewJob::REVIEW_DELAY).perform_later(message)
   end
 
   def suggest_reply(message, assistant)

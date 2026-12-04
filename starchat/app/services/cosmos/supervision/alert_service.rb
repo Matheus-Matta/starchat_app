@@ -56,7 +56,7 @@ class Cosmos::Supervision::AlertService
   end
 
   def conversation_url
-    "#{ENV.fetch('FRONTEND_URL', '')}/app/accounts/#{account.id}/conversations/#{conversation.display_id}"
+    "#{ENV.fetch('FRONTEND_URL')}/app/accounts/#{account.id}/conversations/#{conversation.display_id}"
   end
 
   def translate(key, **)

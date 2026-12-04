@@ -9,7 +9,7 @@ RSpec.describe Cosmos::Supervision::MessageReviewService do
     create(:message, account: account, conversation: conversation, inbox: conversation.inbox, message_type: :outgoing,
                      sender: agent, content: 'It arrives tomorrow, guaranteed!')
   end
-  let(:service) { described_class.new(message: message, assistant: assistant) }
+  let(:service) { described_class.new(messages: [message], assistant: assistant) }
 
   before do
     create(:message, account: account, conversation: conversation, inbox: conversation.inbox, message_type: :incoming,
@@ -20,8 +20,8 @@ RSpec.describe Cosmos::Supervision::MessageReviewService do
     allow(service).to receive(:make_api_call).and_return(result)
   end
 
-  it 'sends the rules, the conversation and the message to review' do
-    stub_model(message: { 'violations' => [], 'better_reply' => '' })
+  it 'sends the rules and the conversation, with the message to review marked' do
+    stub_model(message: { 'messages' => [] })
 
     service.perform
 
@@ -29,31 +29,47 @@ RSpec.describe Cosmos::Supervision::MessageReviewService do
       expect(args[:feature]).to eq('supervision')
       prompt = args[:messages].last[:content]
       expect(prompt).to include('- Never promise a delivery date', 'Customer: When does my order arrive?',
-                                "# Agent message to review\n#{message.content}")
+                                "[Agent message 1] Agent (Bruno): #{message.content}")
       expect(prompt.scan(message.content).size).to eq(1)
     end
   end
 
   it 'returns the broken rules and how the message could be written' do
-    stub_model(message: { 'violations' => [{ 'rule' => 'Never promise a delivery date', 'explanation' => 'Promised tomorrow' }],
-                          'better_reply' => 'Let me check the delivery estimate for you.' })
+    stub_model(message: { 'messages' => [{ 'number' => 1, 'better_reply' => 'Let me check the delivery estimate for you.',
+                                           'violations' => [{ 'rule' => 'Never promise a delivery date', 'explanation' => 'Promised tomorrow' }] }] })
 
-    expect(service.perform).to eq(violations: [{ rule: 'Never promise a delivery date', explanation: 'Promised tomorrow' }],
-                                  better_reply: 'Let me check the delivery estimate for you.')
+    expect(service.perform).to eq(message => { violations: [{ rule: 'Never promise a delivery date', explanation: 'Promised tomorrow' }],
+                                               better_reply: 'Let me check the delivery estimate for you.' })
   end
 
-  it 'returns no violations for a message that follows the rules' do
-    stub_model(message: { 'violations' => [], 'better_reply' => '' })
+  it 'returns no reviews when the messages follow the rules' do
+    stub_model(message: { 'messages' => [] })
 
-    expect(service.perform).to eq(violations: [], better_reply: nil)
+    expect(service.perform).to eq({})
+  end
+
+  it 'reviews the messages an agent sent in a row in one call, and gives each broken rule to its message' do
+    greeting = create(:message, account: account, conversation: conversation, inbox: conversation.inbox, message_type: :outgoing,
+                                sender: agent, content: 'Hi! Let me check.')
+    batch = described_class.new(messages: [greeting, message], assistant: assistant)
+    allow(batch).to receive(:make_api_call).and_return(
+      message: { 'messages' => [{ 'number' => 2, 'violations' => [{ 'rule' => 'Never promise a delivery date', 'explanation' => 'Tomorrow' }] },
+                                { 'number' => 7, 'violations' => [{ 'rule' => 'Made up', 'explanation' => 'No such message' }] }] }
+    )
+
+    expect(batch.perform.keys).to eq([message])
+    expect(batch).to have_received(:make_api_call).once do |args|
+      expect(args[:messages].last[:content]).to include('[Agent message 1] Agent (Bruno): Hi! Let me check.',
+                                                        "[Agent message 2] Agent (Bruno): #{message.content}")
+    end
   end
 
   it 'leaves out how the message could be when that option is off' do
     assistant.update!(config: { supervision_better_reply: false })
-    stub_model(message: { 'violations' => [{ 'rule' => 'Never promise a delivery date', 'explanation' => 'Promised' }],
-                          'better_reply' => 'Let me check.' })
+    stub_model(message: { 'messages' => [{ 'number' => 1, 'better_reply' => 'Let me check.',
+                                           'violations' => [{ 'rule' => 'Never promise a delivery date', 'explanation' => 'Promised' }] }] })
 
-    expect(service.perform[:better_reply]).to be_nil
+    expect(service.perform[message][:better_reply]).to be_nil
     expect(service).to have_received(:make_api_call) do |args|
       expect(args[:messages].first[:content]).to include('Leave better_reply empty.')
     end
@@ -70,7 +86,7 @@ RSpec.describe Cosmos::Supervision::MessageReviewService do
     end
 
     it 'checks the agent against the cart, with the catalog price beside a changed one' do
-      stub_model(message: { 'violations' => [], 'better_reply' => '' })
+      stub_model(message: { 'messages' => [] })
 
       service.perform
 
