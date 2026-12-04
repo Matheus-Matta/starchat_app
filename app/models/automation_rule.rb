@@ -2,21 +2,24 @@
 #
 # Table name: automation_rules
 #
-#  id              :bigint           not null, primary key
-#  actions         :jsonb            not null
-#  active          :boolean          default(TRUE), not null
-#  conditions      :jsonb            not null
-#  description     :text
-#  event_name      :string           not null
-#  execution_delay :integer
-#  name            :string           not null
-#  created_at      :datetime         not null
-#  updated_at      :datetime         not null
-#  account_id      :bigint           not null
+#  id                         :bigint           not null, primary key
+#  actions                    :jsonb            not null
+#  active                     :boolean          default(TRUE), not null
+#  conditions                 :jsonb            not null
+#  description                :text
+#  event_name                 :string           not null
+#  execution_delay            :integer
+#  monitor_event_activated_at :datetime
+#  name                       :string           not null
+#  created_at                 :datetime         not null
+#  updated_at                 :datetime         not null
+#  account_id                 :bigint           not null
+#  monitor_id                 :bigint
 #
 # Indexes
 #
 #  index_automation_rules_on_account_id  (account_id)
+#  index_automation_rules_on_monitor_id  (monitor_id)
 #
 class AutomationRule < ApplicationRecord
   include Rails.application.routes.url_helpers
@@ -32,6 +35,9 @@ class AutomationRule < ApplicationRecord
   has_many_attached :files
 
   validate :json_conditions_format
+  validate :cosmos_conditions_feature
+  validate :cosmos_conditions_operator
+  validate :cosmos_conditions_description
   validate :json_actions_format
   validate :query_operator_presence
   validate :query_operator_value
@@ -48,7 +54,7 @@ class AutomationRule < ApplicationRecord
 
   def conditions_attributes
     %w[content email country_code status message_type browser_language assignee_id team_id referer city company_name inbox_id
-       mail_subject phone_number priority conversation_language labels private_note]
+       mail_subject phone_number priority conversation_language labels private_note cosmos_condition]
   end
 
   def actions_attributes
@@ -81,6 +87,47 @@ class AutomationRule < ApplicationRecord
     conditions = attributes - conditions_attributes
     conditions -= account.custom_attribute_definitions.pluck(:attribute_key)
     errors.add(:conditions, "Automation conditions #{conditions.join(',')} not supported.") if conditions.any?
+  end
+
+  def cosmos_conditions(rule_conditions = conditions)
+    rule_conditions.select { |obj| obj['attribute_key'] == Cosmos::AutomationConditionService::ATTRIBUTE_KEY }
+  end
+
+  def cosmos_judgments(rule_conditions)
+    cosmos_conditions(rule_conditions).map { |obj| [obj['filter_operator'], obj['values']] }
+  end
+
+  # Only adding or changing a Cosmos condition needs the feature, so a rule saved before the
+  # feature was revoked can still be deactivated, edited or cleaned up.
+  def cosmos_conditions_feature
+    return if account.feature_enabled?(Cosmos::AutomationConditionService::FEATURE)
+
+    saved = new_record? ? {} : cosmos_judgments(conditions_was).tally
+    return if cosmos_judgments(conditions).tally.all? { |judgment, count| count <= saved.fetch(judgment, 0) }
+
+    errors.add(:conditions, 'Cosmos conditions require the Cosmos Classifier feature.')
+  end
+
+  def cosmos_conditions_operator
+    return if cosmos_conditions.all? { |obj| Cosmos::AutomationConditionService::OPERATORS.include?(obj['filter_operator']) }
+
+    errors.add(:conditions, 'Cosmos conditions support only the detects and does_not_detect operators.')
+  end
+
+  def cosmos_conditions_description
+    values = cosmos_conditions.pluck('values')
+    limit = Cosmos::AutomationConditionService::MAX_DESCRIPTION_LENGTH
+
+    unless values.all? { |value| cosmos_description?(value) }
+      return errors.add(:conditions, 'Cosmos conditions need exactly one description of what to detect.')
+    end
+    return if values.all? { |value| value.first.length <= limit }
+
+    errors.add(:conditions, "Cosmos condition descriptions can have at most #{limit} characters.")
+  end
+
+  def cosmos_description?(value)
+    value.is_a?(Array) && value.size == 1 && value.first.is_a?(String) && value.first.present?
   end
 
   def json_actions_format

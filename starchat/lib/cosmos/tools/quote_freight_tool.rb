@@ -3,7 +3,7 @@ class Cosmos::Tools::QuoteFreightTool < Cosmos::Tools::CatalogBaseTool
 
   description 'Quote the delivery with every freight table: to the CEP given, or to the customer delivery address on file. ' \
               'Returns each option with price and business days, or why it does not deliver there.'
-  param :zip_code, type: 'string', desc: 'The CEP to quote; leave empty to use the customer delivery address', required: false
+  parameter :zip_code, type: 'string', description: 'The CEP to quote; leave empty to use the customer delivery address', required: false
 
   def perform(tool_context, zip_code: nil)
     return quote_payload(zip_code).to_json if zip_code.present?

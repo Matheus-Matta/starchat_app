@@ -89,7 +89,7 @@ Transfer to a human agent when:
 
 If you cannot find needed information after checking the available information and clarifying context, ask whether the user wants to talk to another support agent. Use the `cosmos--tools--handoff` tool only after the user explicitly requests human assistance, accepts your offer to speak with a human, or a Response Guideline or Guardrail explicitly requires transfer for the matched condition. When using the tool, provide a clear reason that helps the human agent understand the context.
 
-{% if conversation or contact or campaign.id -%}
+{% if conversation or contact or campaign.id or can_verify_email or verified_email -%}
 # Current Context
 
 Here's the metadata we have about the current conversation and the contact associated with it:
@@ -100,6 +100,10 @@ Here's the metadata we have about the current conversation and the contact assoc
 
 {% if contact -%}
 {% render 'contact', contact: contact %}
+{% endif -%}
+
+{% if can_verify_email or verified_email -%}
+{% render 'customer_identity', contact: contact, verified_email: verified_email %}
 {% endif -%}
 
 {% if campaign.id -%}

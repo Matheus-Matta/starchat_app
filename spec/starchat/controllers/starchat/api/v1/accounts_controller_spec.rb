@@ -5,6 +5,35 @@ RSpec.describe '', type: :request do
   let!(:admin) { create(:user, account: account, role: :administrator) }
   let!(:agent) { create(:user, account: account, role: :agent) }
 
+  describe 'API token access when the account enforces MFA' do
+    before do
+      skip('Skipping since MFA is not configured in this environment') unless Starchats.encryption_configured?
+      allow(StarchatsApp).to receive(:starchats_cloud?).and_return(true)
+      account.enable_features!('api_and_webhooks')
+      account.update!(enforce_mfa: true)
+    end
+
+    it 'blocks api_access_token requests from non-enrolled users' do
+      get "/starchat/api/v1/accounts/#{account.id}/limits",
+          headers: { api_access_token: admin.access_token.token },
+          as: :json
+
+      expect(response).to have_http_status(:forbidden)
+      expect(response.parsed_body['error_code']).to eq('mfa_enrollment_required')
+    end
+
+    it 'allows enrolled users' do
+      admin.enable_two_factor!
+      admin.update!(otp_required_for_login: true)
+
+      get "/starchat/api/v1/accounts/#{account.id}/limits",
+          headers: { api_access_token: admin.access_token.token },
+          as: :json
+
+      expect(response).to have_http_status(:ok)
+    end
+  end
+
   describe 'GET /starchat/api/v1/accounts/{account.id}/limits' do
     context 'when it is an unauthenticated user' do
       it 'returns unauthorized' do

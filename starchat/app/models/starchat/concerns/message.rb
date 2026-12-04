@@ -12,5 +12,26 @@ module Starchat::Concerns::Message
         incoming_email: content_types[:incoming_email]
       )
     }
+
+    include ConversationMonitors::MessageTracking
+
+    before_create :mark_for_translation, if: :translation_enabled?
+  end
+
+  private
+
+  def mark_for_translation
+    content_attributes['translation_pending'] = true
+  end
+
+  # Bots and automations already write in the contact language.
+  def translation_enabled?
+    account.auto_translate_enabled? && content.present? && !private? && (template? || translatable_agent_reply?)
+  end
+
+  # Forwarded messages and WhatsApp templates must go out exactly as they are.
+  def translatable_agent_reply?
+    outgoing? && sender.is_a?(User) && text? && content_attributes['forwarded_message_id'].blank? &&
+      additional_attributes.to_h['template_params'].blank?
   end
 end

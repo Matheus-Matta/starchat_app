@@ -6,14 +6,17 @@ RSpec.describe 'Api::V1::Accounts::Cosmos::TasksController', type: :request do
   let(:agent) { create(:user, account: account, role: :agent) }
   let(:conversation) { create(:conversation, account: account, inbox: inbox) }
   let(:tasks_url) { "/api/v1/accounts/#{account.id}/cosmos/tasks" }
-  let(:provider_url) { 'https://api.openai.com/v1/chat/completions' }
+  let(:provider_url) { 'https://api.openai.com/v1/responses' }
   let(:provider_response) do
     {
       status: 200,
       body: {
+        id: 'resp_1',
+        object: 'response',
         model: 'gpt-4.1-mini',
-        choices: [{ message: { role: 'assistant', content: 'Generated text' } }],
-        usage: { prompt_tokens: 10, completion_tokens: 3, total_tokens: 13 }
+        status: 'completed',
+        output: [{ type: 'message', role: 'assistant', content: [{ type: 'output_text', text: 'Generated text' }] }],
+        usage: { input_tokens: 10, output_tokens: 3, total_tokens: 13 }
       }.to_json,
       headers: { 'Content-Type' => 'application/json' }
     }

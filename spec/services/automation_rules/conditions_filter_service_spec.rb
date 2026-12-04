@@ -83,6 +83,151 @@ RSpec.describe AutomationRules::ConditionsFilterService do
       end
     end
 
+    context 'when conditions include a Cosmos condition' do
+      let(:cosmos_condition) do
+        { 'values': ['the customer wants a refund'], 'attribute_key': 'cosmos_condition', 'query_operator': nil, 'filter_operator': 'detects' }
+      end
+      let(:cosmos_answers) { { 1 => true } }
+
+      before do
+        account.enable_features!('cosmos_classifier')
+        allow(Cosmos::AutomationConditionService).to receive(:new)
+          .and_return(instance_double(Cosmos::AutomationConditionService, perform: cosmos_answers))
+      end
+
+      it 'passes the rule conditions and the message to Cosmos' do
+        rule.update!(conditions: [cosmos_condition])
+
+        described_class.new(rule, conversation, { message: message, changed_attributes: {} }).perform
+
+        expect(Cosmos::AutomationConditionService).to have_received(:new)
+          .with(conditions: rule.conditions, conversation: conversation, message: message)
+      end
+
+      it 'does not ask Cosmos when another condition already rules the match out' do
+        rule.update!(conditions: [
+                       { 'values': ['resolved'], 'attribute_key': 'status', 'query_operator': 'AND', 'filter_operator': 'equal_to' },
+                       cosmos_condition
+                     ])
+
+        expect(described_class.new(rule, conversation, { changed_attributes: {} }).perform).to be(false)
+        expect(Cosmos::AutomationConditionService).not_to have_received(:new)
+      end
+
+      it 'does not ask Cosmos when another condition already decides the match' do
+        rule.update!(conditions: [
+                       { 'values': ['open'], 'attribute_key': 'status', 'query_operator': 'OR', 'filter_operator': 'equal_to' },
+                       cosmos_condition
+                     ])
+
+        expect(described_class.new(rule, conversation, { changed_attributes: {} }).perform).to be(true)
+        expect(Cosmos::AutomationConditionService).not_to have_received(:new)
+      end
+
+      it 'does not ask Cosmos about an agent reply when the rule is for customer messages' do
+        message.update!(message_type: :outgoing)
+        rule.update!(conditions: [
+                       { 'values': ['incoming'], 'attribute_key': 'message_type', 'query_operator': 'AND', 'filter_operator': 'equal_to' },
+                       cosmos_condition
+                     ])
+
+        expect(described_class.new(rule, conversation, { message: message, changed_attributes: {} }).perform).to be(false)
+        expect(Cosmos::AutomationConditionService).not_to have_received(:new)
+      end
+
+      it 'combines a detected condition with the other conditions using AND' do
+        rule.update!(conditions: [
+                       { 'values': ['open'], 'attribute_key': 'status', 'query_operator': 'AND', 'filter_operator': 'equal_to' },
+                       cosmos_condition
+                     ])
+
+        expect(described_class.new(rule, conversation, { changed_attributes: {} }).perform).to be(true)
+      end
+
+      it 'does not match when Cosmos does not detect the condition' do
+        rule.update!(conditions: [
+                       { 'values': ['open'], 'attribute_key': 'status', 'query_operator': 'AND', 'filter_operator': 'equal_to' },
+                       cosmos_condition
+                     ])
+        cosmos_answers[1] = false
+
+        expect(described_class.new(rule, conversation, { changed_attributes: {} }).perform).to be(false)
+      end
+
+      it 'lets a detected condition satisfy an OR chain on its own' do
+        rule.update!(conditions: [
+                       { 'values': ['resolved'], 'attribute_key': 'status', 'query_operator': 'OR', 'filter_operator': 'equal_to' },
+                       cosmos_condition
+                     ])
+
+        expect(described_class.new(rule, conversation, { changed_attributes: {} }).perform).to be(true)
+      end
+    end
+
+    context 'when Cosmos cannot judge a Cosmos condition' do
+      let(:endpoint) { 'https://openrouter.example/v1/systemone' }
+      let(:cosmos_condition) do
+        { 'values': ['the customer wants a refund'], 'attribute_key': 'cosmos_condition', 'query_operator': nil, 'filter_operator': 'detects' }
+      end
+
+      before do
+        account.enable_features!('cosmos_classifier')
+        allow(GlobalConfigService).to receive(:load).and_call_original
+        allow(GlobalConfigService).to receive(:load).with('COSMOS_OPENROUTER_DECISION_MODEL_ENDPOINT', nil).and_return('https://openrouter.example')
+        allow(GlobalConfigService).to receive(:load).with('COSMOS_OPENROUTER_API_KEY', nil).and_return('secret-key')
+        stub_request(:post, endpoint).to_return(status: 200, body: { answers: { '0' => { 'noul' => 0.9 }, '1' => { 'noul' => 0.9 } } }.to_json,
+                                                headers: { 'Content-Type' => 'application/json' })
+      end
+
+      it 'matches through another condition without needing Cosmos, even while Cosmos is failing' do
+        stub_request(:post, endpoint).to_return(status: 500, body: 'upstream error')
+        rule.update!(conditions: [
+                       { 'values': ['open'], 'attribute_key': 'status', 'query_operator': 'OR', 'filter_operator': 'equal_to' },
+                       cosmos_condition
+                     ])
+
+        expect(described_class.new(rule, conversation, { message: message, changed_attributes: {} }).perform).to be(true)
+        expect(a_request(:post, endpoint)).not_to have_been_made
+      end
+
+      it 'does not match when the rule depends on Cosmos and the request fails' do
+        stub_request(:post, endpoint).to_return(status: 500, body: 'upstream error')
+        rule.update!(conditions: [cosmos_condition])
+
+        expect(described_class.new(rule, conversation, { message: message, changed_attributes: {} }).perform).to be(false)
+        expect(a_request(:post, endpoint)).to have_been_made.once
+      end
+
+      it 'does not match a private note and never sends it to Cosmos' do
+        rule.update!(conditions: [cosmos_condition])
+        message.update!(private: true)
+
+        expect(described_class.new(rule, conversation, { message: message, changed_attributes: {} }).perform).to be(false)
+        expect(a_request(:post, endpoint)).not_to have_been_made
+      end
+
+      it 'still lets the other conditions of the rule decide for a private note' do
+        rule.update!(conditions: [
+                       { 'values': [true], 'attribute_key': 'private_note', 'query_operator': 'OR', 'filter_operator': 'equal_to' },
+                       cosmos_condition
+                     ])
+        message.update!(private: true)
+
+        expect(described_class.new(rule, conversation, { message: message, changed_attributes: {} }).perform).to be(true)
+        expect(a_request(:post, endpoint)).not_to have_been_made
+      end
+
+      it 'pauses the Cosmos condition when the feature is revoked, keeping the rule active' do
+        rule.update!(conditions: [cosmos_condition])
+        account.disable_features!('cosmos_classifier')
+
+        expect(described_class.new(rule, conversation, { message: message, changed_attributes: {} }).perform).to be(false)
+        expect(a_request(:post, endpoint)).not_to have_been_made
+        expect(rule.reload).to be_active
+        expect(rule.authorization_error_count).to eq(0)
+      end
+    end
+
     context 'when conditions based on messages attributes' do
       context 'when filter_operator is equal_to' do
         before do

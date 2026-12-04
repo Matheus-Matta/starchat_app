@@ -157,7 +157,8 @@
         "PARTICIPATING_CONVERSATION_NEW_MESSAGE": "Enviar notificações por email quando uma nova mensagem é criada em uma conversa que você participa",
         "SLA_MISSED_FIRST_RESPONSE": "Enviar notificações por e-mail quando uma conversa perder a primeira resposta SLA",
         "SLA_MISSED_NEXT_RESPONSE": "Enviar notificações por e-mail quando uma conversa perder o próximo SLA de resposta",
-        "SLA_MISSED_RESOLUTION": "Enviar notificações por e-mail quando uma conversa perder o SLA de resolução"
+        "SLA_MISSED_RESOLUTION": "Enviar notificações por e-mail quando uma conversa perder o SLA de resolução",
+        "VOICE_CALL_MISSED": "Enviar notificações por e-mail quando você perder uma chamada"
       },
       "NOTIFICATIONS": {
         "TITLE": "Preferências de notificação",
@@ -173,6 +174,7 @@
           "SLA_MISSED_FIRST_RESPONSE": "Uma conversa perde o SLA de primeira resposta",
           "SLA_MISSED_NEXT_RESPONSE": "Uma conversa perde o SLA da próxima resposta",
           "SLA_MISSED_RESOLUTION": "Uma conversa perde o SLA de resolução",
+          "VOICE_CALL_MISSED": "Você perdeu uma chamada",
           "INBOX_CONNECTION_UPDATE": "Conexão da caixa de entrada atualizada",
           "INCOMING_CALL": "Chamada recebida na caixa de entrada"
         },
@@ -194,7 +196,8 @@
         "REQUEST_PUSH": "Habilitar notificações push",
         "SLA_MISSED_FIRST_RESPONSE": "Enviar notificações quando uma conversa perder a primeira resposta SLA",
         "SLA_MISSED_NEXT_RESPONSE": "Enviar notificações quando uma conversa perder a próxima resposta SLA",
-        "SLA_MISSED_RESOLUTION": "Enviar notificações quando uma conversa perder resolução de resolução SLA"
+        "SLA_MISSED_RESOLUTION": "Enviar notificações quando uma conversa perder resolução de resolução SLA",
+        "VOICE_CALL_MISSED": "Enviar notificações push quando você perder uma chamada"
       },
       "PROFILE_IMAGE": {
         "LABEL": "Imagem do Perfil"
@@ -219,7 +222,7 @@
         },
         "SET_AVAILABILITY_SUCCESS": "Disponibilidade foi definida com sucesso",
         "SET_AVAILABILITY_ERROR": "Não foi possível definir a disponibilidade, por favor tente novamente",
-        "IMPERSONATING_ERROR": "Não é possível alterar a disponibilidade enquanto personifica um usuário"
+        "IMPERSONATING_ERROR": "Não é possível alterar a disponibilidade enquanto estiver representando um usuário"
       },
       "EMAIL": {
         "LABEL": "Seu e-mail",
@@ -265,6 +268,10 @@
     "EMAIL_VERIFICATION_PENDING": "Parece que você ainda não verificou seu endereço de e-mail. Por favor, verifique sua caixa de entrada pelo e-mail de verificação.",
     "RESEND_VERIFICATION_MAIL": "Reenviar e-mail de verificação",
     "EMAIL_VERIFICATION_SENT": "O e-mail de verificação foi enviado. Por favor, verifique sua caixa de entrada.",
+    "IMPERSONATION": {
+      "MESSAGE": "Você está atuando como {name} ({email}). Todas as suas ações aparecerão como realizadas por esse usuário.",
+      "STOP": "Deixar de atuar como usuário"
+    },
     "ACCOUNT_SUSPENDED": {
       "TITLE": "Conta Suspensa",
       "MESSAGE": "Sua conta foi suspensa devido a uma atividade que pode violar nossas políticas. Se você acredita que isso foi um engano, entre em contato com nossa equipe de suporte.",
@@ -319,7 +326,6 @@
     "CONVERSATIONS": "Conversas",
     "INBOX": "Caixa de Entrada",
     "ALL_CONVERSATIONS": "Todas as conversas",
-    "COSMOS_CONVERSATIONS": "Cosmos",
     "MENTIONED_CONVERSATIONS": "Menções",
     "PARTICIPATING_CONVERSATIONS": "Participantes",
     "UNATTENDED_CONVERSATIONS": "Não atendidas",
@@ -328,17 +334,6 @@
     "CONTACTS": "Contatos",
     "ACTIVE": "Ativo",
     "COMPANIES": "Empresas",
-    "CATALOG": "Catálogo",
-    "CATALOG_ORDERS": "Pedidos",
-    "CATALOG_PRODUCTS": "Produtos",
-    "CATALOG_SERVICES": "Serviços",
-    "CATALOG_CATEGORIES": "Categorias",
-    "CATALOG_BRANDS": "Marcas",
-    "CATALOG_RULES": "Regras",
-    "CATALOG_IMPORTS": "Planilhas",
-    "CATALOG_FREIGHT": "Frete",
-    "CATALOG_PAYMENTS": "Pagamentos",
-    "CATALOG_WHATSAPP": "WhatsApp",
     "ALL_COMPANIES": "Todas as empresas",
     "COSMOS": "Cosmos",
     "CALLS": "Chamadas",
@@ -431,6 +426,18 @@
     "SECURITY": "Segurança",
     "COSMOS_AI": "Cosmos",
     "CONVERSATION_WORKFLOW": "Fluxo de Conversa",
+    "COSMOS_CONVERSATIONS": "Cosmos",
+    "CATALOG": "Catálogo",
+    "CATALOG_ORDERS": "Pedidos",
+    "CATALOG_PRODUCTS": "Produtos",
+    "CATALOG_SERVICES": "Serviços",
+    "CATALOG_CATEGORIES": "Categorias",
+    "CATALOG_BRANDS": "Marcas",
+    "CATALOG_RULES": "Regras",
+    "CATALOG_IMPORTS": "Planilhas",
+    "CATALOG_FREIGHT": "Frete",
+    "CATALOG_PAYMENTS": "Pagamentos",
+    "CATALOG_WHATSAPP": "WhatsApp",
     "REPORTS_WHATSAPP_TEMPLATES": "Modelos do WhatsApp",
     "REPORTS_SALES": "Vendas",
     "REPORTS_MONITORING": "Monitoramento",
@@ -553,31 +560,19 @@
     "TITLE": "Cosmos",
     "DESCRIPTION": "Configure a chave de API e os modelos de IA que o Cosmos usa nesta conta. Deixe um modelo no padrão para seguir as configurações da instalação.",
     "LOADING": "Carregando configurações do Cosmos...",
-    "API_KEY": {
-      "TITLE": "Chave de API da OpenAI",
-      "DESCRIPTION": "Use sua própria chave de API da OpenAI em todos os recursos do Cosmos desta conta. As requisições feitas com sua chave são cobradas pela OpenAI e não consomem créditos do Cosmos.",
-      "CONFIGURED": "Esta conta está usando a própria chave de API.",
-      "NOT_CONFIGURED": "Esta conta está usando a chave de API padrão da instalação.",
-      "PLACEHOLDER": "sk-...",
-      "REPLACE_PLACEHOLDER": "Informe uma nova chave para substituir a atual",
-      "SAVE": "Salvar chave",
-      "REMOVE": "Remover chave",
-      "SAVE_SUCCESS": "Chave de API salva com sucesso.",
-      "REMOVE_SUCCESS": "Chave de API removida. O Cosmos vai usar a chave padrão da instalação."
-    },
-    "SALES": {
-      "TITLE": "Vendas",
-      "DESCRIPTION": "Como os produtos são enviados aos clientes quando a conta vende pelo catálogo.",
-      "SEND_PRODUCT_PHOTOS": "Enviar fotos do produto",
-      "SEND_PRODUCT_PHOTOS_HINT": "Quando um agente envia um produto, as fotos dele vão junto, no máximo 2."
-    },
+    "LINK_TEXT": "Saiba mais sobre os Créditos do Cosmos",
+    "NOT_ENABLED": "O Cosmos não está habilitado para a sua conta. Atualize seu plano para acessar os recursos do Cosmos.",
     "MODEL_CONFIG": {
       "TITLE": "Configuração de modelos",
       "DESCRIPTION": "Escolha o modelo de IA usado por cada recurso do Cosmos.",
+      "COMING_SOON": "Em breve",
+      "COPILOT": {
+        "TITLE": "Copilot",
+        "DESCRIPTION": "Fornece sugestões contextuais em tempo real, recomendações da base de conhecimento e insights proativos durante as conversas."
+      },
       "CUSTOMER_FEATURES": "Recursos de atendimento",
       "INTERNAL_FEATURES": "Recursos internos",
       "USE_DEFAULT": "Usar padrão: {model}",
-      "COMING_SOON": "Em breve",
       "FEATURES": {
         "editor": "Editor",
         "assistant": "Assistente",
@@ -600,6 +595,24 @@
       "SUCCESS": "Configurações do Cosmos atualizadas com sucesso.",
       "ERROR": "Não foi possível atualizar as configurações do Cosmos. Tente novamente.",
       "LOAD_ERROR": "Não foi possível carregar as configurações do Cosmos."
+    },
+    "API_KEY": {
+      "TITLE": "Chave de API da OpenAI",
+      "DESCRIPTION": "Use sua própria chave de API da OpenAI em todos os recursos do Cosmos desta conta. As requisições feitas com sua chave são cobradas pela OpenAI e não consomem créditos do Cosmos.",
+      "CONFIGURED": "Esta conta está usando a própria chave de API.",
+      "NOT_CONFIGURED": "Esta conta está usando a chave de API padrão da instalação.",
+      "PLACEHOLDER": "sk-...",
+      "REPLACE_PLACEHOLDER": "Informe uma nova chave para substituir a atual",
+      "SAVE": "Salvar chave",
+      "REMOVE": "Remover chave",
+      "SAVE_SUCCESS": "Chave de API salva com sucesso.",
+      "REMOVE_SUCCESS": "Chave de API removida. O Cosmos vai usar a chave padrão da instalação."
+    },
+    "SALES": {
+      "TITLE": "Vendas",
+      "DESCRIPTION": "Como os produtos são enviados aos clientes quando a conta vende pelo catálogo.",
+      "SEND_PRODUCT_PHOTOS": "Enviar fotos do produto",
+      "SEND_PRODUCT_PHOTOS_HINT": "Quando um agente envia um produto, as fotos dele vão junto, no máximo 2."
     }
   },
   "BILLING_SETTINGS": {
@@ -610,6 +623,7 @@
       "PLAN_NOTE": "Você está atualmente inscrito no plano **{plan}** com **{quantity}** licenças",
       "SEAT_COUNT": "Número de assentos",
       "RENEWS_ON": "Renovações em",
+      "CANCELS_ON": "Cancelamento em",
       "CURRENCY": "Moeda"
     },
     "CURRENCY": {
@@ -643,6 +657,38 @@
       "BUTTON_TXT": "Fale conosco no chat"
     },
     "NO_BILLING_USER": "A sua conta de cobrança está sendo configurada. Atualize a página e tente novamente.",
+    "SHOPIFY": {
+      "TITLE": "Cobrança pela Shopify",
+      "DESCRIPTION": "Sua assinatura do Starchats é cobrada e gerenciada com segurança pela Shopify.",
+      "UNAVAILABLE": "A cobrança pela Shopify está indisponível no momento. Por favor, entre em contato com o suporte se o problema persistir.",
+      "LOADING": "Verificando sua assinatura da Shopify...",
+      "PLAN_TITLE": "Assinatura da Shopify",
+      "PLAN_DESCRIPTION": "Escolha ou gerencie seu plano do Starchats com segurança na Shopify.",
+      "CURRENT_PLAN": "Plano atual",
+      "SUBSCRIPTION_STATUS": "Status",
+      "PRICE": "Preço",
+      "PER_MONTH": "{price} / mês",
+      "PER_YEAR": "{price} / ano",
+      "TRIAL_ENDS_ON": "O período de teste termina em",
+      "RENEWS_ON": "Renovações em",
+      "ACCESS_UNTIL": "Acesso até",
+      "LAST_VERIFIED": "Última verificação",
+      "VIEW_PLANS": "Ver planos na Shopify",
+      "MANAGE_PLAN": "Gerenciar na Shopify",
+      "RETRY": "Tentar novamente",
+      "ERROR_TITLE": "Não foi possível verificar sua assinatura da Shopify",
+      "ERROR_DESCRIPTION": "Tente novamente em instantes. Seu último acesso verificado não foi alterado.",
+      "STALE_TITLE": "Exibindo sua última assinatura verificada",
+      "STALE_DESCRIPTION": "Não foi possível acessar a Shopify. Seu acesso não foi alterado.",
+      "STATUS": {
+        "PENDING": "Pendentes",
+        "ACTIVE": "Ativo",
+        "TRIALING": "Período de teste",
+        "CANCELLED": "Cancelamento agendado",
+        "EXPIRED": "Expirado",
+        "MISSING": "Nenhum plano ativo"
+      }
+    },
     "TOPUP": {
       "BUY_CREDITS": "Comprar mais créditos",
       "MODAL_TITLE": "Comprar Créditos de IA",
@@ -673,6 +719,7 @@
     "DESCRIPTION": "Gerencie as configurações de segurança da sua conta.",
     "LINK_TEXT": "Saiba mais sobre o SAML SSO",
     "SAML_DISABLED_MESSAGE": "O SSO via SAML está desativado no momento. Entre em contato com o administrador para habilitar esse recurso.",
+    "NO_SETTINGS_AVAILABLE": "Nenhuma configuração de segurança está disponível para esta instalação. Configure as chaves de criptografia de MFA para habilitar a exigência de autenticação de dois fatores.",
     "SAML": {
       "TITLE": "SAML SSO",
       "NOTE": "Configure o login único via SAML para sua conta. Os usuários se autenticarão por meio do seu provedor de identidade em vez de usar e-mail e senha.",

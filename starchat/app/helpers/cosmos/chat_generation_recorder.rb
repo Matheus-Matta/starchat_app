@@ -21,11 +21,14 @@ module Cosmos::ChatGenerationRecorder
       ATTR_GEN_AI_PROVIDER => determine_provider(model),
       ATTR_GEN_AI_REQUEST_MODEL => model,
       ATTR_GEN_AI_REQUEST_TEMPERATURE => temperature,
-      ATTR_GEN_AI_USAGE_INPUT_TOKENS => message.input_tokens,
-      ATTR_GEN_AI_USAGE_OUTPUT_TOKENS => message.output_tokens,
+      ATTR_GEN_AI_USAGE_INPUT_TOKENS => message.tokens.input,
+      ATTR_GEN_AI_USAGE_OUTPUT_TOKENS => message.tokens.output,
+      ATTR_GEN_AI_USAGE_REASONING_OUTPUT_TOKENS => message.tokens.thinking,
       ATTR_LANGFUSE_OBSERVATION_INPUT => chat.messages[0...-1].map { |m| { role: m.role.to_s, content: m.content.to_s } }.to_json,
       ATTR_LANGFUSE_OBSERVATION_OUTPUT => message.content.to_s,
       format(ATTR_LANGFUSE_OBSERVATION_METADATA, 'generation_stage') => message.tool_call? ? 'tool_call' : 'final_response'
-    }
+    }.merge(Cosmos::ResponsesConfig.metadata(chat, protocol: llm_protocol).transform_keys do |key|
+      format(ATTR_LANGFUSE_OBSERVATION_METADATA, key)
+    end.transform_values(&:to_s))
   end
 end

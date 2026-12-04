@@ -8,9 +8,14 @@ class Cosmos::Assistant::AgentRunnerService
   include Cosmos::Assistant::TracePayloadHelper
   include Cosmos::Assistant::RunnerStateHelper
 
+  class LeakedToolCallError < StandardError; end
+
   attr_reader :last_run_result
 
   REPLY_SUGGESTION_SOURCE = 'copilot_reply_suggestion'.freeze
+  EMAIL_VERIFICATION_TOOLS = [Cosmos::Tools::SendEmailVerificationCodeTool, Cosmos::Tools::VerifyEmailCodeTool].freeze
+  # Runs where an admin or an agent is the user. The playground runs a tool the way Copilot would. Everywhere else a customer is.
+  COPILOT_SOURCES = %w[playground copilot_reply_suggestion].freeze
   RunOptions = Data.define(:callbacks, :source, :responding_to_message_id, :runtime_configuration) do
     def initialize(callbacks: {}, source: nil, responding_to_message_id: nil, runtime_configuration: nil)
       super
@@ -31,8 +36,10 @@ class Cosmos::Assistant::AgentRunnerService
   end
 
   def generate_response(message_history: [])
-    message_to_process, context = run_payload(message_history)
-    @last_run_result = runner.run(message_to_process, context: context, max_turns: 10)
+    run_agents(message_history)
+    # A retry replays the whole turn, so it would repeat any tool that already ran, such as a custom HTTP POST.
+    # It is also wasted once a newer customer message has discarded this turn.
+    run_agents(message_history) if leaked_tool_call? && !@tool_executed && !response_discarded?
 
     record_turn_start(@last_run_result)
     # A sales step already sent its message, which stands for the reply even when the run failed after it.
@@ -40,6 +47,7 @@ class Cosmos::Assistant::AgentRunnerService
 
     # The runner returns failures (provider errors, max turns) as a result instead of raising.
     raise @last_run_result.error || 'Cosmos agent run returned no output' if @last_run_result.failed?
+    raise LeakedToolCallError, 'Cosmos replied with tool call text' if leaked_tool_call?
 
     @last_run_result = rewrite_oversized_response(@last_run_result) if response_too_long?(@last_run_result)
 
@@ -60,6 +68,15 @@ class Cosmos::Assistant::AgentRunnerService
   def handoff_completed? = @handoff_tool_completed == true
 
   private
+
+  def run_agents(message_history)
+    message_to_process, context = run_payload(message_history)
+    @last_run_result = runner.run(message_to_process, context: context, max_turns: 10)
+  end
+
+  def leaked_tool_call?(run_result = @last_run_result)
+    Cosmos::Assistant::ResponseParts.from_response(run_result.output).leaked_tool_call?
+  end
 
   def build_context(message_history)
     conversation_history = message_history.map do |msg|
@@ -91,10 +108,7 @@ class Cosmos::Assistant::AgentRunnerService
     content = last_user_msg[:content]
     return extract_text_from_content(content) unless content.is_a?(Array)
 
-    text, attachments = Cosmos::OpenAiMessageBuilderService.extract_text_and_attachments(content)
-    return text if attachments.blank?
-
-    RubyLLM::Content.new(text, attachments)
+    content
   end
 
   def message_history_without_last_user_message(message_history)
@@ -143,17 +157,44 @@ class Cosmos::Assistant::AgentRunnerService
   end
 
   def wire_agents(assistant_agent, scenario_agents)
+    assistant_agent = with_tools_for_user(assistant_agent)
+    scenario_agents = scenario_agents.map { |agent| with_tools_for_user(agent) }
     assistant_agent.register_handoffs(*scenario_agents) if scenario_agents.any?
     scenario_agents.each { |scenario_agent| scenario_agent.register_handoffs(assistant_agent) }
 
     [assistant_agent] + scenario_agents
   end
 
+  def with_tools_for_user(agent)
+    return agent.clone(tools: copilot_tools(agent.tools)) if COPILOT_SOURCES.include?(@source)
+
+    with_email_verification_tools(agent)
+  end
+
+  # Custom tools are built for customers by default. Here an admin or an agent is the user, so they are rebuilt for Copilot.
+  def copilot_tools(tools)
+    tools.map do |tool|
+      tool.is_a?(Cosmos::Tools::HttpTool) ? tool.custom_tool.tool(@assistant, base_class: Cosmos::Tools::CopilotHttpTool) : tool
+    end
+  end
+
+  # Every agent in a customer conversation can verify the customer, so whichever one is asked for account data can do it
+  def with_email_verification_tools(agent)
+    return agent unless can_verify_email?
+
+    agent.clone(tools: agent.tools + EMAIL_VERIFICATION_TOOLS.map { |tool_class| tool_class.new(@assistant) })
+  end
+
+  # A customer is the user, and a tool needs their verified email. The prompt reads this from the state.
+  def can_verify_email?
+    @conversation.present? && COPILOT_SOURCES.exclude?(@source) && @assistant.account.cosmos_custom_tools.enabled.any?(&:requires_email_verification?)
+  end
+
   def reply_suggestion_agent
     agent = @assistant.agent
     agent.clone(
       instructions: ->(context) { @assistant.agent_instructions(context, prompt_template: 'copilot_reply_suggestion') },
-      tools: agent.tools.select { |tool| available_in_reply_suggestion?(tool) }
+      tools: copilot_tools(agent.tools.select { |tool| available_in_reply_suggestion?(tool) })
     )
   end
 

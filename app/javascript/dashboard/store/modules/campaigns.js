@@ -10,6 +10,7 @@ export const state = {
   records: [],
   uiFlags: {
     isFetching: false,
+    hasFetched: false,
     isCreating: false,
   },
 };
@@ -64,7 +65,10 @@ export const actions = {
     } catch (error) {
       // Ignore error
     } finally {
-      commit(types.SET_CAMPAIGN_UI_FLAG, { isFetching: false });
+      commit(types.SET_CAMPAIGN_UI_FLAG, {
+        isFetching: false,
+        hasFetched: true,
+      });
     }
   },
   create: async function createCampaign({ commit }, campaignObj) {
@@ -113,11 +117,15 @@ export const actions = {
   previewContacts: async (_context, payload) => {
     try {
       const audience = Array.isArray(payload) ? payload : payload.audience;
-      const page = Array.isArray(payload) ? 1 : (payload.page || 1);
+      const page = Array.isArray(payload) ? 1 : payload.page || 1;
       const response = await CampaignsAPI.previewContacts(audience, page);
       return response.data;
     } catch (error) {
-      return { count: 0, contacts: [], meta: { current_page: 1, total_pages: 1 } };
+      return {
+        count: 0,
+        contacts: [],
+        meta: { current_page: 1, total_pages: 1 },
+      };
     }
   },
   getContacts: async (_context, { id, page }) => {

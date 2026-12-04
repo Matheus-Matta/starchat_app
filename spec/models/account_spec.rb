@@ -59,6 +59,33 @@ RSpec.describe Account do
     end
   end
 
+  describe '#enforce_mfa?' do
+    let(:account) { create(:account) }
+
+    before do
+      skip('Skipping since MFA is not configured in this environment') unless Starchats.encryption_configured?
+    end
+
+    it 'returns false by default' do
+      expect(account.enforce_mfa?).to be false
+    end
+
+    it 'returns true when setting enabled' do
+      account.update!(enforce_mfa: true)
+      expect(account.reload.enforce_mfa?).to be true
+    end
+
+    it 'rejects non-boolean values via settings schema' do
+      expect { account.update!(enforce_mfa: 'true') }.to raise_error(ActiveRecord::RecordInvalid)
+    end
+
+    it 'returns false when MFA feature is unavailable' do
+      account.update!(enforce_mfa: true)
+      allow(Starchats).to receive(:mfa_enabled?).and_return(false)
+      expect(account.enforce_mfa?).to be false
+    end
+  end
+
   describe 'cosmos defaults for new accounts' do
     it 'does not store Cosmos model overrides or enable premium Cosmos features' do
       InstallationConfig.find_or_initialize_by(name: 'ACCOUNT_LEVEL_FEATURE_DEFAULTS').update!(
@@ -167,7 +194,13 @@ RSpec.describe Account do
         feature_whatsapp_embedded_signup_inbox_creation: 1 << 7,
         feature_delayed_automations: 1 << 8,
         feature_catalog: 1 << 9,
-        feature_audit_log_ip_address: 1 << 10
+        feature_audit_log_ip_address: 1 << 10,
+        feature_cosmos_classifier: 1 << 11,
+        feature_conversation_monitors: 1 << 12,
+        feature_campaign_analytics: 1 << 13,
+        feature_company_enrichment: 1 << 14,
+        feature_mobile_voice_push: 1 << 15,
+        feature_auto_translate: 1 << 16
       )
       expect(described_class.flag_mapping['feature_flags_ext_1'][:feature_whatsapp_manual_transfer]).to eq(8)
       expect(described_class.flag_mapping['feature_flags_ext_1'][:feature_data_import]).to eq(16)

@@ -63,12 +63,13 @@ class Cosmos::Assistant::ResponseRewriter
 
   def runner
     @runner ||= begin
+      model = @assistant.agent_model
       agent = Agents::Agent.new(
         name: AGENT_NAME,
         instructions: INSTRUCTIONS,
-        model: @assistant.agent_model,
-        temperature: 0,
-        response_schema: Cosmos::ResponseSchema
+        model: model,
+        response_schema: Cosmos::ResponseSchema,
+        **Cosmos::ResponsesConfig.options(model: model, temperature: 0)
       )
       llm_context = Llm::Config.context_for(@assistant.account)
       runner = Agents::Runner.with_agents(agent)

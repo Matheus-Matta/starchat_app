@@ -146,7 +146,6 @@
       },
       "TWILIO": {
         "TITLE": "Canal Twilio SMS/WhatsApp",
-        "DESC": "Integre o Twilio e comece a oferecer suporte a seus clientes por SMS ou WhatsApp.",
         "ACCOUNT_SID": {
           "LABEL": "SID da Conta",
           "PLACEHOLDER": "Por favor, insira o SID sua conta no Twilio",
@@ -188,14 +187,15 @@
           "PLACEHOLDER": "Por favor, insira o número de telefone do qual a mensagem será enviada.",
           "ERROR": "Por favor, forneça um número de telefone válido que comece com o símbolo \"+\" e não contenha espaços."
         },
+        "SUBMIT_BUTTON": "Criar canal Twilio",
+        "API": {
+          "ERROR_MESSAGE": "Não fomos capazes de autenticar as credenciais Twilio, por favor, tente novamente"
+        },
         "API_CALLBACK": {
           "TITLE": "URL de Callback",
           "SUBTITLE": "Você precisa configurar a URL de Callback de mensagem no Twilio com a URL mencionada aqui."
         },
-        "SUBMIT_BUTTON": "Criar canal Twilio",
-        "API": {
-          "ERROR_MESSAGE": "Não fomos capazes de autenticar as credenciais Twilio, por favor, tente novamente"
-        }
+        "DESC": "Integre o Twilio e comece a oferecer suporte a seus clientes por SMS ou WhatsApp."
       },
       "SMS": {
         "TITLE": "Canal SMS",
@@ -436,9 +436,14 @@
           "MANUAL_LINK_TEXT": "fluxo de configuração manual",
           "ACCESS_REQUEST": {
             "TITLE": "Configuração rápida com a Meta",
-            "DESCRIPTION": "Conecte um novo número ou um número existente do aplicativo WhatsApp Business sem configuração manual. Para solicitar essa opção, informe à nossa equipe o que sua empresa faz, como você usará o WhatsApp e qual conta do Starchats precisa de acesso.",
-            "FOOTNOTE": "Analisaremos sua solicitação e informaremos se essa opção pode ser habilitada. Você também pode continuar com a configuração manual abaixo.",
-            "BUTTON": "Solicitar acesso"
+            "DESCRIPTION": "Conecte um número novo ou um já usado no aplicativo WhatsApp Business sem configuração manual. Conte-nos o que sua empresa faz e como pretende usar o WhatsApp para habilitar esta opção.",
+            "BUTTON": "Solicitar acesso",
+            "FORM_DESCRIPTION": "Conte-nos sobre sua empresa e como pretende usar o WhatsApp. Envie seu caso de uso para habilitar a configuração rápida na sua conta.",
+            "USE_CASE_LABEL": "Caso de uso da empresa",
+            "USE_CASE_PLACEHOLDER": "Por exemplo, vendemos móveis e artigos para casa e usamos o WhatsApp para responder a perguntas sobre produtos e ajudar os clientes com seus pedidos.",
+            "SUBMIT": "Enviar",
+            "ERROR": "Não foi possível habilitar o acesso. Por favor, tente novamente.",
+            "FOOTNOTE": "Analisaremos sua solicitação e informaremos se essa opção pode ser habilitada. Você também pode continuar com a configuração manual abaixo."
           },
           "RESTRICTED_WARNING": "O cadastro integrado do WhatsApp está temporariamente indisponível devido a um problema na API da Meta, e não por uma falha no Starchats. Você pode utilizar a configuração manual para números compatíveis com a Cloud API. Estamos trabalhando em conjunto com a Meta para resolver a situação o mais rápido possível.",
           "STATUS_LINK": "Ver atualizações de status",
@@ -791,11 +796,11 @@
       "MORE_SETTINGS": "Mais configurações",
       "WEBSITE_SUCCESS": "Você concluiu a criação de um canal de site. Copie o código mostrado abaixo e cole-o no seu site. Na próxima vez que um cliente usar o bate-papo ao vivo, a conversa aparecerá automaticamente na sua caixa de entrada.",
       "WHATSAPP_QR_INSTRUCTION": "Escaneie o código QR acima para testar rapidamente sua caixa de entrada do WhatsApp",
-      "MESSENGER_QR_INSTRUCTION": "Escaneie o código QR acima para testar rapidamente sua caixa de entrada do Facebook Messenger",
-      "TELEGRAM_QR_INSTRUCTION": "Escaneie o código QR acima para testar rapidamente sua caixa de entrada do Telegram",
       "SMS_QR_INSTRUCTION": "Escaneie o QR code acima para testar rapidamente sua caixa de entrada de SMS",
       "SMS_QR_ALT": "QR code para testar a caixa de entrada de SMS",
-      "TWILIO_CALLBACK_FALLBACK": "Os webhooks são configurados automaticamente. Se as mensagens recebidas não chegarem, use esta URL de callback na Twilio."
+      "TWILIO_CALLBACK_FALLBACK": "Os webhooks são configurados automaticamente. Se as mensagens recebidas não chegarem, use esta URL de callback na Twilio.",
+      "MESSENGER_QR_INSTRUCTION": "Escaneie o código QR acima para testar rapidamente sua caixa de entrada do Facebook Messenger",
+      "TELEGRAM_QR_INSTRUCTION": "Escaneie o código QR acima para testar rapidamente sua caixa de entrada do Telegram"
     },
     "REAUTH": "Reautorizar",
     "VIEW": "Visualizar",
@@ -889,7 +894,7 @@
         "DESCRIPTION": "Habilite chamadas de voz nesta caixa de entrada. Agentes poderão fazer e receber chamadas telefônicas."
       },
       "CREDENTIALS": {
-        "DESCRIPTION": "Chamada de voz requer credenciais de chave da API Twilio. Elas são usadas para gerar tokens para conexões de voz do agente."
+        "DESCRIPTION": "Chamadas de voz exigem um Token de Autenticação da Conta para verificação do webhook e credenciais de chave de API para realizar chamadas."
       },
       "INBOUND": {
         "LABEL": "Permitir chamadas de entrada",
@@ -926,6 +931,98 @@
     },
     "CHANNEL_PREFERENCES": "Preferências do Canal",
     "WIDGET_FEATURES": "Recursos do widget",
+    "TWILIO_HEALTH": {
+      "TITLE": "Gerencie seu número da Twilio",
+      "DESCRIPTION": "Revise a conta, o remetente e os webhooks da Twilio usados por esta caixa de entrada. Tudo o que o Starchats não consegue receber aparece aqui",
+      "GO_TO_SETTINGS": "Ir para o Console da Twilio",
+      "NO_DATA": "Os dados de saúde não estão disponíveis",
+      "LOADING": "Buscando os dados de saúde na Twilio…",
+      "ERROR_TITLE": "Não foi possível acessar a Twilio",
+      "STATUS": {
+        "HEALTHY": "Todas as verificações passaram",
+        "MISCONFIGURED": "Precisa de atenção"
+      },
+      "FIELDS": {
+        "ACCOUNT_NAME": {
+          "LABEL": "Conta da Twilio",
+          "TOOLTIP": "A conta da Twilio a que estas credenciais pertencem"
+        },
+        "ACCOUNT_STATUS": {
+          "LABEL": "Status da conta",
+          "TOOLTIP": "Uma conta da Twilio suspensa ou encerrada não envia nem recebe nada"
+        },
+        "ACCOUNT_TYPE": {
+          "LABEL": "Tipo de conta",
+          "TOOLTIP": "Contas de teste só podem enviar mensagens ou ligar para números verificados na Twilio"
+        },
+        "SENDER": {
+          "LABEL": "Remetente",
+          "TOOLTIP": "O número de telefone ou serviço de mensagens usado por esta caixa de entrada"
+        },
+        "CAPABILITIES": {
+          "LABEL": "Recursos do número",
+          "TOOLTIP": "Recursos que a Twilio ativou neste número. Um recurso que esta caixa de entrada precisa e o número não tem nunca vai funcionar"
+        },
+        "VOICE_CALLING": {
+          "LABEL": "Chamadas de voz",
+          "TOOLTIP": "Se as chamadas estão ativadas nesta caixa de entrada"
+        }
+      },
+      "VALUES": {
+        "ACCOUNT_STATUSES": {
+          "ACTIVE": "Ativa",
+          "SUSPENDED": "Suspensa",
+          "CLOSED": "Encerrada"
+        },
+        "ACCOUNT_TYPES": {
+          "TRIAL": "Teste",
+          "FULL": "Completa"
+        },
+        "CAPABILITIES": {
+          "SMS": "SMS",
+          "VOICE": "Voz"
+        },
+        "SENDER_TYPES": {
+          "PHONE_NUMBER": "Número de telefone",
+          "MESSAGING_SERVICE": "Serviço de mensagens"
+        },
+        "ENABLED": "Ativado",
+        "DISABLED": "Desativado"
+      },
+      "WEBHOOKS": {
+        "TITLE": "Webhooks",
+        "DESCRIPTION": "A Twilio chama estas URLs quando chega uma mensagem ou ligação. Registre-as de novo depois de mudar a URL da sua instalação",
+        "REGISTER_ALL": "Registrar webhooks",
+        "MESSAGING": "Webhook de mensagens",
+        "VOICE": "Webhook de voz",
+        "VOICE_STATUS": "Callback de status de voz",
+        "VOICE_APP": "Chamadas de saída (app TwiML)"
+      },
+      "WEBHOOK": {
+        "CONFIGURED_SUCCESS": "Webhook configurado com sucesso",
+        "NOT_SET": "não configurado",
+        "EXPECTED": "Esperado",
+        "CURRENT": "Configurado atualmente como",
+        "REASONS": {
+          "NOT_SET": "Webhook não configurado",
+          "URL_MISMATCH": "URL do webhook diferente da esperada",
+          "WRONG_HTTP_METHOD": "O webhook usa o método HTTP errado",
+          "OVERRIDDEN_BY_NUMBER": "O serviço de mensagens usa o webhook do número",
+          "OVERRIDDEN_BY_APPLICATION": "Substituído por um app TwiML",
+          "OVERRIDDEN_BY_TRUNK": "Substituído por um tronco SIP",
+          "MISSING_TWIML_APP": "App TwiML não criado"
+        },
+        "HINTS": {
+          "NOT_SET": "A Twilio não tem webhook neste remetente, então nada chega ao Starchats.",
+          "URL_MISMATCH": "A Twilio está chamando outra URL, então o tráfego vai para outro lugar.",
+          "WRONG_HTTP_METHOD": "A URL está certa, mas a Twilio a chama com {method} em vez de POST, e o Starchats só responde a POST.",
+          "OVERRIDDEN_BY_NUMBER": "Este serviço de mensagens está com \"Use webhook on number\" ativado, então a Twilio ignora o webhook do serviço.",
+          "OVERRIDDEN_BY_APPLICATION": "Há um app TwiML vinculado a este número, e a Twilio usa as URLs do app no lugar das do número. Desvincule-o no Console da Twilio.",
+          "OVERRIDDEN_BY_TRUNK": "Este número está vinculado a um tronco SIP, então a Twilio envia as chamadas ao tronco e ignora totalmente os webhooks de voz. Desvincule o tronco no Console da Twilio.",
+          "MISSING_TWIML_APP": "O Starchats não tem um app TwiML para este número, então não é possível fazer chamadas de saída."
+        }
+      }
+    },
     "ACCOUNT_HEALTH": {
       "TITLE": "Gerencie sua conta do WhatsApp",
       "DESCRIPTION": "Revise a integridade do seu número de telefone do WhatsApp, a capacidade de envio de mensagens e os detalhes da conta comercial da Meta vinculada.",
@@ -1074,6 +1171,20 @@
         "MODES": {
           "SANDBOX": "Sandbox",
           "LIVE": "Em tempo real"
+        },
+        "QUALITY": {
+          "GREEN": "Verde",
+          "YELLOW": "Amarelo",
+          "RED": "Vermelho"
+        },
+        "TIER_NAMES": {
+          "TIER_250": "Nível 250",
+          "TIER_1000": "Nível 1K",
+          "TIER_1K": "Nível 1K",
+          "TIER_2K": "Nível 2K",
+          "TIER_10K": "Nível 10K",
+          "TIER_100K": "Nível 100K",
+          "TIER_UNLIMITED": "Ilimitado"
         }
       },
       "BUSINESS_PROFILE": {
@@ -1108,7 +1219,7 @@
       "ALLOWED_DOMAINS": {
         "TITLE": "Domínios permitidos",
         "DESCRIPTION": "Restrinja quais sites podem incorporar seu widget de chat. Por segurança, adicione apenas domínios que você possui e confia. Adicione um ou mais domínios separados por vírgulas. Deixe em branco para permitir todos os domínios (não recomendado para produção).",
-        "PLACEHOLDER": "example.com, www.example.com, app.example.com"
+        "PLACEHOLDER": "exemplo.com, www.exemplo.com, app.exemplo.com"
       },
       "ALLOW_MOBILE_WEBVIEW": {
         "LABEL": "Ativar widget em aplicativos móveis",
@@ -1475,7 +1586,7 @@
     "IMAP": {
       "TITLE": "IMAP",
       "SUBTITLE": "Defina seus dados IMAP",
-      "NOTE_TEXT": "Para habilitar o SMTP, por favor configure o IMAP.",
+      "NOTE_TEXT": "Configure o IMAP para receber e-mails diretamente da sua caixa de entrada. Deixe essa opção desativada se você usa encaminhamento de e-mails.",
       "UPDATE": "Atualizar configurações do IMAP",
       "TOGGLE_AVAILABILITY": "Habilitar a configuração IMAP para esta caixa de entrada",
       "TOGGLE_HELP": "Ativar o IMAP ajudará o usuário a receber e-mails",
@@ -1704,98 +1815,6 @@
         "DISCONNECTED": "desconectado",
         "UNAVAILABLE": "WebSocket indisponível",
         "ERROR": "Falha no WebSocket"
-      }
-    },
-    "TWILIO_HEALTH": {
-      "TITLE": "Gerencie seu número da Twilio",
-      "DESCRIPTION": "Revise a conta, o remetente e os webhooks da Twilio usados por esta caixa de entrada. Tudo o que o Starchats não consegue receber aparece aqui",
-      "GO_TO_SETTINGS": "Ir para o Console da Twilio",
-      "NO_DATA": "Os dados de saúde não estão disponíveis",
-      "LOADING": "Buscando os dados de saúde na Twilio…",
-      "ERROR_TITLE": "Não foi possível acessar a Twilio",
-      "STATUS": {
-        "HEALTHY": "Todas as verificações passaram",
-        "MISCONFIGURED": "Precisa de atenção"
-      },
-      "FIELDS": {
-        "ACCOUNT_NAME": {
-          "LABEL": "Conta da Twilio",
-          "TOOLTIP": "A conta da Twilio a que estas credenciais pertencem"
-        },
-        "ACCOUNT_STATUS": {
-          "LABEL": "Status da conta",
-          "TOOLTIP": "Uma conta da Twilio suspensa ou encerrada não envia nem recebe nada"
-        },
-        "ACCOUNT_TYPE": {
-          "LABEL": "Tipo de conta",
-          "TOOLTIP": "Contas de teste só podem enviar mensagens ou ligar para números verificados na Twilio"
-        },
-        "SENDER": {
-          "LABEL": "Remetente",
-          "TOOLTIP": "O número de telefone ou serviço de mensagens usado por esta caixa de entrada"
-        },
-        "CAPABILITIES": {
-          "LABEL": "Recursos do número",
-          "TOOLTIP": "Recursos que a Twilio ativou neste número. Um recurso que esta caixa de entrada precisa e o número não tem nunca vai funcionar"
-        },
-        "VOICE_CALLING": {
-          "LABEL": "Chamadas de voz",
-          "TOOLTIP": "Se as chamadas estão ativadas nesta caixa de entrada"
-        }
-      },
-      "VALUES": {
-        "ACCOUNT_STATUSES": {
-          "ACTIVE": "Ativa",
-          "SUSPENDED": "Suspensa",
-          "CLOSED": "Encerrada"
-        },
-        "ACCOUNT_TYPES": {
-          "TRIAL": "Teste",
-          "FULL": "Completa"
-        },
-        "CAPABILITIES": {
-          "SMS": "SMS",
-          "VOICE": "Voz"
-        },
-        "SENDER_TYPES": {
-          "PHONE_NUMBER": "Número de telefone",
-          "MESSAGING_SERVICE": "Serviço de mensagens"
-        },
-        "ENABLED": "Ativado",
-        "DISABLED": "Desativado"
-      },
-      "WEBHOOKS": {
-        "TITLE": "Webhooks",
-        "DESCRIPTION": "A Twilio chama estas URLs quando chega uma mensagem ou ligação. Registre-as de novo depois de mudar a URL da sua instalação",
-        "REGISTER_ALL": "Registrar webhooks",
-        "MESSAGING": "Webhook de mensagens",
-        "VOICE": "Webhook de voz",
-        "VOICE_STATUS": "Callback de status de voz",
-        "VOICE_APP": "Chamadas de saída (app TwiML)"
-      },
-      "WEBHOOK": {
-        "CONFIGURED_SUCCESS": "Webhook configurado com sucesso",
-        "NOT_SET": "não configurado",
-        "EXPECTED": "Esperado",
-        "CURRENT": "Configurado atualmente como",
-        "REASONS": {
-          "NOT_SET": "Webhook não configurado",
-          "URL_MISMATCH": "URL do webhook diferente da esperada",
-          "WRONG_HTTP_METHOD": "O webhook usa o método HTTP errado",
-          "OVERRIDDEN_BY_NUMBER": "O serviço de mensagens usa o webhook do número",
-          "OVERRIDDEN_BY_APPLICATION": "Substituído por um app TwiML",
-          "OVERRIDDEN_BY_TRUNK": "Substituído por um tronco SIP",
-          "MISSING_TWIML_APP": "App TwiML não criado"
-        },
-        "HINTS": {
-          "NOT_SET": "A Twilio não tem webhook neste remetente, então nada chega ao Starchats.",
-          "URL_MISMATCH": "A Twilio está chamando outra URL, então o tráfego vai para outro lugar.",
-          "WRONG_HTTP_METHOD": "A URL está certa, mas a Twilio a chama com {method} em vez de POST, e o Starchats só responde a POST.",
-          "OVERRIDDEN_BY_NUMBER": "Este serviço de mensagens está com \"Use webhook on number\" ativado, então a Twilio ignora o webhook do serviço.",
-          "OVERRIDDEN_BY_APPLICATION": "Há um app TwiML vinculado a este número, e a Twilio usa as URLs do app no lugar das do número. Desvincule-o no Console da Twilio.",
-          "OVERRIDDEN_BY_TRUNK": "Este número está vinculado a um tronco SIP, então a Twilio envia as chamadas ao tronco e ignora totalmente os webhooks de voz. Desvincule o tronco no Console da Twilio.",
-          "MISSING_TWIML_APP": "O Starchats não tem um app TwiML para este número, então não é possível fazer chamadas de saída."
-        }
       }
     }
   },

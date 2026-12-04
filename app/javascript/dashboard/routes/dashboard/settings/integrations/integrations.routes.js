@@ -9,6 +9,7 @@ import Slack from './Slack.vue';
 import Linear from './Linear.vue';
 import Notion from './Notion.vue';
 import Shopify from './Shopify.vue';
+import GoogleTranslate from './GoogleTranslate.vue';
 
 export default {
   routes: [
@@ -68,6 +69,15 @@ export default {
             permissions: ['administrator'],
           },
           props: route => ({ code: route.query.code }),
+        },
+        {
+          path: 'google_translate',
+          name: 'settings_integrations_google_translate',
+          component: GoogleTranslate,
+          meta: {
+            featureFlag: FEATURE_FLAGS.INTEGRATIONS,
+            permissions: ['administrator'],
+          },
         },
         {
           path: 'notion',

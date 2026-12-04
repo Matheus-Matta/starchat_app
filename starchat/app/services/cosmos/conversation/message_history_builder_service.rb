@@ -20,6 +20,7 @@ class Cosmos::Conversation::MessageHistoryBuilderService
   def conversation_messages_for_context
     conversation.messages
                 .where(private: false, message_type: [:incoming, :outgoing, :activity])
+                .not_forwarded
                 .reorder(created_at: :desc, id: :desc)
                 .limit(limit)
                 .includes(attachments: { file_attachment: :blob })

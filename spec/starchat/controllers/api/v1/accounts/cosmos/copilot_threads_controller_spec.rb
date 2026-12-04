@@ -33,6 +33,7 @@ RSpec.describe 'Api::V1::Accounts::Cosmos::CopilotThreads', type: :request do
 
         expect(response).to have_http_status(:success)
         expect(json_response[:payload].length).to eq(3)
+        expect(json_response[:meta]).to eq(total_count: 3, page: 1)
 
         expect(json_response[:payload].map { |thread| thread[:user][:id] }.uniq).to eq([agent.id])
       end

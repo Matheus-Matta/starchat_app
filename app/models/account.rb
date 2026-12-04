@@ -36,12 +36,15 @@ class Account < ApplicationRecord
     'type': 'object',
     'properties':
       {
-        'auto_resolve_after': { 'type': %w[integer null], 'minimum': 10, 'maximum': 1_439_856 },
+        'auto_resolve_after': { 'type': %w[integer null], 'maximum': 1_439_856 },
         'auto_resolve_message': { 'type': %w[string null] },
         'auto_resolve_ignore_waiting': { 'type': %w[boolean null] },
         'audio_transcriptions': { 'type': %w[boolean null] },
         'audio_transcription_provider': { 'type': %w[string null], 'enum': ['openai', 'whisper', nil] },
         'auto_resolve_label': { 'type': %w[string null] },
+        'auto_translate': { 'type': %w[boolean null] },
+        'translation_provider': { 'type': %w[string null], 'enum': ['cosmos', 'google_translate', nil] },
+        'enforce_mfa': { 'type': %w[boolean null] },
         'require_contact_inbox_messaging': { 'type': %w[boolean null] },
         'prioritize_responsible_agent': { 'type': %w[boolean null] }
       },
@@ -65,6 +68,8 @@ class Account < ApplicationRecord
   validates_with JsonSchemaValidator,
                  schema: SETTINGS_PARAMS_SCHEMA,
                  attribute_resolver: ->(record) { record.settings }
+  validates :auto_resolve_after, numericality: { greater_than_or_equal_to: ->(_account) { Limits.auto_resolve_min_minutes } },
+                                 allow_nil: true, if: :auto_resolve_after_changed?
   validate :validate_reporting_timezone
   validate :validate_support_email_format, if: :will_save_change_to_support_email?
 
@@ -73,13 +78,14 @@ class Account < ApplicationRecord
                  :require_contact_inbox_messaging, :prioritize_responsible_agent, :reporting_timezone,
                  :keep_pending_on_bot_failure
 
-  store_accessor :settings, :audio_transcriptions, :auto_resolve_label
+  store_accessor :settings, :audio_transcriptions, :auto_resolve_label, :auto_translate, :translation_provider
   store_accessor :settings, :cosmos_models, :cosmos_features
   store_accessor :settings, :reporting_timezone
   store_accessor :settings, :keep_pending_on_bot_failure
   store_accessor :settings, :cosmos_auto_resolve_mode, :cosmos_false_promise_harness_enabled
   # Cosmos auto-resolve lives in Starchat::Concerns::Account here, so upstream's
   # AccountCosmosAutoResolve concern is not included.
+  store_accessor :settings, :enforce_mfa
 
   has_many :account_users, dependent: :destroy_async
   has_many :agent_bot_inboxes, dependent: :destroy_async
@@ -95,6 +101,7 @@ class Account < ApplicationRecord
   has_many :canned_responses, dependent: :destroy_async
   has_many :categories, dependent: :destroy_async, class_name: '::Category'
   has_many :contacts, dependent: :destroy_async
+  has_many :companies, dependent: :destroy_async
   has_many :conversations, dependent: :destroy_async
   has_many :csat_survey_responses, dependent: :destroy_async
   has_many :custom_attribute_definitions, dependent: :destroy_async
@@ -192,6 +199,10 @@ class Account < ApplicationRecord
 
   def api_and_webhooks_enabled?
     true
+  end
+
+  def enforce_mfa?
+    Starchats.mfa_enabled? && enforce_mfa == true
   end
 
   def locale_english_name

@@ -1,4 +1,4 @@
-class Cosmos::SupervisionReviewSchema < RubyLLM::Schema
+class Cosmos::SupervisionReviewSchema < Schematist::Schema
   array :messages, description: 'The agent messages under review that break at least one rule; empty when all of them follow the rules' do
     object do
       integer :number, description: 'The number of the agent message, as marked in the conversation: 1 for [Agent message 1]'

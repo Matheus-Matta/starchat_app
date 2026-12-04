@@ -194,6 +194,15 @@
   display_title: 'Embedding Model (optional)'
   description: 'The embedding model configured for use in Cosmos AI. Default: text-embedding-3-small'
   locked: false
+- name: COSMOS_OPENROUTER_API_KEY
+  display_title: 'OpenRouter API Key'
+  description: 'The OpenRouter API key used by Cosmos Classifier and conversation monitors.'
+  locked: false
+  type: secret
+- name: COSMOS_OPENROUTER_DECISION_MODEL_ENDPOINT
+  display_title: 'OpenRouter Decision Model Endpoint'
+  description: 'The OpenRouter API base URL for Cosmos Classifier and conversation monitors. Example: https://openrouter.ai/api'
+  locked: false
 - name: COSMOS_FIRECRAWL_API_KEY
   display_title: 'FireCrawl API Key (optional)'
   description: 'The FireCrawl API key for the Cosmos AI service'
@@ -222,7 +231,7 @@
 # ------- Context.dev Config ------- #
 - name: CONTEXT_DEV_API_KEY
   display_title: 'Context.dev API Key'
-  description: 'API key for Context.dev branding service used during account onboarding'
+  description: 'API key for Context.dev, used for account onboarding branding and company profile enrichment'
   type: secret
 # ------- End of Context.dev Config ------- #
 
@@ -275,6 +284,16 @@
 - name: DEPLOYMENT_ENV
   value: self-hosted
   description: 'The deployment environment of the installation, to differentiate between Starchats cloud and self-hosted'
+- name: DEVICE_VERIFICATION_ENABLED
+  display_title: 'Device Verification'
+  value: false
+  type: boolean
+  description: 'Require an emailed code to complete password sign-ins from unrecognized devices (Starchats Cloud only)'
+- name: DEVICE_VERIFICATION_EXEMPT_EMAILS
+  value:
+  display_title: 'Device Verification Exempt Emails'
+  description: 'Add an email per line to skip device verification for those users'
+  type: code
 - name: CLOUD_ANALYTICS_TOKEN
   value:
   display_title: 'Analytics Token'
@@ -554,3 +573,29 @@
   value: 'https://us.cloud.langfuse.com'
   locked: false
 ## ---- End of LLM Observability ---- ##
+
+## ------ Configs for the mobile incoming-call push (APNs VoIP) ------ ##
+- name: APNS_VOIP_KEY
+  display_title: 'APNs VoIP Key'
+  description: 'Contents of the Apple APNs auth key (.p8) used for VoIP pushes to the mobile app'
+  locked: false
+  type: secret
+- name: APNS_VOIP_KEY_ID
+  display_title: 'APNs VoIP Key ID'
+  description: 'Key ID of the APNs auth key'
+  locked: false
+- name: APNS_VOIP_TEAM_ID
+  display_title: 'APNs VoIP Team ID'
+  description: 'Apple Developer team ID that owns the mobile app'
+  locked: false
+- name: APNS_VOIP_BUNDLE_ID
+  display_title: 'APNs VoIP Bundle ID'
+  description: 'Bundle identifier of the mobile app'
+  value: 'com.starchats.app'
+  locked: false
+- name: APNS_VOIP_ENVIRONMENT
+  display_title: 'APNs VoIP Environment'
+  description: 'development for debug builds, production for App Store and TestFlight builds'
+  value: 'production'
+  locked: false
+## ---- End of mobile incoming-call push ---- ##

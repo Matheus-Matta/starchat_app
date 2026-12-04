@@ -4,8 +4,8 @@ class Cosmos::Tools::SendProductsTool < Cosmos::Tools::CatalogBaseTool
 
   description 'Show products to the customer as WhatsApp product cards they can add to their WhatsApp cart (a text list on other ' \
               'channels). Use it to present options; do not repeat the product list in your reply afterwards.'
-  param :variant_ids, type: 'string', desc: "Comma-separated variant_ids to show, at most #{MAX_PRODUCTS}"
-  param :message, type: 'string', desc: 'A short message shown with the products', required: false
+  parameter :variant_ids, type: 'string', description: "Comma-separated variant_ids to show, at most #{MAX_PRODUCTS}"
+  parameter :message, type: 'string', description: 'A short message shown with the products', required: false
 
   def perform(tool_context, variant_ids:, message: nil)
     conversation = find_conversation(tool_context.state)

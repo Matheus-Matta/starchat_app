@@ -2,7 +2,7 @@ class Cosmos::Tools::LookupZipTool < Cosmos::Tools::CatalogBaseTool
   read_only!
 
   description 'Find the street, district, city and state of a CEP, so the customer only adds the number and complement'
-  param :zip_code, type: 'string', desc: 'The CEP the customer gave'
+  parameter :zip_code, type: 'string', description: 'The CEP the customer gave'
 
   def perform(_tool_context, zip_code:)
     address = Catalog::ZipLookupService.new(zip_code: zip_code).perform

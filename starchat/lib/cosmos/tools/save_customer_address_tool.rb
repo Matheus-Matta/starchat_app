@@ -7,15 +7,15 @@ class Cosmos::Tools::SaveCustomerAddressTool < Cosmos::Tools::CatalogBaseTool
 
   description 'Save the address the customer gave, after reading it back to them. The CEP fills in street, district, city and ' \
               'state when missing. A delivery address becomes the one orders go to and returns the cart with the freight options.'
-  param :zip_code, type: 'string', desc: 'The CEP'
-  param :number, type: 'string', desc: 'The building number, or "s/n"'
-  param :street, type: 'string', desc: 'The street, when the customer gave it', required: false
-  param :complement, type: 'string', desc: 'Apartment, block, floor...; leave empty when there is none', required: false
-  param :district, type: 'string', desc: 'The district, when the customer gave it', required: false
-  param :city, type: 'string', desc: 'The city, when the customer gave it', required: false
-  param :state, type: 'string', desc: 'The two-letter state, when the customer gave it', required: false
-  param :reference, type: 'string', desc: 'A landmark that helps the delivery', required: false
-  param :purpose, type: 'string', desc: 'delivery (default) or billing', required: false
+  parameter :zip_code, type: 'string', description: 'The CEP'
+  parameter :number, type: 'string', description: 'The building number, or "s/n"'
+  parameter :street, type: 'string', description: 'The street, when the customer gave it', required: false
+  parameter :complement, type: 'string', description: 'Apartment, block, floor...; leave empty when there is none', required: false
+  parameter :district, type: 'string', description: 'The district, when the customer gave it', required: false
+  parameter :city, type: 'string', description: 'The city, when the customer gave it', required: false
+  parameter :state, type: 'string', description: 'The two-letter state, when the customer gave it', required: false
+  parameter :reference, type: 'string', description: 'A landmark that helps the delivery', required: false
+  parameter :purpose, type: 'string', description: 'delivery (default) or billing', required: false
 
   def perform(tool_context, zip_code:, number:, purpose: nil, **given)
     conversation = find_conversation(tool_context.state)

@@ -228,8 +228,7 @@
   starchats_internal: true
 - name: companies
   display_name: Companies
-  enabled: false
-  premium: true
+  enabled: true
 - name: channel_tiktok
   display_name: TikTok Channel
   enabled: true
@@ -293,6 +292,35 @@
 - name: audit_log_ip_address
   display_name: Audit Log IP Address
   help_url: https://starchats.com.br/hc/audit-logs
+  enabled: false
+  premium: true
+  column: feature_flags_ext_1
+- name: cosmos_classifier
+  display_name: Cosmos Classifier
+  enabled: false
+  column: feature_flags_ext_1
+- name: conversation_monitors
+  display_name: Conversation Monitors
+  enabled: false
+  premium: true
+  column: feature_flags_ext_1
+- name: campaign_analytics
+  display_name: Campaign Analytics
+  enabled: false
+  premium: true
+  column: feature_flags_ext_1
+- name: company_enrichment
+  display_name: Company Enrichment
+  enabled: false
+  premium: true
+  column: feature_flags_ext_1
+- name: mobile_voice_push
+  display_name: Calls on mobile
+  enabled: true
+  hidden: true
+  column: feature_flags_ext_1
+- name: auto_translate
+  display_name: Auto Translate
   enabled: false
   premium: true
   column: feature_flags_ext_1

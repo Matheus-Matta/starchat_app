@@ -1,8 +1,17 @@
 {
   "MFA_SETTINGS": {
-    "STATUS_TITLE": "Authentication Status",
     "TITLE": "Two-Factor Authentication",
+    "SUBTITLE": "Protect your account from unauthorized access with TOTP-based authentication. This adds an extra layer of security to your account.",
+    "DESCRIPTION": "Add an extra layer of security to your account using a time-based one-time password (TOTP)",
+    "STATUS_TITLE": "Authentication Status",
+    "STATUS_DESCRIPTION": "Manage your two-factor authentication settings and backup recovery codes",
+    "ENABLED": "Enabled",
     "DISABLED": "Disabled",
+    "STATUS_ENABLED": "Two-factor authentication is active",
+    "STATUS_ENABLED_DESC": "Your account is protected with an additional layer of security",
+    "ENABLE_BUTTON": "Enable Two-Factor Authentication",
+    "ENHANCE_SECURITY": "Enhance Your Account Security",
+    "ENHANCE_SECURITY_DESC": "Two-factor authentication adds an extra layer of security by requiring a verification code from your authenticator app in addition to your password.",
     "SETUP": {
       "MANUAL_ENTRY": "Can't scan? Enter code manually",
       "SECRET_KEY": "Secret Key",
@@ -21,40 +30,6 @@
       "STEP_NUMBER_2": "2",
       "SUCCESS": "Two-factor authentication has been enabled successfully"
     },
-    "DESCRIPTION": "Add an extra layer of security to your account using a time-based one-time password (TOTP)",
-    "STATUS_ENABLED_DESC": "Your account is protected with an additional layer of security",
-    "ENABLE_BUTTON": "Enable Two-Factor Authentication",
-    "ENHANCE_SECURITY": "Enhance Your Account Security",
-    "ENABLED": "Enabled",
-    "STATUS_ENABLED": "Two-factor authentication is active",
-    "ENHANCE_SECURITY_DESC": "Two-factor authentication adds an extra layer of security by requiring a verification code from your authenticator app in addition to your password.",
-    "MANAGEMENT": {
-      "DISABLE_MFA_DESC": "Remove two-factor authentication from your account",
-      "DISABLE_MFA": "Disable 2FA",
-      "REGENERATE": "Regenerate Backup Codes",
-      "BACKUP_CODES": "Backup Codes",
-      "DISABLE_BUTTON": "Disable Two-Factor Authentication",
-      "BACKUP_CODES_DESC": "Generate new codes if you've lost or used your existing ones"
-    },
-    "SUBTITLE": "Protect your account from unauthorized access with TOTP-based authentication. This adds an extra layer of security to your account.",
-    "STATUS_DESCRIPTION": "Manage your two-factor authentication settings and backup recovery codes",
-    "REGENERATE": {
-      "DOWNLOAD_CODES": "Download Codes",
-      "CODES_IMPORTANT_NOTE": " Each code can only be used once. Save them before closing this window.",
-      "CODES_IMPORTANT": "Important:",
-      "TITLE": "Regenerate Backup Codes",
-      "CONFIRM": "Generate New Codes",
-      "OTP_CODE_PLACEHOLDER": "000000",
-      "CANCEL": "Cancel",
-      "COPY_ALL_CODES": "Copy All Codes",
-      "DESCRIPTION": "This will invalidate your existing backup codes and generate new ones. Enter your verification code to continue.",
-      "CODES_SAVED": "I've Saved My Codes",
-      "ERROR": "Failed to regenerate backup codes",
-      "OTP_CODE": "Verification Code",
-      "NEW_CODES_DESC": "Your old backup codes have been invalidated. Save these new codes in a secure location.",
-      "NEW_CODES_TITLE": "New Backup Codes Generated",
-      "SUCCESS": "New backup codes have been generated"
-    },
     "BACKUP": {
       "DOWNLOAD": "Download",
       "TITLE": "Save Your Backup Codes",
@@ -65,6 +40,16 @@
       "COMPLETE_SETUP": "Complete Setup",
       "CODES_COPIED": "Backup codes copied to clipboard",
       "IMPORTANT": "Important:"
+    },
+    "MANAGEMENT": {
+      "BACKUP_CODES": "Backup Codes",
+      "BACKUP_CODES_DESC": "Generate new codes if you've lost or used your existing ones",
+      "REGENERATE": "Regenerate Backup Codes",
+      "DISABLE_MFA": "Disable 2FA",
+      "DISABLE_MFA_DESC": "Remove two-factor authentication from your account",
+      "DISABLE_BUTTON": "Disable Two-Factor Authentication",
+      "ENFORCED_TITLE": "Required by your account",
+      "ENFORCED_NOTE": "Your account requires two-factor authentication, so it cannot be disabled here. Contact your administrator if you need help."
     },
     "LOW_BACKUP_CODES": {
       "MESSAGE": "You have {n} backup code remaining. Generate new codes to avoid getting locked out if you lose access to your authenticator. | You have {n} backup codes remaining. Generate new codes to avoid getting locked out if you lose access to your authenticator.",
@@ -85,14 +70,41 @@
       "PASSWORD": "Password",
       "BACKUP_CODE": "Backup Code",
       "SUCCESS": "Two-factor authentication has been disabled"
+    },
+    "REGENERATE": {
+      "DOWNLOAD_CODES": "Download Codes",
+      "CODES_IMPORTANT_NOTE": " Each code can only be used once. Save them before closing this window.",
+      "CODES_IMPORTANT": "Important:",
+      "TITLE": "Regenerate Backup Codes",
+      "CONFIRM": "Generate New Codes",
+      "OTP_CODE_PLACEHOLDER": "000000",
+      "CANCEL": "Cancel",
+      "COPY_ALL_CODES": "Copy All Codes",
+      "DESCRIPTION": "This will invalidate your existing backup codes and generate new ones. Enter your verification code to continue.",
+      "CODES_SAVED": "I've Saved My Codes",
+      "ERROR": "Failed to regenerate backup codes",
+      "OTP_CODE": "Verification Code",
+      "NEW_CODES_DESC": "Your old backup codes have been invalidated. Save these new codes in a secure location.",
+      "NEW_CODES_TITLE": "New Backup Codes Generated",
+      "SUCCESS": "New backup codes have been generated"
     }
   },
   "MFA_VERIFICATION": {
-    "AUTHENTICATOR_APP": "Authenticator App",
     "TITLE": "Two-Factor Authentication",
-    "VERIFY_BUTTON": "Verify",
-    "LEARN_MORE": "Learn more about 2FA",
     "DESCRIPTION": "Enter your verification code to continue",
+    "EMAIL_TITLE": "Check your email",
+    "EMAIL_DESCRIPTION": "You're signing in from a new device.",
+    "ENTER_EMAIL_CODE": "Enter the 6-digit code from your email",
+    "AUTHENTICATOR_APP": "Authenticator App",
+    "BACKUP_CODE": "Backup Code",
+    "ENTER_OTP_CODE": "Enter 6-digit code from your authenticator app",
+    "ENTER_BACKUP_CODE": "Enter one of your backup codes",
+    "BACKUP_CODE_PLACEHOLDER": "000000",
+    "VERIFY_BUTTON": "Verify",
+    "TRY_ANOTHER_METHOD": "Try another verification method",
+    "CANCEL_LOGIN": "Cancel and return to login",
+    "HELP_TEXT": "Having trouble signing in?",
+    "LEARN_MORE": "Learn more about 2FA",
     "HELP_MODAL": {
       "BACKUP_TITLE": "Using a Backup Code",
       "BACKUP_DESC": "If you don't have access to your authenticator app, you can use one of the backup codes you saved when setting up 2FA. Each code can only be used once.",
@@ -103,13 +115,11 @@
       "AUTHENTICATOR_DESC": "Open your authenticator app (Google Authenticator, Authy, etc.) and enter the 6-digit code shown for your account.",
       "AUTHENTICATOR_TITLE": "Using an Authenticator App"
     },
-    "ENTER_BACKUP_CODE": "Enter one of your backup codes",
-    "HELP_TEXT": "Having trouble signing in?",
-    "CANCEL_LOGIN": "Cancel and return to login",
-    "BACKUP_CODE_PLACEHOLDER": "000000",
     "VERIFICATION_FAILED": "Verification failed. Please try again.",
-    "TRY_ANOTHER_METHOD": "Try another verification method",
-    "ENTER_OTP_CODE": "Enter 6-digit code from your authenticator app",
-    "BACKUP_CODE": "Backup Code"
+    "REMEMBER_DEVICE": "Don't ask again on this device for 30 days"
+  },
+  "MFA_ENFORCED_SETUP": {
+    "TITLE": "Set up two-factor authentication",
+    "DESCRIPTION": "Your account requires two-factor authentication. Scan the QR code with your authenticator app and enter the code to continue."
   }
 }

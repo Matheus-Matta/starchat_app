@@ -37,8 +37,7 @@ class UserDashboard < Administrate::BaseDashboard
     updated_at: Field::DateTime,
     pubsub_token: Field::String,
     type: Field::Select.with_options(collection: [nil, 'SuperAdmin']),
-    accounts: CountField,
-    access_token: Field::HasOne
+    accounts: CountField
   }.freeze
 
   # COLLECTION_ATTRIBUTES
@@ -70,7 +69,6 @@ class UserDashboard < Administrate::BaseDashboard
     confirmed_at
     mfa
     account_users
-    access_token
   ].freeze
 
   # FORM_ATTRIBUTES

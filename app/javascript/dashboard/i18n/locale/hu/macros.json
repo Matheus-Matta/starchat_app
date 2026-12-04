@@ -3,9 +3,12 @@
     "HEADER": "Makrók",
     "DESCRIPTION": "A macro is a set of saved actions that help customer service agents easily complete tasks. The agents can define a set of actions like tagging a conversation with a label, sending an email transcript, updating a custom attribute, etc., and they can run these actions in a single click.",
     "LEARN_MORE": "Learn more about macros",
+    "COUNT": "{n} macro | {n} macros",
     "HEADER_BTN_TXT": "Új makró hozzáadása",
     "HEADER_BTN_TXT_SAVE": "Makró mentése",
     "LOADING": "Makrók lekérdezése",
+    "SEARCH_PLACEHOLDER": "Search macros...",
+    "NO_RESULTS": "No macros found matching your search",
     "ERROR": "Valami elromlott, kérjük töltsd próbáld újra",
     "ORDER_INFO": "A makrók a műveletek hozzáadásának sorrendjében fognak futni. A makrókat áthúzással át tudod rendezni.",
     "ADD": {
@@ -25,14 +28,14 @@
       }
     },
     "LIST": {
-      "404": "Nem találtunk makrót",
       "TABLE_HEADER": {
         "NAME": "Név",
         "CREATED BY": "Létrehozta",
         "LAST_UPDATED_BY": "Utoljára szerkesztette:",
         "VISIBILITY": "Láthatóság",
         "ACTIONS": "Műveletek"
-      }
+      },
+      "404": "Nem találtunk makrót"
     },
     "DELETE": {
       "TOOLTIP": "Makró törlése",
@@ -45,6 +48,9 @@
         "SUCCESS_MESSAGE": "Makró sikeresen törölve",
         "ERROR_MESSAGE": "Hiba történt a makró törlése közben. Kérlek próbáld újra később"
       }
+    },
+    "VIEW": {
+      "TOOLTIP": "Makró megtekintése"
     },
     "EDIT": {
       "TOOLTIP": "Makró szerkesztése",
@@ -64,7 +70,7 @@
         "GLOBAL": {
           "LABEL": "Nyilvános",
           "DESCRIPTION": "Ez a makró nyilvánosan elérhető minden ügynök számára ebben a fiókban.",
-          "CREATE_DISABLED_DESCRIPTION": "Only administrators can create public macros.",
+          "CREATE_DISABLED_DESCRIPTION": "Nyilvános makrót csak rendszergazda hozhat létre.",
           "EDIT_DISABLED_DESCRIPTION": "Csak adminisztrátorok tudnak publikus makrókat szerkeszteni."
         },
         "PERSONAL": {
@@ -77,7 +83,7 @@
       "BUTTON_TOOLTIP": "Futtatás",
       "PREVIEW": "Makró előnézet",
       "EXECUTED_SUCCESSFULLY": "Makró végrehajtása sikeres",
-      "EXECUTED_WITHOUT_RESOLVING": "Macro executed. The conversation was not resolved because required attributes are missing."
+      "EXECUTED_WITHOUT_RESOLVING": "A makró lefutott. A beszélgetés nem zárult le, mert hiányoznak a kötelező attribútumok."
     },
     "ERRORS": {
       "ATTRIBUTE_KEY_REQUIRED": "Attribute key is required",
@@ -93,18 +99,18 @@
       "ASSIGN_AGENT": "Assign an Agent",
       "ADD_LABEL": "Add a Label",
       "REMOVE_LABEL": "Remove a Label",
+      "REMOVE_ASSIGNED_AGENT": "Remove Assigned Agent",
       "REMOVE_ASSIGNED_TEAM": "Remove Assigned Team",
       "SEND_EMAIL_TRANSCRIPT": "Send an Email Transcript",
       "MUTE_CONVERSATION": "Beszélgetés elnémítása",
       "SNOOZE_CONVERSATION": "Beszélgetés alvómódba",
       "RESOLVE_CONVERSATION": "Beszélgetés megoldása",
-      "CHANGE_STATUS": "Change Status",
+      "CHANGE_STATUS": "Állapot módosítása",
       "SEND_ATTACHMENT": "Send Attachment",
       "SEND_MESSAGE": "Send a Message",
       "CHANGE_PRIORITY": "Prioritás megváltoztatása",
       "ADD_PRIVATE_NOTE": "Add a Private Note",
-      "SEND_WEBHOOK_EVENT": "Send Webhook Event",
-      "REMOVE_ASSIGNED_AGENT": "Remove Assigned Agent"
+      "SEND_WEBHOOK_EVENT": "Send Webhook Event"
     },
     "PRIORITY_TYPES": {
       "NONE": "Nincs",
@@ -112,12 +118,6 @@
       "MEDIUM": "Közepes",
       "HIGH": "Magas",
       "URGENT": "Sürgős"
-    },
-    "COUNT": "{n} macro | {n} macros",
-    "SEARCH_PLACEHOLDER": "Search macros...",
-    "NO_RESULTS": "No macros found matching your search",
-    "VIEW": {
-      "TOOLTIP": "View macro"
     }
   }
 }

@@ -1,20 +1,4 @@
 class SuperAdmin::AccountsController < SuperAdmin::ApplicationController
-  def resource_params
-    permitted_params = super
-    permitted_params[:limits] = permitted_params[:limits].to_h.compact
-
-    if params[:enabled_features].present?
-      checked = params[:enabled_features].select { |_k, v| v == 'true' }.keys.map(&:to_sym)
-
-      form_keys = params[:enabled_features].keys.to_set
-      preserved = requested_resource.enabled_features.keys
-                                    .map { |name| :"feature_#{name}" }
-                                    .reject { |flag| form_keys.include?(flag.to_s) }
-
-      permitted_params[:selected_feature_flags] = checked + preserved
-    end
-end
-
   before_action :validate_suspension_metadata, only: :update
 
   # Overwrite any of the RESTful controller actions to implement custom behavior
@@ -56,7 +40,10 @@ end
     permitted_params.extract!(:suspension_category, :suspension_reason)
     permitted_params[:limits] = permitted_params[:limits].to_h.compact if permitted_params.key?(:limits)
     permitted_params[:cosmos_models] = permitted_params[:cosmos_models].to_h.compact_blank.presence if permitted_params.key?(:cosmos_models)
-    permitted_params[:selected_feature_flags] = params[:enabled_features].keys.map(&:to_sym) if params[:enabled_features].present?
+    if params[:enabled_features].present?
+      flags = params[:enabled_features].keys.map(&:to_sym)
+      permitted_params[:selected_feature_flags] = SuperAdmin::AccountFeaturesHelper.with_hidden_features(flags, (requested_resource if params[:id]))
+    end
     permitted_params
   end
 
@@ -141,7 +128,7 @@ end
 
   def suspension_history_with_changes
     history = requested_resource.suspension_history.map(&:dup)
-    return history << new_suspension_event if requested_resource.active?
+    return history << new_suspension_event.merge('suspended_by' => current_super_admin.id) if requested_resource.active?
     return append_legacy_suspension(history) if history.empty?
     return unless suspension_metadata_changed?(history.last)
 

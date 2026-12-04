@@ -22,6 +22,8 @@ class SendReplyJob < ApplicationJob
 
     channel_name = message.conversation.inbox.channel.class.to_s
 
+    Cosmos::Conversation::AgentMessageTranslationService.new(message: message).perform if message.content_attributes['translation_pending']
+
     return send_on_facebook_page(message) if channel_name == 'Channel::FacebookPage'
 
     service_class = CHANNEL_SERVICES[channel_name]

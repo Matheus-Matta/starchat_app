@@ -56,10 +56,7 @@ const campaignsRoutes = {
         {
           path: 'whatsapp',
           name: 'campaigns_whatsapp_index',
-          meta: {
-            ...meta,
-            featureFlag: FEATURE_FLAGS.WHATSAPP_CAMPAIGNS,
-          },
+          meta,
           component: WhatsAppCampaignsPage,
         },
         {
@@ -71,19 +68,13 @@ const campaignsRoutes = {
         {
           path: 'whatsapp/:id',
           name: 'campaigns_whatsapp_detail',
-          meta: {
-            ...meta,
-            featureFlag: FEATURE_FLAGS.WHATSAPP_CAMPAIGNS,
-          },
+          meta,
           component: CampaignDetailPage,
         },
         {
           path: 'whatsapp/:campaignId/analytics',
           name: 'campaigns_whatsapp_analytics',
-          meta: {
-            ...meta,
-            featureFlag: FEATURE_FLAGS.WHATSAPP_CAMPAIGNS,
-          },
+          meta,
           component: WhatsAppCampaignAnalyticsPage,
         },
       ],

@@ -11,15 +11,15 @@
         "LABEL": "URL da Loja",
         "PLACEHOLDER": "sua-loja.myshopify.com",
         "HELP": "Insira a URL meushopify.com da sua loja Shopify",
+        "INVALID_URL": "Informe uma URL válida da loja Shopify (ex.: sua-loja.myshopify.com)",
         "CANCEL": "Cancelar",
-        "SUBMIT": "Conectar Loja",
-        "INVALID_URL": "Informe uma URL válida da loja Shopify (ex.: sua-loja.myshopify.com)"
+        "SUBMIT": "Conectar Loja"
       },
-      "ERROR": "Ocorreu um erro ao tentar conectar com o Shopify. Por favor, tente novamente ou entre em contato com o suporte se o problema persistir.",
       "HELP_TEXT": {
         "TITLE": "Como usar a integração com a Shopify?",
         "BODY": "Com esta integração, sua loja Shopify ***{storeDomain}*** fica conectada ao seu workspace do Starchats. Veja o que você pode fazer:\n\n**Acompanhar pedidos nas conversas:** ao abrir uma conversa, a barra lateral da Shopify mostra automaticamente os pedidos recentes do cliente com base no e-mail dele. Sua equipe tem o contexto na hora, sem trocar de aba.\n\n**Ver os detalhes do pedido:** veja o status do pedido, o status de entrega e o valor total direto no painel da conversa."
-      }
+      },
+      "ERROR": "Ocorreu um erro ao tentar conectar com o Shopify. Por favor, tente novamente ou entre em contato com o suporte se o problema persistir."
     },
     "HEADER": "Integrações",
     "DESCRIPTION": "Starchats se integra com várias ferramentas e serviços para melhorar a eficiência de seu time. Explore a lista abaixo para configurar seus aplicativos favoritos.",
@@ -211,8 +211,9 @@
         },
         "GRAMMAR": "Corrigir gramática e ortografia",
         "SUGGESTION": "Sugerir uma resposta",
-        "PRODUCT_SUGGESTION": "Sugerir produto",
         "SUMMARIZE": "Resumir a conversa",
+        "ASK_COPILOT": "Perguntar ao Copilot",
+        "PRODUCT_SUGGESTION": "Sugerir produto",
         "ASK_COSMOS": "Perguntar ao Cosmos"
       },
       "ASSISTANCE_MODAL": {
@@ -409,6 +410,37 @@
         "BUTTON_TEXT": "Conectar espaço de trabalho do Linear"
       }
     },
+    "GOOGLE_TRANSLATE": {
+      "HEADER": "Tradutor do Google",
+      "DELETE_MESSAGE": "Os agentes não poderão mais traduzir mensagens com o Google Translate. Se o Google Translate for seu serviço de tradução, a tradução automática será interrompida até que você escolha outro serviço.",
+      "SETUP": {
+        "TITLE": "Configurar o Google Translate",
+        "DESCRIPTION": "Você precisará de um projeto do Google Cloud. Isso leva cerca de cinco minutos.",
+        "STEPS": {
+          "ENABLE_API": {
+            "TITLE": "Ativar a Cloud Translation API",
+            "DESCRIPTION": "Escolha um projeto no console do Google Cloud e ative a Cloud Translation API. Anote o ID do projeto.",
+            "LINK": "Abrir a Cloud Translation API"
+          },
+          "CREATE_KEY": {
+            "TITLE": "Criar uma chave de conta de serviço",
+            "DESCRIPTION": "Crie uma conta de serviço com a função Cloud Translation API User. Depois, abra a conta, acesse Chaves e adicione uma chave JSON.",
+            "LINK": "Abrir contas de serviço"
+          },
+          "CONNECT": {
+            "TITLE": "Conectar aqui",
+            "DESCRIPTION": "Clique em Conectar, insira o ID do projeto e cole o arquivo da chave. Faremos a verificação com o Google antes de salvar."
+          }
+        }
+      },
+      "DETAILS": {
+        "PROJECT": "Projeto do Google Cloud",
+        "SERVICE": "Serviço de tradução",
+        "SERVICE_GOOGLE": "O Google Translate processa todas as traduções das suas conversas. Quando a tradução automática está ativada, ele traduz as mensagens recebidas para o idioma de cada agente e envia as respostas no idioma do cliente. Os agentes também o utilizam ao traduzir uma mensagem pelo menu da mensagem.",
+        "SERVICE_OTHER": "O Cosmos está selecionado como seu serviço de tradução, por isso o Google Translate não está sendo usado no momento. Tanto a tradução automática quanto a ação Traduzir nas mensagens são processadas pelo Cosmos. Altere o serviço para o Google Translate para usar esta integração.",
+        "CHANGE": "Trocar"
+      }
+    },
     "NOTION": {
       "HEADER": "Notion",
       "DELETE": {
@@ -439,12 +471,12 @@
         "DISMISS": "Fechar"
       },
       "RANGES": {
-        "LAST_DAYS": "Últimos {count} dias",
-        "THIS_MONTH": "Este mês",
-        "LAST_MONTH": "Último mês",
         "INSUFFICIENT_HISTORY": "Ainda não há histórico suficiente nos relatórios",
         "THIS_WEEK": "Esta semana",
-        "LAST_WEEK": "Semana passada"
+        "LAST_WEEK": "Semana passada",
+        "LAST_DAYS": "Últimos {count} dias",
+        "THIS_MONTH": "Este mês",
+        "LAST_MONTH": "Último mês"
       },
       "METRICS": {
         "HANDLED": {
@@ -503,6 +535,21 @@
         }
       },
       "V2": {
+        "DRILLDOWN": {
+          "HANDLED": "Episódios em que o Cosmos participou durante o período selecionado.",
+          "RESOLVED": "Episódios resolvidos pelo Cosmos sem transferência nem resposta humana antes da resolução.",
+          "HANDED_OFF": "Episódios transferidos após a participação do Cosmos.",
+          "REOPENED": "Episódios resolvidos pelo Cosmos que foram reabertos posteriormente.",
+          "DURABLE": "Episódios resolvidos pelo Cosmos que permaneceram fechados por pelo menos sete dias.",
+          "CLOSED_WITH_TEAM": "Episódios em que o Cosmos participou, mas não resolveu de forma autônoma nem transferiu.",
+          "REOPENED_WITHIN_7_DAYS": "Episódios resolvidos pelo Cosmos que foram reabertos em até sete dias.",
+          "STAYED_CLOSED": "Episódios resolvidos pelo Cosmos sem reabertura registrada em até sete dias. As resoluções recentes estão incluídas.",
+          "HANDOFF_REASON": "Episódios transferidos pelo seguinte motivo: {reason}.",
+          "COUNT": "Nenhum episódio | 1 episódio | {count} episódios",
+          "EPISODES_HINT": "Uma conversa pode aparecer mais de uma vez se o Cosmos a tiver atendido em episódios separados. Os episódios são agrupados pelo momento em que começaram.",
+          "STARTED_AT": "Episódio iniciado em {time}",
+          "RETRY": "Tentar novamente"
+        },
         "EMPTY": "Nenhum dado disponível para este período.",
         "SUMMARY": {
           "GREETING": "Olá, {name}!",
@@ -522,9 +569,9 @@
           },
           "DURABLE": {
             "LABEL": "Resoluções do Cosmos que continuaram fechadas",
+            "NOT_APPLICABLE_HINT": "Nenhuma resolução deste período tem sete dias de acompanhamento ainda. A durabilidade não está disponível.",
             "HINT": "A proporção de conversas resolvidas pelo Cosmos que continuavam fechadas sete dias depois.",
-            "NOTE": "Só entram resoluções antigas o bastante para serem observadas por sete dias.",
-            "NOT_APPLICABLE_HINT": "Nenhuma resolução deste período tem sete dias de acompanhamento ainda. A durabilidade não está disponível."
+            "NOTE": "Só entram resoluções antigas o bastante para serem observadas por sete dias."
           },
           "MEDIAN_RESOLUTION": {
             "LABEL": "Tempo mediano de resolução",
@@ -563,6 +610,9 @@
         },
         "RESOLUTION_TREND": {
           "TITLE": "Tendência de resolução",
+          "COMPARISON_LABEL": "Comparação alinhada por dia da semana",
+          "COMPARISON_HINT": "Compare as taxas de resolução nos mesmos dias da semana, como segunda com segunda.",
+          "COMPARISON_NOTE": "O dia de hoje é comparado até o mesmo horário.",
           "CONVERSATION_COUNT": "Total de conversas",
           "RESOLUTION_RATE": "Taxa de resolução",
           "CURRENT_PERIOD": "Período atual",
@@ -570,10 +620,7 @@
           "HANDLED": "Atendidas",
           "RESOLVED": "Resolvidas pelo Cosmos",
           "ARIA_LABEL": "Conversas atendidas e resolvidas pelo Cosmos por período do relatório",
-          "RATE_ARIA_LABEL": "Taxas de resolução do Cosmos, atual e anterior",
-          "COMPARISON_LABEL": "Comparação alinhada por dia da semana",
-          "COMPARISON_HINT": "Compare as taxas de resolução nos mesmos dias da semana, como segunda com segunda.",
-          "COMPARISON_NOTE": "O dia de hoje é comparado até o mesmo horário."
+          "RATE_ARIA_LABEL": "Taxas de resolução do Cosmos, atual e anterior"
         },
         "CSAT": {
           "TITLE": "CSAT do Cosmos",
@@ -593,8 +640,8 @@
           "BUY_MORE": "Comprar mais créditos"
         },
         "KNOWLEDGE": {
-          "REVIEW": "Revisar FAQs",
-          "SUGGESTED": "FAQs sugeridas"
+          "SUGGESTED": "FAQs sugeridas",
+          "REVIEW": "Revisar FAQs"
         }
       },
       "UNITS": {
@@ -608,16 +655,22 @@
       "EMPTY_LIST": "Nenhum assistente encontrado. Crie um para começar"
     },
     "COPILOT": {
-      "TITLE": "Copiloto",
+      "TITLE": "Copilot",
       "TRY_THESE_PROMPTS": "Experimente estes comandos",
-      "PANEL_TITLE": "Comece a usar o Copiloto",
-      "KICK_OFF_MESSAGE": "Precisa de um resumo rápido, quer verificar conversas passadas ou redigir uma resposta melhor? O Copiloto está aqui para acelerar as coisas.",
+      "PANEL_TITLE": "Comece a usar o Copilot",
+      "KICK_OFF_MESSAGE": "Precisa de um resumo rápido, quer verificar conversas passadas ou redigir uma resposta melhor? O Copilot está aqui para acelerar as coisas.",
       "SEND_MESSAGE": "Enviar mensagem...",
       "EMPTY_MESSAGE": "Houve um erro ao gerar a resposta. Por favor, tente novamente.",
       "LOADER": "Cosmos está pensando",
       "YOU": "Você",
       "USE": "Use isto",
       "RESET": "Reiniciar",
+      "NEW_CHAT": "Novo chat",
+      "HISTORY": "Chats anteriores",
+      "NO_HISTORY": "Seus chats anteriores com o Copilot aparecerão aqui.",
+      "LOAD_MORE": "Carregar mais chats",
+      "LOADING_CHAT": "Carregando chat...",
+      "LOADING_HISTORY": "Carregando chats anteriores...",
       "SHOW_STEPS": "Mostrar etapas",
       "SELECT_ASSISTANT": "Selecione o Assistente",
       "PROMPTS": {
@@ -661,21 +714,105 @@
       "USER": "Você",
       "ASSISTANT": "Assistente",
       "MESSAGE_PLACEHOLDER": "Digite sua mensagem...",
+      "SEND_MESSAGE": "Enviar mensagem",
       "HEADER": "Área de testes",
       "DESCRIPTION": "Use este playground para enviar mensagens para seu assistente e verificar se ele responde com precisão, rápido e no tom que você espera.",
       "CREDIT_NOTE": "As mensagens enviadas aqui usam os créditos do seu Cosmos.",
+      "CLEAR_CONVERSATION": "Limpar conversa",
+      "RESPONSE_ERROR": "O Cosmos não conseguiu concluir esta execução de teste. Revise a configuração e tente novamente.",
+      "SETUP": {
+        "TITLE": "Configuração do teste",
+        "DESCRIPTION": "As alterações feitas aqui valem apenas para esta sessão do playground, a menos que você salve um item explicitamente.",
+        "TOGGLE": "Mostrar ou ocultar a configuração do teste",
+        "CLOSE": "Fechar configuração do teste",
+        "RESET": "Redefinir configuração do teste",
+        "TEMPORARY": "Temporário",
+        "SESSION_ONLY": "Apenas nesta sessão",
+        "INCLUDE_IN_TEST": "Incluir neste teste",
+        "ADD_TO_TEST": "Adicionar ao teste (↵)",
+        "LOAD_ERROR": "Não foi possível carregar a configuração salva do assistente.",
+        "INVALID_CONFIGURATION": "Conclua ou remova os cenários temporários incluídos antes de enviar uma mensagem.",
+        "SAVE_SCENARIO_SUCCESS": "O cenário foi salvo e continua incluído neste teste.",
+        "SAVE_SCENARIO_ERROR": "Não foi possível salvar o cenário.",
+        "SAVE_RULE_SUCCESS": "A regra foi salva e continua incluída neste teste.",
+        "SAVE_RULE_ERROR": "Não foi possível salvar a regra.",
+        "RULE_ALREADY_SAVED": "Essa mesma regra já está salva, por isso não foi criada uma duplicata.",
+        "SCENARIOS": {
+          "TAB_TITLE": "Cenários",
+          "CREATE_TITLE": "Adicionar um cenário temporário",
+          "CREATE_HINT": "Teste um novo comportamento sem alterar a configuração do assistente.",
+          "SAVED_SUMMARY": "Cenários existentes ({count})",
+          "ADD_PERMANENTLY": "Adicionar cenário permanentemente",
+          "DISABLED": "Desativado",
+          "EMPTY": "Este assistente não tem cenários salvos.",
+          "COMPOSER_PLACEHOLDER": "Digite o título de um cenário temporário...",
+          "COLLAPSE": "Recolher cenário temporário",
+          "EXPAND": "Expandir cenário temporário",
+          "REMOVE": "Remover cenário temporário"
+        },
+        "GUIDELINES": {
+          "TAB_TITLE": "Diretrizes",
+          "CREATE_TITLE": "Adicionar uma diretriz temporária",
+          "CREATE_HINT": "Teste uma preferência de resposta antes de adicioná-la ao assistente.",
+          "SAVED_SUMMARY": "Diretrizes existentes ({count})",
+          "ADD_PERMANENTLY": "Adicionar diretriz permanentemente",
+          "EMPTY": "Este assistente não tem diretrizes de resposta salvas.",
+          "COMPOSER_PLACEHOLDER": "Digite uma diretriz temporária...",
+          "PLACEHOLDER": "Adicione uma diretriz de resposta",
+          "REMOVE": "Remover diretriz de resposta temporária"
+        },
+        "GUARDRAILS": {
+          "TAB_TITLE": "Proteções",
+          "CREATE_TITLE": "Adicionar uma proteção temporária",
+          "CREATE_HINT": "Teste uma proteção antes de adicioná-la ao assistente.",
+          "SAVED_SUMMARY": "Proteções existentes ({count})",
+          "ADD_PERMANENTLY": "Adicionar proteção permanentemente",
+          "EMPTY": "Este assistente não tem proteções salvas.",
+          "COMPOSER_PLACEHOLDER": "Digite uma proteção temporária...",
+          "PLACEHOLDER": "Adicionar proteção",
+          "REMOVE": "Remover proteção temporária"
+        },
+        "KNOWLEDGE": {
+          "TAB_TITLE": "Conhecimento",
+          "AVAILABLE_TITLE": "Conhecimento disponível para o Cosmos",
+          "AVAILABLE_DESCRIPTION": "As fontes salvas são resumidas aqui e gerenciadas fora do playground.",
+          "DOCUMENTS": "Documentos",
+          "FAQS": "FAQs",
+          "TEMPORARY_TITLE": "Conhecimento temporário",
+          "ADD_PERMANENTLY": "Adicionar documento permanentemente",
+          "LABEL": "Texto de referência",
+          "PLACEHOLDER": "Cole ou escreva novas informações para este teste",
+          "HINT": "Este texto será anexado apenas às solicitações do playground, a menos que você o adicione como documento."
+        },
+        "SAVE_KNOWLEDGE_SUCCESS": "Conhecimento adicionado como documento.",
+        "SAVE_KNOWLEDGE_ERROR": "Não foi possível adicionar o conhecimento como documento."
+      },
+      "RUN_DETAILS": {
+        "SUMMARY": "Detalhes da execução · {duration}ms",
+        "HANDLER_VALUE": "Atendido por: {handler}",
+        "SCENARIOS": "Nenhum cenário | Um cenário | {count} cenários",
+        "RULES": "{count} regras",
+        "KNOWLEDGE_ATTACHED": "O conhecimento temporário foi anexado a esta execução.",
+        "NO_EVENTS": "Nenhuma chamada de ferramenta nem transferência de cenário foi registrada.",
+        "HANDOFF": "{from} → {to}",
+        "STATUS": {
+          "RUNNING": "Em execução",
+          "COMPLETED": "Concluído",
+          "FAILED": "Falha"
+        }
+      },
       "ERROR_MESSAGE": "Não foi possível obter uma resposta do assistente. Tente novamente."
     },
     "PAYWALL": {
       "TITLE": "Atualize para usar o Cosmos AI",
       "AVAILABLE_ON": "O Cosmos não está disponível no plano gratuito.",
-      "UPGRADE_PROMPT": "Atualize seu plano para ter acesso aos nossos assistentes, copilotos e muito mais.",
+      "UPGRADE_PROMPT": "Atualize seu plano para ter acesso aos nossos assistentes, Copilot e muito mais.",
       "UPGRADE_NOW": "Atualizar agora",
       "CANCEL_ANYTIME": "Você pode alterar ou cancelar seu plano a qualquer momento"
     },
     "ENTERPRISE_PAYWALL": {
       "AVAILABLE_ON": "O Cosmos AI está disponível apenas nos planos Enterprise.",
-      "UPGRADE_PROMPT": "Atualize seu plano para ter acesso aos nossos assistentes, copilotos e muito mais.",
+      "UPGRADE_PROMPT": "Atualize seu plano para ter acesso aos nossos assistentes, Copilot e muito mais.",
       "ASK_ADMIN": "Entre em contato com seu administrador para fazer a atualização."
     },
     "BANNER": {
@@ -693,7 +830,7 @@
       "ADD_NEW": "Criar um novo assistente",
       "DELETE": {
         "TITLE": "Tem certeza que deseja excluir o assistente?",
-        "DESCRIPTION": "Esta ação é permanente. Excluir este assistente irá removê-lo de todas as caixas de entrada conectadas e apagará permanentemente todo o conhecimento gerado.",
+        "DESCRIPTION": "Esta ação é permanente. Excluir este assistente o removerá de todas as caixas de entrada conectadas e apagará permanentemente suas ferramentas personalizadas e todo o conhecimento gerado.",
         "CONFIRM": "Sim, excluir",
         "SUCCESS_MESSAGE": "O assistente foi excluído com sucesso",
         "ERROR_MESSAGE": "Ocorreu um erro ao excluir o assistente, por favor tente novamente."
@@ -875,7 +1012,7 @@
         },
         "DELETE": {
           "TITLE": "Excluir Assistente",
-          "DESCRIPTION": "Esta ação é permanente. Excluir este assistente irá removê-lo de todas as caixas de entrada conectadas e apagará permanentemente todo o conhecimento gerado.",
+          "DESCRIPTION": "Esta ação é permanente. Excluir este assistente o removerá de todas as caixas de entrada conectadas e apagará permanentemente suas ferramentas personalizadas e todo o conhecimento gerado.",
           "BUTTON_TEXT": "Excluir {assistantName}"
         },
         "BREADCRUMB": {
@@ -1354,6 +1491,9 @@
         "SUCCESS_MESSAGE": "Ferramenta personalizada criada com sucesso",
         "ERROR_MESSAGE": "Falha ao criar a ferramenta personalizada"
       },
+      "VIEW": {
+        "REQUEST": "Requisição e resposta"
+      },
       "EDIT": {
         "TITLE": "Editar Ferramenta Personalizada",
         "SUCCESS_MESSAGE": "Ferramenta personalizada atualizada com sucesso",
@@ -1406,6 +1546,11 @@
         "AUTH_TYPE": {
           "LABEL": "Tipo de Autenticação"
         },
+        "EMAIL_VERIFICATION": {
+          "LABEL": "Exigir verificação de e-mail",
+          "DESCRIPTION": "O Cosmos só pode usar esta ferramenta depois que o cliente verificar o e-mail com um código de uso único.",
+          "IMPLIED": "Um parâmetro recebe o e-mail verificado do cliente, portanto a verificação de e-mail é sempre obrigatória."
+        },
         "AUTH_TYPES": {
           "NONE": "Nenhuma",
           "BEARER": "Bearer Token",
@@ -1423,6 +1568,19 @@
           "API_KEY_PLACEHOLDER": "X-API-Key",
           "API_VALUE": "Valor do Cabeçalho",
           "API_VALUE_PLACEHOLDER": "Insira o valor da chave de API"
+        },
+        "SECTIONS": {
+          "TEMPLATES": "Modelos",
+          "TEMPLATES_HELP_TEXT": "Compatível com a sintaxe Liquid, como {'{{'} order_id {'}}'} ou {'{{'} response.status {'}}'}."
+        },
+        "HEADERS": {
+          "LABEL": "Cabeçalhos",
+          "HELP_TEXT": "Cabeçalhos estáticos enviados em todas as solicitações. Os valores são enviados exatamente como inseridos; use Autenticação para credenciais.",
+          "NAME_PLACEHOLDER": "Nome do cabeçalho (por exemplo, cal-api-version)",
+          "VALUE_PLACEHOLDER": "Valor do cabeçalho",
+          "NAME_REQUIRED": "O nome do cabeçalho é obrigatório",
+          "NAME_DUPLICATE": "Os nomes dos cabeçalhos devem ser únicos",
+          "ADD": "Adicionar cabeçalho"
         },
         "PARAMETERS": {
           "LABEL": "Parâmetros",
@@ -1448,6 +1606,21 @@
         },
         "PARAM_REQUIRED": {
           "LABEL": "Obrigatório"
+        },
+        "RISK": {
+          "MEDIUM": "Esta ferramenta pode retornar dados do cliente. Considere exigir a verificação de e-mail.",
+          "HIGH": "Esta ferramenta parece ler ou alterar dados do cliente. Exija a verificação de e-mail para que apenas um cliente verificado possa usá-la.",
+          "TITLE": "Salvar sem verificação de e-mail?",
+          "GO_BACK": "Voltar atrás",
+          "SAVE_ANYWAY": "Salvar mesmo assim",
+          "EMAIL_PARAM": "Este e-mail não foi verificado. Um cliente pode informar o e-mail de outra pessoa.",
+          "USE_VERIFIED_EMAIL": "Usar e-mail verificado"
+        },
+        "VERIFIED_VALUES": {
+          "ADD": "Adicionar e-mail verificado",
+          "EMAIL": "E-mail do contato",
+          "EMAIL_DESCRIPTION": "O endereço de e-mail verificado do contato",
+          "HELP": "Preenchido pelo Starchats com o e-mail que o contato confirmou por meio de um código de uso único. O Cosmos não pode vê-lo nem alterá-lo nas conversas com clientes."
         },
         "REQUEST_TEMPLATE": {
           "LABEL": "Modelo do Corpo da Requisição (Opcional)",

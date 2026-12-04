@@ -1,4 +1,4 @@
-class Cosmos::AssistantFalsePromiseSchema < RubyLLM::Schema
+class Cosmos::AssistantFalsePromiseSchema < Schematist::Schema
   DECISIONS = %w[safe future_work_promise].freeze
   REASONS = %w[
     safe_response

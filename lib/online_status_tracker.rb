@@ -64,18 +64,16 @@ class OnlineStatusTracker
     return {} if user_ids.blank?
 
     user_availabilities = ::Redis::Alfred.hmget(status_key(account_id), user_ids)
-    result = user_ids.map.with_index { |id, index| [id, (user_availabilities[index] || get_availability_from_db(account_id, id))] }.to_h
-    result
+    user_ids.map.with_index { |id, index| [id, (user_availabilities[index] || get_availability_from_db(account_id, id))] }.to_h
   end
 
   def self.get_availability_from_db(account_id, user_id)
-    availability = Account.find(account_id).account_users.find_by(user_id: user_id).availability
+    availability = AccountUser.find_by(account_id: account_id, user_id: user_id).availability
     set_status(account_id, user_id, availability)
     availability
   end
 
   def self.get_available_user_ids(account_id)
-    account = Account.find(account_id)
     range_start = (Time.zone.now - PRESENCE_DURATION).to_i
 
     # Clean up old user presence records
@@ -83,7 +81,7 @@ class OnlineStatusTracker
 
     user_ids = ::Redis::Alfred.zrangebyscore(presence_key(account_id, 'User'), range_start, '+inf')
     # since we are dealing with redis items as string, casting to string
-    user_ids += account.account_users.where(auto_offline: false)&.map(&:user_id)&.map(&:to_s)
+    user_ids += AccountUser.where(account_id: account_id, auto_offline: false).pluck(:user_id).map(&:to_s)
     user_ids.uniq
   end
 end

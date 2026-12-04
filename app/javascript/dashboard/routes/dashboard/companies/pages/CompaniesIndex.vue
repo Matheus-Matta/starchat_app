@@ -233,7 +233,7 @@ onMounted(() => {
         t('COMPANIES.EMPTY_STATE.TITLE')
       }}</span>
     </div>
-    <div v-else class="flex flex-col gap-4">
+    <div v-else class="divide-y divide-n-weak">
       <CompaniesCard
         v-for="company in companies"
         :id="company.id"
@@ -243,6 +243,8 @@ onMounted(() => {
         :contacts-count="company.contactsCount || 0"
         :avatar-url="company.avatarUrl"
         :last-activity-at="company.lastActivityAt"
+        :description="company.description"
+        :additional-attributes="company.additionalAttributes"
         @show-company="showCompany"
       />
     </div>

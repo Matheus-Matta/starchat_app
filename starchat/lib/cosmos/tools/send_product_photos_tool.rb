@@ -1,7 +1,7 @@
 class Cosmos::Tools::SendProductPhotosTool < Cosmos::Tools::CatalogBaseTool
   description "Send the photos of a product variant to the customer, at most #{Catalog::ProductPhotosService::MAX_PHOTOS}. " \
               'Use it only when the customer asks to see photos or pictures of a product.'
-  param :variant_id, type: 'integer', desc: 'The variant_id returned by the catalog tools'
+  parameter :variant_id, type: 'integer', description: 'The variant_id returned by the catalog tools'
 
   def perform(tool_context, variant_id:)
     conversation = find_conversation(tool_context.state)

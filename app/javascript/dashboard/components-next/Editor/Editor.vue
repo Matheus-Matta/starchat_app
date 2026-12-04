@@ -19,6 +19,7 @@ const props = defineProps({
     validator: value => ['info', 'error', 'success'].includes(value),
   },
   enableVariables: { type: Boolean, default: false },
+  variables: { type: Object, default: () => ({}) },
   enableCannedResponses: { type: Boolean, default: true },
   enabledMenuOptions: { type: Array, default: () => [] },
   enableCosmosTools: { type: Boolean, default: false },
@@ -104,6 +105,7 @@ watch(
         :focus-on-mount="focusOnMount"
         :disabled="disabled"
         :enable-variables="enableVariables"
+        :variables="variables"
         :enable-canned-responses="enableCannedResponses"
         :enabled-menu-options="enabledMenuOptions"
         :enable-cosmos-tools="enableCosmosTools"

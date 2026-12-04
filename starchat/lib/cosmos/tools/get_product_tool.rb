@@ -2,7 +2,7 @@ class Cosmos::Tools::GetProductTool < Cosmos::Tools::CatalogBaseTool
   read_only!
 
   description 'Get a product with its variants, kit contents and what to offer with it: services, essential items and add-ons.'
-  param :product_id, type: 'integer', desc: 'The product_id returned by the product search'
+  parameter :product_id, type: 'integer', description: 'The product_id returned by the product search'
 
   def perform(_tool_context, product_id:)
     product = catalog_products.includes(:category, :brand, :variants, kit_components: { variant: :product }).find_by(id: product_id)

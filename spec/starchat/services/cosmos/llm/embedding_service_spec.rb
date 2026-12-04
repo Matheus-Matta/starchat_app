@@ -25,7 +25,7 @@ RSpec.describe Cosmos::Llm::EmbeddingService, type: :service do
 
   describe '#get_embedding' do
     let(:account) { create(:account) }
-    let(:embedding_response) { double('embedding_response', vectors: [0.1, 0.2], input_tokens: 2) } # rubocop:disable RSpec/VerifiedDoubles
+    let(:embedding_response) { double('embedding_response', vectors: [0.1, 0.2], tokens: RubyLLM::Tokens.new(input: 2)) } # rubocop:disable RSpec/VerifiedDoubles
 
     it 'sends the installation embedding model to RubyLLM' do
       configure_embedding_model('custom-embedding-model')

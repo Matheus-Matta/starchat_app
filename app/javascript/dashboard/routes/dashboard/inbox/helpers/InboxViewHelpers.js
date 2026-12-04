@@ -15,4 +15,5 @@ export const NOTIFICATION_TYPES_MAPPING = {
   SLA_MISSED_RESOLUTION: ['i-lucide-heart-crack', 'text-n-ruby-11'],
   INBOX_CONNECTION_UPDATE: ['i-lucide-alert-circle', 'text-n-ruby-11'],
   COSMOS_SUPERVISION_ALERT: ['i-lucide-eye', 'text-n-amber-11'],
+  VOICE_CALL_MISSED: ['i-lucide-phone-missed', 'text-n-ruby-11'],
 };

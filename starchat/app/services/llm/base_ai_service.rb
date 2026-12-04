@@ -14,11 +14,33 @@ class Llm::BaseAiService
     setup_temperature
   end
 
-  def chat(model: @model, temperature: @temperature)
-    track_usage(RubyLLM.chat(model: model, context: Llm::Config.context_for(@llm_account)).with_temperature(temperature))
+  def chat(model: @model, temperature: @temperature, thinking: nil, feature: @llm_feature, **)
+    options = Cosmos::ResponsesConfig.options(model: model, temperature: temperature, feature: feature)
+    thinking ||= options[:thinking]
+    llm_chat = track_usage(RubyLLM.chat(model: model, context: Llm::Config.context_for(@llm_account), **options.slice(:protocol), **))
+    llm_chat.with_thinking(**thinking) if thinking
+    return llm_chat if options[:temperature].nil? || (thinking && thinking[:effort] != :none)
+
+    llm_chat.with_temperature(options[:temperature])
+  end
+
+  def json_chat(model: @model, feature: @llm_feature, temperature: @temperature)
+    llm_chat = chat(model: model, feature: feature, temperature: temperature)
+    options = Cosmos::ResponsesConfig.options(model: model, temperature: temperature, feature: feature)
+    format = { type: 'json_object' }
+    # Responses JSON mode requires a JSON instruction in input, even when instructions already specify the output format.
+    llm_chat.add_message(role: :user, content: 'Respond with valid JSON.') if options[:protocol] == :responses
+    llm_chat.with_provider_options(Cosmos::ResponsesConfig.json_format_options(protocol: options[:protocol], format: format))
   end
 
   private
+
+  def llm_instrumentation_params(params)
+    feature = params[:llm_feature] || @llm_feature
+    options = Cosmos::ResponsesConfig.options(model: params[:model], temperature: params[:temperature], feature: feature)
+    metadata = Cosmos::ResponsesConfig.request_metadata(model: params[:model], feature: feature)
+    params.merge(temperature: options[:temperature], metadata: params[:metadata].to_h.merge(metadata))
+  end
 
   def track_usage(llm_chat)
     return llm_chat unless @llm_account

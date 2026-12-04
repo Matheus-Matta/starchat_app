@@ -688,6 +688,13 @@ RSpec.describe 'Contacts API', type: :request do
         expect(json_response['payload']['contact']['responsible_agents'].map { |a| a['id'] }).to include(agent.id)
       end
 
+      it 'creates the contact as a lead' do
+        post "/api/v1/accounts/#{account.id}/contacts", headers: admin.create_new_auth_token,
+                                                        params: valid_params
+
+        expect(account.contacts.last).to be_lead
+      end
+
       it 'does not create the contact' do
         valid_params[:name] = 'test' * 999
 

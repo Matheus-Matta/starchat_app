@@ -1,15 +1,11 @@
 <script setup>
 import { computed } from 'vue';
 import { useRoute } from 'vue-router';
-import { FEATURE_FLAGS } from 'dashboard/featureFlags';
-import { usePolicy } from 'dashboard/composables/usePolicy';
 import PageLayout from 'dashboard/components-next/cosmos/PageLayout.vue';
 import AssistantPlayground from 'dashboard/components-next/cosmos/assistant/AssistantPlayground.vue';
 
 const route = useRoute();
-const { isFeatureFlagEnabled } = usePolicy();
 const assistantId = computed(() => Number(route.params.assistantId));
-const isV2 = computed(() => isFeatureFlagEnabled(FEATURE_FLAGS.COSMOS_V2));
 </script>
 
 <template>
@@ -17,7 +13,7 @@ const isV2 = computed(() => isFeatureFlagEnabled(FEATURE_FLAGS.COSMOS_V2));
     show-assistant-switcher
     :show-pagination-footer="false"
     :show-know-more="false"
-    :container-class="isV2 ? 'max-w-none' : undefined"
+    container-class="max-w-none"
     class="h-full"
   >
     <template #body>

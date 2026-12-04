@@ -10,6 +10,7 @@ module Integrations::LlmInstrumentation
   def instrument_llm_call(params)
     return yield unless StarchatsApp.otel_enabled?
 
+    params = llm_instrumentation_params(params) if respond_to?(:llm_instrumentation_params, true)
     result = nil
     started = false
     executed = false

@@ -1,8 +1,10 @@
 <script setup>
 import { computed } from 'vue';
+import { parseBoolean } from '@chatwoot/utils';
 import BaseSettingsHeader from '../components/BaseSettingsHeader.vue';
 import SettingsLayout from '../SettingsLayout.vue';
 import SamlSettings from './components/SamlSettings.vue';
+import EnforceMfa from './components/EnforceMfa.vue';
 
 import { usePolicy } from 'dashboard/composables/usePolicy';
 import { INSTALLATION_TYPES } from 'dashboard/constants/installationTypes';
@@ -25,6 +27,19 @@ const shouldShowSaml = computed(() => {
   );
   return hasPermission && isSamlSsoEnabled.value;
 });
+
+const isMfaAvailable = computed(() =>
+  parseBoolean(window.starchatsConfig?.isMfaEnabled)
+);
+
+// Without SAML access this page still shows the MFA enforcement setting.
+const showSamlSection = computed(() =>
+  shouldShow(
+    FEATURE_FLAGS.SAML,
+    ['administrator'],
+    [INSTALLATION_TYPES.CLOUD, INSTALLATION_TYPES.STARCHAT]
+  )
+);
 </script>
 
 <template>
@@ -38,9 +53,20 @@ const shouldShowSaml = computed(() => {
       />
     </template>
     <template #body>
-      <SamlSettings v-if="shouldShowSaml" />
-      <div v-else class="mt-6 text-sm text-slate-600">
-        {{ $t('SECURITY_SETTINGS.SAML_DISABLED_MESSAGE') }}
+      <div class="flex flex-col gap-4">
+        <EnforceMfa v-if="isMfaAvailable" />
+        <template v-if="showSamlSection">
+          <SamlSettings v-if="shouldShowSaml" />
+          <p v-else class="text-body-main text-n-slate-11">
+            {{ $t('SECURITY_SETTINGS.SAML_DISABLED_MESSAGE') }}
+          </p>
+        </template>
+        <p
+          v-if="!isMfaAvailable && !showSamlSection"
+          class="text-body-main text-n-slate-11"
+        >
+          {{ $t('SECURITY_SETTINGS.NO_SETTINGS_AVAILABLE') }}
+        </p>
       </div>
     </template>
   </SettingsLayout>

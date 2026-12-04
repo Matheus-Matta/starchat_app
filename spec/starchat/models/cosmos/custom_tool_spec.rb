@@ -8,7 +8,10 @@ RSpec.describe Cosmos::CustomTool, type: :model do
   describe 'validations' do
     it { is_expected.to validate_presence_of(:title) }
     it { is_expected.to validate_presence_of(:endpoint_url) }
-    it { is_expected.to define_enum_for(:http_method).with_values('GET' => 'GET', 'POST' => 'POST').backed_by_column_of_type(:string) }
+    it {
+      expect(subject).to define_enum_for(:http_method).with_values('GET' => 'GET', 'POST' => 'POST', 'PUT' => 'PUT', 'PATCH' => 'PATCH',
+                                                                   'DELETE' => 'DELETE').backed_by_column_of_type(:string)
+    }
 
     it {
       expect(subject).to define_enum_for(:auth_type).with_values('none' => 'none', 'bearer' => 'bearer', 'basic' => 'basic',
@@ -91,6 +94,224 @@ RSpec.describe Cosmos::CustomTool, type: :model do
 
         expect(tool).to be_valid
       end
+    end
+
+    describe 'headers validation' do
+      let(:account) { create(:account) }
+
+      it 'defaults to empty headers' do
+        expect(build(:cosmos_custom_tool, account: account).headers).to eq({})
+      end
+
+      it 'is valid with static headers' do
+        tool = build(:cosmos_custom_tool, account: account, headers: { 'Accept' => 'application/json', 'X-Tenant-Id' => 'acme' })
+
+        expect(tool).to be_valid
+      end
+
+      it 'allows non-standard header names without an X- prefix' do
+        tool = build(:cosmos_custom_tool, account: account, headers: { 'cal-api-version' => '2024-08-13' })
+
+        expect(tool).to be_valid
+      end
+
+      it 'is invalid when headers is not an object' do
+        tool = build(:cosmos_custom_tool, account: account, headers: nil)
+
+        expect(tool).not_to be_valid
+        expect(tool.errors[:headers]).to be_present
+      end
+
+      it 'is invalid with an invalid header name' do
+        tool = build(:cosmos_custom_tool, account: account, headers: { 'X Tenant' => 'acme' })
+
+        expect(tool).not_to be_valid
+        expect(tool.errors[:headers]).to be_present
+      end
+
+      it 'is invalid when a header value is not a string' do
+        tool = build(:cosmos_custom_tool, account: account, headers: { 'X-Retries' => 3 })
+
+        expect(tool).not_to be_valid
+      end
+
+      it 'is invalid when a header value contains a line break' do
+        tool = build(:cosmos_custom_tool, account: account, headers: { 'X-Tenant' => "acme\r\nX-Injected: 1" })
+
+        expect(tool).not_to be_valid
+      end
+
+      it 'is invalid with more than the maximum number of headers' do
+        headers = (1..(Cosmos::CustomTool::MAX_HEADERS + 1)).to_h { |index| ["X-Header-#{index}", 'value'] }
+        tool = build(:cosmos_custom_tool, account: account, headers: headers)
+
+        expect(tool).not_to be_valid
+      end
+
+      it 'is invalid with header names that differ only by case' do
+        tool = build(:cosmos_custom_tool, account: account, headers: { 'X-Tenant' => 'a', 'x-tenant' => 'b' })
+
+        expect(tool).not_to be_valid
+      end
+
+      it 'is invalid with reserved headers regardless of case' do
+        %w[authorization Host content-length content-type X-Starchats-Account-Id X-Starchats X-StarchatsToken].each do |name|
+          tool = build(:cosmos_custom_tool, account: account, headers: { name => 'value' })
+
+          expect(tool).not_to be_valid, "expected #{name} to be rejected"
+        end
+      end
+
+      it 'is invalid when a header value is longer than 1 KiB' do
+        tool = build(:cosmos_custom_tool, account: account, headers: { 'X-Tenant' => 'a' * 1025 })
+
+        expect(tool).not_to be_valid
+      end
+
+      it 'is invalid when a header value contains a control character' do
+        tool = build(:cosmos_custom_tool, account: account, headers: { 'X-Tenant' => "acme\u0000" })
+
+        expect(tool).not_to be_valid
+      end
+
+      it 'is invalid when a header value contains a placeholder' do
+        ['acme {{ order_id }}', '${{ secrets.token }}'].each do |value|
+          tool = build(:cosmos_custom_tool, account: account, headers: { 'X-Tenant' => value })
+
+          expect(tool).not_to be_valid, "expected #{value} to be rejected"
+        end
+      end
+    end
+  end
+
+  describe 'auth_config validation' do
+    let(:account) { create(:account) }
+
+    it 'is valid with a proper API key header' do
+      tool = build(:cosmos_custom_tool, account: account, auth_type: 'api_key', auth_config: { 'name' => 'X-API-Key', 'key' => 'secret' })
+
+      expect(tool).to be_valid
+    end
+
+    it 'is invalid when the API key header name is not a valid header name' do
+      tool = build(:cosmos_custom_tool, account: account, auth_type: 'api_key', auth_config: { 'name' => 'X API Key', 'key' => 'secret' })
+
+      expect(tool).not_to be_valid
+      expect(tool.errors[:auth_config]).to include('X API Key is not a valid header name')
+    end
+
+    it 'is invalid when the API key header name is one Starchats sets itself' do
+      %w[X-Starchats-Account-Id x-starchats-custom X-Starchats X-StarchatsToken Content-Type host].each do |name|
+        tool = build(:cosmos_custom_tool, account: account, auth_type: 'api_key', auth_config: { 'name' => name, 'key' => 'secret' })
+
+        expect(tool).not_to be_valid, "expected #{name} to be rejected"
+        expect(tool.errors[:auth_config]).to include("#{name} is managed by Starchats and cannot be set")
+      end
+    end
+
+    it 'allows Authorization as the API key header name' do
+      tool = build(:cosmos_custom_tool, account: account, auth_type: 'api_key', auth_config: { 'name' => 'Authorization', 'key' => 'Token secret' })
+
+      expect(tool).to be_valid
+    end
+
+    it 'is invalid when a basic auth username contains a colon' do
+      tool = build(:cosmos_custom_tool, account: account, auth_type: 'basic', auth_config: { 'username' => 'acme:ops', 'password' => 'secret' })
+
+      expect(tool).not_to be_valid
+      expect(tool.errors[:auth_config]).to be_present
+    end
+
+    it 'is invalid when a credential contains control characters' do
+      tool = build(:cosmos_custom_tool, account: account, auth_type: 'bearer', auth_config: { 'token' => "secret\r\nX-Injected: 1" })
+
+      expect(tool).not_to be_valid
+      expect(tool.errors[:auth_config]).to be_present
+    end
+  end
+
+  describe 'settings' do
+    let(:account) { create(:account) }
+
+    it 'does not require email verification by default' do
+      tool = create(:cosmos_custom_tool, account: account)
+
+      expect(tool.settings).to eq({})
+      expect(tool.requires_email_verification?).to be(false)
+    end
+
+    it 'requires email verification when the setting is true' do
+      tool = create(:cosmos_custom_tool, account: account, settings: { 'requires_email_verification' => true })
+
+      expect(tool.reload.requires_email_verification?).to be(true)
+    end
+
+    it 'does not require email verification when the setting is false' do
+      tool = create(:cosmos_custom_tool, account: account, settings: { 'requires_email_verification' => false })
+
+      expect(tool.requires_email_verification?).to be(false)
+    end
+
+    it 'is invalid when the setting is not a boolean' do
+      tool = build(:cosmos_custom_tool, account: account, settings: { 'requires_email_verification' => 'false' })
+
+      expect(tool).not_to be_valid
+    end
+
+    it 'is invalid with unknown settings' do
+      tool = build(:cosmos_custom_tool, account: account, settings: { 'require_verification' => true })
+
+      expect(tool).not_to be_valid
+    end
+  end
+
+  describe 'verified parameters' do
+    let(:account) { create(:account) }
+    let(:email_param) { { 'name' => 'email', 'type' => 'string', 'description' => 'Customer email', 'source' => 'verified.email' } }
+    let(:order_param) { { 'name' => 'order_id', 'type' => 'string', 'description' => 'Order ID' } }
+
+    it 'accepts the verified email as a source' do
+      tool = build(:cosmos_custom_tool, account: account, param_schema: [email_param])
+
+      expect(tool).to be_valid
+      expect(tool.verified_email_param).to eq('email')
+    end
+
+    it 'is invalid when a parameter that takes a verified value is not a string' do
+      tool = build(:cosmos_custom_tool, account: account, param_schema: [email_param.merge('type' => 'number')])
+
+      expect(tool).not_to be_valid
+    end
+
+    it 'is invalid with an unknown source' do
+      %w[verified.identifier verified.phone].each do |source|
+        expect(build(:cosmos_custom_tool, account: account, param_schema: [email_param.merge('source' => source)])).not_to be_valid
+      end
+    end
+
+    it 'is invalid with a source that is not text' do
+      tool = build(:cosmos_custom_tool, account: account, param_schema: [email_param.merge('source' => true)])
+
+      expect(tool).not_to be_valid
+    end
+
+    it 'requires email verification when a parameter takes the verified email' do
+      tool = build(:cosmos_custom_tool, account: account, param_schema: [email_param])
+
+      expect(tool.requires_email_verification?).to be(true)
+    end
+
+    it 'requires email verification for a verified email parameter with a blank name' do
+      tool = build(:cosmos_custom_tool, account: account, param_schema: [email_param.merge('name' => '')])
+
+      expect(tool.requires_email_verification?).to be(true)
+    end
+
+    it 'has no verified email parameter when every parameter comes from the model' do
+      tool = build(:cosmos_custom_tool, account: account, param_schema: [order_param])
+
+      expect(tool.verified_email_param).to be_nil
+      expect(tool.requires_email_verification?).to be(false)
     end
   end
 
@@ -495,7 +716,7 @@ RSpec.describe Cosmos::CustomTool, type: :model do
         tool = create(:cosmos_custom_tool, :with_params, account: account)
 
         tool_instance = tool.tool(assistant)
-        params = tool_instance.parameters
+        params = tool_instance.class.declared_parameters
 
         expect(params.keys).to contain_exactly(:order_id, :include_details)
         expect(params[:order_id].name).to eq(:order_id)
@@ -511,7 +732,7 @@ RSpec.describe Cosmos::CustomTool, type: :model do
         tool = create(:cosmos_custom_tool, account: account, param_schema: [])
 
         tool_instance = tool.tool(assistant)
-        expect(tool_instance.parameters).to be_empty
+        expect(tool_instance.class.declared_parameters).to be_empty
       end
     end
   end

@@ -16,7 +16,7 @@ class Cosmos::Llm::EmbeddingService < Llm::BaseOpenAiService
 
     instrument_embedding_call(instrumentation_params(content, model)) do
       embedding = RubyLLM.embed(content, model: model, context: Llm::Config.context_for(@account))
-      Llm::UsageTracker.record(account: @account, feature: 'embedding', model: model, input_tokens: embedding.input_tokens)
+      Llm::UsageTracker.record(account: @account, feature: 'embedding', model: model, input_tokens: embedding.tokens.input)
       embedding.vectors
     end
   rescue RubyLLM::Error => e

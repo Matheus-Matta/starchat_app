@@ -1,5 +1,6 @@
 module Starchat::DeviseOverrides::SessionsController
   include SamlAuthenticationHelper
+  include Starchat::DeviseOverrides::DeviceVerificationConcern
 
   QUEUE_LOG_LIMIT = 50
   LOGOUT_CONVERSATION_LIMIT = 200
@@ -22,14 +23,19 @@ module Starchat::DeviseOverrides::SessionsController
   end
 
   def render_create_success
-    create_audit_event('sign_in')
+    create_audit_event('sign_in') unless @impersonation
     super
   end
 
   def destroy
-    create_audit_event('sign_out')
+    create_audit_event('sign_out') unless impersonation_session?
     log_assigned_conversations_on_logout
     super
+  end
+
+  def impersonation_session?
+    token_entry = @resource&.tokens&.dig(@token&.client) || {}
+    token_entry['impersonation'] || token_entry[:impersonation]
   end
 
   def create_audit_event(action)

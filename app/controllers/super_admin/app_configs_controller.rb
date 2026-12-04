@@ -28,11 +28,7 @@ class SuperAdmin::AppConfigsController < SuperAdmin::ApplicationController
       errors.concat(i.errors.full_messages) unless i.save
     end
 
-    if errors.any?
-      redirect_to super_admin_app_config_path(config: @config), alert: errors.join(', ')
-    else
-      redirect_to super_admin_settings_path, flash: success_flash
-    end
+    redirect_to super_admin_app_config_path(config: @config), flash: errors.any? ? { alert: errors.join(', ') } : success_flash
   end
 
   private
@@ -56,7 +52,8 @@ class SuperAdmin::AppConfigsController < SuperAdmin::ApplicationController
       'whatsapp_embedded' => %w[WHATSAPP_APP_ID WHATSAPP_APP_SECRET WHATSAPP_CONFIGURATION_ID WHATSAPP_API_VERSION],
       'notion' => %w[NOTION_CLIENT_ID NOTION_CLIENT_SECRET],
       'google' => %w[GOOGLE_OAUTH_CLIENT_ID GOOGLE_OAUTH_CLIENT_SECRET GOOGLE_OAUTH_REDIRECT_URI ENABLE_GOOGLE_OAUTH_LOGIN],
-      'cosmos' => %w[COSMOS_OPEN_AI_API_KEY COSMOS_OPEN_AI_MODEL COSMOS_OPEN_AI_ENDPOINT]
+      'cosmos' => %w[COSMOS_OPEN_AI_API_KEY COSMOS_OPEN_AI_MODEL COSMOS_OPEN_AI_ENDPOINT
+                     COSMOS_OPENROUTER_API_KEY COSMOS_OPENROUTER_DECISION_MODEL_ENDPOINT]
     }
 
     @allowed_configs = mapping.fetch(@config, general_configs)

@@ -8,6 +8,16 @@ RSpec.describe AccountUser, type: :model do
     it { is_expected.to belong_to(:custom_role).optional }
   end
 
+  describe 'notification settings' do
+    it 'pushes missed calls by default' do
+      account_user = create(:account_user)
+
+      setting = account_user.user.notification_settings.find_by(account_id: account_user.account_id)
+      expect(setting.push_voice_call_missed?).to be(true)
+      expect(setting.push_conversation_assignment?).to be(true)
+    end
+  end
+
   describe '#permissions' do
     context 'when custom role is assigned' do
       it 'returns custom role permissions plus the :custom_role flag' do
@@ -52,8 +62,9 @@ RSpec.describe AccountUser, type: :model do
     end
 
     context 'when user has a custom role' do
-      let(:custom_role) { create(:custom_role, account: account, permissions: %w[report_manage contact_manage]) }
       subject(:account_user) { create(:account_user, account: account, custom_role: custom_role) }
+
+      let(:custom_role) { create(:custom_role, account: account, permissions: %w[report_manage contact_manage]) }
 
       it 'returns true for permissions the custom role includes' do
         expect(account_user.permission?(:report_manage)).to be(true)

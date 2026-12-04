@@ -1,7 +1,7 @@
 class Cosmos::Tools::ChoosePaymentTool < Cosmos::Tools::CatalogBaseTool
   description 'The customer chose how to pay. Pix or credit card places the order and sends the Mercado Pago payment button; ' \
               'paying on delivery sends the list of ways to pay on delivery.'
-  param :option, type: 'string', desc: 'The payment option the customer chose, as they sent it'
+  parameter :option, type: 'string', description: 'The payment option the customer chose, as they sent it'
 
   def perform(tool_context, option:)
     run_flow(tool_context) { |flow| flow.choose_payment(option) }

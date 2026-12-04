@@ -141,7 +141,8 @@ class CosmosChatSession
   end
 
   def generate_assistant_response
-    run_options = Cosmos::Assistant::AgentRunnerService::RunOptions.new(callbacks: build_callbacks)
+    # An admin runs this, so tools run the way they do in the playground
+    run_options = Cosmos::Assistant::AgentRunnerService::RunOptions.new(callbacks: build_callbacks, source: 'playground')
     runner = Cosmos::Assistant::AgentRunnerService.new(assistant: @assistant, run_options: run_options)
     runner.generate_response(message_history: @message_history)
   end

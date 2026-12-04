@@ -73,8 +73,7 @@ const openCreateNewContactDialog = () => {
 };
 const openContactImportDialog = () =>
   contactImportDialogRef.value?.dialogRef.open();
-const openContactExportDialog = () =>
-  contactExportDialogRef.value?.open();
+const openContactExportDialog = () => contactExportDialogRef.value?.open();
 const openCreateSegmentDialog = () =>
   createSegmentDialogRef.value?.dialogRef.open();
 const openDeleteSegmentDialog = () =>
@@ -124,7 +123,9 @@ const onExportDownload = async query => {
   try {
     await store.dispatch('contacts/downloadExport', query);
     useAlert(
-      t('CONTACTS_LAYOUT.HEADER.ACTIONS.EXPORT_CONTACT.DOWNLOAD_SUCCESS_MESSAGE')
+      t(
+        'CONTACTS_LAYOUT.HEADER.ACTIONS.EXPORT_CONTACT.DOWNLOAD_SUCCESS_MESSAGE'
+      )
     );
   } catch (error) {
     useAlert(
@@ -248,6 +249,7 @@ const initializeSegmentToFilterModal = segment => {
 
     return {
       attributeKey: transformed.attributeKey,
+      timezone: transformed.timezone,
       attributeModel: transformed.attributeModel,
       customAttributeType: transformed.customAttributeType,
       filterOperator: transformed.filterOperator,

@@ -1,7 +1,7 @@
 class Cosmos::Tools::RemoveFromCartTool < Cosmos::Tools::CatalogBaseTool
   description 'Remove an item from the customer cart, with what was offered with it. To change how many they want, ' \
               'call cosmos--tools--add_to_cart with the new total instead.'
-  param :item_id, type: 'integer', desc: 'The item_id from the cart'
+  parameter :item_id, type: 'integer', description: 'The item_id from the cart'
 
   def perform(tool_context, item_id:)
     conversation = find_conversation(tool_context.state)

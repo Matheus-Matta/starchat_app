@@ -3,13 +3,13 @@ class Api::V1::Accounts::Cosmos::CopilotMessagesController < Api::V1::Accounts::
 
   # The newest page, oldest first: a supervision thread keeps every alert and grows for good.
   def index
-    @copilot_messages = @copilot_thread
-                        .copilot_messages
-                        .includes(:copilot_thread)
-                        .order(created_at: :desc, id: :desc)
-                        .page(permitted_params[:page] || 1)
-                        .per(1000)
-                        .reverse
+    @copilot_messages_page = @copilot_thread
+                             .copilot_messages
+                             .includes(:copilot_thread)
+                             .order(created_at: :desc, id: :desc)
+                             .page(permitted_params[:page] || 1)
+                             .per(1000)
+    @copilot_messages = @copilot_messages_page.reverse
   end
 
   def create

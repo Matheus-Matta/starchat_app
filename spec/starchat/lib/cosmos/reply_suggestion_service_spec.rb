@@ -15,13 +15,13 @@ RSpec.describe Cosmos::ReplySuggestionService do
     allow(account).to receive(:feature_enabled?).and_call_original
     allow(account).to receive(:feature_enabled?).with('cosmos_tasks').and_return(true)
 
-    mock_response = instance_double(RubyLLM::Message, content: 'Sure, I can help!', input_tokens: 50, output_tokens: 20)
+    mock_response = instance_double(RubyLLM::Message, content: 'Sure, I can help!', tokens: RubyLLM::Tokens.new(input: 50, output: 20))
     mock_chat = instance_double(RubyLLM::Chat)
     mock_context = instance_double(RubyLLM::Context, chat: mock_chat)
 
     allow(Llm::Config).to receive(:with_api_key).and_yield(mock_context)
-    allow(mock_chat).to receive(:with_tool).and_return(mock_chat)
-    allow(mock_chat).to receive(:on_end_message).and_return(mock_chat)
+    allow(mock_chat).to receive(:with_tools).and_return(mock_chat)
+    allow(mock_chat).to receive(:after_message).and_return(mock_chat)
     allow(mock_chat).to receive(:after_message).and_return(mock_chat)
     allow(mock_chat).to receive(:with_instructions) { |msg| captured_messages << { role: 'system', content: msg } }
     allow(mock_chat).to receive(:add_message) { |args| captured_messages << args }

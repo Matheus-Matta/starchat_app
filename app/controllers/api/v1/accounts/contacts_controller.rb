@@ -110,7 +110,7 @@ class Api::V1::Accounts::ContactsController < Api::V1::Accounts::BaseController
   def create
     ActiveRecord::Base.transaction do
       @contact = Current.account.contacts.new(
-        permitted_params.except(:avatar_url, :inbox_id, :source_id, :inbox_ids)
+        permitted_params.except(:avatar_url, :inbox_id, :source_id, :inbox_ids).merge(contact_type: :lead)
       )
       @contact.save!
       @contact_inbox = build_contact_inbox
@@ -119,8 +119,11 @@ class Api::V1::Accounts::ContactsController < Api::V1::Accounts::BaseController
   end
 
   def update
-    @contact.assign_attributes(contact_update_params)
-    @contact.save!
+    ActiveRecord::Base.transaction do
+      @contact.assign_attributes(contact_update_params)
+      Contacts::CompanyAssociationService.new.associate_company_from_name(@contact) if params[:resolve_legacy_company].to_s == 'true'
+      @contact.save!
+    end
 
     # Suporta inbox_ids tanto na raiz quanto aninhado no contato
     inbox_ids = params[:inbox_ids] || params.dig(:contact, :inbox_ids)
@@ -269,8 +272,12 @@ class Api::V1::Accounts::ContactsController < Api::V1::Accounts::BaseController
   end
 
   def permitted_params
-    params.permit(:name, :identifier, :email, :phone_number, :avatar, :blocked, :avatar_url, :inbox_id, :source_id,
-                  inbox_ids: [], responsible_agent_ids: [], additional_attributes: {}, custom_attributes: {})
+    permitted_params = params.permit(:name, :identifier, :email, :phone_number, :avatar, :blocked, :avatar_url, :inbox_id, :source_id,
+                                     inbox_ids: [], responsible_agent_ids: [], additional_attributes: {}, custom_attributes: {})
+    return permitted_params unless Current.account.feature_enabled?('companies') && params.key?(:company_id)
+
+    company_id = params[:company_id]
+    permitted_params.merge(company_id: company_id.present? ? Current.account.companies.find(company_id).id : nil)
   end
 
   def contact_custom_attributes

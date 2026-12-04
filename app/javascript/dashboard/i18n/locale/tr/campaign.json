@@ -1,26 +1,26 @@
 {
   "CAMPAIGN": {
     "LIVE_CHAT": {
-      "HEADER_TITLE": "Live chat campaigns",
-      "NEW_CAMPAIGN": "Create campaign",
+      "HEADER_TITLE": "Canlı sohbet kampanyaları",
+      "NEW_CAMPAIGN": "Kampanya Oluştur",
       "CARD": {
         "STATUS": {
           "ENABLED": "Etkin",
           "DISABLED": "Devre dışı"
         },
         "CAMPAIGN_DETAILS": {
-          "SENT_BY": "Tarafından gönderildi",
+          "SENT_BY": "Gönderen",
           "BOT": "Bot",
           "FROM": "dan",
           "URL": "URL:"
         }
       },
       "EMPTY_STATE": {
-        "TITLE": "No live chat campaigns are available",
-        "SUBTITLE": "Connect with your customers using proactive messages.  Click 'Create campaign' to get started."
+        "TITLE": "Canlı sohbet kampanyası mevcut değil",
+        "SUBTITLE": "Proaktif mesajlar kullanarak müşterilerinizle iletişim kurun. Başlamak için 'Kampanya Oluştur' butonuna tıklayın."
       },
       "CREATE": {
-        "TITLE": "Create a live chat campaign",
+        "TITLE": "Canlı sohbet kampanyası oluşturun",
         "CANCEL_BUTTON_TEXT": "İptal Et",
         "CREATE_BUTTON_TEXT": "Yarat",
         "FORM": {
@@ -41,7 +41,7 @@
           },
           "SENT_BY": {
             "LABEL": "Tarafından gönderildi",
-            "PLACEHOLDER": "Please select sender",
+            "PLACEHOLDER": "Lütfen göndereni seçin",
             "ERROR": "Gönderen bilgisi gerekli"
           },
           "END_POINT": {
@@ -55,42 +55,42 @@
             "ERROR": "Yayın süresi seçiniz"
           },
           "OTHER_PREFERENCES": {
-            "TITLE": "Other preferences",
+            "TITLE": "Diğer tercihler",
             "ENABLED": "Kampanyayı başlat",
             "TRIGGER_ONLY_BUSINESS_HOURS": "Sadece çalışma saatleri içerisinde tetikle"
           },
           "BUTTONS": {
-            "CREATE": "Yarat",
+            "CREATE": "Oluştur",
             "CANCEL": "İptal Et"
           },
           "API": {
-            "SUCCESS_MESSAGE": "Live chat campaign created successfully",
+            "SUCCESS_MESSAGE": "Canlı sohbet kampanyası başarıyla oluşturuldu",
             "ERROR_MESSAGE": "Bir hata oluştu, lütfen tekrar deneyin."
           }
         }
       },
       "EDIT": {
-        "TITLE": "Edit live chat campaign",
+        "TITLE": "Canlı sohbet kampanyasını düzenle",
         "FORM": {
           "API": {
-            "SUCCESS_MESSAGE": "Live chat campaign updated successfully",
+            "SUCCESS_MESSAGE": "Canlı sohbet kampanyası başarıyla güncellendi",
             "ERROR_MESSAGE": "Bir hata oluştu, lütfen tekrar deneyin."
           }
         }
       }
     },
     "SMS": {
-      "HEADER_TITLE": "SMS campaigns",
-      "NEW_CAMPAIGN": "Create campaign",
+      "HEADER_TITLE": "SMS kampanyaları",
+      "NEW_CAMPAIGN": "Kampanya oluştur",
       "EMPTY_STATE": {
-        "TITLE": "No SMS campaigns are available",
-        "SUBTITLE": "Launch an SMS campaign to reach your customers directly. Send offers or make announcements with ease. Click 'Create campaign' to get started."
+        "TITLE": "SMS kampanyası mevcut değil",
+        "SUBTITLE": "Müşterilerinize doğrudan ulaşmak için bir SMS kampanyası başlatın. Kolaylıkla teklifler gönderin veya duyurular yapın. Başlamak için 'Kampanya oluştur'a tıklayın."
       },
       "CARD": {
         "STATUS": {
           "PROCESSING": "İşleniyor",
           "COMPLETED": "Tamamlandı",
-          "SCHEDULED": "Scheduled"
+          "SCHEDULED": "Planlanmış"
         },
         "CAMPAIGN_DETAILS": {
           "SENT_FROM": "Sent from",
@@ -100,7 +100,7 @@
       "CREATE": {
         "TITLE": "Create SMS campaign",
         "CANCEL_BUTTON_TEXT": "İptal Et",
-        "CREATE_BUTTON_TEXT": "Yarat",
+        "CREATE_BUTTON_TEXT": "Oluştur",
         "FORM": {
           "TITLE": {
             "LABEL": "Başlık",
@@ -128,79 +128,117 @@
             "ERROR": "Planlanan zaman seçimi gerekli"
           },
           "BUTTONS": {
-            "CREATE": "Yarat",
+            "CREATE": "Oluştur",
             "CANCEL": "İptal Et"
           },
           "API": {
-            "SUCCESS_MESSAGE": "SMS campaign created successfully",
+            "SUCCESS_MESSAGE": "SMS kampanyası başarıyla oluşturuldu",
             "ERROR_MESSAGE": "Bir hata oluştu, lütfen tekrar deneyin."
           }
         }
       }
     },
     "WHATSAPP": {
-      "HEADER_TITLE": "WhatsApp campaigns",
-      "NEW_CAMPAIGN": "Create campaign",
+      "HEADER_TITLE": "WhatsApp kampanyaları",
+      "NEW_CAMPAIGN": "Kampanya Oluştur",
       "EMPTY_STATE": {
-        "TITLE": "No WhatsApp campaigns are available",
-        "SUBTITLE": "Launch a WhatsApp campaign to reach your customers directly. Send offers or make announcements with ease. Click 'Create campaign' to get started."
+        "TITLE": "WhatsApp kampanyası mevcut değil",
+        "SUBTITLE": "Müşterilerinize doğrudan ulaşmak için bir WhatsApp kampanyası başlatın. Kolaylıkla teklifler gönderin veya duyurular yapın. Başlamak için 'Kampanya oluştur'a tıklayın."
       },
       "CARD": {
         "ANALYTICS": "View analytics",
         "STATUS": {
           "PROCESSING": "İşleniyor",
           "COMPLETED": "Tamamlandı",
-          "SCHEDULED": "Scheduled"
+          "SCHEDULED": "Planlanmış"
         },
         "CAMPAIGN_DETAILS": {
           "SENT_FROM": "Sent from",
           "ON": "on"
         }
       },
-      "CREATE": {
-        "TITLE": "Create WhatsApp campaign",
-        "CANCEL_BUTTON_TEXT": "İptal Et",
-        "CREATE_BUTTON_TEXT": "Yarat",
-        "FORM": {
-          "TITLE": {
+      "FORM": {
+        "CREATE_TITLE": "Kampanya Oluştur",
+        "LIVE_TEST": "Live test",
+        "LIVE_TEST_TOOLTIP": "Live test will be available soon",
+        "SCHEDULE": "Schedule campaign",
+        "SCHEDULED_FOR": "Scheduled for {date}",
+        "RESCHEDULE": "Reschedule",
+        "DISCARD": "Discard changes",
+        "SAVE": "Değişiklikleri Kaydet",
+        "BASIC_SETTINGS": {
+          "TITLE": "Temel ayarlar",
+          "NAME": {
             "LABEL": "Başlık",
-            "PLACEHOLDER": "Lütfen kampanya başlığını giriniz",
-            "ERROR": "Başlık gerekli"
+            "PLACEHOLDER": "Enter the title of the campaign"
           },
           "INBOX": {
-            "LABEL": "Gelen Kutu Seç",
-            "PLACEHOLDER": "Gelen Kutu Seç",
-            "ERROR": "Gelen kutusu seçimi gerekli"
-          },
-          "TEMPLATE": {
-            "LABEL": "WhatsApp Template",
-            "PLACEHOLDER": "Select a template",
-            "INFO": "Select a template to use for this campaign.",
-            "ERROR": "Template is required",
-            "PREVIEW_TITLE": "{templateName} işleniyor",
-            "LANGUAGE": "Dil",
-            "CATEGORY": "Kategori",
-            "VARIABLES_LABEL": "Değişkenler",
-            "VARIABLE_PLACEHOLDER": "Enter value for {variable}"
-          },
-          "AUDIENCE": {
-            "LABEL": "Kitle",
-            "PLACEHOLDER": "Müşteri etiketlerini seçin",
-            "ERROR": "Kitle seçimi gerekli"
-          },
-          "SCHEDULED_AT": {
-            "LABEL": "Planlanan zaman",
-            "PLACEHOLDER": "Lütfen saati seçiniz",
-            "ERROR": "Planlanan zaman seçimi gerekli"
-          },
-          "BUTTONS": {
-            "CREATE": "Yarat",
-            "CANCEL": "İptal Et"
-          },
-          "API": {
-            "SUCCESS_MESSAGE": "WhatsApp campaign created successfully",
-            "ERROR_MESSAGE": "Bir hata oluştu, lütfen tekrar deneyin."
+            "LABEL": "Gelen Kutusu",
+            "PLACEHOLDER": "Gelen kutusu seçin"
           }
+        },
+        "AUDIENCE": {
+          "TITLE": "Kitle",
+          "TIER_DESCRIPTION": "Your WhatsApp account can message up to {tier}.",
+          "TIER_UNKNOWN": "Select an inbox to see the messaging limit of your WhatsApp account.",
+          "LEARN_MORE": "Daha Fazla",
+          "LABELS": {
+            "LABEL": "Etiketler",
+            "PLACEHOLDER": "Müşteri etiketlerini seçin"
+          },
+          "SELECTED_COUNT": "{count} contacts selected",
+          "VIEW": "Görünüm",
+          "EMPTY_STATE": "Select at least one label to build the audience.",
+          "CONTACTS": {
+            "TITLE": "Kişiler",
+            "TAGGED_WITH": "etiketlendi",
+            "SEARCH_PLACEHOLDER": "Ad, e-posta adresi veya telefon numarasına göre ara",
+            "EMPTY_STATE": "Hiçbir kişi bulunamadı"
+          }
+        },
+        "TEMPLATE": {
+          "TITLE": "Template",
+          "SELECT": {
+            "LABEL": "Template",
+            "PLACEHOLDER": "Şablon seçin"
+          },
+          "EMPTY_STATE": "Select an inbox to load its approved templates",
+          "NO_TEMPLATES": "This inbox has no approved templates that can be used in a campaign",
+          "HEADER_LABEL": "Başlık",
+          "INVALID_MEDIA_URL": "Enter a valid HTTP or HTTPS URL.",
+          "HEADER_PLACEHOLDER": "Enter {type} header",
+          "DOCUMENT_NAME_PLACEHOLDER": "Enter document name",
+          "BODY_LABEL": "Gövde",
+          "BUTTONS_LABEL": "Butonlar",
+          "VARIABLE_PLACEHOLDER": "Enter variable {variable}",
+          "BUTTON_PLACEHOLDER": "Enter parameter for button {index}"
+        },
+        "ACCOUNT_INFORMATION": {
+          "TITLE": "Account information",
+          "MESSAGING_TIER": "Messaging tier",
+          "ACCOUNT_STATUS": "Account status",
+          "ACCOUNT_HEALTH": "Account health",
+          "STATUS_DESCRIPTION": "Current mode of this WhatsApp number",
+          "HEALTH_DESCRIPTION": "Quality rating assigned by Meta",
+          "EMPTY_STATE": "Select an inbox to see its WhatsApp account information.",
+          "UNAVAILABLE": "Şu anda müsait değil",
+          "OPEN": "Open in WhatsApp Manager"
+        },
+        "PREVIEW": {
+          "TITLE": "Mesaj önizlemesi",
+          "EMPTY_STATE": "Select a template to preview the message.",
+          "FOOTNOTE": "This may vary slightly per OS. Perform a live test to confirm. Default values for the highlighted variables will be stored upon saving."
+        },
+        "SCHEDULE_POPOVER": {
+          "LABEL": "Zamanlama",
+          "CANCEL": "İptal Et",
+          "CREATE": "Yarat"
+        },
+        "API": {
+          "CREATE_SUCCESS": "WhatsApp campaign created successfully",
+          "CREATE_ERROR": "Bir hata oluştu, lütfen tekrar deneyin.",
+          "UPDATE_SUCCESS": "WhatsApp campaign updated successfully",
+          "UPDATE_ERROR": "Bir hata oluştu, lütfen tekrar deneyin."
         }
       },
       "ANALYTICS": {
@@ -222,16 +260,7 @@
             "DESCRIPTION": "No delivery data was recorded for this campaign. This can happen for campaigns sent before campaign analytics were introduced."
           }
         },
-        "PROCESSING_BANNER": {
-          "DEFAULT": "This campaign is still processing. Analytics will update automatically.",
-          "BOTH": "This campaign is still processing. {queued} messages are queued, and {awaitingUpdate} are awaiting a delivery update from WhatsApp.",
-          "BOTH_SINGLE": "This campaign is still processing. {queued} message is queued, and {awaitingUpdate} is awaiting a delivery update from WhatsApp.",
-          "BOTH_QUEUED_SINGLE": "This campaign is still processing. {queued} message is queued, and {awaitingUpdate} are awaiting a delivery update from WhatsApp.",
-          "BOTH_AWAITING_SINGLE": "This campaign is still processing. {queued} messages are queued, and {awaitingUpdate} is awaiting a delivery update from WhatsApp.",
-          "QUEUED": "This campaign is still processing. {count} message is queued. | This campaign is still processing. {count} messages are queued.",
-          "AWAITING_UPDATE": "This campaign is still processing. {count} message is awaiting a delivery update from WhatsApp. | This campaign is still processing. {count} messages are awaiting a delivery update from WhatsApp.",
-          "COMPLETING": "This campaign is completing. Analytics will update automatically."
-        },
+        "PROCESSING_NOTICE": "This campaign is still sending. Counts, percentages, and delivery records are partial and include only contacts processed so far. More contacts will appear as sending continues.",
         "RATE": "{value}% of audience",
         "SENT_ON": "Sent on {date}",
         "PAGE_INFO": "{totalItems} kişiden {startItem} - {endItem} arası gösteriliyor",
@@ -295,12 +324,29 @@
           "MESSAGE_NOT_GENERATED": "Not generated",
           "REASON": "Reason",
           "ERROR_CODE": "Code {code}"
+        },
+        "PAYWALL": {
+          "TITLE": "Unlock campaign analytics",
+          "AVAILABLE_ON": "Campaign analytics is available on Business and Enterprise plans.",
+          "UPGRADE_PROMPT": "Upgrade to track campaign delivery, read status, and failed messages.",
+          "UPGRADE_NOW": "View plans",
+          "CANCEL_ANYTIME": "Change or cancel your plan anytime."
+        },
+        "ENTERPRISE_PAYWALL": {
+          "AVAILABLE_ON": "Campaign analytics is available on paid self-hosted plans.",
+          "UPGRADE_PROMPT": "Upgrade your installation to track campaign delivery, read status, and failed messages.",
+          "ASK_ADMIN": "Contact your instance administrator to upgrade."
         }
       }
     },
+    "HISTORY": {
+      "LABEL": "Campaign",
+      "LOAD_MORE": "Load earlier campaigns"
+    },
     "CONFIRM_DELETE": {
       "TITLE": "Silmek istediğinizden emin misiniz?",
-      "DESCRIPTION": "The delete action is permanent and cannot be reversed.",
+      "DESCRIPTION": "Silme işlemi kalıcıdır ve geri alınamaz.",
+      "WHATSAPP_DESCRIPTION": "Deleting this campaign will also remove its saved message history and delivery details. Messages already sent on WhatsApp will remain. This cannot be undone.",
       "CONFIRM": "Sil",
       "API": {
         "SUCCESS_MESSAGE": "Kampanya başarıyla silindi",

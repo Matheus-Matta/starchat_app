@@ -14,9 +14,6 @@ class TriggerScheduledItemsJob < ApplicationJob
     # Job to reopen snoozed notifications
     Notification::ReopenSnoozedNotificationsJob.perform_later
 
-    # Job to auto-resolve conversations
-    Account::ConversationsResolutionSchedulerJob.perform_later
-
     # Job to send re-engagement messages via conversation flows
     Account::ConversationsReengagementSchedulerJob.perform_later
 

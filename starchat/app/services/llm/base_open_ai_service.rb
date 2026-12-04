@@ -20,13 +20,6 @@ class Llm::BaseOpenAiService < Llm::BaseAiService
     raise "Failed to initialize OpenAI client: #{e.message}"
   end
 
-  # Creates a RubyLLM::Chat instance configured with the account's API key, or the system one.
-  # Used by Cosmos::ChatHelper and other concerns that need a RubyLLM chat object.
-  def chat(model: @model, temperature: nil)
-    llm_chat = track_usage(RubyLLM.chat(model: model, context: Llm::Config.context_for(@llm_account)))
-    temperature.present? ? llm_chat.with_temperature(temperature.to_f) : llm_chat
-  end
-
   private
 
   def setup_model

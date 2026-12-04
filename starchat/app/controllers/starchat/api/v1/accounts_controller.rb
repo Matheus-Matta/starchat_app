@@ -1,6 +1,9 @@
 class Starchat::Api::V1::AccountsController < Api::BaseController
+  include MFAEnforcementGuard
+
   before_action :fetch_account
   before_action :validate_token_api_access, if: :authenticate_by_access_token?
+  before_action :check_account_mfa_enforcement, if: :authenticate_by_access_token?
   before_action :check_authorization
 
   def limits
@@ -22,8 +25,6 @@ class Starchat::Api::V1::AccountsController < Api::BaseController
       render json: { error: 'Invalid action_type. Must be either "delete" or "undelete"' }, status: :unprocessable_entity
     end
   end
-
-  private
 
   private
 

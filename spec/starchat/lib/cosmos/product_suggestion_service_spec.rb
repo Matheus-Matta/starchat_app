@@ -10,7 +10,7 @@ RSpec.describe Cosmos::ProductSuggestionService do
   let(:offer) { 'O Sofá Cinza sai por R$ 2.000,00. Quer que eu separe um?' }
 
   def llm_message(content)
-    instance_double(RubyLLM::Message, content: content, input_tokens: 10, output_tokens: 5)
+    instance_double(RubyLLM::Message, content: content, parsed: content, tokens: RubyLLM::Tokens.new(input: 10, output: 5))
   end
 
   before do

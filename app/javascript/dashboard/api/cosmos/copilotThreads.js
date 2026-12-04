@@ -12,6 +12,10 @@ class CosmosThreads extends ApiClient {
       params: { thread_type: 'supervision', assistant_id: assistantId },
     });
   }
+
+  get({ page = 1 } = {}) {
+    return axios.get(this.url, { params: { page } });
+  }
 }
 
 export default new CosmosThreads();

@@ -82,7 +82,7 @@ class Cosmos::Llm::PaginatedFaqGeneratorService < Llm::BaseOpenAiService
     instrumentation_params = build_instrumentation_params(params, start_page, end_page)
 
     response = instrument_llm_call(instrumentation_params) do
-      @client.chat(parameters: params)
+      request_completion(params)
     end
 
     result = parse_chunk_response(response)
@@ -93,16 +93,39 @@ class Cosmos::Llm::PaginatedFaqGeneratorService < Llm::BaseOpenAiService
   end
 
   def build_chunk_parameters(start_page, end_page)
-    {
-      model: @model,
-      response_format: { type: 'json_object' },
-      messages: [
-        {
-          role: 'user',
-          content: build_user_content(start_page, end_page)
-        }
-      ]
-    }
+    messages = [{ role: 'user', content: build_user_content(start_page, end_page) }]
+    completion_parameters(messages)
+  end
+
+  def completion_parameters(messages)
+    format_options = Cosmos::ResponsesConfig.json_format_options(protocol: request_options[:protocol])
+    return { model: @model, messages: messages, **format_options } unless request_options[:protocol] == :responses
+
+    input = messages.map do |message|
+      content = message[:content]
+      if content.is_a?(Array)
+        content = content.map do |item|
+          item[:type] == 'file' ? { type: 'input_file', file_id: item[:file][:file_id] } : { type: 'input_text', text: item[:text] }
+        end
+      end
+      message.merge(content: content)
+    end
+    # RubyLLM's Responses requests send store: false; this hand-built request must too, or OpenAI keeps the document.
+    { model: @model, input: input, store: false, **format_options }
+  end
+
+  def request_completion(params)
+    return @client.chat(parameters: params) unless request_options[:protocol] == :responses
+
+    @client.json_post(path: 'responses', parameters: params)
+  end
+
+  def request_options
+    @request_options ||= Cosmos::ResponsesConfig.options(model: @model, temperature: nil, feature: 'pdf_faq_generation')
+  end
+
+  def request_metadata
+    Cosmos::ResponsesConfig.request_metadata(model: @model, feature: 'pdf_faq_generation')
   end
 
   def build_user_content(start_page, end_page)
@@ -123,7 +146,7 @@ class Cosmos::Llm::PaginatedFaqGeneratorService < Llm::BaseOpenAiService
   end
 
   def parse_chunk_response(response)
-    content = response.dig('choices', 0, 'message', 'content')
+    content = completion_text(response)
     return { 'faqs' => [], 'has_content' => false } if content.nil?
 
     JSON.parse(sanitize_json_response(content))
@@ -168,8 +191,8 @@ class Cosmos::Llm::PaginatedFaqGeneratorService < Llm::BaseOpenAiService
       account_id: @document&.account_id,
       feature_name: 'paginated_faq_generation',
       model: @model,
-      messages: params[:messages],
-      metadata: document_metadata.merge(start_page: start_page, end_page: end_page, iteration: @iterations_completed + 1)
+      messages: params[:messages] || params[:input],
+      metadata: document_metadata.merge(request_metadata).merge(start_page: start_page, end_page: end_page, iteration: @iterations_completed + 1)
     }
   end
 

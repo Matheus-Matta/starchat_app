@@ -31,6 +31,26 @@ const props = defineProps({
     type: Object,
     default: () => ({}),
   },
+  threads: {
+    type: Array,
+    default: () => [],
+  },
+  selectedThreadId: {
+    type: Number,
+    default: null,
+  },
+  hasMoreThreads: {
+    type: Boolean,
+    default: false,
+  },
+  isLoadingThreads: {
+    type: Boolean,
+    default: false,
+  },
+  isLoadingSelectedThread: {
+    type: Boolean,
+    default: false,
+  },
   canSuggestReply: {
     type: Boolean,
     default: true,
@@ -59,11 +79,15 @@ const emit = defineEmits([
   'reset',
   'setAssistant',
   'toggleSupervision',
+  'selectThread',
+  'loadMoreThreads',
 ]);
 
 const { t } = useI18n();
 
 const sendMessage = message => {
+  if (props.isLoadingSelectedThread) return;
+
   emit('sendMessage', message);
   useTrack(COPILOT_EVENTS.SEND_MESSAGE);
 };
@@ -118,10 +142,15 @@ const closeCopilotPanel = () => {
   });
 };
 
+const showHistory = ref(false);
 const handleSidebarAction = action => {
-  if (action === 'reset') {
+  if (action === 'new') {
     emit('reset');
+    showHistory.value = false;
+  } else if (action === 'history') {
+    showHistory.value = !showHistory.value;
   } else if (action === 'supervision') {
+    showHistory.value = false;
     emit('toggleSupervision');
   }
 };
@@ -139,12 +168,19 @@ const supervisionButton = computed(() => ({
 
 const copilotButtons = computed(() => {
   const buttons = [];
-  if (hasMessages.value && !props.isSupervisionMode) {
-    buttons.push({
-      key: 'reset',
-      icon: 'i-lucide-refresh-ccw',
-      tooltip: t('COSMOS.COPILOT.RESET'),
-    });
+  if (!props.isSupervisionMode) {
+    buttons.push(
+      {
+        key: 'history',
+        icon: 'i-lucide-history',
+        tooltip: t('COSMOS.COPILOT.HISTORY'),
+      },
+      {
+        key: 'new',
+        icon: 'i-lucide-square-pen',
+        tooltip: t('COSMOS.COPILOT.NEW_CHAT'),
+      }
+    );
   }
   if (props.canSupervise) buttons.push(supervisionButton.value);
   return buttons;
@@ -162,6 +198,11 @@ const canSendMessage = computed(
     hasAssistants.value &&
     (!props.isSupervisionMode || props.hasSupervisionThread)
 );
+
+const openThread = thread => {
+  emit('selectThread', thread);
+  showHistory.value = false;
+};
 watch(
   [() => props.messages],
   () => {
@@ -179,11 +220,63 @@ watch(
       @click="handleSidebarAction"
       @close="closeCopilotPanel"
     />
+    <div v-if="showHistory" class="flex-1 overflow-y-auto px-3 py-3">
+      <div class="mb-3 flex items-center justify-between">
+        <h3 class="text-sm font-medium text-n-slate-12">
+          {{ t('COSMOS.COPILOT.HISTORY') }}
+        </h3>
+        <button
+          type="button"
+          class="text-xs text-n-blue-11 hover:underline"
+          @click="handleSidebarAction('new')"
+        >
+          {{ t('COSMOS.COPILOT.NEW_CHAT') }}
+        </button>
+      </div>
+      <p
+        v-if="isLoadingThreads && !threads.length"
+        role="status"
+        class="text-xs text-n-slate-11"
+      >
+        {{ t('COSMOS.COPILOT.LOADING_HISTORY') }}
+      </p>
+      <p v-else-if="!threads.length" class="text-xs text-n-slate-11">
+        {{ t('COSMOS.COPILOT.NO_HISTORY') }}
+      </p>
+      <button
+        v-for="thread in threads"
+        :key="thread.id"
+        type="button"
+        class="mb-1 w-full rounded-lg px-3 py-2 text-left hover:bg-n-alpha-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-n-blue-11"
+        :class="{ 'bg-n-alpha-2': thread.id === selectedThreadId }"
+        @click="openThread(thread)"
+      >
+        <span class="block truncate text-sm text-n-slate-12">
+          {{ thread.title }}
+        </span>
+      </button>
+      <button
+        v-if="hasMoreThreads"
+        type="button"
+        class="mt-2 w-full rounded-lg px-3 py-2 text-xs text-n-blue-11 hover:bg-n-alpha-2 disabled:cursor-wait disabled:opacity-60"
+        :disabled="isLoadingThreads"
+        @click="emit('loadMoreThreads')"
+      >
+        {{ t('COSMOS.COPILOT.LOAD_MORE') }}
+      </button>
+    </div>
     <div
+      v-else
       ref="chatContainer"
       class="flex-1 flex px-4 py-4 overflow-y-auto items-start"
     >
-      <div v-if="hasMessages" class="space-y-6 flex-1 flex flex-col w-full">
+      <p v-if="isLoadingSelectedThread" role="status" class="text-n-slate-11">
+        {{ t('COSMOS.COPILOT.LOADING_CHAT') }}
+      </p>
+      <div
+        v-else-if="hasMessages"
+        class="space-y-6 flex-1 flex flex-col w-full"
+      >
         <template v-for="(item, index) in groupedMessages" :key="item.id">
           <CopilotAgentMessage
             v-if="item.message_type === 'user'"
@@ -222,10 +315,10 @@ watch(
       />
     </div>
 
-    <div class="mx-3 mt-px mb-2">
+    <div v-show="!showHistory" class="mx-3 mt-px mb-2">
       <div class="flex items-center gap-2 justify-between w-full mb-1">
         <ToggleCopilotAssistant
-          v-if="assistants.length > 1"
+          v-if="assistants.length > 1 && !selectedThreadId"
           :assistants="assistants"
           :active-assistant="activeAssistant"
           @set-assistant="$event => emit('setAssistant', $event)"
@@ -234,6 +327,7 @@ watch(
       </div>
       <CopilotInput
         v-if="canSendMessage"
+        v-show="!isLoadingSelectedThread"
         class="mb-1 w-full"
         @send="sendMessage"
       />

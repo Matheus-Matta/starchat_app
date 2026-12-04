@@ -178,6 +178,7 @@ RSpec.describe 'Platform Accounts API', type: :request do
       it 'updates an account when its permissible object' do
         create(:platform_app_permissible, platform_app: platform_app, permissible: account)
         account.update!(feature_flags: 0)
+        account.disable_features!(:mobile_voice_push)
         account.enable_features!('inbox_management', 'channel_facebook')
 
         patch "/platform/api/v1/accounts/#{account.id}", params: {

@@ -2,9 +2,21 @@ class Api::V1::Accounts::Cosmos::AssistantStatsController < Api::V1::Accounts::B
   OVERVIEW_SUMMARY_CACHE_VERSION = 'v1'.freeze
   OVERVIEW_SUMMARY_CACHE_TTL = 1.hour
 
-  before_action -> { authorize(Cosmos::Assistant, :metrics?) }
+  before_action -> { authorize(Cosmos::Assistant, :metrics?) }, except: :drilldown
+  before_action -> { authorize(Cosmos::Assistant, :drilldown?) }, only: :drilldown
   before_action :set_assistant
-  before_action :validate_timezone_offset, only: :overview_summary
+  before_action :validate_timezone_offset, only: [:overview_summary, :drilldown]
+
+  def drilldown
+    return head :unprocessable_entity unless Cosmos::AssistantOverviewDrilldownBuilder.supported_metric?(params[:metric])
+    if params[:metric] == 'handoff_reason' && Cosmos::AssistantOverviewDrilldownBuilder::HANDOFF_REASONS.exclude?(params[:reason])
+      return head :unprocessable_entity
+    end
+
+    render json: Cosmos::AssistantOverviewDrilldownBuilder.new(
+      @assistant, params.permit(:metric, :reason, :range, :timezone_offset, :page, :per_page)
+    ).build
+  end
 
   def overview
     metrics = Cosmos::AssistantOverviewStatsBuilder.new(@assistant, params[:range], params[:timezone_offset]).metrics

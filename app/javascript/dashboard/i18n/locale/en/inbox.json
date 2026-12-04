@@ -26,6 +26,7 @@
       "SLA_MISSED_FIRST_RESPONSE": "SLA target first response missed for conversation",
       "SLA_MISSED_NEXT_RESPONSE": "SLA target next response missed for conversation",
       "SLA_MISSED_RESOLUTION": "SLA target resolution missed for conversation",
+      "VOICE_CALL_MISSED": "Missed call",
       "INBOX_CONNECTION_UPDATE": "Inbox connection has been updated",
       "COSMOS_SUPERVISION_ALERT": "A message broke the supervision rules"
     },
@@ -38,6 +39,7 @@
       "SLA_MISSED_RESOLUTION": "SLA breach",
       "PARTICIPATING_CONVERSATION_NEW_MESSAGE": "New message",
       "ASSIGNED_CONVERSATION_NEW_MESSAGE": "New message",
+      "VOICE_CALL_MISSED": "Missed call",
       "SNOOZED_UNTIL": "Snoozed for {time}",
       "SNOOZED_ENDS": "Snooze ended",
       "INBOX_CONNECTION_UPDATE": "Inbox Connection",

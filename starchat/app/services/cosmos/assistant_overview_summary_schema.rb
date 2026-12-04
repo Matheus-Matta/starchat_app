@@ -1,4 +1,4 @@
-class Cosmos::AssistantOverviewSummarySchema < RubyLLM::Schema
+class Cosmos::AssistantOverviewSummarySchema < Schematist::Schema
   MAX_POINTS = 3
 
   array :points,

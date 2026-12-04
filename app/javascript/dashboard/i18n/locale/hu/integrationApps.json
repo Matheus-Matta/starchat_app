@@ -3,6 +3,9 @@
     "FETCHING": "Integrációk lekérése",
     "NO_HOOK_CONFIGURED": "Ebben a fiókban nincs beállítva {integrationId} integráció",
     "HEADER": "Alkalmazások",
+    "COUNT": "{n} integration | {n} integrations",
+    "SEARCH_PLACEHOLDER": "Search...",
+    "NO_RESULTS": "No results found matching your search",
     "STATUS": {
       "ENABLED": "Engedélyezve",
       "DISABLED": "Letiltva"
@@ -31,10 +34,10 @@
     "LIST": {
       "FETCHING": "Integrációs hookok betöltése",
       "INBOX": "Fiók",
+      "ACTIONS": "Műveletek",
       "DELETE": {
         "BUTTON_TEXT": "Törlés"
-      },
-      "ACTIONS": "Műveletek"
+      }
     },
     "ADD": {
       "FORM": {
@@ -43,6 +46,7 @@
           "PLACEHOLDER": "Válassz fiókot"
         },
         "SUBMIT": "Létrehozás",
+        "VALIDATING_OPENAI": "Ellenőrzés az OpenAI segítségével...",
         "CANCEL": "Mégse"
       },
       "API": {
@@ -58,9 +62,6 @@
     },
     "SIDEBAR_DESCRIPTION": {
       "DIALOGFLOW": "Dialogflow is a natural language processing platform for building conversational interfaces. Integrating it with {installationName} lets bots handle queries first and transfer them to agents when needed. It helps qualify leads and reduce agent workload by answering FAQs. To add Dialogflow, create a Service Account in Google Console and share the credentials. Refer to the docs for details"
-    },
-    "COUNT": "{n} integration | {n} integrations",
-    "SEARCH_PLACEHOLDER": "Search...",
-    "NO_RESULTS": "No results found matching your search"
+    }
   }
 }

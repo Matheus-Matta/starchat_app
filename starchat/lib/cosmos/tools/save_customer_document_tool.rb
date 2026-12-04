@@ -1,6 +1,6 @@
 class Cosmos::Tools::SaveCustomerDocumentTool < Cosmos::Tools::CatalogBaseTool
   description 'Save the CPF or CNPJ the customer gave for the order. Refuses numbers with wrong check digits.'
-  param :document, type: 'string', desc: 'The CPF or CNPJ, as the customer typed it'
+  parameter :document, type: 'string', description: 'The CPF or CNPJ, as the customer typed it'
 
   def perform(tool_context, document:)
     conversation = find_conversation(tool_context.state)

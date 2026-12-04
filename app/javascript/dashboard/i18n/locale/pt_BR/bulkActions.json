@@ -46,6 +46,12 @@
       "NO_TEAMS_AVAILABLE": "Ainda não há times cadastrados nesta conta.",
       "ASSIGN_SELECTED_TEAMS": "Atribuir ao time selecionado."
     },
+    "MACROS": {
+      "EXECUTE_MACRO": "Executar macro",
+      "EXECUTE_CONFIRMATION_LABEL": "Tem certeza de que deseja executar {macroName} em {n} conversa? | Tem certeza de que deseja executar {macroName} em {n} conversas?",
+      "QUEUED": "Macro adicionada à fila para {count} conversa. | Macro adicionada à fila para {count} conversas.",
+      "QUEUED_WITH_MISSING_ATTRIBUTES": "Macro adicionada à fila para {count} conversa. No momento, ela não tem os atributos obrigatórios e pode permanecer aberta. | Macro adicionada à fila para {count} conversas. No momento, pelo menos uma delas não tem os atributos obrigatórios e pode permanecer aberta."
+    },
     "AGENT_LIST_LOADING": "Carregando agentes",
     "ASSIGN_CONFIRMATION_LABEL": "Tem certeza de que deseja atribuir {conversationCount} {conversationLabel} para",
     "ASSIGN_LABEL": "Atribuir",

@@ -6,7 +6,7 @@ class Cosmos::Tools::SearchProductsTool < Cosmos::Tools::CatalogBaseTool
   description 'Search the product and service catalog by what the customer needs, or by a name, reference or SKU code. ' \
               'Returns products with their variants, prices and stock; a product whose reference, or a variant whose SKU, ' \
               'is exactly the code searched comes first with `matches_code: true`.'
-  param :query, type: 'string', desc: 'What the customer is looking for in their own words, or the product code they sent'
+  parameter :query, type: 'string', description: 'What the customer is looking for in their own words, or the product code they sent'
 
   def perform(_tool_context, query:)
     return 'Describe what the customer is looking for' if query.blank?

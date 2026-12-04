@@ -157,7 +157,8 @@
         "PARTICIPATING_CONVERSATION_NEW_MESSAGE": "Send email notifications when a new message is created in a participating conversation",
         "SLA_MISSED_FIRST_RESPONSE": "Send email notifications when a conversation misses first response SLA",
         "SLA_MISSED_NEXT_RESPONSE": "Send email notifications when a conversation misses next response SLA",
-        "SLA_MISSED_RESOLUTION": "Send email notifications when a conversation misses resolution SLA"
+        "SLA_MISSED_RESOLUTION": "Send email notifications when a conversation misses resolution SLA",
+        "VOICE_CALL_MISSED": "Send email notifications when you miss a call"
       },
       "NOTIFICATIONS": {
         "TITLE": "Notification preferences",
@@ -173,6 +174,7 @@
           "SLA_MISSED_FIRST_RESPONSE": "A conversation misses first response SLA",
           "SLA_MISSED_NEXT_RESPONSE": "A conversation misses next response SLA",
           "SLA_MISSED_RESOLUTION": "A conversation misses resolution SLA",
+          "VOICE_CALL_MISSED": "You miss a call",
           "INBOX_CONNECTION_UPDATE": "Inbox connection updated",
           "INCOMING_CALL": "Incoming call to inbox"
         },
@@ -194,7 +196,8 @@
         "REQUEST_PUSH": "Enable push notifications",
         "SLA_MISSED_FIRST_RESPONSE": "Send push notifications when a conversation misses first response SLA",
         "SLA_MISSED_NEXT_RESPONSE": "Send push notifications when a conversation misses next response SLA",
-        "SLA_MISSED_RESOLUTION": "Send push notifications when a conversation misses resolution SLA"
+        "SLA_MISSED_RESOLUTION": "Send push notifications when a conversation misses resolution SLA",
+        "VOICE_CALL_MISSED": "Send push notifications when you miss a call"
       },
       "PROFILE_IMAGE": {
         "LABEL": "Profile Image"
@@ -265,6 +268,10 @@
     "EMAIL_VERIFICATION_PENDING": "It seems that you haven't verified your email address yet. Please check your inbox for the verification email.",
     "RESEND_VERIFICATION_MAIL": "Resend verification email",
     "EMAIL_VERIFICATION_SENT": "Verification email has been sent. Please check your inbox.",
+    "IMPERSONATION": {
+      "MESSAGE": "You are impersonating {name} ({email}). Any action you take will appear as this user.",
+      "STOP": "Stop impersonating"
+    },
     "ACCOUNT_SUSPENDED": {
       "TITLE": "Account Suspended",
       "MESSAGE": "Your account has been suspended due to activity that may violate our policies. If you believe this is a mistake, please contact our support team.",
@@ -553,24 +560,6 @@
     "TITLE": "Cosmos",
     "DESCRIPTION": "Configure the API key and AI models Cosmos uses for this account. Leave a model on its default to follow the installation settings.",
     "LOADING": "Loading Cosmos configuration...",
-    "API_KEY": {
-      "TITLE": "OpenAI API key",
-      "DESCRIPTION": "Use your own OpenAI API key for every Cosmos feature in this account. Requests made with your key are billed by OpenAI and do not consume Cosmos credits.",
-      "CONFIGURED": "This account is using its own API key.",
-      "NOT_CONFIGURED": "This account is using the installation's default API key.",
-      "PLACEHOLDER": "sk-...",
-      "REPLACE_PLACEHOLDER": "Enter a new key to replace the current one",
-      "SAVE": "Save key",
-      "REMOVE": "Remove key",
-      "SAVE_SUCCESS": "API key saved successfully.",
-      "REMOVE_SUCCESS": "API key removed. Cosmos will use the installation's default key."
-    },
-    "SALES": {
-      "TITLE": "Sales",
-      "DESCRIPTION": "How products are sent to customers when the account sells from the catalog.",
-      "SEND_PRODUCT_PHOTOS": "Send product photos",
-      "SEND_PRODUCT_PHOTOS_HINT": "When an agent sends a product, its photos go too, at most 2."
-    },
     "MODEL_CONFIG": {
       "TITLE": "Model configuration",
       "DESCRIPTION": "Choose the AI model used by each Cosmos feature.",
@@ -599,6 +588,24 @@
       "SUCCESS": "Cosmos settings updated successfully.",
       "ERROR": "Failed to update Cosmos settings. Please try again.",
       "LOAD_ERROR": "Could not load Cosmos settings."
+    },
+    "API_KEY": {
+      "TITLE": "OpenAI API key",
+      "DESCRIPTION": "Use your own OpenAI API key for every Cosmos feature in this account. Requests made with your key are billed by OpenAI and do not consume Cosmos credits.",
+      "CONFIGURED": "This account is using its own API key.",
+      "NOT_CONFIGURED": "This account is using the installation's default API key.",
+      "PLACEHOLDER": "sk-...",
+      "REPLACE_PLACEHOLDER": "Enter a new key to replace the current one",
+      "SAVE": "Save key",
+      "REMOVE": "Remove key",
+      "SAVE_SUCCESS": "API key saved successfully.",
+      "REMOVE_SUCCESS": "API key removed. Cosmos will use the installation's default key."
+    },
+    "SALES": {
+      "TITLE": "Sales",
+      "DESCRIPTION": "How products are sent to customers when the account sells from the catalog.",
+      "SEND_PRODUCT_PHOTOS": "Send product photos",
+      "SEND_PRODUCT_PHOTOS_HINT": "When an agent sends a product, its photos go too, at most 2."
     }
   },
   "BILLING_SETTINGS": {
@@ -672,6 +679,7 @@
     "DESCRIPTION": "Manage your account security settings.",
     "LINK_TEXT": "Learn more about SAML SSO",
     "SAML_DISABLED_MESSAGE": "SAML SSO is currently disabled. Please contact your administrator to enable this feature.",
+    "NO_SETTINGS_AVAILABLE": "No security settings are available for this installation. Configure MFA encryption keys to enable two-factor enforcement.",
     "SAML": {
       "TITLE": "SAML SSO",
       "NOTE": "Configure SAML single sign-on for your account. Users will authenticate through your identity provider instead of using email/password.",

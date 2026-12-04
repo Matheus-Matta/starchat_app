@@ -22,8 +22,8 @@ module Llm::UsageTracker
       chat.after_message do |message|
         next unless message.role == :assistant
 
-        record(account: account, feature: feature, model: message.model_id, input_tokens: message.input_tokens,
-               output_tokens: message.output_tokens, cached_tokens: message.cached_tokens, source: source)
+        record(account: account, feature: feature, model: message.model, input_tokens: message.tokens.input,
+               output_tokens: message.tokens.output, cached_tokens: message.tokens.cache_read, source: source)
       end
     end
 

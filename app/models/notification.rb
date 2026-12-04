@@ -46,7 +46,8 @@ class Notification < ApplicationRecord
     sla_missed_resolution: 8,
     inbox_connection_update: 9,
     incoming_call: 10,
-    cosmos_supervision_alert: 11
+    cosmos_supervision_alert: 11,
+    voice_call_missed: 12
   }.freeze
 
   enum notification_type: NOTIFICATION_TYPES
@@ -236,3 +237,5 @@ class Notification < ApplicationRecord
     }
   end
 end
+
+Notification.prepend_mod_with('Notification')

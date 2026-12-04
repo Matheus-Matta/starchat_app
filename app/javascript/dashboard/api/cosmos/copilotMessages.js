@@ -6,8 +6,10 @@ class CosmosMessages extends ApiClient {
     super('cosmos/copilot_threads', { accountScoped: true });
   }
 
-  get(threadId) {
-    return axios.get(`${this.url}/${threadId}/copilot_messages`);
+  get(threadId, { page = 1 } = {}) {
+    return axios.get(`${this.url}/${threadId}/copilot_messages`, {
+      params: { page },
+    });
   }
 
   create({ threadId, ...rest }) {

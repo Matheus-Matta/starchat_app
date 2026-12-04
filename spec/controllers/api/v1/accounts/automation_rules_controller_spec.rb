@@ -331,6 +331,18 @@ RSpec.describe 'Api::V1::Accounts::AutomationRulesController', type: :request do
     end
   end
 
+  describe 'attachment authorization' do
+    let(:blob) { get_blob_for('spec/assets/avatar.png', 'image/png') }
+    let(:new_blob) { get_blob_for('spec/assets/avatar.png', 'image/png') }
+    let(:foreign_message) { create(:message, :with_attachment) }
+    let(:foreign_blob) { foreign_message.attachments.first.file.blob }
+    let(:automation_rule) do
+      create(:automation_rule, account: account, actions: [{ action_name: 'send_attachment', action_params: [blob.id] }])
+    end
+
+    before { automation_rule.files.attach(blob) }
+  end
+
   describe 'DELETE /api/v1/accounts/{account.id}/automation_rules/{automation_rule.id}' do
     let!(:automation_rule) { create(:automation_rule, account: account, name: 'Test Automation Rule') }
 

@@ -56,6 +56,15 @@ RSpec.describe Public::Api::V1::PortalsController, type: :request do
         expect(response.body).not_to include('<link rel="icon" href=')
       end
     end
+
+    it 'links the header logo to the current locale' do
+      portal.update!(config: { allowed_locales: %w[en es], default_locale: 'en' })
+
+      get "/hc/#{portal.slug}/es"
+
+      expect(response.body).to include(%(href="/hc/#{portal.slug}/es"))
+      expect(response.body).not_to include(%(href="/hc/#{portal.slug}/en"))
+    end
   end
 
   describe 'GET /public/api/v1/portals/{portal_slug}/{locale} recommended content' do

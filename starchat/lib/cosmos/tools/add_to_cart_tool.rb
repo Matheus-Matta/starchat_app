@@ -3,10 +3,10 @@ class Cosmos::Tools::AddToCartTool < Cosmos::Tools::CatalogBaseTool
               'is the total for that item, so calling again with the same variant sets it instead of adding more. For a ' \
               'service, essential item or add-on, pass the variant it goes with so it gets its rule price. Returns the cart ' \
               'and what to offer next.'
-  param :variant_id, type: 'integer', desc: 'The variant_id to put in the cart'
-  param :quantity, type: 'number', desc: 'The total quantity the customer wants, 1 when not specified', required: false
-  param :for_variant_id, type: 'integer', desc: 'The variant in the cart this item goes with, for services, essentials and add-ons',
-                         required: false
+  parameter :variant_id, type: 'integer', description: 'The variant_id to put in the cart'
+  parameter :quantity, type: 'number', description: 'The total quantity the customer wants, 1 when not specified', required: false
+  parameter :for_variant_id, type: 'integer', description: 'The variant in the cart this item goes with, for services, essentials and add-ons',
+                             required: false
 
   def perform(tool_context, variant_id:, quantity: nil, for_variant_id: nil)
     conversation = find_conversation(tool_context.state)
