@@ -28,6 +28,10 @@ module Starchat::Inbox
     }
   end
 
+  def conflicting_bot_provider(provider)
+    super || ('Cosmos' if provider != :cosmos && CosmosInbox.joins(:cosmos_assistant).exists?(inbox_id: id))
+  end
+
   private
 
   def more_responses?

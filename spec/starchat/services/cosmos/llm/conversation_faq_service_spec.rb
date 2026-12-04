@@ -24,6 +24,7 @@ RSpec.describe Cosmos::Llm::ConversationFaqService do
     allow(RubyLLM).to receive(:chat).and_return(mock_chat)
     allow(mock_chat).to receive(:after_message).and_return(mock_chat)
     allow(mock_chat).to receive(:with_temperature).and_return(mock_chat)
+    allow(mock_chat).to receive(:with_thinking).and_return(mock_chat)
     allow(mock_chat).to receive(:with_provider_options).and_return(mock_chat)
     allow(mock_chat).to receive(:add_message).with(role: :user, content: 'Respond with valid JSON.')
     allow(mock_chat).to receive(:with_instructions).and_return(mock_chat)
@@ -45,7 +46,7 @@ RSpec.describe Cosmos::Llm::ConversationFaqService do
       end
 
       it 'uses the conversation FAQ default ahead of the legacy global installation model' do
-        InstallationConfig.find_or_initialize_by(name: 'COSMOS_OPEN_AI_MODEL').update!(value: 'gpt-4.1-mini')
+        InstallationConfig.find_or_initialize_by(name: 'COSMOS_OPEN_AI_MODEL').update!(value: 'gpt-5-mini')
 
         expect(RubyLLM).to receive(:chat).with(
           hash_including(model: Llm::Models.default_model_for('conversation_faq_generation'), protocol: :responses)
@@ -55,10 +56,10 @@ RSpec.describe Cosmos::Llm::ConversationFaqService do
       end
 
       it 'keeps account conversation FAQ model overrides ahead of the feature default' do
-        InstallationConfig.find_or_initialize_by(name: 'COSMOS_OPEN_AI_MODEL').update!(value: 'gpt-4.1')
-        conversation.account.update!(cosmos_models: { 'conversation_faq_generation' => 'gpt-4.1-mini' })
+        InstallationConfig.find_or_initialize_by(name: 'COSMOS_OPEN_AI_MODEL').update!(value: 'gpt-5.1')
+        conversation.account.update!(cosmos_models: { 'conversation_faq_generation' => 'gpt-5-mini' })
 
-        expect(RubyLLM).to receive(:chat).with(hash_including(model: 'gpt-4.1-mini', protocol: :responses)).and_return(mock_chat)
+        expect(RubyLLM).to receive(:chat).with(hash_including(model: 'gpt-5-mini', protocol: :responses)).and_return(mock_chat)
 
         described_class.new(cosmos_assistant, conversation).generate_suggestions
       end

@@ -62,9 +62,10 @@ class Cosmos::BaseTaskService
   end
 
   def build_chat(context, model:, messages:, schema: nil, tools: [], feature: nil)
-    protocol = Cosmos::ResponsesConfig.options(model: model, temperature: nil, feature: feature).slice(:protocol)
-    chat = Llm::UsageTracker.track_chat(context.chat(model: model, **protocol),
+    options = Cosmos::ResponsesConfig.options(model: model, temperature: nil, feature: feature)
+    chat = Llm::UsageTracker.track_chat(context.chat(model: model, **options.slice(:protocol)),
                                         account: account, feature: event_name, source: llm_credential[:source])
+    chat.with_thinking(**options[:thinking]) if options[:thinking]
     system_msg = messages.find { |m| m[:role] == 'system' }
     chat.with_instructions(system_msg[:content]) if system_msg
     chat.with_schema(schema) if schema

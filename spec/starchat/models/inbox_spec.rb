@@ -162,6 +162,111 @@ RSpec.describe Inbox do
     end
   end
 
+  describe 'bot provider exclusivity' do
+    let(:account) { create(:account) }
+    let(:inbox) { create(:inbox, account: account) }
+    let(:agent_bot) { create(:agent_bot, account: account) }
+    let(:assistant) { create(:cosmos_assistant, account: account) }
+
+    context 'when an Agent Bot is connected' do
+      let!(:connection) { create(:agent_bot_inbox, inbox: inbox, agent_bot: agent_bot) }
+
+      it 'rejects Cosmos and Dialogflow' do
+        cosmos_connection = build(:cosmos_inbox, inbox: inbox, cosmos_assistant: assistant)
+        dialogflow_hook = build(:integrations_hook, :dialogflow, inbox: inbox, account: account)
+
+        expect(cosmos_connection).not_to be_valid
+        expect(cosmos_connection.errors[:base]).to include('Disconnect Agent Bot before connecting Cosmos')
+        expect(dialogflow_hook).not_to be_valid
+        expect(dialogflow_hook.errors[:base]).to include('Disconnect Agent Bot before connecting Dialogflow')
+      end
+
+      it 'allows Cosmos after the Agent Bot is disabled' do
+        connection.inactive!
+
+        expect(build(:cosmos_inbox, inbox: inbox, cosmos_assistant: assistant)).to be_valid
+      end
+
+      it 'ignores an Agent Bot connection whose bot was deleted' do
+        agent_bot.destroy!
+
+        expect(AgentBotInbox.exists?(inbox_id: inbox.id)).to be(true)
+        expect(inbox.reload.external_bot_active?).to be(false)
+        expect(build(:cosmos_inbox, inbox: inbox, cosmos_assistant: assistant)).to be_valid
+      end
+    end
+
+    context 'when Cosmos is connected' do
+      let!(:connection) { create(:cosmos_inbox, inbox: inbox, cosmos_assistant: assistant) }
+
+      it 'rejects Agent Bot and Dialogflow' do
+        agent_bot_connection = build(:agent_bot_inbox, inbox: inbox, agent_bot: agent_bot)
+        dialogflow_hook = build(:integrations_hook, :dialogflow, inbox: inbox, account: account)
+
+        expect(agent_bot_connection).not_to be_valid
+        expect(agent_bot_connection.errors[:base]).to include('Disconnect Cosmos before connecting Agent Bot')
+        expect(dialogflow_hook).not_to be_valid
+        expect(dialogflow_hook.errors[:base]).to include('Disconnect Cosmos before connecting Dialogflow')
+      end
+
+      it 'allows Dialogflow after Cosmos is disconnected' do
+        connection.destroy!
+
+        expect(build(:integrations_hook, :dialogflow, inbox: inbox, account: account)).to be_valid
+      end
+    end
+
+    context 'when Dialogflow is enabled' do
+      let!(:hook) { create(:integrations_hook, :dialogflow, inbox: inbox, account: account) }
+
+      it 'rejects Agent Bot and Cosmos' do
+        agent_bot_connection = build(:agent_bot_inbox, inbox: inbox, agent_bot: agent_bot)
+        cosmos_connection = build(:cosmos_inbox, inbox: inbox, cosmos_assistant: assistant)
+
+        expect(agent_bot_connection).not_to be_valid
+        expect(agent_bot_connection.errors[:base]).to include('Disconnect Dialogflow before connecting Agent Bot')
+        expect(cosmos_connection).not_to be_valid
+        expect(cosmos_connection.errors[:base]).to include('Disconnect Dialogflow before connecting Cosmos')
+      end
+
+      it 'allows Agent Bot after Dialogflow is disabled' do
+        hook.disabled!
+
+        expect(build(:agent_bot_inbox, inbox: inbox, agent_bot: agent_bot)).to be_valid
+      end
+    end
+
+    it 'rejects enabling an inactive Agent Bot while Cosmos is connected' do
+      connection = create(:agent_bot_inbox, inbox: inbox, agent_bot: agent_bot, status: :inactive)
+      create(:cosmos_inbox, inbox: inbox, cosmos_assistant: assistant)
+
+      expect { connection.active! }.to raise_error(ActiveRecord::RecordInvalid, /Disconnect Cosmos before connecting Agent Bot/)
+    end
+
+    it 'ignores a Cosmos connection whose assistant was deleted' do
+      create(:cosmos_inbox, inbox: inbox, cosmos_assistant: assistant)
+      assistant.destroy!
+
+      expect(build(:agent_bot_inbox, inbox: inbox.reload, agent_bot: agent_bot)).to be_valid
+    end
+
+    it 'rejects enabling a disabled Dialogflow hook while Cosmos is connected' do
+      hook = create(:integrations_hook, :dialogflow, inbox: inbox, account: account, status: :disabled)
+      create(:cosmos_inbox, inbox: inbox, cosmos_assistant: assistant)
+
+      expect { hook.enabled! }.to raise_error(ActiveRecord::RecordInvalid, /Disconnect Cosmos before connecting Dialogflow/)
+    end
+
+    it 'allows manual Agent Bot assignment on a Cosmos-connected inbox' do
+      create(:cosmos_inbox, inbox: inbox, cosmos_assistant: assistant)
+      conversation = create(:conversation, account: account, inbox: inbox).reload
+
+      Conversations::AssignmentService.new(conversation: conversation, assignee_id: agent_bot.id, assignee_type: 'AgentBot').perform
+
+      expect(conversation.reload.ai_assignee).to eq(agent_bot)
+    end
+  end
+
   describe 'audit log' do
     context 'when inbox is created' do
       it 'has associated audit log created' do

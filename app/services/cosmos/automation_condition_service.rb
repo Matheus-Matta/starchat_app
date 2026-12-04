@@ -94,3 +94,5 @@ class Cosmos::AutomationConditionService
     message ? state.merge(latest_message: latest_message) : state
   end
 end
+
+Cosmos::AutomationConditionService.prepend_mod_with('Cosmos::AutomationConditionService')

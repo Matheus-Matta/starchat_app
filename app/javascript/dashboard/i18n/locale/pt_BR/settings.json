@@ -727,6 +727,15 @@
         "LABEL": "URL do ACS",
         "TOOLTIP": "URL do Assertion Consumer Service - Configure esta URL no seu IdP como o destino para as respostas SAML"
       },
+      "SOURCE": {
+        "METADATA_URL": "URL de metadados",
+        "MANUAL": "Manual"
+      },
+      "METADATA_URL": {
+        "LABEL": "URL de metadados",
+        "HELP": "A URL de SSO, o Entity ID e o certificado de assinatura são lidos desta URL. Eles são atualizados automaticamente quando seu certificado está prestes a expirar. Se o seu provedor de identidade os alterar antes, clique em Atualizar metadados.",
+        "PLACEHOLDER": "https://sso.example.com/saml/metadata"
+      },
       "SSO_URL": {
         "LABEL": "URL do SSO",
         "HELP": "A URL para onde as solicitações de autenticação SAML serão enviadas",
@@ -753,14 +762,18 @@
         "PLACEHOLDER": "https://sso.exemplo.com.br/saml"
       },
       "UPDATE_BUTTON": "Atualizar configurações de SAML",
+      "REFRESH_BUTTON": "Atualizar metadados",
       "API": {
         "SUCCESS": "Configurações de SAML atualizadas com sucesso",
+        "REFRESH_SUCCESS": "Metadados atualizados a partir do seu provedor de identidade",
+        "REFRESH_ERROR": "Falha ao atualizar os metadados",
         "ERROR": "Falha ao atualizar as configurações de SAML",
         "ERROR_LOADING": "Falha ao carregar as configurações de SAML",
         "DISABLED": "Configurações de SAML desativadas com sucesso"
       },
       "VALIDATION": {
         "REQUIRED_FIELDS": "A URL de SSO, o ID da Entidade do Provedor de Identidade e o Certificado são campos obrigatórios",
+        "METADATA_URL_ERROR": "Insira uma URL de metadados válida",
         "SSO_URL_ERROR": "Por favor, insira uma URL de SSO válida",
         "CERTIFICATE_ERROR": "O certificado é necessário",
         "IDP_ENTITY_ID_ERROR": "O ID da Entidade do Provedor de Identidade é obrigatório"

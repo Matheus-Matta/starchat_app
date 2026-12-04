@@ -70,6 +70,13 @@ RSpec.describe Cosmos::Copilot::ChatService do
       expect(messages.second[:content]).to include(account.id.to_s)
     end
 
+    it 'uses the account model ahead of the Copilot default and installation model' do
+      InstallationConfig.find_or_initialize_by(name: 'COSMOS_OPEN_AI_MODEL').update!(value: 'gpt-6-luna')
+      account.update!(cosmos_models: { 'copilot' => 'gpt-5-mini' })
+
+      expect(described_class.new(assistant, config).model).to eq('gpt-5-mini')
+    end
+
     it 'initializes OpenAI client with configured endpoint' do
       expect(OpenAI::Client).to receive(:new).with(
         access_token: 'test-key',
@@ -115,6 +122,14 @@ RSpec.describe Cosmos::Copilot::ChatService do
 
   describe '#generate_response' do
     let(:service) { described_class.new(assistant, config) }
+
+    it 'uses the Copilot default ahead of the installation model' do
+      InstallationConfig.find_or_initialize_by(name: 'COSMOS_OPEN_AI_MODEL').update!(value: 'gpt-6-luna')
+
+      expect(RubyLLM).to receive(:chat).with(model: 'gpt-5.2', context: anything, protocol: :responses).and_return(mock_chat)
+
+      service.generate_response('Hello')
+    end
 
     it 'uses the copilot feature model' do
       account.update!(cosmos_models: { 'copilot' => 'gpt-5.2' })

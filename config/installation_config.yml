@@ -184,7 +184,7 @@
   type: secret
 - name: COSMOS_OPEN_AI_MODEL
   display_title: 'OpenAI Model'
-  description: 'The OpenAI model configured for use in Cosmos AI. Default: gpt-4.1-mini'
+  description: 'The OpenAI model configured for use in Cosmos AI. Default: gpt-6-luna'
   locked: false
 - name: COSMOS_OPEN_AI_ENDPOINT
   display_title: 'OpenAI API Endpoint (optional)'

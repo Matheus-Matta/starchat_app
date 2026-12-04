@@ -14,11 +14,21 @@ module Starchat::Concerns::Message
     }
 
     include ConversationMonitors::MessageTracking
+    # A deleted message keeps its row with placeholder text.
+    scope :not_deleted, -> { where("((messages.content_attributes #>> '{}')::jsonb ->> 'deleted') IS DISTINCT FROM 'true'") }
 
     before_create :mark_for_translation, if: :translation_enabled?
+    validate :validate_anonymous_caller_reply, on: :create
   end
 
   private
+
+  def validate_anonymous_caller_reply
+    return if private? || voice_call? || (!outgoing? && !template?)
+    return unless conversation.contact_inbox.anonymous_caller?
+
+    errors.add(:base, I18n.t('errors.conversations.anonymous_caller_reply'))
+  end
 
   def mark_for_translation
     content_attributes['translation_pending'] = true

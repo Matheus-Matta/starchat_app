@@ -27,12 +27,17 @@ SAML_SETUP_PROC = proc do |env|
     settings = AccountSamlSettings.find_by(account_id: account_id)
 
     if settings
+      # Refreshes during login so the triggering login uses a rotated certificate. It fetches only within 15 minutes
+      # of certificate expiry, at most every 5 minutes, so earlier rotations need the "Refresh metadata" button.
+      settings.refresh_metadata_if_needed
       strategy.options[:idp_sso_service_url_runtime_params] = { RelayState: :RelayState }
       strategy.options[:assertion_consumer_service_url] = "#{ENV.fetch('FRONTEND_URL', 'http://localhost:3000')}/omniauth/saml/callback?account_id=#{account_id}"
       strategy.options[:sp_entity_id] = settings.sp_entity_id
       strategy.options[:idp_entity_id] = settings.idp_entity_id
       strategy.options[:idp_sso_service_url] = settings.sso_url
       strategy.options[:idp_cert] = settings.certificate
+      signing_certificates = settings.signing_certificates
+      strategy.options[:idp_cert_multi] = { signing: signing_certificates } if signing_certificates.many?
       strategy.options[:name_identifier_format] = 'urn:oasis:names:tc:SAML:1.1:nameid-format:emailAddress'
     else
       strategy.options[:idp_cert] = 'DUMMY'

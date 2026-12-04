@@ -31,6 +31,11 @@ pt_BR:
       success: 'Canal reautenticado com sucesso'
       not_required: 'Reautenticação não é necessária para esta caixa de entrada'
       invalid_channel: 'Tipo de canal inválido para reautenticar'
+    call_business_hours:
+      unsupported_inbox: 'O horário comercial para chamadas exige uma caixa de entrada de voz da Twilio'
+      invalid_settings: 'Informe um booleano para o horário comercial e um texto para o anúncio'
+      message_required: 'Adicione a mensagem que quem liga ouve fora do horário comercial'
+      message_too_long: 'A mensagem fora do horário deve ter no máximo 1000 caracteres'
   auth:
     saml:
       invalid_email: 'Por favor, insira um endereço de e-mail válido'
@@ -269,6 +274,7 @@ pt_BR:
       failed: Registro falhou
     voice:
       call_already_accepted: '%{agent_name} já está atendendo a chamada.'
+      announcement_audio_mismatch: 'O áudio gerado não corresponde ao texto do anúncio. Seu anúncio salvo não foi alterado. Tente novamente.'
     assignment_policy:
       not_found: Política de atribuição não encontrada
     attachments:
@@ -291,6 +297,7 @@ pt_BR:
       resolved: A conversa está resolvida e não aceita novas mensagens
       unread_counts:
         feature_not_enabled: O recurso de contagem de conversas não lidas não está habilitado para esta conta
+      anonymous_caller_reply: 'Não é possível enviar mensagens porque o número de telefone de quem ligou não está disponível.'
     data_import:
       data_type:
         invalid: Tipo de dado inválido
@@ -392,6 +399,7 @@ pt_BR:
         smtp_error: Erro no servidor SMTP. Por favor, verifique sua configuração e tente novamente.
       validations:
         name: 'não deve iniciar ou terminar com símbolos e não deve ter os caracteres: < > / \ @.'
+      bot_provider_conflict: 'Desconecte %{current_provider} antes de conectar %{requested_provider}'
     custom_filters:
       number_of_records: Limite atingido. O número máximo de filtros personalizados permitidos para um usuário por conta é de 1000.
       invalid_attribute: Chave de atributo inválido - [%{key}]. A chave deve ser uma das [%{allowed_keys}] ou um atributo personalizado definido na conta.
@@ -439,12 +447,19 @@ pt_BR:
       voip_attributes_required: 'Uma assinatura push VoIP precisa de um device_id e um push_token'
     google_translate:
       invalid_credentials: 'Esta chave do Google Cloud não está funcionando. Verifique o ID do projeto e o arquivo da chave e tente novamente.'
+    account_saml_settings:
+      invalid_certificate: deve ser um certificado X.509 válido em formato PEM
+      metadata_url:
+        invalid_url: deve ser uma URL HTTPS válida
+        blocked_address: aponta para um endereço que não pode ser acessado. Use um nome de host público para o seu provedor de identidade
+        http_error: retornou um erro. Verifique se é a URL de metadados do seu provedor de identidade
+        unreachable: não pôde ser acessada. Verifique se o seu provedor de identidade está online e tem um certificado TLS válido
+        too_large: retornou uma resposta grande demais para ser metadados SAML
+        not_metadata: não retornou metadados de provedor de identidade SAML
   profile:
     mfa:
       enabled: MFA habilitado com sucesso
       disabled: MFA desativado com sucesso
-    account_saml_settings:
-      invalid_certificate: deve ser um certificado X.509 válido em formato PEM
   reports:
     period: Reportando o período %{since} a %{until}
     utc_warning: O relatório gerado está em fuso horário UTC
@@ -563,6 +578,7 @@ pt_BR:
       voice_call:
         twilio: 'Chamada de Voz'
         whatsapp: 'Chamada do WhatsApp'
+        unknown_caller: 'Chamador desconhecido'
       delivery_status:
         error_code: 'Código de erro: %{error_code}'
     activity:
@@ -719,6 +735,7 @@ pt_BR:
       better_reply: 'Como poderia ser:'
       sales_rule: 'Informar ao cliente apenas preços, totais, descontos e condições que batem com o catálogo e o pedido'
     copilot_failed: 'O Copilot não conseguiu responder agora. Tente novamente.'
+    copilot_workflows_disabled: 'Os fluxos de trabalho do Copilot estão desativados para esta conta.'
     auto_resolve:
       resolved_note: 'Resolvida automaticamente: %{reason}'
       handoff_note: 'Transferida automaticamente: %{reason}'
@@ -730,6 +747,11 @@ pt_BR:
       completed_tool_call: 'Uso da ferramenta %{function_name} concluída'
       reply_suggestion_discarded: 'A conversa mudou enquanto o Copilot escrevia, então a sugestão foi descartada.'
       reply_suggestion_failed: 'O Copilot não conseguiu gerar uma resposta. Tente novamente.'
+      approval_superseded: 'O agente enviou uma nova mensagem em vez de aprovar esta alteração.'
+      approval_rejected: 'O agente rejeitou esta alteração.'
+      approval_already_decided: 'Esta alteração já foi aprovada ou rejeitada.'
+      approval_expired: 'O agente não aprovou esta alteração em %{minutes} minutos.'
+      approval_expired_notice: 'Esta alteração expirou. Peça ao Copilot para propô-la novamente.'
     documents:
       limit_exceeded: 'Limite de documento excedido'
       pdf_format_error: 'Deve ser um arquivo PDF'
@@ -1013,6 +1035,7 @@ pt_BR:
         audio_transcription: 'Transcrição de áudio'
         help_center_search: 'Pesquisa na central de ajuda'
         conversation_completion: 'Avaliador de conclusão de conversas inativas'
+        copilot_workflows: 'Fluxos de trabalho do Copilot'
     record:
       overview: 'Visão geral'
       profile: 'Perfil'

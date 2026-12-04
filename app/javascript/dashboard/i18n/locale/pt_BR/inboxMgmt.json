@@ -907,6 +907,19 @@
       "TRANSCRIPTION": {
         "LABEL": "Transcrever gravações",
         "DESCRIPTION": "Transforme cada gravação em uma transcrição de texto. Usa o Cosmos e requer que a transcrição de áudio esteja habilitada para a conta."
+      },
+      "BUSINESS_HOURS": {
+        "LABEL": "Aplicar horário comercial às chamadas",
+        "DESCRIPTION": "Fora do horário comercial desta caixa de entrada, as chamadas recebidas não tocam para os agentes. Quem liga ouve sua mensagem de fora do horário e a chamada é registrada como perdida.",
+        "HOURS_NOT_ENABLED": "O horário comercial está desativado nesta caixa de entrada, então as chamadas continuam tocando. Ative-o na aba Horário comercial.",
+        "MESSAGE": {
+          "LABEL": "Mensagem fora do horário",
+          "PLACEHOLDER": "Nossa equipe de atendimento está disponível de segunda a sexta, das 9h às 18h. Ligue novamente durante o horário comercial.",
+          "TWILIO_HELP": "Ao salvar, o anúncio falado é gerado usando um crédito de resposta do Cosmos. Você pode ouvir o áudio salvo abaixo."
+        },
+        "READ_BY_TWILIO": "O Cosmos não está disponível. Você pode salvar o texto para a Twilio ler.",
+        "ACTIVE": "Anúncio atual",
+        "SAVE": "Salvar anúncio"
       }
     },
     "WHATSAPP_CALLING": {

@@ -16,7 +16,7 @@ RSpec.describe Cosmos::ProductSuggestionService do
   before do
     create(:installation_config, name: 'COSMOS_OPEN_AI_API_KEY', value: 'test-key')
     allow(Llm::Config).to receive(:with_api_key).and_yield(mock_context)
-    allow(mock_chat).to receive_messages(after_message: mock_chat, with_instructions: mock_chat, with_schema: mock_chat)
+    allow(mock_chat).to receive_messages(after_message: mock_chat, with_instructions: mock_chat, with_schema: mock_chat, with_thinking: mock_chat)
     allow(account).to receive(:feature_enabled?).and_call_original
     allow(account).to receive(:feature_enabled?).with('cosmos_tasks').and_return(true)
     account.catalog_products.create!(name: 'Sofá Cinza', variants_attributes: [{ sku: 'SOFA', price: 2000, stock_quantity: 3 }])

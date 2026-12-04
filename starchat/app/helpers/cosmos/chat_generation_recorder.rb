@@ -16,6 +16,19 @@ module Cosmos::ChatGenerationRecorder
     Rails.logger.warn "Failed to record LLM generation: #{e.message}"
   end
 
+  def record_generation_cost(run, message)
+    return unless message.respond_to?(:role) && message.role.to_s == 'assistant'
+
+    run.record_cost!(message.cost.total)
+  rescue StandardError => e
+    begin
+      run.record_cost!(nil)
+    rescue StandardError => cost_error
+      Rails.logger.warn "Failed to mark LLM generation cost incomplete: #{cost_error.message}"
+    end
+    Rails.logger.warn "Failed to record LLM generation cost: #{e.message}"
+  end
+
   def generation_attributes(chat, message)
     {
       ATTR_GEN_AI_PROVIDER => determine_provider(model),

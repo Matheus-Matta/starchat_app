@@ -103,3 +103,5 @@ class Cosmos::JevClient
     end
   end
 end
+
+Cosmos::JevClient.prepend_mod_with('Cosmos::JevClient')

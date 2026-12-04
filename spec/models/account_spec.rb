@@ -200,7 +200,8 @@ RSpec.describe Account do
         feature_campaign_analytics: 1 << 13,
         feature_company_enrichment: 1 << 14,
         feature_mobile_voice_push: 1 << 15,
-        feature_auto_translate: 1 << 16
+        feature_auto_translate: 1 << 16,
+        feature_copilot_workflows: 1 << 17
       )
       expect(described_class.flag_mapping['feature_flags_ext_1'][:feature_whatsapp_manual_transfer]).to eq(8)
       expect(described_class.flag_mapping['feature_flags_ext_1'][:feature_data_import]).to eq(16)
@@ -502,11 +503,11 @@ RSpec.describe Account do
 
     describe 'with saved model preferences' do
       it 'returns saved preferences merged with defaults' do
-        account.update!(cosmos_models: { 'editor' => 'gpt-4.1-mini', 'assistant' => 'gpt-5.2' })
+        account.update!(cosmos_models: { 'editor' => 'gpt-5-mini', 'assistant' => 'gpt-5.2' })
 
         prefs = account.cosmos_preferences
 
-        expect(prefs[:models]['editor']).to eq('gpt-4.1-mini')
+        expect(prefs[:models]['editor']).to eq('gpt-5-mini')
         expect(prefs[:models]['assistant']).to eq('gpt-5.2')
         expect(prefs[:models]['copilot']).to eq(Llm::Models.default_model_for('copilot'))
       end
@@ -533,13 +534,13 @@ RSpec.describe Account do
       end
 
       it 'accepts valid model for a feature' do
-        account.cosmos_models = { 'editor' => 'gpt-4.1-mini', 'label_suggestion' => 'gpt-4.1-nano' }
+        account.cosmos_models = { 'editor' => 'gpt-6-luna', 'label_suggestion' => 'gpt-5-mini' }
 
         expect(account).to be_valid
       end
 
       it 'rejects unknown feature keys' do
-        account.cosmos_models = { 'unknown_feature' => 'gpt-4.1' }
+        account.cosmos_models = { 'unknown_feature' => 'gpt-5.1' }
 
         expect(account).not_to be_valid
         expect(account.errors[:cosmos_models]).to include("'unknown_feature' is not a known feature")

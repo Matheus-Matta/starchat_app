@@ -28,6 +28,7 @@ class CopilotThread < ApplicationRecord
   # The conversation an automatic reply suggestion was written for.
   belongs_to :conversation, optional: true
   has_many :copilot_messages, dependent: :destroy_async
+  has_many :copilot_runs, dependent: :destroy_async
 
   # chat: the user talks to Copilot. supervision: Cosmos warns an admin about agent messages
   # that broke the supervision rules. reply_suggestion: an automatic reply drafted for the assignee.
@@ -45,6 +46,11 @@ class CopilotThread < ApplicationRecord
       user: user.push_event_data,
       account_id: account_id
     }
+  end
+
+  # A collection or review saved in this thread, which a Copilot tool call can read from.
+  def saved_set(id, types: [CopilotRun::Collection, CopilotRun::Review])
+    copilot_runs.where(account: account, user: user, type: types.map(&:sti_name)).find(id)
   end
 
   # The latest messages only: a supervision thread keeps every alert and grows for good.

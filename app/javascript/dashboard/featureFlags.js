@@ -54,6 +54,7 @@ export const FEATURE_FLAGS = {
   COSMOS_TASKS: 'cosmos_tasks',
   COSMOS_CLASSIFIER: 'cosmos_classifier',
   COSMOS_DOCUMENT_AUTO_SYNC: 'cosmos_document_auto_sync',
+  COPILOT_WORKFLOWS: 'copilot_workflows',
   SAML: 'saml',
   COMPANIES: 'companies',
   CATALOG: 'catalog',

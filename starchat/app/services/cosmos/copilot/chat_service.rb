@@ -11,7 +11,7 @@ class Cosmos::Copilot::ChatService < Llm::BaseOpenAiService
 
   def initialize(assistant, config)
     # Routed through the copilot feature so account-level model overrides apply.
-    super(feature: LLM_FEATURE, account: assistant.account)
+    super(feature: LLM_FEATURE, account: assistant.account, fallback_model: Llm::Models.default_model_for(LLM_FEATURE))
 
     @assistant = assistant
     @account = assistant.account

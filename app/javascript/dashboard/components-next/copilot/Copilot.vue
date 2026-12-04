@@ -8,6 +8,7 @@ import CopilotInput from './CopilotInput.vue';
 import CopilotLoader from './CopilotLoader.vue';
 import CopilotAgentMessage from './CopilotAgentMessage.vue';
 import CopilotAssistantMessage from './CopilotAssistantMessage.vue';
+import CopilotApprovalMessage from './CopilotApprovalMessage.vue';
 import CopilotThinkingGroup from './CopilotThinkingGroup.vue';
 import ToggleCopilotAssistant from './ToggleCopilotAssistant.vue';
 import CopilotEmptyState from './CopilotEmptyState.vue';
@@ -72,6 +73,10 @@ const props = defineProps({
     type: Boolean,
     default: false,
   },
+  canUseReply: {
+    type: Boolean,
+    default: true,
+  },
 });
 
 const emit = defineEmits([
@@ -132,6 +137,16 @@ const groupedMessages = computed(() => {
 const isLastMessageFromAssistant = computed(
   () => groupedMessages.value.at(-1)?.message_type === 'assistant'
 );
+
+// An approval card waits on the agent, not on Copilot, so the loader stays hidden until they decide.
+const isCopilotWorking = computed(() => {
+  const hasApprovalAwaitingDecision = props.messages.some(
+    message =>
+      message.message_type === 'assistant_approval' &&
+      message.message.approval.status === 'awaiting_approval'
+  );
+  return !isLastMessageFromAssistant.value && !hasApprovalAwaitingDecision;
+});
 
 const { updateUISettings } = useUISettings();
 
@@ -287,6 +302,11 @@ watch(
             :message="item.message"
             :is-last-message="index === groupedMessages.length - 1"
             :conversation-inbox-type="conversationInboxType"
+            :can-use-reply="canUseReply"
+          />
+          <CopilotApprovalMessage
+            v-else-if="item.message_type === 'assistant_approval'"
+            :message="item.message"
           />
           <CopilotThinkingGroup
             v-else
@@ -295,7 +315,7 @@ watch(
           />
         </template>
 
-        <CopilotLoader v-if="!isLastMessageFromAssistant" />
+        <CopilotLoader v-if="isCopilotWorking" />
       </div>
       <div
         v-else-if="isSupervisionMode"

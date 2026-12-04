@@ -83,6 +83,8 @@ module Starchat::Api::V1::Accounts::InboxesController
     Rails.logger.warn("[InboxesController] apply_sender_config failed: #{e.class} #{e.message}")
   end
 
+  def inbox_scope = super.with_attached_out_of_hours_call_audio
+
   def ensure_whatsapp_calling_supported
     channel = @inbox.channel
     return true if channel.is_a?(Channel::Whatsapp) && channel.voice_calling_supported?

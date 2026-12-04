@@ -131,8 +131,8 @@
     "COVERAGE_HELP": "Este intervalo inclui períodos que não foram verificados por completo. As contagens podem estar incompletas.",
     "REFRESHED": "Última atualização em {time}. As atualizações aparecem automaticamente.",
     "USAGE": {
-      "LIMIT_REACHED": "Esta conta usou as {limit} chamadas de monitor disponíveis neste mês.",
-      "RESETS": "Novas avaliações e prévias estão suspensas até {time}. Os resultados existentes continuam disponíveis.",
+      "LIMIT_REACHED": "Esta conta usou as {limit} chamadas de classificação por IA disponíveis neste mês. Monitores, condições do Cosmos nas automações e sugestões de etiqueta e prioridade compartilham esse limite.",
+      "RESETS": "Avaliações e prévias de monitores, condições do Cosmos nas automações e sugestões de etiqueta e prioridade ficam indisponíveis até {time}. Os resultados existentes continuam disponíveis.",
       "REACHED_AT": "Limite atingido em {time}."
     },
     "STATES": {
@@ -156,7 +156,7 @@
       "PROVIDER_BUSY": "O provedor de avaliação está ocupado. As conversas pendentes precisam de outra avaliação.",
       "PROVIDER_UNAVAILABLE": "O provedor de avaliação está temporariamente indisponível. As atualizações podem sofrer atrasos.",
       "BUDGET_LIMIT": "O limite diário de avaliações foi atingido. O trabalho pendente será retomado após a redefinição do limite.",
-      "MONTHLY_LIMIT": "Esta conta atingiu o limite mensal de monitores. As avaliações pendentes serão retomadas no próximo mês.",
+      "MONTHLY_LIMIT": "Esta conta atingiu o limite mensal compartilhado de classificação por IA. As avaliações pendentes serão retomadas no próximo mês.",
       "CONTEXT_LIMIT": "Algumas conversas são longas demais para serem avaliadas por completo. Elas são excluídas dos resultados.",
       "INVALID_PARAMETERS": "Verifique o nome, a condição, o intervalo de datas e o intervalo de agrupamento.",
       "TOO_MANY_BUCKETS": "Escolha um intervalo de datas menor ou um intervalo de agrupamento maior. Um gráfico pode exibir até 744 barras.",

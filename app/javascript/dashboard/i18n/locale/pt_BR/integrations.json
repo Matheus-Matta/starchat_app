@@ -708,6 +708,22 @@
         "TITLE": "Sugestão de resposta",
         "USE": "Usar",
         "DISMISS": "Dispensar"
+      },
+      "APPROVAL": {
+        "TITLE": "Aprovar esta alteração?",
+        "APPROVE": "Aprovar",
+        "REJECT": "Rejeitar",
+        "ERROR": "Não foi possível salvar sua decisão. Tente novamente.",
+        "MORE_TARGETS": "e mais {count}",
+        "ACTIONS": {
+          "ADD_LABELS": "Adicionar {labels} a {count} conversa | Adicionar {labels} a {count} conversas",
+          "OTHER": "Executar {action} em {count} conversa | Executar {action} em {count} conversas"
+        },
+        "STATUS": {
+          "APPROVED": "Aprovada",
+          "REJECTED": "Rejeitada",
+          "EXPIRED": "Expirou. Peça ao Copilot para propô-la novamente."
+        }
       }
     },
     "PLAYGROUND": {

@@ -1,6 +1,7 @@
 <script setup>
 import { ref, computed, onMounted, watch } from 'vue';
 import { useAlert } from 'dashboard/composables';
+import { useEmitter } from 'dashboard/composables/emitter';
 import { useStore } from 'dashboard/composables/store';
 import Copilot from 'dashboard/components-next/copilot/Copilot.vue';
 import { useMapGetter } from 'dashboard/composables/store';
@@ -14,6 +15,7 @@ import { useI18n } from 'vue-i18n';
 import { frontendURL } from 'dashboard/helper/URLHelper';
 import CopilotThreadsAPI from 'dashboard/api/cosmos/copilotThreads';
 import CopilotMessagesAPI from 'dashboard/api/cosmos/copilotMessages';
+import { BUS_EVENTS } from 'shared/constants/busEvents';
 
 defineProps({
   conversationInboxType: {
@@ -56,6 +58,12 @@ const supervisionThreadId = ref(null);
 const hasUnseenAlerts = ref(false);
 
 const isLoadingSelectedThread = ref(false);
+// The conversation the open thread last answered about. A workflow thread stays open across conversations, so its
+// suggested reply can only be used in the conversation it was written for.
+const threadConversationId = ref(null);
+const canUseReply = computed(
+  () => threadConversationId.value === currentChat.value?.id
+);
 const threads = ref([]);
 const historyPage = ref(0);
 const hasMoreThreads = ref(false);
@@ -129,13 +137,36 @@ const shouldShowCopilotPanel = computed(() => {
   );
 });
 
+const isWorkflowsEnabled = computed(() =>
+  isFeatureEnabledonAccount.value(
+    currentAccountId.value,
+    FEATURE_FLAGS.COPILOT_WORKFLOWS
+  )
+);
+
 const handleReset = () => {
   selectionVersion += 1;
   selectedCopilotThreadId.value = null;
+  threadConversationId.value = null;
   isLoadingSelectedThread.value = false;
 };
 
-watch(() => currentChat.value?.id, handleReset);
+// A workflow thread works across conversations, and its answers and approval cards link to them, so opening one
+// keeps the thread. Otherwise a thread is about the conversation it was started in.
+watch(
+  () => currentChat.value?.id,
+  () => {
+    if (!isWorkflowsEnabled.value) handleReset();
+  }
+);
+
+// Events sent while the cable was down are lost, so the open thread is read again from the server.
+useEmitter(BUS_EVENTS.WEBSOCKET_RECONNECT, () => {
+  if (!selectedCopilotThreadId.value) return;
+  store.dispatch('copilotMessages/fetchThread', {
+    threadId: selectedCopilotThreadId.value,
+  });
+});
 
 const loadSupervisionThread = async () => {
   if (!activeAssistant.value) return;
@@ -252,7 +283,9 @@ const selectThread = async thread => {
   const version = selectionVersion;
   const currentVersion = accountVersion;
   const previousThreadId = selectedCopilotThreadId.value;
+  const previousConversationId = threadConversationId.value;
   selectedCopilotThreadId.value = thread.id;
+  threadConversationId.value = currentChat.value?.id;
   isLoadingSelectedThread.value = true;
 
   try {
@@ -262,6 +295,7 @@ const selectThread = async thread => {
   } catch (error) {
     if (selectionVersion === version && accountVersion === currentVersion) {
       selectedCopilotThreadId.value = previousThreadId;
+      threadConversationId.value = previousConversationId;
       useAlert(error.message);
     }
   } finally {
@@ -303,12 +337,14 @@ const sendMessage = async payload => {
         message,
       });
     } else if (selectedCopilotThreadId.value) {
+      const conversationId = currentChat.value?.id;
       await store.dispatch('copilotMessages/create', {
         assistant_id: activeAssistant.value.id,
-        conversation_id: currentChat.value?.id,
+        conversation_id: conversationId,
         threadId: selectedCopilotThreadId.value,
         message,
       });
+      threadConversationId.value = conversationId;
     } else {
       const currentVersion = accountVersion;
       const accountId = currentAccountId.value;
@@ -325,8 +361,12 @@ const sendMessage = async payload => {
       ) {
         return;
       }
-      if (currentChat.value?.id === conversationId) {
+      if (
+        isWorkflowsEnabled.value ||
+        currentChat.value?.id === conversationId
+      ) {
         selectedCopilotThreadId.value = response.id;
+        threadConversationId.value = conversationId;
       }
       if (!threads.value.some(thread => thread.id === response.id)) {
         threads.value.unshift(response);
@@ -370,6 +410,7 @@ onMounted(() => {
       :is-supervision-mode="isSupervisionMode"
       :has-unseen-alerts="hasUnseenAlerts"
       :has-supervision-thread="!!supervisionThreadId"
+      :can-use-reply="canUseReply"
       @set-assistant="setAssistant"
       @send-message="sendMessage"
       @select-thread="selectThread"
