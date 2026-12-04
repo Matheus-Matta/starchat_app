@@ -20,7 +20,8 @@ class Cosmos::Copilot::ResponseJob < ApplicationJob
       # A step after the answer (e.g. the usage count) may fail once the answer is already saved.
       return if copilot_thread.copilot_messages.assistant.exists?(['id > ?', last_message_id])
 
-      copilot_thread.copilot_messages.create!(message_type: :assistant, message: { content: I18n.t('cosmos.copilot_failed') })
+      locale = copilot_thread.user.ui_settings&.dig('locale').presence || assistant.account.locale
+      copilot_thread.copilot_messages.create!(message_type: :assistant, message: { content: I18n.t('cosmos.copilot_failed', locale: locale) })
     end
   end
 

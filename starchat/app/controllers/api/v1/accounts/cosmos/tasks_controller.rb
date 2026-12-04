@@ -111,5 +111,3 @@ class Api::V1::Accounts::Cosmos::TasksController < Api::V1::Accounts::BaseContro
     render json: { error: I18n.t('cosmos.conversation_not_found') }, status: :not_found
   end
 end
-
-Api::V1::Accounts::Cosmos::TasksController.prepend_mod_with('Api::V1::Accounts::Cosmos::TasksController')
