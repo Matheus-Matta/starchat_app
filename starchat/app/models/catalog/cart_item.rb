@@ -45,8 +45,9 @@ class Catalog::CartItem < ApplicationRecord
   # In SQL, so a cart loaded elsewhere with an older step can't keep it.
   after_save :reset_checkout
 
+  # Rounded per line, as the order item stores it, so lines, cart and order totals agree.
   def total
-    quantity * unit_price
+    (quantity * unit_price).round(2)
   end
 
   private

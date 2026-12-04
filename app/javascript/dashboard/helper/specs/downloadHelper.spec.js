@@ -39,6 +39,27 @@ describe('#downloadXlsFile', () => {
     expect(sheet.C3).toMatchObject({ t: 'n', v: 42 });
   });
 
+  it('keeps IDs with leading zeros as text and still reads zero and decimals as numbers', () => {
+    downloadXlsFile('report.csv', 'Document,Count,Value\n01234567890,0,0.5\n');
+
+    const wb = XLSX.writeFile.mock.calls[0][0];
+    const sheet = wb.Sheets[wb.SheetNames[0]];
+
+    expect(sheet.A2).toMatchObject({ t: 's', v: '01234567890' });
+    expect(sheet.B2).toMatchObject({ t: 'n', v: 0 });
+    expect(sheet.C2).toMatchObject({ t: 'n', v: 0.5 });
+  });
+
+  it('drops the quote that keeps a CSV cell from running as a formula, keeping the cell as text', () => {
+    downloadXlsFile('report.csv', "Name,Note\n'+55 11 99999-0000,'it's fine\n");
+
+    const wb = XLSX.writeFile.mock.calls[0][0];
+    const sheet = wb.Sheets[wb.SheetNames[0]];
+
+    expect(sheet.A2).toMatchObject({ t: 's', v: '+55 11 99999-0000' });
+    expect(sheet.B2).toMatchObject({ t: 's', v: "'it's fine" });
+  });
+
   it('replaces the .csv extension with .xlsx', () => {
     downloadXlsFile('report.csv', 'A,B\n1,2\n');
 

@@ -13,8 +13,9 @@ class Cosmos::Tools::CatalogBaseTool < Cosmos::Tools::BasePublicTool
     hand_to_seller: 'Online payment is not set up, so a seller finishes the payment; the sale summary is already in a note for them. ' \
                     'Call cosmos--tools--handoff now with reason_category unsupported_request and reason "Sale ready, only the payment ' \
                     'is missing", and tell the customer in one sentence that a seller will finish the payment with them.',
-    payment_link_failed: 'The order was placed but Mercado Pago did not create the link; the message tells the customer the team ' \
-                         'sends it. Wait for the customer.'
+    payment_link_failed: 'The order was placed but Mercado Pago did not create the link; the message already told the customer the ' \
+                         'team sends it. Call cosmos--tools--handoff now with reason_category tool_failure and reason "Order placed, ' \
+                         'the payment link failed", and write nothing else.'
   }.freeze
 
   # A change the catalog refuses goes back to the model as text so it can tell the
@@ -139,16 +140,18 @@ class Cosmos::Tools::CatalogBaseTool < Cosmos::Tools::BasePublicTool
     }.compact
   end
 
-  # `status` sums up where the order is: open (the team still confirms it), awaiting_picking,
+  # `status` sums up where the order is: open (the team still confirms it), awaiting_payment (partly paid), awaiting_picking,
   # ready, in_transit, completed or cancelled.
+  # `placed_at` is the day in the account's timezone, the one the customer lives in.
   def order_payload(order)
+    placed_at = order.created_at.in_time_zone(@assistant.account.reporting_timezone.presence || 'UTC').to_date
     {
-      number: order.number, placed_at: order.created_at.to_date.iso8601, status: order.overall_status, payment: order.payment_status,
+      number: order.number, placed_at: placed_at.iso8601, status: order.overall_status, payment: order.payment_status,
       items: order.items.map { |item| { name: item.name, quantity: item.quantity.to_s } },
       freight: order.freight&.slice('name', 'value', 'lead_days'),
       delivery_address: order.delivery_address && Catalog.format_address(order.delivery_address),
       total: order.total.to_s, balance_due: order.balance_due.to_s, payment_method: order.payment_method,
-      pay_on_delivery: order.pay_on_delivery, change_for: order.change_for&.to_s, payment_link: order.checkout&.dig('url')
+      pay_on_delivery: order.pay_on_delivery, change_for: order.change_for&.to_s, payment_link: order.current_checkout&.dig('url')
     }.compact
   end
 

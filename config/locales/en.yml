@@ -176,7 +176,8 @@ en:
       paid_message: 'We received your payment of %{amount} for order #%{number}. Thank you!'
       activity:
         paid: 'Mercado Pago payment of %{amount} approved for order #%{number}'
-        not_registered: 'Mercado Pago payment %{id} for order #%{number} was not registered: %{reason}'
+        not_settled: 'Mercado Pago payment %{id} for order #%{number} does not match the order and was not updated: %{reason}. Settle it in Mercado Pago or with the customer.'
+        reversed: '%{amount} of Mercado Pago payment %{id} for order #%{number} was refunded or charged back, and was taken off the order.'
     payment_methods:
       pix: 'Pix'
       cash: 'Cash'
@@ -248,6 +249,7 @@ en:
         unavailable_option: 'This payment option is off, or Mercado Pago is not connected'
         nothing_to_pay: 'The order has nothing left to pay'
         balance_changed: 'The balance changed while creating the payment link. Generate a new link for the updated amount.'
+        previous_link_paid: 'The customer already paid the previous payment link. Wait for Mercado Pago to confirm the payment.'
         checkout_failed: 'Mercado Pago did not create the payment link: %{message}'
         invalid_token: 'Mercado Pago refused the access token. Check it in Settings > Integrations > Mercado Pago'
       import:

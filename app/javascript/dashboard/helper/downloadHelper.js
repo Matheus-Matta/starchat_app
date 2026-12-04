@@ -17,7 +17,10 @@ export const downloadCsvFile = (fileName, content) => {
 // Plain numeric strings (e.g. "42") read back as real numbers so they stay
 // sortable/summable in Excel, same as before. Anything else (dates, IDs with
 // leading zeros, formatted durations) stays exactly as the CSV wrote it.
-const NUMERIC_CELL_REGEX = /^-?\d+(\.\d+)?$/;
+const NUMERIC_CELL_REGEX = /^-?(0|[1-9]\d*)(\.\d+)?$/;
+// A CSV keeps a cell that would run as a formula from running with a leading quote. An .xlsx cell
+// written as text never runs, so there the quote would only show.
+const FORMULA_GUARD_REGEX = /^'[=+\-@\t\r]/;
 
 // SheetJS auto-detects date-like strings (e.g. "2026-06-08") and converts them to
 // Excel's serial date number, but does so using local-time math, shifting the value
@@ -34,6 +37,9 @@ export const downloadXlsFile = (fileName, csvContent) => {
       if (cell.t === 's' && NUMERIC_CELL_REGEX.test(cell.v)) {
         cell.t = 'n';
         cell.v = Number(cell.v);
+      } else if (cell.t === 's' && FORMULA_GUARD_REGEX.test(cell.v)) {
+        cell.v = cell.v.slice(1);
+        delete cell.w;
       }
     });
   });

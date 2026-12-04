@@ -56,7 +56,9 @@ class Catalog::OrderCreationService
   end
 
   def post_activity(order)
-    content = I18n.t('catalog.order.activity.created', number: order.number, total: Catalog.format_price(order.total))
+    content = I18n.with_locale(order.account.locale) do
+      I18n.t('catalog.order.activity.created', number: order.number, total: Catalog.format_price(order.total))
+    end
     ::Conversations::ActivityMessageJob.perform_later(
       order.conversation, account_id: order.account_id, inbox_id: order.conversation.inbox_id, message_type: :activity, content: content
     )

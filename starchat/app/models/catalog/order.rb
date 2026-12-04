@@ -91,6 +91,8 @@ class Catalog::Order < ApplicationRecord
   validates :payment_method, inclusion: { in: Catalog::OrderPayment::METHODS }, allow_nil: true
 
   before_validation :derive_statuses
+  # A link for an amount the order no longer owes could still be paid on top of the balance.
+  after_update_commit :close_stale_checkout, if: -> { (saved_change_to_total? || saved_change_to_paid_amount? || saved_change_to_status?) }
 
   scope :newest_first, -> { order(number: :desc) }
 
@@ -114,6 +116,13 @@ class Catalog::Order < ApplicationRecord
 
   private
 
+  def close_stale_checkout
+    mp_order_id = checkout&.dig('mp_order_id')
+    return if mp_order_id.blank? || current_checkout
+
+    Catalog::MercadoPagoCheckoutCloseJob.perform_later(account_id, mp_order_id)
+  end
+
   def derive_statuses
     self.total = items_and_freight - discount.to_d
     self.payment_status = derive_payment_status
@@ -123,7 +132,8 @@ class Catalog::Order < ApplicationRecord
 
   def derive_payment_status
     return 'cancelled' if status == 'cancelled'
-    return 'paid' if total.positive? && paid_amount >= total
+    # A total discounted to zero has nothing left to pay.
+    return 'paid' if paid_amount >= total
     return 'partial' if paid_amount.positive?
 
     'pending'
@@ -131,7 +141,8 @@ class Catalog::Order < ApplicationRecord
 
   def derive_overall_status
     return 'cancelled' if status == 'cancelled'
-    return paid_amount.positive? ? 'awaiting_payment' : 'open' if status == 'open'
+    # Paid in full, an open order only waits for the team to confirm it.
+    return paid_amount.positive? && balance_due.positive? ? 'awaiting_payment' : 'open' if status == 'open'
 
     { 'pending' => 'awaiting_picking', 'ready' => 'ready', 'shipped' => 'in_transit' }.fetch(fulfillment_status, 'completed')
   end

@@ -3,6 +3,9 @@
 class Catalog::MercadoPagoClient
   BASE_URL = 'https://api.mercadopago.com'.freeze
   APP_ID = 'mercado_pago'.freeze
+  CANCELABLE_STATUSES = %w[created action_required].freeze
+  # An order the customer already paid, or is paying.
+  PAID_STATUSES = %w[processing processed].freeze
 
   class Error < StandardError
     attr_reader :status
@@ -36,6 +39,15 @@ class Catalog::MercadoPagoClient
 
   def order(id)
     request(:get, "/v1/orders/#{ERB::Util.url_encode(id)}")
+  end
+
+  # Only an order nobody paid yet can be cancelled; returns the order status after the call,
+  # so the caller sees when it was already paid (processing, processed) instead.
+  def close_order(id)
+    status = order(id)['status']
+    return status unless CANCELABLE_STATUSES.include?(status)
+
+    request(:post, "/v1/orders/#{ERB::Util.url_encode(id)}/cancel", headers: { 'X-Idempotency-Key' => SecureRandom.uuid })['status']
   end
 
   private

@@ -27,7 +27,8 @@ class Api::V1::Accounts::Conversations::CatalogCartsController < Api::V1::Accoun
 
   def send_summary
     @conversation.messages.create!(message_type: :outgoing, account_id: Current.account.id, inbox_id: @conversation.inbox_id,
-                                   sender: Current.user, content: cart_service.summary_text)
+                                   sender: Current.user, content: cart_service.summary_text,
+                                   content_attributes: { catalog_generated: true })
     cart_service.cart.update!(sent_at: Time.current)
     render_cart
   end

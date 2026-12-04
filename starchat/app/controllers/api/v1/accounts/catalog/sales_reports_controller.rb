@@ -6,6 +6,8 @@ class Api::V1::Accounts::Catalog::SalesReportsController < Api::V1::Accounts::Ca
   VALID_TIMESTAMPS = (Time.utc(1).to_i...Time.utc(10_000).to_i)
   EXPORT_COLUMNS = %w[number created_at status payment_status fulfillment_status source seller inbox customer document city
                       items subtotal discount freight total paid payment_method pay_on_delivery].freeze
+  # A spreadsheet runs a cell starting like this as a formula; customer names come from the customers themselves.
+  FORMULA_START = /\A[=+\-@\t\r]/
 
   before_action :check_admin_authorization?
   before_action :validate_period
@@ -27,7 +29,7 @@ class Api::V1::Accounts::Catalog::SalesReportsController < Api::V1::Accounts::Ca
     zone = ActiveSupport::TimeZone[params[:timezone].to_s] || ActiveSupport::TimeZone['UTC']
     csv = CSV.generate do |rows|
       rows << EXPORT_COLUMNS.map { |column| I18n.t("catalog.sales_report.columns.#{column}") }
-      orders.each { |order| rows << export_row(order, zone) }
+      orders.each { |order| rows << export_row(order, zone).map { |cell| cell.is_a?(String) && cell.match?(FORMULA_START) ? "'#{cell}" : cell } }
     end
     render plain: csv, content_type: 'text/csv'
   end
@@ -50,7 +52,8 @@ class Api::V1::Accounts::Catalog::SalesReportsController < Api::V1::Accounts::Ca
     address = order.delivery_address || {}
     [order.number, order.created_at.in_time_zone(zone).strftime('%Y-%m-%d %H:%M'), value(:status, order.status),
      value(:payment_status, order.payment_status), value(:fulfillment_status, order.fulfillment_status), value(:source, order.source),
-     order.seller&.name, order.inbox&.name, order.customer_name, order.customer_document,
+     order.seller&.name, order.inbox&.name, order.customer_name,
+     order.customer_document && Catalog::Document.format(order.customer_document),
      [address['city'], address['state']].compact.join('/').presence, order.items.sum(&:quantity), order.subtotal, order.discount,
      order.freight_value, order.total, order.paid_amount, order.payment_method && value(:payment_method, order.payment_method),
      value(:boolean, order.pay_on_delivery.to_s)]

@@ -133,7 +133,8 @@ class Catalog::OrderService
   end
 
   def payment_detail(payment)
-    "#{I18n.t("catalog.payment_methods.#{payment.payment_method}")} · #{Catalog.format_price(payment.amount)}"
+    method = I18n.with_locale(order.account.locale) { I18n.t("catalog.payment_methods.#{payment.payment_method}") }
+    "#{method} · #{Catalog.format_price(payment.amount)}"
   end
 
   def event(name, detail: nil)

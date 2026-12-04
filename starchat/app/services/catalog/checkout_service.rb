@@ -45,7 +45,15 @@ class Catalog::CheckoutService
     order.balance_due
   end
 
+  # The previous link is cancelled first, so the customer never holds two payable links; when
+  # it was paid and its payment isn't on the order yet, it is on the way and no new link is made.
+  # Once cancelled it is forgotten, so a failed new link doesn't leave it showing as payable.
   def create_link(option, amount)
+    previous = order.checkout&.dig('mp_order_id')
+    raise payment_error(:previous_link_paid) if previous && previous_payment_pending?(previous)
+
+    order.update!(checkout: nil) if previous
+
     checkout = client.create_order(order_body(option, amount), idempotency_key: SecureRandom.uuid)
     url = checkout['checkout_url'] if checkout.is_a?(Hash)
     raise Catalog::MercadoPagoClient::Error.new('no checkout_url in the response', status: nil) unless url.is_a?(String) && url.present?
@@ -53,6 +61,13 @@ class Catalog::CheckoutService
     checkout
   rescue Catalog::MercadoPagoClient::Error => e
     raise payment_error(e.unauthorized? ? :invalid_token : :checkout_failed, message: e.message)
+  end
+
+  def previous_payment_pending?(mp_order_id)
+    return false unless Catalog::MercadoPagoClient::PAID_STATUSES.include?(client.close_order(mp_order_id))
+
+    references = Array(client.order(mp_order_id).dig('transactions', 'payments')).map { |payment| "Mercado Pago #{payment['id']}" }
+    !order.payments.exists?(reference: references)
   end
 
   def save_checkout(checkout, option, amount)
@@ -65,7 +80,7 @@ class Catalog::CheckoutService
   # Checkout Pro on the Orders API: amounts go as strings, and the item total must match the order's.
   def order_body(option, balance)
     amount = format('%.2f', balance)
-    title = I18n.t('catalog.checkout.item_title', number: order.number)
+    title = I18n.with_locale(order.account.locale) { I18n.t('catalog.checkout.item_title', number: order.number) }
     {
       type: 'online', processing_mode: 'manual', total_amount: amount, description: title,
       external_reference: "#{EXTERNAL_REFERENCE_PREFIX}#{order.id}",
@@ -90,7 +105,7 @@ class Catalog::CheckoutService
     end
     conversation.messages.create!(
       message_type: :outgoing, account_id: order.account_id, inbox_id: conversation.inbox_id, sender: sender, content: content,
-      content_attributes: { cta_url: { url: url, display_text: I18n.with_locale(order.account.locale) { I18n.t('catalog.checkout.button') } } }
+      content_attributes: { catalog_generated: true, cta_url: { url: url, display_text: I18n.with_locale(order.account.locale) { I18n.t('catalog.checkout.button') } } }
     )
   end
 

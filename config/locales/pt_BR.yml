@@ -160,7 +160,8 @@ pt_BR:
       paid_message: 'Recebemos seu pagamento de %{amount} do pedido #%{number}. Obrigado!'
       activity:
         paid: 'Pagamento de %{amount} aprovado no Mercado Pago para o pedido #%{number}'
-        not_registered: 'O pagamento %{id} do Mercado Pago para o pedido #%{number} não foi registrado: %{reason}'
+        not_settled: 'O pagamento %{id} do Mercado Pago para o pedido #%{number} não confere com o pedido e não foi atualizado: %{reason}. Acerte no Mercado Pago ou com o cliente.'
+        reversed: '%{amount} do pagamento %{id} do Mercado Pago para o pedido #%{number} foi reembolsado ou contestado e saiu do pedido.'
     payment_methods:
       pix: 'Pix'
       cash: 'Dinheiro'
@@ -228,6 +229,7 @@ pt_BR:
         label_too_long: 'O nome do botão tem no máximo %{limit} caracteres'
         unavailable_option: 'Esta forma de pagamento está desligada, ou o Mercado Pago não está conectado'
         nothing_to_pay: 'O pedido não tem mais nada a pagar'
+        previous_link_paid: 'O cliente já pagou o link de pagamento anterior. Aguarde o Mercado Pago confirmar o pagamento.'
         checkout_failed: 'O Mercado Pago não criou o link de pagamento: %{message}'
         invalid_token: 'O Mercado Pago recusou o access token. Confira em Configurações > Integrações > Mercado Pago'
       import:

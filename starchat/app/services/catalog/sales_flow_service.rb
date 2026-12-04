@@ -56,7 +56,7 @@ class Catalog::SalesFlowService
   # By the name the customer tapped, or the table id.
   def choose_freight(choice)
     require_step!('freight', 'review')
-    option = cart.freight_options.select { |item| item['value'] }.find { |item| matches?(choice, item['table_id'], item['name']) }
+    option = pick(cart.freight_options.select { |item| item['value'] }, choice) { |item| [item['table_id'], item['name']] }
     raise flow_error(:unknown_option, option: choice, options: cart.freight_options.filter_map { |item| item['name'] }.join(', ')) unless option
 
     Catalog::CartDeliveryService.new(cart: cart).choose(option['table_id'])
@@ -87,7 +87,7 @@ class Catalog::SalesFlowService
   # By the key or the label of the button.
   def choose_payment(choice)
     require_step!('payment', 'delivery_method')
-    option = payment_options.available.find { |item| matches?(choice, item[:key], item[:label]) }
+    option = pick(payment_options.available, choice) { |item| [item[:key], item[:label]] }
     raise flow_error(:unknown_option, option: choice, options: payment_options.available.pluck(:label).join(', ')) unless option
     return pay_online(option) if option[:requires_checkout]
     return placed_on_delivery(nil) if payment_options.delivery_methods.empty?
@@ -99,7 +99,7 @@ class Catalog::SalesFlowService
 
   def choose_delivery_method(choice)
     require_step!('delivery_method')
-    method = payment_options.delivery_methods.find { |item| matches?(choice, item[:key], item[:label]) }
+    method = pick(payment_options.delivery_methods, choice) { |item| [item[:key], item[:label]] }
     raise flow_error(:unknown_option, option: choice, options: payment_options.delivery_methods.pluck(:label).join(', ')) unless method
 
     placed_on_delivery(method)
@@ -149,9 +149,19 @@ class Catalog::SalesFlowService
     [Catalog.format_price(option['value']), t('lead_days', count: option['lead_days'].to_i)].join(' · ')
   end
 
-  def matches?(choice, key, label)
+  # The option the customer chose, by its key or name (the block gives both). A tapped list row comes back
+  # as its title, which WhatsApp cuts to the list limit: a cut title counts only when no other option is
+  # cut to the same one.
+  def pick(options, choice)
     value = choice.to_s.strip
-    value.casecmp?(key.to_s) || value.casecmp?(label.to_s) || value == "freight:#{key}" || value == "delivery_method:#{key}"
+    exact = options.find do |item|
+      key, label = yield(item)
+      value.casecmp?(key.to_s) || value.casecmp?(label.to_s) || value == "freight:#{key}" || value == "delivery_method:#{key}"
+    end
+    return exact if exact
+
+    cut = options.select { |item| value.casecmp?(yield(item).last.to_s.truncate(Starchat::Whatsapp::Providers::CatalogMessages::LIST_TITLE_LIMIT)) }
+    cut.first if cut.one?
   end
 
   def require_step!(*steps)

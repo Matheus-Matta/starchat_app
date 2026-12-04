@@ -92,13 +92,16 @@ class Catalog::CartService
     rank_by_conversation(candidates).first(MAX_SUGGESTIONS)
   end
 
-  def summary_text(header: I18n.t('catalog.cart.summary_header'))
-    lines = cart.items.map do |item|
-      I18n.t('catalog.cart.summary_line', quantity: item.quantity.to_s('F').delete_suffix('.0'), name: item.name,
-                                          total: Catalog.format_price(item.total))
+  # The customer reads it, so it is in the account's language whoever sends it.
+  def summary_text(header: nil)
+    I18n.with_locale(conversation.account.locale) do
+      lines = cart.items.map do |item|
+        I18n.t('catalog.cart.summary_line', quantity: item.quantity.to_s('F').delete_suffix('.0'), name: item.name,
+                                            total: Catalog.format_price(item.total))
+      end
+      [header || I18n.t('catalog.cart.summary_header'), *lines, *delivery_lines,
+       I18n.t('catalog.cart.summary_total', total: Catalog.format_price(cart.total)), payment_line].compact.join("\n")
     end
-    [header, *lines, *delivery_lines,
-     I18n.t('catalog.cart.summary_total', total: Catalog.format_price(cart.total)), payment_line].compact.join("\n")
   end
 
   private

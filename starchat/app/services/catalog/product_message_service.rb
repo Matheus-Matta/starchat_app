@@ -23,7 +23,7 @@ class Catalog::ProductMessageService
     content = I18n.with_locale(conversation.account.locale) { native ? intro : [intro, *variants.map { |variant| text_line(variant) }].join("\n") }
     conversation.messages.create!(
       message_type: :outgoing, account_id: conversation.account_id, inbox_id: conversation.inbox_id, sender: sender, content: content,
-      content_attributes: native ? { catalog_items: variants.map { |variant| item_attributes(variant) } } : {}
+      content_attributes: { catalog_generated: true, catalog_items: (variants.map { |variant| item_attributes(variant) } if native) }.compact
     )
   end
 
@@ -35,7 +35,7 @@ class Catalog::ProductMessageService
     conversation.messages.create!(
       message_type: :outgoing, account_id: conversation.account_id, inbox_id: conversation.inbox_id, sender: sender,
       content: text.presence || I18n.with_locale(conversation.account.locale) { I18n.t('catalog.whatsapp.catalog_body') },
-      content_attributes: { catalog_message: { thumbnail_sku: thumbnail&.sku }.compact }
+      content_attributes: { catalog_generated: true, catalog_message: { thumbnail_sku: thumbnail&.sku }.compact }
     )
   end
 
@@ -47,8 +47,8 @@ class Catalog::ProductMessageService
         conversation.messages.create!(
           message_type: :outgoing, account_id: conversation.account_id, inbox_id: conversation.inbox_id, sender: sender,
           content: text_line(variant).delete_prefix('• '),
-          content_attributes: { catalog_add: { variant_id: variant.id, button: I18n.t('catalog.whatsapp.add_button'),
-                                               image_url: image && Rails.application.routes.url_helpers.rails_blob_url(image) }.compact }
+          content_attributes: { catalog_generated: true, catalog_add: { variant_id: variant.id, button: I18n.t('catalog.whatsapp.add_button'),
+                                                                        image_url: image && Rails.application.routes.url_helpers.rails_blob_url(image) }.compact }
         )
       end.last
     end

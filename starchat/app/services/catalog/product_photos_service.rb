@@ -11,7 +11,7 @@ class Catalog::ProductPhotosService
 
     message = conversation.messages.new(
       message_type: :outgoing, account_id: conversation.account_id, inbox_id: conversation.inbox_id, sender: sender,
-      content: variant.display_name
+      content: variant.display_name, content_attributes: { catalog_generated: true }
     )
     photos.each do |photo|
       message.attachments.new(
