@@ -22,6 +22,7 @@ class Cosmos::Llm::AssistantChatService < Llm::BaseOpenAiService
   def generate_response(additional_message: nil, message_history: [], role: 'user')
     @messages += message_history
     @messages << { role: role, content: additional_message } if additional_message.present?
+    @messages.insert(-2, { role: 'user', content: Cosmos::CurrentTime.note(@assistant.config['timezone']) }) if @messages.size > 1
     request_chat_completion
   end
 

@@ -1,5 +1,8 @@
 class Cosmos::Conversation::ResponseSchedulerService
   MAX_ATTACHMENT_WAIT_SECONDS = 4
+  # A customer often writes a few messages in a row: the wait lets only the last one be answered,
+  # as the job skips a message that a newer one followed.
+  BURST_WAIT = 3.seconds
 
   def initialize(message:)
     @message = message
@@ -8,19 +11,10 @@ class Cosmos::Conversation::ResponseSchedulerService
   end
 
   def perform
-    wait_time = attachment_wait_time
-    return Cosmos::Conversation::ResponseBuilderJob.perform_later(*job_args) if wait_time.zero?
-
-    Cosmos::Conversation::ResponseBuilderJob.set(wait: wait_time).perform_later(*job_args)
+    Cosmos::Conversation::ResponseBuilderJob.set(wait: BURST_WAIT + attachment_wait_time).perform_later(@conversation, @assistant, @message.id)
   end
 
   private
-
-  def job_args
-    args = [@conversation, @assistant]
-    args << @message.id if cosmos_v2_enabled?
-    args
-  end
 
   def cosmos_v2_enabled?
     @conversation.account.feature_enabled?('cosmos_integration_v2')
@@ -28,11 +22,7 @@ class Cosmos::Conversation::ResponseSchedulerService
 
   def attachment_wait_time
     attachment_count = cosmos_v2_enabled? ? recent_attachment_count : @message.attachments.size
-    return 0.seconds if attachment_count.zero?
-
-    base_wait = 1.second
-    additional_wait = [attachment_count, MAX_ATTACHMENT_WAIT_SECONDS].min.seconds
-    base_wait + additional_wait
+    [attachment_count, MAX_ATTACHMENT_WAIT_SECONDS].min.seconds
   end
 
   def recent_attachment_count

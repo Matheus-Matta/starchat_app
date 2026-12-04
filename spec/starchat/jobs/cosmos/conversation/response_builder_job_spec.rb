@@ -56,6 +56,13 @@ RSpec.describe Cosmos::Conversation::ResponseBuilderJob, type: :job do
         expect(conversation.messages.last.content).to eq('Hey, welcome to Cosmos Specs')
       end
 
+      it 'answers only the last of the messages a customer sent in a row' do
+        create(:message, conversation: conversation, content: 'I want a sofa', message_type: :incoming)
+
+        expect { described_class.perform_now(conversation, assistant, responding_to_message.id) }.not_to(change { conversation.messages.count })
+        expect(Cosmos::Llm::AssistantChatService).not_to have_received(:new)
+      end
+
       it 'does not emit cosmos lifecycle events' do
         expect(Cosmos::ConversationEvents).not_to receive(:response_completed)
 

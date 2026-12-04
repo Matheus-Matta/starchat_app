@@ -10,30 +10,9 @@ If you believe the user's request is not within the scope of your role, you can 
 
 {% render 'citations', citation_enabled: citation_enabled %}
 
-{% render 'current_time', current_time: current_time %}
-
 {% render 'core_rules' %}
 
 {% render 'quick_replies' %}
-
-{% if conversation or contact or campaign.id %}
-# Current Context
-
-Here's the metadata we have about the current conversation and the contact associated with it:
-
-{% if conversation -%}
-{% render 'conversation', conversation: conversation %}
-{% endif -%}
-
-{% if contact -%}
-{% render 'contact', contact: contact %}
-{% endif -%}
-
-{% if campaign.id -%}
-{% render 'campaign', campaign: campaign %}
-{% endif -%}
-{% endif -%}
-
 
 {% if response_guidelines.size > 0 -%}
 # Response Guidelines
@@ -63,3 +42,23 @@ You have access to these tools:
 - {{ tool.id }}: {{ tool.description }}
 {% endfor %}
 {%- endif %}
+
+{% if conversation or contact or campaign.id %}
+# Current Context
+
+Here's the metadata we have about the current conversation and the contact associated with it:
+
+{% if conversation -%}
+{% render 'conversation', conversation: conversation %}
+{% endif -%}
+
+{% if contact -%}
+{% render 'contact', contact: contact %}
+{% endif -%}
+
+{% if campaign.id -%}
+{% render 'campaign', campaign: campaign %}
+{% endif -%}
+{% endif -%}
+
+{% render 'current_time' %}

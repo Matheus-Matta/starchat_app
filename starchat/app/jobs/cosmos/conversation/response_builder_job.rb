@@ -15,15 +15,14 @@ class Cosmos::Conversation::ResponseBuilderJob < ApplicationJob
     @conversation = conversation
     @inbox = conversation.inbox
     @assistant = assistant
-    @responding_to_message_id = responding_to_message_id if cosmos_v2_enabled?
+    @responding_to_message_id = responding_to_message_id
 
     return log_non_pending unless conversation_pending?
 
     Current.executed_by = @assistant
 
-    return generate_and_process_response unless cosmos_v2_enabled?
-
     return log_pre_generation_discard if newer_customer_message_arrived?
+    return generate_and_process_response unless cosmos_v2_enabled?
 
     generate_response_with_v2
   rescue ActiveStorage::FileNotFoundError

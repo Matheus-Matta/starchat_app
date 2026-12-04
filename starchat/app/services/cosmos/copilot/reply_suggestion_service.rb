@@ -5,6 +5,8 @@ class Cosmos::Copilot::ReplySuggestionService
   class GenerationError < StandardError; end
 
   TRACE_NAME = 'llm.cosmos.copilot'.freeze
+  # A draft answers the latest messages; the older ones only add tokens to every suggestion.
+  HISTORY_LIMIT = 30
 
   def initialize(assistant:, conversation_id:, user_id:, copilot_thread_id:)
     @assistant = assistant
@@ -52,7 +54,7 @@ class Cosmos::Copilot::ReplySuggestionService
   private
 
   def conversation_history(conversation)
-    history = Cosmos::Conversation::MessageHistoryBuilderService.new(conversation: conversation).perform
+    history = Cosmos::Conversation::MessageHistoryBuilderService.new(conversation: conversation, limit: HISTORY_LIMIT).perform
     history.pop while history.last&.dig(:content) == Cosmos::Conversation::MessageHistoryBuilderService::RESOLUTION_MARKER
     history
   end

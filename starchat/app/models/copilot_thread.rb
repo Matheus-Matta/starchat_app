@@ -20,6 +20,8 @@
 #  index_copilot_threads_on_user_id                    (user_id)
 #
 class CopilotThread < ApplicationRecord
+  HISTORY_LIMIT = 50
+
   belongs_to :user
   belongs_to :account
   belongs_to :assistant, class_name: 'Cosmos::Assistant'
@@ -45,10 +47,13 @@ class CopilotThread < ApplicationRecord
     }
   end
 
+  # The latest messages only: a supervision thread keeps every alert and grows for good.
   def previous_history
     copilot_messages
       .where(message_type: %w[user assistant])
-      .order(created_at: :asc)
+      .order(created_at: :desc)
+      .limit(HISTORY_LIMIT)
+      .reverse
       .map do |copilot_message|
         {
           content: copilot_message.message['content'],

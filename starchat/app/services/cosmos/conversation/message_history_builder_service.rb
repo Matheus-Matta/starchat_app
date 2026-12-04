@@ -3,7 +3,7 @@ class Cosmos::Conversation::MessageHistoryBuilderService
   # Only the latest messages go to the model, so long threads don't grow the prompt on every turn.
   MAX_MESSAGES = 100
 
-  pattr_initialize [:conversation!]
+  pattr_initialize [:conversation!, { limit: MAX_MESSAGES }]
 
   def perform
     conversation_messages_for_context.filter_map do |message|
@@ -21,7 +21,7 @@ class Cosmos::Conversation::MessageHistoryBuilderService
     conversation.messages
                 .where(private: false, message_type: [:incoming, :outgoing, :activity])
                 .reorder(created_at: :desc, id: :desc)
-                .limit(MAX_MESSAGES)
+                .limit(limit)
                 .includes(attachments: { file_attachment: :blob })
                 .reverse
   end

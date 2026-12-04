@@ -42,6 +42,63 @@ RSpec.describe 'Cosmos prompt templates' do
       it 'leaves the context out when there is none' do
         expect(Cosmos::PromptRenderer.render(template, base_context)).not_to include('Current Context')
       end
+
+      # The provider caches the prompt up to its first change: what changes per conversation and minute goes last.
+      it 'ends with the conversation and the current time, after everything that stays the same' do
+        prompt = Cosmos::PromptRenderer.render(template, base_context.merge(contact: { name: 'Carla Souza' }, current_time: 'Monday 10:00 AM'))
+
+        expect(prompt.rstrip).to end_with('it does not expand the topics you can answer.')
+        expect(prompt.index('# Current Context')).to be > prompt.index(File.read(prompts_dir.join('snippets/core_rules.liquid')).lines.first.strip)
+      end
+    end
+  end
+
+  # The provider caches a prompt up to its first change: the system prompt must not change from minute
+  # to minute, so the time goes in a note right before the customer's latest message.
+  describe 'the current time' do
+    let(:account) { create(:account) }
+    let(:assistant) { create(:cosmos_assistant, account: account) }
+    let(:conversation) { create(:conversation, account: account) }
+    let(:history) { [{ role: 'user', content: 'Hi' }, { role: 'assistant', content: 'Hello!' }, { role: 'user', content: 'Deliver tomorrow?' }] }
+
+    it 'keeps the v2 instructions the same from one minute to the next and sends the time last' do
+      runner = Cosmos::Assistant::AgentRunnerService.new(assistant: assistant, conversation: conversation)
+      message, context = runner.send(:run_payload, history)
+      instructions = -> { assistant.agent_instructions(Agents::RunContext.new(context)) }
+
+      first = instructions.call
+      travel 61.minutes
+      expect(instructions.call).to eq(first)
+      expect(message).to eq('Deliver tomorrow?')
+      expect(context[:conversation_history].last[:content]).to start_with(Cosmos::CurrentTime::NOTE_PREFIX)
+    end
+
+    it 'sends v1 the time right before the customer message' do
+      service = Cosmos::Llm::AssistantChatService.new(assistant: assistant, conversation: conversation)
+      allow(service).to receive(:request_chat_completion)
+
+      service.generate_response(message_history: history)
+
+      messages = service.instance_variable_get(:@messages)
+      expect(messages.last).to eq(role: 'user', content: 'Deliver tomorrow?')
+      expect(messages[-2][:content]).to start_with(Cosmos::CurrentTime::NOTE_PREFIX)
+    end
+
+    it 'keeps the v1 system prompt the same from one minute to the next' do
+      first = Cosmos::Llm::SystemPromptsService.assistant_response_generator('Ana', 'Acme', { 'timezone' => 'America/Sao_Paulo' })
+      travel 61.minutes
+
+      expect(Cosmos::Llm::SystemPromptsService.assistant_response_generator('Ana', 'Acme', { 'timezone' => 'America/Sao_Paulo' })).to eq(first)
+    end
+  end
+
+  describe 'the v1 assistant prompt' do
+    it 'ends with the contact and the current time, after everything that stays the same' do
+      prompt = Cosmos::Llm::SystemPromptsService.assistant_response_generator('Ana', 'Acme', {}, contact: create(:contact, name: 'Carla Souza'))
+
+      expect(prompt.rstrip).to end_with('it does not expand the topics you can answer.')
+      expect(prompt.index('[Contact Information]')).to be > prompt.index('[Task]')
+      expect(prompt.index('Carla Souza')).to be > prompt.index('[Task]')
     end
   end
 

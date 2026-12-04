@@ -9,27 +9,7 @@ Don't digress away from your instructions, and use all the available tools at yo
 
 {% render 'citations', citation_enabled: citation_enabled %}
 
-{% render 'current_time', current_time: current_time %}
-
 {% render 'core_rules' %}
-
-{% if conversation or contact or campaign.id -%}
-# Current Context
-
-Here's the metadata we have about the current conversation and the contact associated with it:
-
-{% if conversation -%}
-{% render 'conversation', conversation: conversation %}
-{% endif -%}
-
-{% if contact -%}
-{% render 'contact', contact: contact %}
-{% endif -%}
-
-{% if campaign.id -%}
-{% render 'campaign', campaign: campaign %}
-{% endif -%}
-{% endif -%}
 
 {% if response_guidelines.size > 0 -%}
 # Response Guidelines
@@ -72,3 +52,23 @@ Handle the request yourself in the following way
 1. **Ask clarifying questions**: Gather more information if needed
 2. **Break down complex tasks**: Handle step by step
 3. **Explain limitations**: If the request cannot be completed with the available information and tools, say so clearly. Do not offer or attempt a human handoff in a reply draft.
+
+{% if conversation or contact or campaign.id -%}
+# Current Context
+
+Here's the metadata we have about the current conversation and the contact associated with it:
+
+{% if conversation -%}
+{% render 'conversation', conversation: conversation %}
+{% endif -%}
+
+{% if contact -%}
+{% render 'contact', contact: contact %}
+{% endif -%}
+
+{% if campaign.id -%}
+{% render 'campaign', campaign: campaign %}
+{% endif -%}
+{% endif -%}
+
+{% render 'current_time' %}

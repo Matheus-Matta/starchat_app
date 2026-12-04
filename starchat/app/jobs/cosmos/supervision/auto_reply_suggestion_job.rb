@@ -3,8 +3,9 @@
 class Cosmos::Supervision::AutoReplySuggestionJob < ApplicationJob
   queue_as :default
 
-  # A customer often sends a few messages in a row: wait so only the last one gets a draft.
-  DEBOUNCE = 5.seconds
+  # A customer often sends a few messages in a row: wait so only the last one gets a draft,
+  # and none when the agent answers meanwhile.
+  DEBOUNCE = 15.seconds
 
   discard_on ActiveJob::DeserializationError
 
@@ -13,8 +14,13 @@ class Cosmos::Supervision::AutoReplySuggestionJob < ApplicationJob
     assistant = message.inbox.cosmos_assistant
     return unless suggestion_due?(message, conversation, assistant)
 
-    thread = message.account.copilot_threads.create!(
-      thread_type: :reply_suggestion, user: conversation.assignee, assistant: assistant, conversation: conversation,
+    threads = message.account.copilot_threads.type_reply_suggestion
+    # Only the draft for the latest message matters: the earlier finished ones of the conversation go.
+    # One still being written is left to its job, which needs it, and goes with the next draft.
+    threads.where(user_id: conversation.assignee_id, conversation: conversation)
+           .where(id: CopilotMessage.assistant.select(:copilot_thread_id)).destroy_all
+    thread = threads.create!(
+      user: conversation.assignee, assistant: assistant, conversation: conversation,
       title: I18n.with_locale(message.account.locale) { I18n.t('cosmos.supervision.reply_suggestion_title') }
     )
     Cosmos::Copilot::ReplySuggestionJob.perform_later(assistant: assistant, conversation_id: conversation.display_id,
@@ -26,6 +32,8 @@ class Cosmos::Supervision::AutoReplySuggestionJob < ApplicationJob
   def suggestion_due?(message, conversation, assistant)
     return false unless assistant&.auto_reply_suggestion_enabled?
     return false unless conversation.open? && conversation.assignee.present?
+    # A draft nobody sees in time is a wasted credit.
+    return false unless OnlineStatusTracker.get_presence(message.account_id, 'User', conversation.assignee_id)
     # Each draft uses a Cosmos response credit.
     return false unless message.inbox.cosmos_active?
 

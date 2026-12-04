@@ -12,6 +12,7 @@ RSpec.describe Cosmos::Supervision::AutoReplySuggestionJob, type: :job do
     create(:cosmos_inbox, cosmos_assistant: assistant, inbox: inbox)
     # Cosmos answered first and handed the conversation to an agent.
     conversation.update!(status: :open)
+    OnlineStatusTracker.update_presence(account.id, 'User', agent.id)
     message
   end
 

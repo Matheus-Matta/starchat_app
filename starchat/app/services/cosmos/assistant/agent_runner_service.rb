@@ -67,10 +67,12 @@ class Cosmos::Assistant::AgentRunnerService
       }
     end
 
+    state = build_state
     {
       session_id: "#{@assistant.account_id}_#{@conversation&.display_id}",
-      conversation_history: conversation_history,
-      state: build_state
+      # The time comes last, so the instructions and the history before it are cached from turn to turn.
+      conversation_history: conversation_history + [{ role: :user, content: Cosmos::CurrentTime.note(state[:timezone]) }],
+      state: state
     }
   end
 

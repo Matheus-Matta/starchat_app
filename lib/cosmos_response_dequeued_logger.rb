@@ -3,7 +3,7 @@ class CosmosResponseDequeuedLogger
   JOB_CLASS = 'Cosmos::Conversation::ResponseBuilderJob'.freeze
 
   def call(_worker, job, queue)
-    log_dequeued(job, queue) if cosmos_v2_response_job?(job)
+    log_dequeued(job, queue) if cosmos_response_job_with_message?(job)
     yield
   end
 
@@ -18,7 +18,8 @@ class CosmosResponseDequeuedLogger
     )
   end
 
-  def cosmos_v2_response_job?(job)
+  # Every scheduled response job carries the message it answers, in v1 and v2 alike.
+  def cosmos_response_job_with_message?(job)
     return false unless job['wrapped'] == JOB_CLASS
 
     !job.dig('args', 0, 'arguments', 2).nil?
