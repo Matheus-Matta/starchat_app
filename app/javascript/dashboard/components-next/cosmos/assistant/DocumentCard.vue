@@ -4,6 +4,7 @@ import { useToggle } from '@vueuse/core';
 import { useI18n } from 'vue-i18n';
 import { dynamicTime } from 'shared/helpers/timeHelper';
 import { usePolicy } from 'dashboard/composables/usePolicy';
+import { useExactTimestamp } from 'shared/composables/useExactTimestamp';
 import {
   isSafeHttpLink,
   formatDocumentLink,
@@ -98,6 +99,8 @@ const modelValue = computed({
   get: () => props.isSelected,
   set: () => emit('select', props.id),
 });
+
+const exactTimestamp = useExactTimestamp();
 
 const isPdf = computed(() => props.pdfDocument);
 const hasSafeLink = computed(() => isSafeHttpLink(props.externalLink));
@@ -244,7 +247,14 @@ const handleRetry = () => {
         :show-retry="canSync && isRetryableSync"
         @retry="handleRetry"
       />
-      <div v-else class="text-sm shrink-0 text-n-slate-11 line-clamp-1">
+      <div
+        v-else
+        v-tooltip.top="{
+          content: exactTimestamp(createdAt),
+          delay: { show: 500, hide: 0 },
+        }"
+        class="text-sm shrink-0 text-n-slate-11 line-clamp-1"
+      >
         {{ createdAtLabel }}
       </div>
     </div>

@@ -146,6 +146,7 @@
         "SUBTITLE": "Inicie uma campanha do WhatsApp para atingir seus clientes diretamente. Envie ofertas ou faça anúncios facilmente. Clique em \"Criar campanha\" para começar."
       },
       "CARD": {
+        "ANALYTICS": "Ver métricas",
         "STATUS": {
           "PROCESSING": "Processando",
           "COMPLETED": "Concluído",
@@ -154,8 +155,7 @@
         "CAMPAIGN_DETAILS": {
           "SENT_FROM": "Enviado de",
           "ON": "ativado"
-        },
-        "ANALYTICS": "Ver métricas"
+        }
       },
       "CREATE": {
         "TITLE": "Criar campanha do WhatsApp",

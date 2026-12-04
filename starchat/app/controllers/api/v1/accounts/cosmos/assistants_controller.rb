@@ -31,7 +31,7 @@ class Api::V1::Accounts::Cosmos::AssistantsController < Api::V1::Accounts::BaseC
     response = if Current.account.feature_enabled?('cosmos_integration_v2')
                  Cosmos::Assistant::AgentRunnerService.new(
                    assistant: @assistant,
-                   source: 'playground'
+                   run_options: Cosmos::Assistant::AgentRunnerService::RunOptions.new(source: 'playground')
                  ).generate_response(message_history: agent_runner_message_history)
                else
                  Cosmos::Llm::AssistantChatService.new(assistant: @assistant).generate_response(

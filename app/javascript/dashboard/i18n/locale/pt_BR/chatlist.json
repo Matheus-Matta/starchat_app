@@ -46,7 +46,6 @@
     },
     "CHAT_TIME_STAMP": {
       "CREATED": {
-        "LATEST": "Criado",
         "OLDEST": "Criado em:"
       },
       "LAST_ACTIVITY": {

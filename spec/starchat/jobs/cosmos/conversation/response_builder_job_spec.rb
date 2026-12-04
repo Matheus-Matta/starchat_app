@@ -129,7 +129,9 @@ RSpec.describe Cosmos::Conversation::ResponseBuilderJob, type: :job do
           expect(Cosmos::Assistant::AgentRunnerService).to receive(:new).with(
             assistant: assistant,
             conversation: conversation,
-            responding_to_message_id: responding_to_message.id
+            run_options: Cosmos::Assistant::AgentRunnerService::RunOptions.new(
+              responding_to_message_id: responding_to_message.id
+            )
           )
 
           described_class.perform_now(conversation, assistant, responding_to_message.id)

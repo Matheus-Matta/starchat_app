@@ -17,6 +17,7 @@ import {
 import { computed, onMounted, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRoute, useRouter } from 'vue-router';
+import { FEATURE_FLAGS } from 'dashboard/featureFlags';
 
 const getters = useStoreGetters();
 const store = useStore();
@@ -25,6 +26,13 @@ const records = computed(() => getters['auditlogs/getAuditLogs'].value);
 const uiFlags = computed(() => getters['auditlogs/getUIFlags'].value);
 const meta = computed(() => getters['auditlogs/getMeta'].value);
 const agentList = computed(() => getters['agents/getAgents'].value);
+// Without the full-IP feature the API masks the address and sends the resolved location instead.
+const showsRawIpAddress = computed(() =>
+  getters['accounts/isFeatureEnabledonAccount'].value(
+    getters.getCurrentAccountId.value,
+    FEATURE_FLAGS.AUDIT_LOG_IP_ADDRESS
+  )
+);
 
 const { t } = useI18n();
 const route = useRoute();
@@ -81,7 +89,9 @@ const tableHeaders = computed(() => {
   return [
     t('AUDIT_LOGS.LIST.TABLE_HEADER.ACTIVITY'),
     t('AUDIT_LOGS.LIST.TABLE_HEADER.TIME'),
-    t('AUDIT_LOGS.LIST.TABLE_HEADER.IP_ADDRESS'),
+    showsRawIpAddress.value
+      ? t('AUDIT_LOGS.LIST.TABLE_HEADER.IP_ADDRESS')
+      : t('AUDIT_LOGS.LIST.TABLE_HEADER.LOCATION'),
   ];
 });
 </script>
@@ -131,7 +141,7 @@ const tableHeaders = computed(() => {
                 }}
               </td>
               <td class="py-4 w-[8.75rem]">
-                {{ auditLogItem.remote_address }}
+                {{ auditLogItem.location || auditLogItem.remote_address }}
               </td>
             </tr>
           </tbody>

@@ -122,7 +122,6 @@ onMounted(() => {
           :http-method="tool.http_method"
           :auth-type="tool.auth_type"
           :param-schema="tool.param_schema"
-          :enabled="tool.enabled"
           :created-at="tool.created_at"
           :updated-at="tool.updated_at"
           @action="handleAction"

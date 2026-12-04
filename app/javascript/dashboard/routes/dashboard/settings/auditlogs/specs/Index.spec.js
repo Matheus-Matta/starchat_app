@@ -74,6 +74,8 @@ function mountIndex(records = []) {
       { id: 1, name: 'Ana Silva' },
       { id: 2, name: 'Carlos Souza' },
     ]),
+    'accounts/isFeatureEnabledonAccount': computed(() => () => true),
+    getCurrentAccountId: computed(() => 1),
   };
 
   useStore.mockReturnValue(store);
@@ -229,6 +231,8 @@ describe('AuditLog Index.vue', () => {
         'auditlogs/getUIFlags': computed(() => ({ fetchingList: true })),
         'auditlogs/getMeta': computed(() => ({ currentPage: 1, totalEntries: 0, perPage: 25 })),
         'agents/getAgents': computed(() => []),
+        'accounts/isFeatureEnabledonAccount': computed(() => () => true),
+        getCurrentAccountId: computed(() => 1),
       };
       useStore.mockReturnValue(store);
       useStoreGetters.mockReturnValue(getters);
@@ -262,6 +266,8 @@ describe('AuditLog Index.vue', () => {
         'auditlogs/getUIFlags': computed(() => ({ fetchingList: false })),
         'auditlogs/getMeta': computed(() => ({ currentPage: 1, totalEntries: 0, perPage: 25 })),
         'agents/getAgents': computed(() => []),
+        'accounts/isFeatureEnabledonAccount': computed(() => () => true),
+        getCurrentAccountId: computed(() => 1),
       };
       useStore.mockReturnValue(store);
       useStoreGetters.mockReturnValue(getters);

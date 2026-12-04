@@ -1,39 +1,32 @@
 {
   "CONTACT_PANEL": {
-    "IDENTIFIER": "Identifier",
     "NOT_AVAILABLE": "Not Available",
-    "NEW_MESSAGE": "New message",
-    "CALL_UNDER_DEVELOPMENT": "Calling is under development",
-    "SEND_TRANSCRIPT": "Send Transcript",
-    "VIEW_PROFILE": "View Profile",
-    "MUTED_SUCCESS": "This contact is blocked successfully. You will not be notified of any future conversations.",
-    "LOCATION": "Location",
+    "EMAIL_ADDRESS": "Email Address",
     "PHONE_NUMBER": "Phone number",
-    "IP_ADDRESS": "IP Address",
-    "BROWSER": "Browser",
+    "WHATSAPP_USERNAME": "WhatsApp username",
+    "IDENTIFIER": "Identifier",
     "COPY_SUCCESSFUL": "Copied to clipboard successfully",
     "COMPANY": "Company",
+    "LOCATION": "Location",
+    "BROWSER_LANGUAGE": "Browser Language",
+    "CONVERSATION_TITLE": "Conversation Details",
+    "VIEW_PROFILE": "View Profile",
+    "BROWSER": "Browser",
+    "OS": "Operating System",
+    "INITIATED_FROM": "Initiated from",
+    "INITIATED_AT": "Initiated at",
+    "IP_ADDRESS": "IP Address",
+    "CREATED_AT_LABEL": "Created",
+    "NEW_MESSAGE": "New message",
+    "CALL": "Call",
     "VOICE_INBOX_PICKER": {
       "TITLE": "Choose a voice inbox"
     },
-    "UNMUTED_SUCCESS": "This contact is unblocked successfully.",
-    "INITIATED_AT": "Initiated at",
-    "PROTOCOL": "Protocol",
-    "UNMUTE_CONTACT": "Unblock Contact",
-    "SIDEBAR_SECTIONS": {
-      "CONTACT_LABELS": "Contact Labels",
-      "NO_RECORDS_FOUND": "No attributes found",
-      "CUSTOM_ATTRIBUTES": "Custom Attributes",
-      "PREVIOUS_CONVERSATIONS": "Previous Conversations"
-    },
-    "MERGE_CONTACT": "Merge contact",
-    "EMAIL_ADDRESS": "Email Address",
     "CONVERSATIONS": {
+      "NO_RECORDS_FOUND": "There are no previous conversations associated to this contact.",
       "TITLE": "Previous Conversations",
-      "NO_RECORDS_FOUND": "There are no previous conversations associated to this contact."
+      "VIEW_ALL": "View all conversations"
     },
-    "OS": "Operating System",
-    "CONTACT_ACTIONS": "Contact actions",
     "LABELS": {
       "CONTACT": {
         "ERROR": "Couldn't update labels",
@@ -50,13 +43,22 @@
         "TITLE": "Conversation Labels"
       }
     },
-    "CALL": "Call",
-    "BROWSER_LANGUAGE": "Browser Language",
-    "EDIT_LABEL": "Edit",
-    "CONVERSATION_TITLE": "Conversation Details",
-    "INITIATED_FROM": "Initiated from",
+    "MERGE_CONTACT": "Merge contact",
+    "CONTACT_ACTIONS": "Contact actions",
     "MUTE_CONTACT": "Block Contact",
-    "CREATED_AT_LABEL": "Created"
+    "UNMUTE_CONTACT": "Unblock Contact",
+    "MUTED_SUCCESS": "This contact is blocked successfully. You will not be notified of any future conversations.",
+    "UNMUTED_SUCCESS": "This contact is unblocked successfully.",
+    "SEND_TRANSCRIPT": "Send Transcript",
+    "EDIT_LABEL": "Edit",
+    "SIDEBAR_SECTIONS": {
+      "CONTACT_LABELS": "Contact Labels",
+      "NO_RECORDS_FOUND": "No attributes found",
+      "CUSTOM_ATTRIBUTES": "Custom Attributes",
+      "PREVIOUS_CONVERSATIONS": "Previous Conversations"
+    },
+    "CALL_UNDER_DEVELOPMENT": "Calling is under development",
+    "PROTOCOL": "Protocol"
   },
   "EDIT_CONTACT": {
     "TITLE": "Edit contact",
@@ -416,10 +418,8 @@
       "COMPANY": "Company"
     },
     "CARD": {
-      "DELETE_CONTACT": {
-        "BUTTON": "Delete now",
-        "MESSAGE": "This action is permanent and irreversible."
-      },
+      "OF": "of",
+      "VIEW_DETAILS": "View details",
       "EDIT_DETAILS_FORM": {
         "TITLE": "Edit contact details",
         "FORM": {
@@ -461,28 +461,33 @@
         "UPDATE_BUTTON": "Update contact",
         "SUCCESS_MESSAGE": "Contact updated successfully"
       },
-      "VIEW_DETAILS": "View details",
       "SOCIAL_MEDIA": {
         "TITLE": "Edit social links",
         "FORM": {
-          "LINKEDIN": {
-            "PLACEHOLDER": "Add LinkedIn"
+          "FACEBOOK": {
+            "PLACEHOLDER": "Add Facebook"
           },
           "GITHUB": {
             "PLACEHOLDER": "Add Github"
           },
-          "TWITTER": {
-            "PLACEHOLDER": "Add Twitter"
-          },
           "INSTAGRAM": {
             "PLACEHOLDER": "Add Instagram"
           },
-          "FACEBOOK": {
-            "PLACEHOLDER": "Add Facebook"
+          "WHATSAPP": {
+            "PLACEHOLDER": "Add WhatsApp"
+          },
+          "LINKEDIN": {
+            "PLACEHOLDER": "Add LinkedIn"
+          },
+          "TWITTER": {
+            "PLACEHOLDER": "Add Twitter"
           }
         }
       },
-      "OF": "of"
+      "DELETE_CONTACT": {
+        "BUTTON": "Delete now",
+        "MESSAGE": "This action is permanent and irreversible."
+      }
     },
     "DETAILS": {
       "DELETE_CONTACT": "Delete contact",

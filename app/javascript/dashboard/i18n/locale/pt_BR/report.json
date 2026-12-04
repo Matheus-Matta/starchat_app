@@ -1,20 +1,56 @@
 {
   "REPORT": {
     "HEADER": "Conversas",
-    "STATUS_REPORTS_HEADER": "Transições de Status",
     "LOADING_CHART": "Carregando dados do gráfico...",
     "NO_ENOUGH_DATA": "Não existem dados suficientes para gerar o relatório. Tente novamente mais tarde.",
-    "DOWNLOAD_AGENT_REPORTS": "Baixar relatórios de agentes",
-    "DOWNLOAD_FORMAT": {
-      "CSV": "CSV",
-      "XLS": "Excel"
-    },
+    "DOWNLOAD_CONVERSATION_REPORTS": "Baixar relatórios de conversas",
     "DATA_FETCHING_FAILED": "Falha ao buscar dados, tente novamente mais tarde.",
     "SUMMARY_FETCHING_FAILED": "Não foi possível obter o resumo. Tente novamente mais tarde.",
     "METRICS": {
       "CONVERSATIONS": {
         "NAME": "Conversas",
         "DESC": "( Total )"
+      },
+      "INCOMING_MESSAGES": {
+        "NAME": "Mensagens Recebidas",
+        "DESC": "( Total )"
+      },
+      "OUTGOING_MESSAGES": {
+        "NAME": "Mensagens enviadas",
+        "DESC": "( Total )"
+      },
+      "FIRST_RESPONSE_TIME": {
+        "NAME": "Tempo de Primeira Resposta",
+        "DESC": "(Média)",
+        "INFO_TEXT": "Número total de conversas utilizadas para computação:",
+        "TOOLTIP_DESCRIPTION": "Com base em {count} conversa | Com base em {count} conversas",
+        "TOOLTIP_TEXT": "O Tempo de Primeira Resposta é de {metricValue} (com base em {conversationCount} conversas)"
+      },
+      "RESOLUTION_TIME": {
+        "NAME": "Tempo de Resolução",
+        "DESC": "(Média)",
+        "INFO_TEXT": "Número total de conversas utilizadas para computação:",
+        "TOOLTIP_DESCRIPTION": "Com base em {count} conversa | Com base em {count} conversas",
+        "TOOLTIP_TEXT": "O Tempo de Resolução é de {metricValue} (com base em {conversationCount} conversas)"
+      },
+      "RESOLUTION_COUNT": {
+        "NAME": "Contagem de Resolução",
+        "DESC": "( Total )"
+      },
+      "BOT_RESOLUTION_COUNT": {
+        "NAME": "Contagem de Resolução",
+        "DESC": "( Total )"
+      },
+      "BOT_HANDOFF_COUNT": {
+        "NAME": "Contagem de transferências",
+        "DESC": "( Total )"
+      },
+      "REPLY_TIME": {
+        "NAME": "Tempo de espera do cliente",
+        "TOOLTIP_LABEL": "Tempo de espera",
+        "TOOLTIP_DESCRIPTION": "Com base em {count} resposta | Com base em {count} respostas",
+        "TOOLTIP_TEXT": "O Tempo de Espera é {metricValue} (com base em {conversationCount} respostas)",
+        "DESC": ""
       },
       "UNIQUE_CONTACTS": {
         "NAME": "Contatos Únicos",
@@ -39,47 +75,6 @@
       "ATTENDANCES": {
         "NAME": "Atendimentos",
         "DESC": "( Total )"
-      },
-      "INCOMING_MESSAGES": {
-        "NAME": "Mensagens Recebidas",
-        "DESC": "( Total )"
-      },
-      "OUTGOING_MESSAGES": {
-        "NAME": "Mensagens enviadas",
-        "DESC": "( Total )"
-      },
-      "FIRST_RESPONSE_TIME": {
-        "NAME": "Tempo de Primeira Resposta",
-        "DESC": "(Média)",
-        "INFO_TEXT": "Número total de conversas utilizadas para computação:",
-        "TOOLTIP_TEXT": "O Tempo de Primeira Resposta é de {metricValue} (com base em {conversationCount} conversas)",
-        "TOOLTIP_DESCRIPTION": "Com base em {count} conversa | Com base em {count} conversas"
-      },
-      "RESOLUTION_TIME": {
-        "NAME": "Tempo de Resolução",
-        "DESC": "(Média)",
-        "INFO_TEXT": "Número total de conversas utilizadas para computação:",
-        "TOOLTIP_TEXT": "O Tempo de Resolução é de {metricValue} (com base em {conversationCount} conversas)",
-        "TOOLTIP_DESCRIPTION": "Com base em {count} conversa | Com base em {count} conversas"
-      },
-      "RESOLUTION_COUNT": {
-        "NAME": "Contagem de Resolução",
-        "DESC": "( Total )"
-      },
-      "BOT_RESOLUTION_COUNT": {
-        "NAME": "Contagem de Resolução",
-        "DESC": "( Total )"
-      },
-      "BOT_HANDOFF_COUNT": {
-        "NAME": "Contagem de transferências",
-        "DESC": "( Total )"
-      },
-      "REPLY_TIME": {
-        "NAME": "Tempo de espera do cliente",
-        "TOOLTIP_TEXT": "O Tempo de Espera é {metricValue} (com base em {conversationCount} respostas)",
-        "DESC": "",
-        "TOOLTIP_LABEL": "Tempo de espera",
-        "TOOLTIP_DESCRIPTION": "Com base em {count} resposta | Com base em {count} respostas"
       }
     },
     "DATE_RANGE_OPTIONS": {
@@ -97,22 +92,8 @@
       "CONFIRM": "Aplicar",
       "PLACEHOLDER": "Selecionar intervalo de datas"
     },
-    "FILTERS": {
-      "DIMENSION_LABEL": "Filtrar por",
-      "STATUS_LABEL": "Status",
-      "ALL_TEAMS": "Todas as equipes",
-      "ALL_AGENTS": "Todos os agentes",
-      "ALL_INBOXES": "Todas as caixas de entrada",
-      "ALL_STATUSES": "Todos os status",
-      "STATUS_OPEN": "Aberta",
-      "STATUS_RESOLVED": "Resolvida",
-      "STATUS_PENDING": "Pendente",
-      "STATUS_SNOOZED": "Adiada"
-    },
     "GROUP_BY_FILTER_DROPDOWN_LABEL": "Agrupar por",
     "DURATION_FILTER_LABEL": "Duração",
-    "DATE_RANGE": "Período",
-    "GROUP_BY": "Agrupar por",
     "GROUPING_OPTIONS": {
       "DAY": "Dia",
       "WEEK": "Semana",
@@ -191,7 +172,26 @@
       "RESULTS": "Exibindo {start} — {end} de {total} resultados",
       "PER_PAGE_TEMPLATE": "{size} / página"
     },
-    "DOWNLOAD_CONVERSATION_REPORTS": "Baixar relatórios de conversas"
+    "STATUS_REPORTS_HEADER": "Transições de Status",
+    "DOWNLOAD_AGENT_REPORTS": "Baixar relatórios de agentes",
+    "DOWNLOAD_FORMAT": {
+      "CSV": "CSV",
+      "XLS": "Excel"
+    },
+    "FILTERS": {
+      "DIMENSION_LABEL": "Filtrar por",
+      "STATUS_LABEL": "Status",
+      "ALL_TEAMS": "Todas as equipes",
+      "ALL_AGENTS": "Todos os agentes",
+      "ALL_INBOXES": "Todas as caixas de entrada",
+      "ALL_STATUSES": "Todos os status",
+      "STATUS_OPEN": "Aberta",
+      "STATUS_RESOLVED": "Resolvida",
+      "STATUS_PENDING": "Pendente",
+      "STATUS_SNOOZED": "Adiada"
+    },
+    "DATE_RANGE": "Período",
+    "GROUP_BY": "Agrupar por"
   },
   "AGENT_REPORTS": {
     "HEADER": "Visão Geral de Agentes",
@@ -590,6 +590,7 @@
   "OVERVIEW_REPORTS": {
     "HEADER": "Visão geral",
     "LIVE": "Em tempo real",
+    "HEATMAP_ARIA_LABEL": "{metric} por dia e hora",
     "ACCOUNT_CONVERSATIONS": {
       "HEADER": "Conversas Abertas",
       "LOADING_MESSAGE": "Carregando métricas de conversa...",
@@ -640,8 +641,7 @@
       "ONLINE": "Disponível",
       "BUSY": "Ocupado",
       "OFFLINE": "Desconectado"
-    },
-    "HEATMAP_ARIA_LABEL": "{metric} por dia e hora"
+    }
   },
   "DAYS_OF_WEEK": {
     "SUNDAY": "Domingo",

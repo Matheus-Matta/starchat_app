@@ -3,9 +3,12 @@
     "HEADER": "Macros",
     "DESCRIPTION": "A macro is a set of saved actions that help customer service agents easily complete tasks. The agents can define a set of actions like tagging a conversation with a label, sending an email transcript, updating a custom attribute, etc., and they can run these actions in a single click.",
     "LEARN_MORE": "Learn more about macros",
+    "COUNT": "{n} macro | {n} macros",
     "HEADER_BTN_TXT": "Add a new macro",
     "HEADER_BTN_TXT_SAVE": "Save macro",
     "LOADING": "Fetching macros",
+    "SEARCH_PLACEHOLDER": "Search macros...",
+    "NO_RESULTS": "No macros found matching your search",
     "ERROR": "Something went wrong. Please try again",
     "ORDER_INFO": "Macros will run in the order you add your actions. You can rearrange them by dragging them by the handle beside each node.",
     "ADD": {
@@ -25,14 +28,14 @@
       }
     },
     "LIST": {
-      "404": "No macros found",
       "TABLE_HEADER": {
         "NAME": "Name",
         "CREATED BY": "Created by",
         "LAST_UPDATED_BY": "Last updated by",
         "VISIBILITY": "Visibility",
         "ACTIONS": "Actions"
-      }
+      },
+      "404": "No macros found"
     },
     "DELETE": {
       "TOOLTIP": "Delete macro",
@@ -45,6 +48,9 @@
         "SUCCESS_MESSAGE": "Macro deleted successfully",
         "ERROR_MESSAGE": "There was an error deleting the macro. Please try again later"
       }
+    },
+    "VIEW": {
+      "TOOLTIP": "View macro"
     },
     "EDIT": {
       "TOOLTIP": "Edit macro",
@@ -89,21 +95,22 @@
       "ATLEAST_ONE_ACTION_REQUIRED": "At least one action is required"
     },
     "ACTIONS": {
-      "ASSIGN_TEAM": "Assign a Team",
+      "ASSIGN_TEAM": "გუნდის მინიჭება",
       "ASSIGN_AGENT": "Assign an Agent",
-      "ADD_LABEL": "Add a Label",
-      "REMOVE_LABEL": "Remove a Label",
+      "ADD_LABEL": "იარლიყის დამატება",
+      "REMOVE_LABEL": "იარლიყის მოცილება",
+      "REMOVE_ASSIGNED_AGENT": "Remove Assigned Agent",
       "REMOVE_ASSIGNED_TEAM": "Remove Assigned Team",
-      "SEND_EMAIL_TRANSCRIPT": "Send an Email Transcript",
-      "MUTE_CONVERSATION": "Mute Conversation",
+      "SEND_EMAIL_TRANSCRIPT": "საუბრის ჩანაწერის გაგზავნა ელფოსტით",
+      "MUTE_CONVERSATION": "საუბრის დადუმება",
       "SNOOZE_CONVERSATION": "Snooze Conversation",
       "RESOLVE_CONVERSATION": "Resolve Conversation",
-      "SEND_ATTACHMENT": "Send Attachment",
-      "SEND_MESSAGE": "Send a Message",
+      "CHANGE_STATUS": "Change Status",
+      "SEND_ATTACHMENT": "მიბმული ფაილის გაგზავნა",
+      "SEND_MESSAGE": "შეტყობინების გაგზავნა",
       "CHANGE_PRIORITY": "Change Priority",
       "ADD_PRIVATE_NOTE": "Add a Private Note",
-      "SEND_WEBHOOK_EVENT": "Send Webhook Event",
-      "REMOVE_ASSIGNED_AGENT": "Remove Assigned Agent"
+      "SEND_WEBHOOK_EVENT": "Webhook-ის ივენთის გაგზავნა"
     },
     "PRIORITY_TYPES": {
       "NONE": "None",
@@ -111,12 +118,6 @@
       "MEDIUM": "Medium",
       "HIGH": "High",
       "URGENT": "Urgent"
-    },
-    "COUNT": "{n} macro | {n} macros",
-    "SEARCH_PLACEHOLDER": "Search macros...",
-    "NO_RESULTS": "No macros found matching your search",
-    "VIEW": {
-      "TOOLTIP": "View macro"
     }
   }
 }

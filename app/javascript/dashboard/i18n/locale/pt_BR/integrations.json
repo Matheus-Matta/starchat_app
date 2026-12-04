@@ -12,9 +12,14 @@
         "PLACEHOLDER": "sua-loja.myshopify.com",
         "HELP": "Insira a URL meushopify.com da sua loja Shopify",
         "CANCEL": "Cancelar",
-        "SUBMIT": "Conectar Loja"
+        "SUBMIT": "Conectar Loja",
+        "INVALID_URL": "Informe uma URL válida da loja Shopify (ex.: sua-loja.myshopify.com)"
       },
-      "ERROR": "Ocorreu um erro ao tentar conectar com o Shopify. Por favor, tente novamente ou entre em contato com o suporte se o problema persistir."
+      "ERROR": "Ocorreu um erro ao tentar conectar com o Shopify. Por favor, tente novamente ou entre em contato com o suporte se o problema persistir.",
+      "HELP_TEXT": {
+        "TITLE": "Como usar a integração com a Shopify?",
+        "BODY": "Com esta integração, sua loja Shopify ***{storeDomain}*** fica conectada ao seu workspace do Starchats. Veja o que você pode fazer:\n\n**Acompanhar pedidos nas conversas:** ao abrir uma conversa, a barra lateral da Shopify mostra automaticamente os pedidos recentes do cliente com base no e-mail dele. Sua equipe tem o contexto na hora, sem trocar de aba.\n\n**Ver os detalhes do pedido:** veja o status do pedido, o status de entrega e o valor total direto no painel da conversa."
+      }
     },
     "HEADER": "Integrações",
     "DESCRIPTION": "Starchats se integra com várias ferramentas e serviços para melhorar a eficiência de seu time. Explore a lista abaixo para configurar seus aplicativos favoritos.",
@@ -136,7 +141,23 @@
       "HELP_TEXT": {
         "TITLE": "Usando a integração com Slack",
         "BODY": "Com essa integração, todas as suas conversas recebidas serão sincronizadas com o canal ***{selectedChannelName}*** em seu espaço de trabalho Slack. Você pode gerenciar todas as suas conversas com clientes diretamente no canal e nunca perder uma mensagem.\n\nAqui estão os principais recursos da integração:\n\n**Responda a conversas de dentro do Slack:** Para responder a uma conversa no canal ***{selectedChannelName}*** Slack, simplesmente digite a sua mensagem e envie-a como um tópico. Isso criará uma resposta ao cliente por meio do Starchats. Simples assim!\n\n **Crie notas privadas:** Se você quiser criar notas privadas em vez de respostas, inicie sua mensagem com ***`nota:`***. Isso garante que sua mensagem seja privada e não seja visível para o cliente.\n\n**Associar um perfil de agente:** Se a pessoa que respondeu no Slack tem um perfil de agente no Starchats sob o mesmo e-mail, as respostas serão associadas automaticamente com esse perfil de agente. Isso significa que você pode facilmente controlar quem disse o quê e quando. Por outro lado, quando o respondente não tiver um perfil de agente associado, as respostas aparecerão do perfil do bot para o cliente.",
+        "BODY_ALERT": "Com esta integração, todas as suas conversas recebidas serão sincronizadas com o canal ***{selectedChannelName}*** no seu workspace do Slack, para que seu time possa atendê-las assim que chegarem.\n\nEsta integração está configurada como **Somente alertas**, o que significa que a thread do Slack é um espaço seguro para discussões internas. Tudo o que seu time publicar nela permanecerá no Slack e nunca será enviado ao cliente.\n\n**Responda ao cliente pelo Starchats:** Abra a conversa pelo link compartilhado na thread e responda pelo painel do Starchats. As respostas e notas privadas adicionadas no Starchats continuarão aparecendo na thread do Slack, mantendo todos informados.",
         "SELECTED": "selecionar"
+      },
+      "MESSAGE_MODE": {
+        "TITLE": "Comportamento da thread do Slack",
+        "DESCRIPTION": "Decida se as respostas na thread do Slack serão enviadas ao cliente ou permanecerão internas.",
+        "OPTIONS": {
+          "TWO_WAY": {
+            "LABEL": "Sincronização bidirecional",
+            "DESCRIPTION": "As respostas na thread do Slack são enviadas ao cliente. Inicie uma mensagem com note: para mantê-la interna."
+          },
+          "ALERT": {
+            "LABEL": "Somente alertas",
+            "DESCRIPTION": "As conversas são publicadas no Slack apenas para discussão interna. Nada na thread é enviado ao cliente."
+          }
+        },
+        "UPDATE_SUCCESS": "O comportamento da thread do Slack foi atualizado com sucesso"
       },
       "SELECT_CHANNEL": {
         "OPTION_LABEL": "Selecione um canal",
@@ -420,34 +441,37 @@
       "RANGES": {
         "LAST_DAYS": "Últimos {count} dias",
         "THIS_MONTH": "Este mês",
-        "LAST_MONTH": "Último mês"
+        "LAST_MONTH": "Último mês",
+        "INSUFFICIENT_HISTORY": "Ainda não há histórico suficiente nos relatórios",
+        "THIS_WEEK": "Esta semana",
+        "LAST_WEEK": "Semana passada"
       },
       "METRICS": {
         "HANDLED": {
           "LABEL": "Conversas atendidas",
-          "HINT": "Conversas distintas em que este assistente respondeu."
+          "HINT": "Conversas em que o Cosmos respondeu ao cliente ou transferiu a conversa para o seu time."
         },
         "AUTO_RESOLUTION": {
           "LABEL": "Taxa de resolução automática",
-          "HINT": "Percentual de conversas atendidas e encerradas sem resposta humana."
+          "HINT": "A proporção de conversas atendidas que o Cosmos resolveu sem a ajuda do seu time. Quanto maior, mais conversas o Cosmos resolveu sozinho."
         },
         "HANDOFF": {
           "LABEL": "Taxa de transferência para atendente",
-          "HINT": "Percentual de conversas atendidas que foram transferidas para um atendente humano."
+          "HINT": "A proporção de conversas atendidas que o Cosmos transferiu para o seu time. Quanto menor, menos conversas precisaram de um agente."
         },
         "HOURS_SAVED": {
           "LABEL": "Tempo economizado",
-          "HINT": "Estimativa: cada resposta do Cosmos equivale a aproximadamente 2 minutos do tempo que um atendente levaria para responder. Este é um valor estimado, não uma medição do tempo real de trabalho.",
+          "HINT": "Uma estimativa de quanto tempo de resposta dos agentes o Cosmos economizou.",
           "NOTE": "Com base em dois minutos economizados por resposta pública do Cosmos."
         },
         "REOPEN": {
           "LABEL": "Taxa de reabertura",
-          "HINT": "Conversas resolvidas automaticamente que foram reabertas posteriormente.",
+          "HINT": "A proporção de conversas resolvidas pelo Cosmos que os clientes retomaram posteriormente.",
           "NOTE": "Quanto menor, mais resoluções permaneceram resolvidas."
         },
         "DEPTH": {
           "LABEL": "Mensagens por conversa",
-          "HINT": "Média de respostas que o assistente envia por conversa.",
+          "HINT": "O número médio de respostas que o Cosmos enviou em cada conversa atendida.",
           "NOTE": "Um número menor pode indicar respostas mais rápidas, mas perguntas complexas podem exigir mais respostas."
         }
       },
@@ -499,7 +523,8 @@
           "DURABLE": {
             "LABEL": "Resoluções do Cosmos que continuaram fechadas",
             "HINT": "A proporção de conversas resolvidas pelo Cosmos que continuavam fechadas sete dias depois.",
-            "NOTE": "Só entram resoluções antigas o bastante para serem observadas por sete dias."
+            "NOTE": "Só entram resoluções antigas o bastante para serem observadas por sete dias.",
+            "NOT_APPLICABLE_HINT": "Nenhuma resolução deste período tem sete dias de acompanhamento ainda. A durabilidade não está disponível."
           },
           "MEDIAN_RESOLUTION": {
             "LABEL": "Tempo mediano de resolução",
@@ -533,8 +558,8 @@
           "PENDING_CLARIFICATION": "Aguardando esclarecimento do cliente",
           "PERCENTAGE": "({value}%)",
           "USAGE_LIMIT": "Limite de uso",
-          "CUSTOMER_DIFFICULTY": "Cliente com dificuldade",
-          "UNCLASSIFIED": "Não classificado"
+          "UNCLASSIFIED": "Não classificado",
+          "CUSTOMER_DIFFICULTY": "Cliente com dificuldade"
         },
         "RESOLUTION_TREND": {
           "TITLE": "Tendência de resolução",
@@ -545,7 +570,10 @@
           "HANDLED": "Atendidas",
           "RESOLVED": "Resolvidas pelo Cosmos",
           "ARIA_LABEL": "Conversas atendidas e resolvidas pelo Cosmos por período do relatório",
-          "RATE_ARIA_LABEL": "Taxas de resolução do Cosmos, atual e anterior"
+          "RATE_ARIA_LABEL": "Taxas de resolução do Cosmos, atual e anterior",
+          "COMPARISON_LABEL": "Comparação alinhada por dia da semana",
+          "COMPARISON_HINT": "Compare as taxas de resolução nos mesmos dias da semana, como segunda com segunda.",
+          "COMPARISON_NOTE": "O dia de hoje é comparado até o mesmo horário."
         },
         "CSAT": {
           "TITLE": "CSAT do Cosmos",
@@ -565,7 +593,8 @@
           "BUY_MORE": "Comprar mais créditos"
         },
         "KNOWLEDGE": {
-          "REVIEW": "Revisar FAQs"
+          "REVIEW": "Revisar FAQs",
+          "SUGGESTED": "FAQs sugeridas"
         }
       },
       "UNITS": {
@@ -711,18 +740,6 @@
           "LABEL": "Mensagem de resolução",
           "PLACEHOLDER": "Digite a mensagem de resolução"
         },
-        "INSTRUCTIONS": {
-          "LABEL": "Instruções",
-          "PLACEHOLDER": "Digite as instruções para o assistente"
-        },
-        "FEATURES": {
-          "TITLE": "Funcionalidades",
-          "ALLOW_CONVERSATION_FAQS": "Gerar perguntas frequentes a partir de conversas resolvidas",
-          "ALLOW_MEMORIES": "Capture os principais detalhes como memórias de interações do cliente.",
-          "ALLOW_CITATIONS": "Incluir fonte de citações nas respostas",
-          "ALLOW_CONTACT_ATTRIBUTES": "Permitir acesso às informações do contato",
-          "ALLOW_CATALOG_SALES": "Vender pelo catálogo: recomendar produtos, montar o carrinho e oferecer serviços e itens indispensáveis"
-        },
         "INACTIVITY_RESOLUTION": {
           "TITLE": "Quando os clientes param de responder",
           "DESCRIPTION": "Escolha como o Cosmos trata a conversa.",
@@ -753,6 +770,18 @@
           "DURATION_MINUTES_ARIA_LABEL": "Minutos antes da ação",
           "DURATION_HOURS_SHORT": "{count} h",
           "DURATION_MINUTES_SHORT": "{count} min"
+        },
+        "INSTRUCTIONS": {
+          "LABEL": "Instruções",
+          "PLACEHOLDER": "Digite as instruções para o assistente"
+        },
+        "FEATURES": {
+          "TITLE": "Funcionalidades",
+          "ALLOW_CONVERSATION_FAQS": "Gerar perguntas frequentes a partir de conversas resolvidas",
+          "ALLOW_MEMORIES": "Capture os principais detalhes como memórias de interações do cliente.",
+          "ALLOW_CITATIONS": "Incluir fonte de citações nas respostas",
+          "ALLOW_CONTACT_ATTRIBUTES": "Permitir acesso às informações do contato",
+          "ALLOW_CATALOG_SALES": "Vender pelo catálogo: recomendar produtos, montar o carrinho e oferecer serviços e itens indispensáveis"
         },
         "AUDIENCE": {
           "EVERYONE": {
@@ -818,6 +847,14 @@
           "DESCRIPTION": "Personalize o que o assistente diz quando termina uma conversa ou transfere para um humano.",
           "DESCRIPTION_V2": "Defina o que o Cosmos faz quando os clientes param de responder e configure a mensagem de transferência."
         },
+        "AUDIENCE": {
+          "TITLE": "Público",
+          "DESCRIPTION": "Escolha se este assistente responde a todos ou apenas a um público específico."
+        },
+        "SCHEDULE": {
+          "TITLE": "Agenda",
+          "DESCRIPTION": "Escolha quando o Cosmos responde. Fora desse período, as conversas vão para o seu time."
+        },
         "CONTROL_ITEMS": {
           "TITLE": "As Coisas Divertidas",
           "DESCRIPTION": "Adicione mais controle ao assistente. (algo mais visual como uma história: Consulta → cenários → saída) Força o usuário para realmente utilizá-los.",
@@ -840,14 +877,6 @@
           "TITLE": "Excluir Assistente",
           "DESCRIPTION": "Esta ação é permanente. Excluir este assistente irá removê-lo de todas as caixas de entrada conectadas e apagará permanentemente todo o conhecimento gerado.",
           "BUTTON_TEXT": "Excluir {assistantName}"
-        },
-        "AUDIENCE": {
-          "TITLE": "Público",
-          "DESCRIPTION": "Escolha se este assistente responde a todos ou apenas a um público específico."
-        },
-        "SCHEDULE": {
-          "TITLE": "Agenda",
-          "DESCRIPTION": "Escolha quando o Cosmos responde. Fora desse período, as conversas vão para o seu time."
         },
         "BREADCRUMB": {
           "ASSISTANT": "Assistente"
@@ -1006,6 +1035,11 @@
           "CANCEL": "Cancelar",
           "UPDATE": "Atualizar alterações"
         },
+        "STATUS": {
+          "ENABLED": "Ativado",
+          "DISABLED": "Desativado",
+          "TOGGLE": "Alternar {title}"
+        },
         "LIST": {
           "SEARCH_PLACEHOLDER": "Pesquisar..."
         },
@@ -1019,6 +1053,11 @@
           "UPDATE": {
             "SUCCESS": "Cenários atualizados com sucesso",
             "ERROR": "Ocorreu um erro ao atualizar cenários, por favor tente novamente."
+          },
+          "TOGGLE": {
+            "ENABLED": "Cenário habilitado com sucesso",
+            "DISABLED": "Cenário desabilitado com sucesso",
+            "ERROR": "Ocorreu um erro ao atualizar o status do cenário. Por favor, tente novamente."
           },
           "DELETE": {
             "SUCCESS": "Cenários excluídos com sucesso",
@@ -1121,6 +1160,28 @@
       "FAQ_COUNT": "{n} FAQ | {n} FAQs",
       "USED_IN_CONVERSATIONS": "Usado em {n} conversa | Usado em {n} conversas",
       "NO_USED_CONVERSATIONS": "Nenhuma conversa encontrada para este documento.",
+      "SELECTED": "{count} selecionado",
+      "SELECT_ALL": "Selecionar todos ({count})",
+      "UNSELECT_ALL": "Desmarcar todos ({count})",
+      "BULK_DELETE_BUTTON": "Excluir",
+      "BULK_SYNC_BUTTON": "Atualizar",
+      "BULK_DELETE": {
+        "TITLE": "Excluir documentos?",
+        "DESCRIPTION": "Você tem certeza que deseja excluir os documentos selecionados? Esta ação não pode ser desfeita.",
+        "CONFIRM": "Sim, excluir todas",
+        "SUCCESS_MESSAGE": "Documentos excluídos com sucesso",
+        "ERROR_MESSAGE": "Ocorreu um erro ao excluir os documentos, por favor novamente."
+      },
+      "BULK_SYNC": {
+        "SUCCESS_MESSAGE_ONE": "Atualização enfileirada para 1 documento",
+        "SUCCESS_MESSAGE": "Atualização enfileirada para {count} documentos",
+        "ZERO_MESSAGE": "Nenhum documento selecionado para atualização.",
+        "ERROR_MESSAGE": "Ocorreu um erro ao enfileirar a atualização. Por favor, tente novamente."
+      },
+      "SYNC": {
+        "QUEUED_MESSAGE": "Atualização enfileirada. O documento será atualizado em breve.",
+        "ERROR_MESSAGE": "Não foi possível enfileirar a atualização. Por favor, tente novamente."
+      },
       "FILTERS": {
         "SOURCE": {
           "ALL": "Todas as fontes",
@@ -1140,6 +1201,22 @@
           "MOST_USED": "Mais usados em conversas"
         },
         "SEARCH_PLACEHOLDER": "Pesquisar..."
+      },
+      "SYNC_STATUS": {
+        "SYNCED": "última atualização em {time}",
+        "SYNCING": "atualizando...",
+        "STALE_SYNC": "atualização travada",
+        "FAILED": "Falha ao sincronizar",
+        "NEVER_SYNCED": "ainda não atualizado"
+      },
+      "SYNC_ERRORS": {
+        "NOT_FOUND": "Página não encontrada",
+        "ACCESS_DENIED": "Acesso negado",
+        "TIMEOUT": "A página demorou muito para responder",
+        "CONTENT_EMPTY": "A página retornou conteúdo vazio",
+        "FETCH_FAILED": "Não foi possível recuperar a página",
+        "SYNC_ERROR": "Erro inesperado",
+        "DEFAULT": "Erro na sincronização"
       },
       "RELATED_RESPONSES": {
         "TITLE": "FAQs Relacionadas",
@@ -1161,12 +1238,12 @@
         "CHARACTER_COUNT": "{count} caracteres extraídos",
         "COPY_CONTENT": "Copiar",
         "COPY_SUCCESS": "Conteúdo coletado copiado para a área de transferência",
-        "CONTENT_ERROR": "Não foi possível carregar o conteúdo do documento.",
         "COPY_ERROR": "Não foi possível copiar o conteúdo coletado",
         "VIEW_RAW": "Ver conteúdo bruto",
         "VIEW_PREVIEW": "Ver pré-visualização",
         "UNREADABLE_CONTENT": "Não foi possível extrair um conteúdo legível deste documento. Você pode visualizar o conteúdo bruto extraído.",
-        "EMPTY_CONTENT": "Ainda não há conteúdo coletado disponível para este documento."
+        "EMPTY_CONTENT": "Ainda não há conteúdo coletado disponível para este documento.",
+        "CONTENT_ERROR": "Não foi possível carregar o conteúdo do documento."
       },
       "FORM_DESCRIPTION": "Digite o URL do documento para adicioná-lo como fonte de conhecimento e escolha o assistente para associá-lo.",
       "CREATE": {
@@ -1235,44 +1312,6 @@
           "NOTE": "Um documento no Cosmos serve como um recurso de conhecimento para o assistente. Ao conectar sua central de ajuda ou guias, o Cosmos pode analisar o conteúdo e fornecer respostas precisas para as dúvidas dos clientes."
         }
       },
-      "SELECT_ALL": "Selecionar todos ({count})",
-      "UNSELECT_ALL": "Desmarcar todos ({count})",
-      "SELECTED": "{count} selecionado",
-      "BULK_DELETE_BUTTON": "Excluir",
-      "BULK_SYNC_BUTTON": "Atualizar",
-      "BULK_DELETE": {
-        "TITLE": "Excluir documentos?",
-        "DESCRIPTION": "Você tem certeza que deseja excluir os documentos selecionados? Esta ação não pode ser desfeita.",
-        "CONFIRM": "Sim, excluir todas",
-        "SUCCESS_MESSAGE": "Documentos excluídos com sucesso",
-        "ERROR_MESSAGE": "Ocorreu um erro ao excluir os documentos, por favor novamente."
-      },
-      "BULK_SYNC": {
-        "SUCCESS_MESSAGE_ONE": "Atualização enfileirada para 1 documento",
-        "SUCCESS_MESSAGE": "Atualização enfileirada para {count} documentos",
-        "ZERO_MESSAGE": "Nenhum documento selecionado para atualização.",
-        "ERROR_MESSAGE": "Ocorreu um erro ao enfileirar a atualização. Por favor, tente novamente."
-      },
-      "SYNC_ERRORS": {
-        "NOT_FOUND": "Página não encontrada",
-        "ACCESS_DENIED": "Acesso negado",
-        "TIMEOUT": "A página demorou muito para responder",
-        "CONTENT_EMPTY": "A página retornou conteúdo vazio",
-        "FETCH_FAILED": "Não foi possível recuperar a página",
-        "SYNC_ERROR": "Erro inesperado",
-        "DEFAULT": "Erro na sincronização"
-      },
-      "SYNC_STATUS": {
-        "SYNCED": "última atualização em {time}",
-        "SYNCING": "atualizando...",
-        "STALE_SYNC": "atualização travada",
-        "FAILED": "Falha ao sincronizar",
-        "NEVER_SYNCED": "ainda não atualizado"
-      },
-      "SYNC": {
-        "QUEUED_MESSAGE": "Atualização enfileirada. O documento será atualizado em breve.",
-        "ERROR_MESSAGE": "Não foi possível enfileirar a atualização. Por favor, tente novamente."
-      },
       "ERRORS": {
         "LOAD": "Ocorreu um erro ao carregar os documentos. Tente novamente."
       }
@@ -1293,6 +1332,22 @@
       "OPTIONS": {
         "EDIT_TOOL": "Editar ferramenta",
         "DELETE_TOOL": "Excluir ferramenta"
+      },
+      "STATUS": {
+        "ENABLED": "Ativado",
+        "DISABLED": "Desativado",
+        "TOGGLE": "Alternar {title}"
+      },
+      "TOGGLE": {
+        "ENABLED": "Ferramenta habilitada com sucesso",
+        "DISABLED": "Ferramenta desabilitada com sucesso",
+        "ERROR": "Falha ao atualizar o status da ferramenta"
+      },
+      "DISABLE_CONFIRMATION": {
+        "TITLE": "Desabilitar {title}?",
+        "DESCRIPTION_ONE": "Esta ferramenta é usada por {count} cenário habilitado. Desabilitá-la pode fazer com que esse cenário deixe de funcionar como esperado.",
+        "DESCRIPTION_OTHER": "Esta ferramenta é usada por {count} cenários habilitados. Desabilitá-la pode fazer com que esses cenários deixem de funcionar como esperado.",
+        "CONFIRM": "Desabilitar ferramenta"
       },
       "CREATE": {
         "TITLE": "Criar Ferramenta Personalizada",
@@ -1410,6 +1465,7 @@
     "RESPONSES": {
       "HEADER": "FAQs",
       "ADD_NEW": "Criar nova FAQ",
+      "NO_USED_CONVERSATIONS": "Nenhuma conversa encontrada para esta FAQ.",
       "DOCUMENTABLE": {
         "CONVERSATION": "Conversação #{id}"
       },
@@ -1483,7 +1539,6 @@
         },
         "NO_PENDING_TITLE": "Nenhuma FAQ pendente"
       },
-      "NO_USED_CONVERSATIONS": "Nenhuma conversa encontrada para esta FAQ.",
       "BULK_APPROVE_BUTTON": "Aprovar",
       "BULK_APPROVE": {
         "SUCCESS_MESSAGE": "FAQs aprovadas com sucesso",

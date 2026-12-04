@@ -28,9 +28,7 @@ class Api::V1::Accounts::PortalsController < Api::V1::Accounts::BaseController
       # instead of a stale snapshot, which would drop the other save's keys.
       @portal.lock!
       update_params = portal_params.merge(live_chat_widget_params)
-      if update_params[:config].present? && !params.dig(:portal, :config, :draft_locales)
-        update_params[:config] = update_params[:config].to_h.merge('draft_locales' => @portal.draft_locale_codes)
-      end
+      update_params[:config] = update_params[:config].to_h.merge('draft_locales' => @portal.draft_locale_codes) if update_params[:config].present? && !params.dig(:portal, :config, :draft_locales)
       @portal.update!(update_params) if params[:portal].present?
       # @portal.custom_domain = parsed_custom_domain
       process_attached_logo if params[:blob_id].present?
@@ -76,7 +74,7 @@ class Api::V1::Accounts::PortalsController < Api::V1::Accounts::BaseController
   private
 
   def fetch_portal
-    @portal = Current.account.portals.find_by(slug: permitted_params[:id])
+    @portal = Current.account.portals.find_by!(slug: permitted_params[:id])
   end
 
   def permitted_params

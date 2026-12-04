@@ -11,7 +11,6 @@
     "TAB_HEADING": "Conversations",
     "MENTION_HEADING": "Mentions",
     "UNATTENDED_HEADING": "Unattended",
-    "COSMOS_HEADING": "Cosmos",
     "SEARCH": {
       "INPUT": "Search for People, Chats, Saved Replies .."
     },
@@ -45,13 +44,12 @@
       "STATUS": "Status"
     },
     "CHAT_TIME_STAMP": {
-      "LAST_ACTIVITY": {
-        "ACTIVE": "Last activity",
-        "NOT_ACTIVE": "Last activity:"
-      },
       "CREATED": {
-        "LATEST": "Created",
         "OLDEST": "Created at:"
+      },
+      "LAST_ACTIVITY": {
+        "NOT_ACTIVE": "Last activity:",
+        "ACTIVE": "Last activity"
       }
     },
     "SORT_ORDER_ITEMS": {
@@ -143,6 +141,7 @@
     "SHOW_QUOTED_TEXT": "Show Quoted Text",
     "MESSAGE_READ": "Read",
     "SENDING": "Sending",
-    "UNREAD_COUNT_OVERFLOW": "9+"
+    "UNREAD_COUNT_OVERFLOW": "9+",
+    "COSMOS_HEADING": "Cosmos"
   }
 }

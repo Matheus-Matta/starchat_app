@@ -414,7 +414,7 @@ RSpec.describe 'Api::V1::Accounts::Cosmos::Assistants', type: :request do
           as: :json
 
       expect(response).to have_http_status(:success)
-      expect(json_response).to eq(approved: 3, suggestions: 1, documents: 2, coverage: 75)
+      expect(json_response).to eq(approved: 3, faqs: 3, suggestions: 1, documents: 2, coverage: 75)
     end
 
     it 'returns zero coverage when there are no FAQs or suggestions' do
@@ -588,7 +588,7 @@ RSpec.describe 'Api::V1::Accounts::Cosmos::Assistants', type: :request do
       it 'generates a response with the agent runner service' do
         allow(Cosmos::Assistant::AgentRunnerService).to receive(:new).with(
           assistant: assistant,
-          source: 'playground'
+          run_options: Cosmos::Assistant::AgentRunnerService::RunOptions.new(source: 'playground')
         ).and_return(agent_runner_service)
         allow(agent_runner_service).to receive(:generate_response).and_return(
           {
@@ -618,7 +618,7 @@ RSpec.describe 'Api::V1::Accounts::Cosmos::Assistants', type: :request do
         }
         allow(Cosmos::Assistant::AgentRunnerService).to receive(:new).with(
           assistant: assistant,
-          source: 'playground'
+          run_options: Cosmos::Assistant::AgentRunnerService::RunOptions.new(source: 'playground')
         ).and_return(agent_runner_service)
         allow(agent_runner_service).to receive(:generate_response).and_return({ response: 'Assistant response' })
 

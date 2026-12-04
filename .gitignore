@@ -113,3 +113,7 @@ CLAUDE.local.md
 \*.mergebak
 .env.teste
 .git_sha
+.pnpm-store/*
+local/
+Procfile.worktree
+.nodeterm/project.json

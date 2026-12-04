@@ -219,7 +219,7 @@
     "ATTRIBUTES": {
       "MESSAGE_TYPE": "Tipo da Mensagem",
       "PRIVATE_NOTE": "Mensagem Privada",
-      "MESSAGE_CONTAINS": "A mensagem contém",
+      "MESSAGE_CONTAINS": "Conteúdo da mensagem",
       "EMAIL": "E-mail",
       "INBOX": "Caixa de Entrada",
       "CONVERSATION_LANGUAGE": "Idioma da conversa",

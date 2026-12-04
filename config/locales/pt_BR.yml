@@ -199,6 +199,7 @@ pt_BR:
       catalog_not_configured: 'Esta caixa de entrada não está conectada a um catálogo da Meta'
       setup_failed: 'A Meta não conectou o catálogo: %{error}'
       catalog_body: 'Confira nosso catálogo e adicione ao carrinho o que gostar:'
+      order_unusable: 'Pedido recebido com dados de itens inválidos. Peça ao cliente para enviar de novo.'
   errors:
     catalog:
       disabled: 'O catálogo não está ativo nesta conta'
@@ -211,6 +212,7 @@ pt_BR:
         unavailable: '%{name} não está disponível para venda'
         not_enough_stock: 'Há apenas %{available} unidades de %{name} em estoque'
         freight_unavailable: 'Esta opção de frete não está disponível para o endereço'
+        item_missing: 'O item não está mais no carrinho'
       order:
         empty_cart: 'Adicione itens ao carrinho antes de criar o pedido'
         not_open: 'Só pedidos abertos podem ser confirmados'
@@ -220,6 +222,7 @@ pt_BR:
         not_cancellable: 'Pedidos entregues ou cancelados não podem ser cancelados'
         overpaid: 'O valor passa dos %{balance} que faltam pagar'
         cart_closed: 'Este carrinho já virou um pedido'
+        discount_exceeds_unpaid: 'O desconto não pode deixar o total abaixo dos %{paid} já pagos'
       flow:
         empty_cart: 'O carrinho está vazio: adicione produtos antes'
         wrong_step: 'Agora não: a venda está na etapa %{step} e isto precisa de %{expected}'
@@ -232,8 +235,11 @@ pt_BR:
         previous_link_paid: 'O cliente já pagou o link de pagamento anterior. Aguarde o Mercado Pago confirmar o pagamento.'
         checkout_failed: 'O Mercado Pago não criou o link de pagamento: %{message}'
         invalid_token: 'O Mercado Pago recusou o access token. Confira em Configurações > Integrações > Mercado Pago'
+        balance_changed: 'O saldo mudou enquanto o link de pagamento era criado. Gere um novo link com o valor atualizado.'
       import:
         invalid_file: 'Envie um arquivo CSV, XLSX ou XLS'
+        duplicate_sheet: 'A aba %{sheet} repete outra aba do catálogo. Mantenha uma aba por seção do catálogo.'
+        duplicate_column: 'Os cabeçalhos das colunas precisam ser únicos em cada aba.'
     account:
       not_authorized: Você não está autorizado a acessar esta conta
       email_limit_exceeded: O limite diário de envio de e-mails desta conta foi atingido
@@ -271,7 +277,9 @@ pt_BR:
     saml:
       feature_not_enabled: SAML não está habilitado para esta conta
       sso_not_enabled: O SSO via SAML não está habilitado para esta instalação
+      multi_account_invitation_not_allowed: Usuários associados a outra conta não podem ser adicionados enquanto o SAML estiver habilitado
     conversations:
+      resolved: A conversa está resolvida e não aceita novas mensagens
       unread_counts:
         feature_not_enabled: O recurso de contagem de conversas não lidas não está habilitado para esta conta
     data_import:
@@ -329,10 +337,20 @@ pt_BR:
         already_ended: 'Esta chamada já terminou'
         already_accepted: 'Chamada já aceita por outro agente'
         no_recording: 'Nenhum arquivo de gravação fornecido'
+        recording_disabled: 'A gravação de chamadas está desabilitada para esta caixa de entrada'
         no_message: 'A chamada não possui mensagem associada'
         sdp_offer_required: 'sdp_offer é obrigatório'
         contact_phone_required: 'Número de telefone do contato é obrigatório'
         permission_request_failed: 'Falha ao enviar solicitação de permissão de chamada'
+      authentication_template_requires_phone: 'Modelos de autenticação exigem um número de WhatsApp e não podem ser enviados a um contato que só tem BSUID.'
+      template_category_required_for_bsuid: 'Não foi possível verificar a categoria do modelo para este contato que só tem BSUID.'
+      contact_info_request:
+        unsupported_provider: 'Pedidos de informações de contato estão disponíveis apenas para caixas de entrada do WhatsApp Cloud.'
+        phone_already_available: 'Este contato já tem um número de telefone.'
+        invalid_identifier: 'Só é possível pedir informações de contato a um usuário do WhatsApp identificado pela empresa (BSUID).'
+        outside_messaging_window: 'Só é possível pedir informações de contato dentro da janela de atendimento de 24 horas do WhatsApp.'
+        template_not_configured: 'Fora da janela de atendimento de 24 horas, é preciso um modelo de WhatsApp aprovado com o botão de pedir informações de contato.'
+        pending_request: 'Já existe um pedido de informações de contato pendente.'
     openai:
       invalid_api_key: 'A chave da API da OpenAI é inválida ou revogada. Por favor, verifique sua chave no seu painel da OpenAI.'
     inboxes:
@@ -496,6 +514,7 @@ pt_BR:
         call_permission_request_body: 'Gostaríamos de ligar para você em relação à sua conversa.'
         flow_response: 'Enviou uma resposta de um Flow'
         unsupported_message: 'Esta mensagem não está disponível.'
+        request_contact_info: 'Você gostaria de compartilhar seu número de telefone conosco?'
       voice_call:
         twilio: 'Chamada de Voz'
         whatsapp: 'Chamada do WhatsApp'
@@ -684,6 +703,8 @@ pt_BR:
     custom_tool:
       slug_generation_failed: 'Não foi possível gerar um slug único após 5 tentativas'
       limit_exceeded: 'Você pode criar no máximo %{limit} ferramentas personalizadas por conta'
+    invalid_task_input: 'Digite uma mensagem e confira a entrada da tarefa.'
+    task_failed: 'O Cosmos AI não conseguiu responder agora. Tente novamente.'
   public_portal:
     search:
       search_placeholder: Pesquisar por artigo por título ou corpo...
@@ -852,7 +873,9 @@ pt_BR:
         empty: 'Nenhum histórico de suspensão registrado.'
     cosmos_model_overrides:
       form:
-        helper_text: 'Deixe um modelo em branco para usar o padrão definido no YAML para esse recurso de IA.'
+        helper_text: 'Deixe o modelo em branco para usar o roteamento padrão desse recurso de IA.'
+        customer_features: 'Funcionalidades do cliente'
+        internal_features: 'Funcionalidades internas'
         use_default: 'Usar padrão: %{model} (%{model_id})'
         use_installation_model: 'Usar modelo da instalação: %{model} (%{model_id})'
         customer_features: 'Recursos para clientes'
@@ -863,9 +886,11 @@ pt_BR:
         model: 'Modelo'
       sources:
         account_override: 'Sobrescrever para esta conta'
+        installation_override: 'Configuração da instalação'
         default: 'Padrão'
         installation_override: 'Configuração da instalação'
       features:
+        conversation_completion: 'Avaliador de conclusão de conversas inativas'
         editor: 'Editores'
         assistant: 'Assistente'
         copilot: 'Copiloto'
@@ -884,4 +909,30 @@ pt_BR:
       user_not_found: 'Usuário não encontrado.'
       no_subscriptions_to_test: 'Selecione pelo menos uma assinatura para teste.'
       no_subscriptions_to_delete: 'Selecione pelo menos uma assinatura para excluir.'
-      subscriptions_deleted: "Excluída(s) %{count} inscrição(ões). O(s) dispositivo(s) do usuário será(ão) registrado(s) novamente na próxima inicialização do aplicativo."
+      subscriptions_deleted:
+        one: "%{count} assinatura excluída. O dispositivo do usuário será registrado novamente na próxima vez que o aplicativo for iniciado."
+        other: "%{count} assinaturas excluídas. Os dispositivos dos usuários serão registrados novamente na próxima vez que o aplicativo for iniciado."
+    users:
+      resend_confirmation:
+        button: 'Reenviar e-mail de confirmação'
+        sent: 'E-mail de confirmação enviado.'
+        already_confirmed: 'O usuário já está confirmado.'
+    accounts:
+      features:
+        select_all: 'Selecionar todos os recursos'
+    llm_usage:
+      source: 'Chave'
+      model: 'Modelo'
+      calls: 'Chamadas'
+      input_tokens: 'Tokens de entrada'
+      cached_tokens: 'Tokens de entrada em cache'
+      output_tokens: 'Tokens de saída'
+      empty: 'Nenhum uso de IA registrado.'
+      sources:
+        system: 'Chave da instalação'
+        account: 'Chave da conta'
+        hook: 'Chave da integração OpenAI'
+  helpers:
+    label:
+      account:
+        llm_usage_records: 'Uso de IA'

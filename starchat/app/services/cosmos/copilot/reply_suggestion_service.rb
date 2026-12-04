@@ -60,10 +60,13 @@ class Cosmos::Copilot::ReplySuggestionService
   end
 
   def generate_reply(conversation)
+    run_options = Cosmos::Assistant::AgentRunnerService::RunOptions.new(
+      source: Cosmos::Assistant::AgentRunnerService::REPLY_SUGGESTION_SOURCE
+    )
     runner = Cosmos::Assistant::AgentRunnerService.new(
       assistant: @assistant,
       conversation: conversation,
-      source: Cosmos::Assistant::AgentRunnerService::REPLY_SUGGESTION_SOURCE
+      run_options: run_options
     )
     response = runner.generate_response(message_history: conversation_history(conversation))
 

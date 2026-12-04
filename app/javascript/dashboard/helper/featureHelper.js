@@ -17,6 +17,8 @@ const FEATURE_HELP_URLS = {
   sla: 'https://starchats.com.br/hc/sla',
   team_management: 'https://starchats.com.br/hc/teams',
   webhook: 'https://starchats.com.br/hc/webhooks',
+  whatsapp_templates:
+    'https://starchats.com.br/hc/user-guide/articles/1754940076-whatsapp-templates',
   billing: 'https://starchats.com.br/pricing',
   saml: 'https://starchats.com.br/hc/saml',
   cosmos: 'https://starchats.com.br/cosmos-docs',

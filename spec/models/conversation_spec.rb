@@ -199,7 +199,7 @@ RSpec.describe Conversation do
       conversation = create(:conversation, status: 'open', account: account)
       agent_bot = create(:agent_bot, account: account)
 
-      conversation.update!(assignee_agent_bot: agent_bot)
+      conversation.update!(ai_assignee: agent_bot)
 
       expect(Rails.configuration.dispatcher).to have_received(:dispatch)
         .with(described_class::ASSIGNEE_CHANGED, kind_of(Time), conversation: conversation, notifiable_assignee_change: false,
@@ -421,11 +421,11 @@ RSpec.describe Conversation do
     end
 
     it 'clears agent bot ownership' do
-      conversation.update!(assignee_agent_bot: create(:agent_bot, account: conversation.account))
+      conversation.update!(ai_assignee: create(:agent_bot, account: conversation.account))
 
       conversation.bot_handoff!
 
-      expect(conversation.reload.assignee_agent_bot).to be_nil
+      expect(conversation.reload.ai_assignee).to be_nil
     end
 
     it 'dispatches CONVERSATION_BOT_HANDOFF event' do
@@ -682,12 +682,6 @@ RSpec.describe Conversation do
     subject(:push_event_data) { conversation.push_event_data }
 
     let(:conversation) { create(:conversation) }
-
-    # The sla feature ships enabled here (upstream defaults it off), and
-    # Starchat::Conversations::EventDataPresenter then merges applied_sla,
-    # sla_events and sla_policy_id into the payload. Turn it off so this example
-    # keeps asserting the base payload; the SLA variant has its own spec.
-    before { conversation.account.disable_features!('sla') }
     let(:expected_data) do
       {
         additional_attributes: {},
@@ -723,6 +717,12 @@ RSpec.describe Conversation do
       }
     end
 
+    # The sla feature ships enabled here (upstream defaults it off), and
+    # Starchat::Conversations::EventDataPresenter then merges applied_sla,
+    # sla_events and sla_policy_id into the payload. Turn it off so this example
+    # keeps asserting the base payload; the SLA variant has its own spec.
+    before { conversation.account.disable_features!('sla') }
+
     it 'returns push event payload' do
       expect(push_event_data).to eq(expected_data)
     end
@@ -755,7 +755,7 @@ RSpec.describe Conversation do
     end
 
     it 'sets connected agent bot as the conversation owner' do
-      expect(conversation.assignee_agent_bot).to eq(bot_inbox.agent_bot)
+      expect(conversation.ai_assignee).to eq(bot_inbox.agent_bot)
       expect(conversation.assignee).to be_nil
     end
 
@@ -764,7 +764,7 @@ RSpec.describe Conversation do
       conversation = create(:conversation, inbox: bot_inbox.inbox, assignee: agent)
 
       expect(conversation.assignee).to eq(agent)
-      expect(conversation.assignee_agent_bot).to be_nil
+      expect(conversation.ai_assignee).to be_nil
     end
 
     context 'with campaigns' do
@@ -774,14 +774,14 @@ RSpec.describe Conversation do
         campaign = create(:campaign, inbox: bot_inbox.inbox, account: bot_inbox.inbox.account, sender: user)
         conversation = create(:conversation, inbox: bot_inbox.inbox, campaign: campaign)
         expect(conversation.status).to eq('open')
-        expect(conversation.assignee_agent_bot).to be_nil
+        expect(conversation.ai_assignee).to be_nil
       end
 
       it 'returns conversation as pending if campaign has no sender (bot-initiated) and bot is active' do
         campaign = create(:campaign, inbox: bot_inbox.inbox, account: bot_inbox.inbox.account, sender: nil)
         conversation = create(:conversation, inbox: bot_inbox.inbox, campaign: campaign)
         expect(conversation.status).to eq('pending')
-        expect(conversation.assignee_agent_bot).to eq(bot_inbox.agent_bot)
+        expect(conversation.ai_assignee).to eq(bot_inbox.agent_bot)
       end
     end
 
@@ -814,7 +814,7 @@ RSpec.describe Conversation do
     end
 
     it 'does not set agent bot ownership' do
-      expect(conversation.assignee_agent_bot).to be_nil
+      expect(conversation.ai_assignee).to be_nil
     end
   end
 
@@ -1016,7 +1016,6 @@ RSpec.describe Conversation do
 
       context 'when some conversations have a null waiting_since' do
         before do
-          # rubocop:disable Rails/SkipsModelValidations
           conversation_5.update_column(:waiting_since, nil)
           conversation_2.update_column(:waiting_since, nil)
           # rubocop:enable Rails/SkipsModelValidations
@@ -1121,7 +1120,6 @@ RSpec.describe Conversation do
       create(:inbox_member, user: agent, inbox: inbox)
       conversation.update_column(:waiting_since, nil)
       conversation.update_column(:created_at, conversation_start_time)
-      # rubocop:enable Rails/SkipsModelValidations
       conversation.messages.destroy_all
       conversation.reporting_events.destroy_all
       conversation.reload

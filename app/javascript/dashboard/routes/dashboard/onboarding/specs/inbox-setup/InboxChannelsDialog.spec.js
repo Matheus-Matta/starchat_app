@@ -2,10 +2,12 @@ import { mount } from '@vue/test-utils';
 import { nextTick } from 'vue';
 import InboxChannelsDialog from '../../inbox-setup/InboxChannelsDialog.vue';
 
-const { isOnStarchatsCloud, isMetaInboxCreationDisabled } = vi.hoisted(() => ({
-  isOnStarchatsCloud: { value: false },
-  isMetaInboxCreationDisabled: { value: false },
-}));
+const { isOnStarchatsCloud, isMetaInboxCreationDisabled, isTiktokEnabled } =
+  vi.hoisted(() => ({
+    isOnStarchatsCloud: { value: false },
+    isMetaInboxCreationDisabled: { value: false },
+    isTiktokEnabled: { value: true },
+  }));
 
 vi.mock('vue-i18n', () => ({ useI18n: () => ({ t: key => key }) }));
 vi.mock('dashboard/composables/store', () => ({
@@ -16,7 +18,8 @@ vi.mock('dashboard/composables/store', () => ({
 }));
 vi.mock('dashboard/composables/useAccount', () => ({
   useAccount: () => ({
-    isCloudFeatureEnabled: () => true,
+    isCloudFeatureEnabled: feature =>
+      feature !== 'channel_tiktok' || isTiktokEnabled.value,
     isOnStarchatsCloud,
     isMetaInboxCreationDisabled,
   }),
@@ -45,11 +48,12 @@ const mountDialog = () =>
     },
   });
 
-describe('InboxChannelsDialog Facebook gating', () => {
+describe('InboxChannelsDialog channel availability', () => {
   afterEach(() => {
     delete window.starchatsConfig;
     isOnStarchatsCloud.value = false;
     isMetaInboxCreationDisabled.value = false;
+    isTiktokEnabled.value = true;
   });
 
   it('opens the Facebook page picker when fbAppId is configured', async () => {
@@ -85,5 +89,19 @@ describe('InboxChannelsDialog Facebook gating', () => {
 
     expect(wrapper.find('[data-test="fb-form"]').exists()).toBe(false);
     expect(wrapper.find('button').exists()).toBe(true);
+  });
+
+  it('shows TikTok as disabled when account access is disabled on Starchats Cloud', () => {
+    isOnStarchatsCloud.value = true;
+    isTiktokEnabled.value = false;
+    window.starchatsConfig = { tiktokAppId: 'tiktok-app' };
+    const wrapper = mountDialog();
+
+    const tiktokButton = wrapper
+      .findAll('button')
+      .find(button => button.text().includes('TIKTOK.TITLE'));
+
+    expect(tiktokButton.attributes('disabled')).toBeDefined();
+    expect(tiktokButton.text()).toContain('SETUP_LATER');
   });
 });

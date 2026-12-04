@@ -139,37 +139,6 @@
       "SELECT": "Pasirinkti"
     }
   },
-  "NOTIFICATIONS_PAGE": {
-    "HEADER": "Perspėjimai",
-    "MARK_ALL_DONE": "Pažymėti viską kaip atliktą",
-    "DELETE_TITLE": "ištrinta",
-    "UNREAD_NOTIFICATION": {
-      "TITLE": "Neperskaityti Perspėjimai",
-      "ALL_NOTIFICATIONS": "Rodyti visus perspėjimus",
-      "LOADING_UNREAD_MESSAGE": "Neperskaityti perspėjimai parsiunčiami...",
-      "EMPTY_MESSAGE": "Turite neperskaitytų perspėjimų"
-    },
-    "LIST": {
-      "404": "Nėra Perspėjimų",
-      "LOADING_MESSAGE": "Perspėjimai parsiunčiami...",
-      "TABLE_HEADER": [
-        "Vardas",
-        "Telefono numeris",
-        "Pokalbiai",
-        "Paskutinį kartą susisiekta"
-      ]
-    },
-    "TYPE_LABEL": {
-      "conversation_creation": "Naujas pokalbis",
-      "conversation_assignment": "Pokalbis priskirtas",
-      "assigned_conversation_new_message": "Naujas pranešimas",
-      "participating_conversation_new_message": "Naujas pranešimas",
-      "conversation_mention": "Paminėjimas",
-      "sla_missed_first_response": "SLA Missed",
-      "sla_missed_next_response": "SLA Missed",
-      "sla_missed_resolution": "SLA Missed"
-    }
-  },
   "NETWORK": {
     "NOTIFICATION": {
       "OFFLINE": "Atsijungęs",
@@ -182,6 +151,7 @@
   },
   "COMMAND_BAR": {
     "SEARCH_PLACEHOLDER": "Ieškoti ar pereiti į",
+    "SNOOZE_PLACEHOLDER": "Type a time e.g. tomorrow, 2 hours, next friday, jan 15...",
     "SECTIONS": {
       "GENERAL": "Pagrindinis",
       "REPORTS": "Ataskaitos",
@@ -191,6 +161,7 @@
       "CHANGE_PRIORITY": "Pakeisti Prioritetą",
       "CHANGE_TEAM": "Pakeisti Komandą",
       "SNOOZE_CONVERSATION": "Atidėti Pokalbį",
+      "EXECUTE_MACRO": "Execute Macro",
       "ADD_LABEL": "Pridėti etiketę pokalbiui",
       "REMOVE_LABEL": "Pašalinti pokalbio etiketę",
       "SETTINGS": "Nustatymai",
@@ -231,12 +202,12 @@
       "GO_TO_SETTINGS_BILLING": "Go to Billing",
       "GO_TO_SETTINGS_ACCOUNT": "Eiti į Paskyros Nustatymus",
       "GO_TO_SETTINGS_PROFILE": "Eiti į Profilio Nustatymus",
-      "GO_TO_NOTIFICATIONS": "Eikite į Perspėjimus",
       "ADD_LABELS_TO_CONVERSATION": "Pridėti etiketę pokalbiui",
       "ASSIGN_AN_AGENT": "Priskirti Agentą",
       "AI_ASSIST": "AI pagalba",
       "ASSIGN_PRIORITY": "Nustatyti prioritetą",
       "ASSIGN_A_TEAM": "Priskirti komandą",
+      "EXECUTE_A_MACRO": "Execute a macro",
       "MUTE_CONVERSATION": "Tildyti pokalbį",
       "UNMUTE_CONVERSATION": "Įjungti pokalbio garsą",
       "REMOVE_LABEL_FROM_CONVERSATION": "Pašalinti pokalbio etiketę",
@@ -255,8 +226,7 @@
       "DARK_MODE": "Tamsus",
       "SYSTEM_MODE": "Sistema",
       "SNOOZE_NOTIFICATION": "Atidėti pranešimą"
-    },
-    "SNOOZE_PLACEHOLDER": "Type a time e.g. tomorrow, 2 hours, next friday, jan 15..."
+    }
   },
   "DASHBOARD_APPS": {
     "LOADING_MESSAGE": "Paleidžiama informacijos suvestinės programa..."

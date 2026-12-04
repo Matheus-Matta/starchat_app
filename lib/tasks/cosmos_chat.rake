@@ -141,7 +141,8 @@ class CosmosChatSession
   end
 
   def generate_assistant_response
-    runner = Cosmos::Assistant::AgentRunnerService.new(assistant: @assistant, callbacks: build_callbacks)
+    run_options = Cosmos::Assistant::AgentRunnerService::RunOptions.new(callbacks: build_callbacks)
+    runner = Cosmos::Assistant::AgentRunnerService.new(assistant: @assistant, run_options: run_options)
     runner.generate_response(message_history: @message_history)
   end
 

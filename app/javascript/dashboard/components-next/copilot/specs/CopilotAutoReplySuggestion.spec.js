@@ -32,7 +32,7 @@ const suggestion = (overrides = {}) => ({
 
 const mountComponent = () =>
   mount(CopilotAutoReplySuggestion, {
-    props: { conversationId: 5, inboxType: 'Channel::Whatsapp' },
+    props: { conversationId: 5 },
     global: {
       mocks: { $t: key => key },
       stubs: {
@@ -80,7 +80,7 @@ describe('CopilotAutoReplySuggestion', () => {
     await wrapper.findAll('button')[0].trigger('click');
 
     expect(state.emit).toHaveBeenCalledWith(
-      'insertIntoNormalEditor',
+      'insertIntoRichEditor',
       'Your order ships today.'
     );
     expect(wrapper.text()).toBe('');

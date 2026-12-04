@@ -1183,3 +1183,27 @@
     - $ref: '#/components/parameters/conversation_id'
   post:
     $ref: ./application/catalog/orders/create_from_cart.yml
+
+# Campaigns
+/api/v1/accounts/{account_id}/campaigns:
+  parameters:
+    - $ref: '#/components/parameters/account_id'
+  get:
+    $ref: ./application/campaigns/index.yml
+  post:
+    $ref: ./application/campaigns/create.yml
+/api/v1/accounts/{account_id}/campaigns/{id}:
+  parameters:
+    - $ref: '#/components/parameters/account_id'
+    - name: id
+      in: path
+      required: true
+      schema:
+        type: integer
+      description: Account-scoped campaign ID returned by the campaign API.
+  get:
+    $ref: ./application/campaigns/show.yml
+  patch:
+    $ref: ./application/campaigns/update.yml
+  delete:
+    $ref: ./application/campaigns/delete.yml

@@ -62,9 +62,10 @@ class Cosmos::Conversation::ResponseBuilderJob < ApplicationJob
   end
 
   def v2_runner_service
-    runner_args = { assistant: @assistant, conversation: @conversation }
-    runner_args[:responding_to_message_id] = @responding_to_message_id if @responding_to_message_id.present?
-    Cosmos::Assistant::AgentRunnerService.new(**runner_args)
+    run_options = Cosmos::Assistant::AgentRunnerService::RunOptions.new(
+      responding_to_message_id: @responding_to_message_id
+    )
+    Cosmos::Assistant::AgentRunnerService.new(assistant: @assistant, conversation: @conversation, run_options: run_options)
   end
 
   def process_response

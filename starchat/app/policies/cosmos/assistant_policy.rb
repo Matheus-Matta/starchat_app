@@ -24,7 +24,7 @@ class Cosmos::AssistantPolicy < ApplicationPolicy
   end
 
   def tools?
-    @account_user.administrator?
+    @account_user.administrator? || account.feature_enabled?('cosmos_integration_v2')
   end
 
   def create?

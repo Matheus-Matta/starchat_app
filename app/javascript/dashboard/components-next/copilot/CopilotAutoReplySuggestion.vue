@@ -3,7 +3,6 @@ import { computed, ref } from 'vue';
 import { useStore, useMapGetter } from 'dashboard/composables/store';
 import { emitter } from 'shared/helpers/mitt';
 import { BUS_EVENTS } from 'shared/constants/busEvents';
-import { INBOX_TYPES } from 'dashboard/helper/inbox';
 import { MESSAGE_TYPE } from 'shared/constants/messages';
 import Button from 'dashboard/components-next/button/Button.vue';
 
@@ -13,10 +12,6 @@ const props = defineProps({
   conversationId: {
     type: [Number, String],
     required: true,
-  },
-  inboxType: {
-    type: String,
-    default: '',
   },
 });
 
@@ -40,22 +35,13 @@ const suggestion = computed(() => {
   );
 });
 
-const insertIntoRichEditor = computed(() =>
-  [INBOX_TYPES.WEB, INBOX_TYPES.EMAIL].includes(props.inboxType)
-);
-
 const dismiss = () => {
   dismissedIds.value = new Set([...dismissedIds.value, suggestion.value.id]);
 };
 
 const useSuggestion = () => {
   const content = suggestion.value.message.content;
-  emitter.emit(
-    insertIntoRichEditor.value
-      ? BUS_EVENTS.INSERT_INTO_RICH_EDITOR
-      : BUS_EVENTS.INSERT_INTO_NORMAL_EDITOR,
-    content
-  );
+  emitter.emit(BUS_EVENTS.INSERT_INTO_RICH_EDITOR, content);
   dismiss();
 };
 </script>

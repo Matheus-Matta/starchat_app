@@ -3,7 +3,6 @@ import { ref, computed, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { emitter } from 'shared/helpers/mitt';
 import { BUS_EVENTS } from 'shared/constants/busEvents';
-import { INBOX_TYPES } from 'dashboard/helper/inbox';
 import { LocalStorage } from 'shared/helpers/localStorage';
 import { LOCAL_STORAGE_KEYS } from 'dashboard/constants/localStorage';
 import { useAccount } from 'dashboard/composables/useAccount';
@@ -16,7 +15,6 @@ import { formatCurrency } from 'dashboard/routes/dashboard/catalog/helpers';
 // an essential item or service isn't forgotten.
 const props = defineProps({
   conversationId: { type: [Number, String], required: true },
-  inboxType: { type: String, default: '' },
   messageCount: { type: Number, default: 0 },
 });
 
@@ -63,10 +61,8 @@ const dismiss = () => {
 
 // The offer goes into the reply, so the suggestions have done their job.
 const insertIntoReply = suggestion => {
-  const event = [INBOX_TYPES.WEB, INBOX_TYPES.EMAIL].includes(props.inboxType)
-    ? BUS_EVENTS.INSERT_INTO_RICH_EDITOR
-    : BUS_EVENTS.INSERT_INTO_NORMAL_EDITOR;
-  emitter.emit(event, suggestionText(suggestion));
+  // The reply editor parses the markdown on every channel, keeping the line breaks.
+  emitter.emit(BUS_EVENTS.INSERT_INTO_RICH_EDITOR, suggestionText(suggestion));
   dismiss();
 };
 

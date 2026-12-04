@@ -23,7 +23,7 @@ class Cosmos::Tools::HttpTool < Cosmos::Tools::BasePublicTool
   rescue StandardError => e
     Rails.logger.error("HttpTool execution error for #{@custom_tool.slug}: #{e.class} - #{e.message}")
     StarchatsExceptionTracker.new(e, account: @assistant.account).capture_exception
-    'An error occurred while executing the request'
+    failure_result('An error occurred while executing the request', tool_context&.state)
   end
 
   def available_in_reply_suggestion?
