@@ -94,7 +94,7 @@ RSpec.describe Llm::BaseAiService do
   end
 
   describe '#chat' do
-    %w[gpt-5.1 gpt-5.2].each do |model|
+    %w[gpt-6.1-sol].each do |model|
       it "omits temperature for #{model} when the model registry marks it unsupported" do
         llm_chat = instance_double(RubyLLM::Chat)
         allow(RubyLLM).to receive(:chat).with(model: model, context: anything, protocol: :responses).and_return(llm_chat)

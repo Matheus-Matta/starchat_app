@@ -13,7 +13,12 @@ describe('dashboard i18n', () => {
       match => match[1]
     );
 
-    expect(Object.keys(messages).sort()).toEqual(enabledLocales.sort());
+    // Starchats also bundles Hindi, which the backend keeps disabled
+    const bundledExtras = ['hi'];
+
+    expect(Object.keys(messages).sort()).toEqual(
+      [...enabledLocales, ...bundledExtras].sort()
+    );
   });
 
   it('merges every file of a bundled locale without overwriting a key', () => {

@@ -1,5 +1,6 @@
-import en from '../en';
-import ptBR from '../pt_BR';
+import messages from '../../index';
+
+const { en, pt_BR: ptBR } = messages;
 
 // Regression test for a bug where `BulkLabelActions.vue` (action="remove") referenced
 // BULK_ACTION.LABELS.REMOVE_LABELS / REMOVE_SELECTED_LABELS, but those keys never

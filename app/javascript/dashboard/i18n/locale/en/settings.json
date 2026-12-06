@@ -259,6 +259,7 @@
     "DOCS": "Read documentation",
     "LOGOUT": "Log out",
     "CHANGELOG": "Release notes",
+    "CHANGELOG_DISMISS_ALL": "Dismiss all",
     "YEAR_IN_REVIEW": "Year in Review"
   },
   "APP_GLOBAL": {

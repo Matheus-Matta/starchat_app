@@ -1,6 +1,6 @@
 FROM node:23-alpine AS node
 
-FROM ruby:3.4.4-alpine3.21 AS builder
+FROM ruby:3.4.13-alpine3.23 AS builder
 
 ARG PNPM_VERSION=10.2.0
 ARG BUNDLER_VERSION=2.5.16
@@ -89,7 +89,7 @@ RUN rm -rf node_modules tmp/cache spec .git .gitignore \
   && rm -rf /gems/ruby/*/cache/*.gem \
   && find /gems -type f \( -name "*.c" -o -name "*.o" \) -delete
 
-FROM ruby:3.4.4-alpine3.21
+FROM ruby:3.4.13-alpine3.23
 
 ARG BUNDLER_VERSION=2.5.16
 ARG RAILS_ENV=production

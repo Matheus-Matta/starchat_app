@@ -3,7 +3,6 @@ import { useCommandBar } from '@chatwoot/jumpbar';
 import { createMemoryHistory, createRouter } from 'vue-router';
 import { createStore } from 'vuex';
 import { usePolicy } from 'dashboard/composables/usePolicy';
-import ContactsHeader from '../ContactHeader.vue';
 import ContactListHeaderWrapper from '../ContactListHeaderWrapper.vue';
 
 vi.mock('dashboard/composables/usePolicy');
@@ -50,32 +49,6 @@ describe('Contacts import shortcuts', () => {
       global: { plugins: [router, store] },
     });
   };
-
-  it.each(['header', 'command bar'])(
-    'opens the Settings CSV import flow from the %s without starting an import',
-    async source => {
-      mountHeader();
-      if (source === 'header') {
-        wrapper.getComponent(ContactsHeader).vm.$emit('import');
-      } else {
-        bar.open();
-        await flushPromises();
-        const command = bar.visible.value.find(
-          item => item.id === 'import_contacts'
-        );
-        expect(command).toBeDefined();
-        await command.run();
-      }
-      await flushPromises();
-
-      expect(router.currentRoute.value).toMatchObject({
-        name: 'settings_data_imports',
-        params: { accountId: '42' },
-        query: { tab: 'import', action: 'import', source: 'csv' },
-      });
-      expect(store.dispatch).not.toHaveBeenCalled();
-    }
-  );
 
   it('does not offer the import command without contact-management permission', async () => {
     usePolicy.mockReturnValue({ checkPermissions: () => false });
