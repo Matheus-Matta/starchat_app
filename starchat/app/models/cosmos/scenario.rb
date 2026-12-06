@@ -95,7 +95,7 @@ class Cosmos::Scenario < ApplicationRecord
   end
 
   def agent_tools
-    resolved_tools.map { |tool| resolve_tool_instance(tool) }
+    resolved_tools.filter_map { |tool| resolve_tool_instance(tool) }
   end
 
   def resolved_instructions
@@ -117,6 +117,8 @@ class Cosmos::Scenario < ApplicationRecord
     if tool_metadata[:custom]
       custom_tool = Cosmos::CustomTool.find_by(slug: tool_id, account_id: account_id, enabled: true)
       custom_tool&.tool(assistant)
+    elsif tool_metadata[:mcp]
+      assistant.mcp_agent_tools.tool(tool_id)
     else
       tool_class = self.class.resolve_tool_class(tool_id)
       tool_class&.new(assistant)

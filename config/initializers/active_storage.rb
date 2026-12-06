@@ -12,6 +12,14 @@ Rails.application.config.active_storage.content_types_allowed_inline += %w[
   audio/x-wav
 ]
 
+# Rails blocks the libvips loaders for these formats. Keep the originals downloadable
+# without generating representation URLs that fail when the thumbnail is processed.
+Rails.application.config.active_storage.variable_content_types -= %w[
+  image/bmp
+  image/vnd.microsoft.icon
+  image/vnd.adobe.photoshop
+]
+
 module ActiveStorageDirectUploadMetadataFilter
   INTERNAL_METADATA_KEYS = %w[identified analyzed composed].freeze
 
@@ -64,13 +72,9 @@ module ActiveStorageBareDirectUploadGuard
 end
 
 Rails.application.config.to_prepare do
-  unless ActiveStorage::DirectUploadsController < ActiveStorageDirectUploadMetadataFilter
-    ActiveStorage::DirectUploadsController.prepend(ActiveStorageDirectUploadMetadataFilter)
-  end
+  ActiveStorage::DirectUploadsController.prepend(ActiveStorageDirectUploadMetadataFilter) unless ActiveStorage::DirectUploadsController < ActiveStorageDirectUploadMetadataFilter
 
-  unless ActiveStorage::DirectUploadsController.include?(ActiveStorageBareDirectUploadGuard)
-    ActiveStorage::DirectUploadsController.include(ActiveStorageBareDirectUploadGuard)
-  end
+  ActiveStorage::DirectUploadsController.include(ActiveStorageBareDirectUploadGuard) unless ActiveStorage::DirectUploadsController.include?(ActiveStorageBareDirectUploadGuard)
 
   ActiveStorage::Streaming.prepend(ActiveStorageProxyRangeLimit) unless ActiveStorage::Streaming < ActiveStorageProxyRangeLimit
 end

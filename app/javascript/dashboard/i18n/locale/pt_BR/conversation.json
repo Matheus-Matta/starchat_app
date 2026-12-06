@@ -173,6 +173,13 @@
       "VOICE_CALL_FAILED": "Não foi possível iniciar a chamada.",
       "WHATSAPP_CALL_PERMISSION_REQUESTED": "Solicitação de permissão de chamada enviada ao contato. Tente novamente após a aceitação.",
       "WHATSAPP_CALL_PERMISSION_PENDING": "Uma solicitação de permissão de chamada já foi enviada recentemente. Tente novamente após o contato aceitar.",
+      "AUTO_TRANSLATE": {
+        "TURN_OFF": "Desativar tradução automática",
+        "TURN_ON": "Ativar tradução automática",
+        "TURNED_OFF": "A tradução automática está desativada nesta conversa",
+        "TURNED_ON": "A tradução automática está ativada nesta conversa",
+        "UPDATE_FAILED": "Não foi possível alterar a tradução automática desta conversa. Tente novamente."
+      },
       "SLA_STATUS": {
         "FRT": "FRT {status}",
         "NRT": "NRT {status}",
@@ -372,6 +379,7 @@
         "HIDE_TOOLTIP": "Ocultar conteúdo",
         "REMOVE": "Remover texto citado"
       },
+      "": "",
       "TIP_FORMAT_ICON": "Mostrar o editor de texto formatado"
     },
     "VISIBLE_TO_AGENTS": "Mensagem Privada: Apenas visível para você e seu time",

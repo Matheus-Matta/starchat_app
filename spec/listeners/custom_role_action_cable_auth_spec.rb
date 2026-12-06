@@ -58,8 +58,7 @@ describe ActionCableListener do
       [
         admin.pubsub_token,          # Admin sempre recebe
         standard_agent.pubsub_token, # Agente padrão sempre recebe
-        full_access_agent.pubsub_token, # Agente Full Access sempre recebe
-        conversation.contact_inbox.pubsub_token # Contato sempre recebe (exceto private/activity, mas aqui é msg normal)
+        full_access_agent.pubsub_token # Agente Full Access sempre recebe
       ]
     end
 
@@ -82,7 +81,8 @@ describe ActionCableListener do
         expect(ActionCableBroadcastJob).to receive(:perform_later).with(
           a_collection_containing_exactly(*recipients),
           'message.created',
-          anything
+          anything,
+          any_args
         )
 
         listener.message_created(event)
@@ -108,7 +108,8 @@ describe ActionCableListener do
         expect(ActionCableBroadcastJob).to receive(:perform_later).with(
           a_collection_containing_exactly(*recipients),
           'message.created',
-          anything
+          anything,
+          any_args
         )
 
         listener.message_created(event)
@@ -130,7 +131,8 @@ describe ActionCableListener do
         expect(ActionCableBroadcastJob).to receive(:perform_later).with(
           a_collection_containing_exactly(*recipients),
           'message.created',
-          anything
+          anything,
+          any_args
         )
 
         listener.message_created(event)
@@ -188,7 +190,8 @@ describe ActionCableListener do
         expect(ActionCableBroadcastJob).to receive(:perform_later).with(
           a_collection_containing_exactly(*recipients),
           'message.created',
-          anything
+          anything,
+          any_args
         )
 
         listener.message_created(event)
@@ -218,7 +221,8 @@ describe ActionCableListener do
         expect(ActionCableBroadcastJob).to receive(:perform_later).with(
           a_collection_containing_exactly(*recipients),
           'message.created',
-          anything
+          anything,
+          any_args
         )
 
         listener.message_created(evt)
@@ -236,17 +240,17 @@ describe ActionCableListener do
       expect(ActionCableBroadcastJob).to receive(:perform_later).with(
         a_collection_containing_exactly(*tokens),
         event_type,
-        anything
+        anything,
+        any_args
       )
     end
 
-    # Helper base recipients (Admin + Standard + Full Access + Contact)
+    # Helper base recipients (Admin + Standard + Full Access); the contact gets the widget broadcast
     def universal_recipients(conversation)
       [
         admin.pubsub_token,
         standard_agent.pubsub_token,
-        full_access_agent.pubsub_token,
-        conversation.contact_inbox.pubsub_token
+        full_access_agent.pubsub_token
       ]
     end
 

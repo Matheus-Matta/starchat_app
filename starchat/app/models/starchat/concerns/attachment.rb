@@ -20,7 +20,12 @@ module Starchat::Concerns::Attachment
     # "Transcribe audio" option in the message context menu — see
     # Api::V1::Accounts::Conversations::MessagesController#transcribe_audio.
     return unless message&.incoming?
+    # This callback can run twice for one new attachment. When the incoming message updates its
+    # conversation, the conversation autosaves the message and commits the attachment again before
+    # ActiveStorage clears its pending upload. Two jobs would both call OpenAI and use two credits.
+    return if @audio_transcription_enqueued
 
+    @audio_transcription_enqueued = true
     # No file.attached? guard: the social-media ingest path saves the
     # Attachment before attaching the blob. AudioTranscriptionJob retries
     # on ActiveStorage::FileNotFoundError to ride out that race.

@@ -1,10 +1,10 @@
 class Api::V1::Accounts::Cosmos::AssistantsController < Api::V1::Accounts::BaseController
   before_action -> { check_authorization(Cosmos::Assistant) }
 
-  before_action :set_assistant, only: [:show, :update, :destroy, :playground, :metrics, :faq_stats, :summary, :drilldown]
+  before_action :set_assistant, only: [:show, :update, :destroy, :avatar, :playground, :metrics, :faq_stats, :summary, :drilldown]
 
   def index
-    @assistants = account_assistants.ordered
+    @assistants = account_assistants.ordered.with_attached_avatar
   end
 
   def show; end
@@ -20,6 +20,11 @@ class Api::V1::Accounts::Cosmos::AssistantsController < Api::V1::Accounts::BaseC
 
       @assistant.update!(permitted_params)
     end
+  end
+
+  def avatar
+    @assistant.avatar.purge
+    render :show
   end
 
   def destroy
@@ -140,7 +145,7 @@ class Api::V1::Accounts::Cosmos::AssistantsController < Api::V1::Accounts::BaseC
     end
 
     permitted = params.require(:assistant).permit(
-      :name, :description,
+      :name, :description, :avatar,
       config: config_attributes,
       response_guidelines: [],
       guardrails: [],

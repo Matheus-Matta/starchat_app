@@ -181,7 +181,7 @@
         "ERROR": "O assunto não pode estar vazio"
       },
       "MESSAGE": {
-        "LABEL": "Messagem",
+        "LABEL": "Mensagem",
         "PLACEHOLDER": "Escreva sua mensagem aqui",
         "ERROR": "A mensagem não pode estar vazia"
       },
@@ -414,6 +414,8 @@
       },
       "TITLE": "Filtrar contatos",
       "EDIT_SEGMENT": "Alterar segmento",
+      "INVALID_SEGMENT": "Este segmento tem um filtro inválido. Edite o segmento para corrigi-lo.",
+      "LOAD_ERROR": "Não foi possível carregar os contatos filtrados. Tente novamente.",
       "SEGMENT": {
         "LABEL": "Nome do segmento",
         "INPUT_PLACEHOLDER": "Digite o nome do segmento"

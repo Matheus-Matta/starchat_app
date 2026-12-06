@@ -53,7 +53,7 @@ class Cosmos::Document < ApplicationRecord
   validate :validate_file_format
   validate :validate_file_attachment
 
-  enum status: {
+  enum :status, {
     in_progress: 0,
     available: 1
   }

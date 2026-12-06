@@ -10,6 +10,7 @@ RSpec.describe Cosmos::Llm::ConversationFaqJob, type: :job do
   let(:lock_key) { "COSMOS_CONVERSATION_FAQ_LOCK::#{assistant.id}::en" }
 
   before do
+    account.enable_features!('cosmos_integration')
     create(:cosmos_inbox, inbox: inbox, cosmos_assistant: assistant)
     conversation.update!(status: :resolved)
     allow(Redis::LockManager).to receive(:new).and_return(lock_manager)

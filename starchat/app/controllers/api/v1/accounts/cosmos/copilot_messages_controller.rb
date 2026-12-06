@@ -12,7 +12,10 @@ class Api::V1::Accounts::Cosmos::CopilotMessagesController < Api::V1::Accounts::
     @copilot_messages = @copilot_messages_page.reverse
   end
 
+  # Copilot answers one message at a time, so a message sent while it works is refused instead of waiting in line.
   def create
+    return render_could_not_create_error(I18n.t('cosmos.copilot.still_working')) if @copilot_thread.working?
+
     @copilot_message = @copilot_thread.copilot_messages.create!(
       message: { content: params[:message] },
       message_type: :user

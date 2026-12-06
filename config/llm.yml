@@ -11,14 +11,6 @@ models:
     provider: openai
     display_name: 'GPT-5.1'
     credit_multiplier: 2
-  gpt-5-mini:
-    provider: openai
-    display_name: 'GPT-5 Mini'
-    credit_multiplier: 1
-  gpt-5-nano:
-    provider: openai
-    display_name: 'GPT-5 Nano'
-    credit_multiplier: 1
   gpt-5.2:
     provider: openai
     display_name: 'GPT-5.2'
@@ -72,7 +64,6 @@ features:
     models:
       [
         gpt-6-luna,
-        gpt-5-mini,
         gpt-5.1,
         gpt-5.2,
       ]
@@ -82,7 +73,6 @@ features:
     models:
       [
         gpt-6-luna,
-        gpt-5-mini,
         gpt-5.1,
         gpt-5.2,
         claude-haiku-4.5,
@@ -95,7 +85,6 @@ features:
     models:
       [
         gpt-6-luna,
-        gpt-5-mini,
         gpt-5.1,
         gpt-5.2,
         claude-haiku-4.5,
@@ -109,7 +98,6 @@ features:
     models:
       [
         gpt-6-luna,
-        gpt-5-mini,
         gpt-5.1,
         gpt-5.2,
         claude-haiku-4.5,
@@ -120,11 +108,11 @@ features:
     default: gpt-5.2
   label_suggestion:
     models:
-      [gpt-6-luna, gpt-5-mini, gemini-3-flash, claude-haiku-4.5]
+      [gpt-6-luna, gemini-3-flash, claude-haiku-4.5]
     default: gpt-6-luna
   supervision:
     models:
-      [gpt-6-luna, gpt-5-mini, gemini-3-flash, claude-haiku-4.5]
+      [gpt-6-luna, gemini-3-flash, claude-haiku-4.5]
     default: gpt-6-luna
   # Copilot workflows, behind the copilot_workflows account flag. Reasoning stays off: at medium the model asked agents
   # for a scope instead of reviewing, and reviews ran two to three times slower with no gain in the eval.
@@ -133,7 +121,6 @@ features:
     models:
       [
         gpt-6-luna,
-        gpt-5-mini,
         gpt-5.1,
         gpt-5.2,
         claude-haiku-4.5,
@@ -148,7 +135,6 @@ features:
     models:
       [
         gpt-6-luna,
-        gpt-5-mini,
         gpt-5.1,
         gpt-5.2,
         claude-haiku-4.5,
@@ -161,7 +147,6 @@ features:
     models:
       [
         gpt-6-luna,
-        gpt-5-mini,
         gpt-5.1,
         gpt-5.2,
         claude-haiku-4.5,
@@ -174,7 +159,6 @@ features:
     models:
       [
         gpt-6-luna,
-        gpt-5-mini,
         gpt-5.1,
         gpt-5.2,
         claude-haiku-4.5,
@@ -184,13 +168,12 @@ features:
       ]
     default: gpt-6-luna
   pdf_faq_generation:
-    models: [gpt-6-luna, gpt-5-mini, gpt-5.1, gpt-5.2]
+    models: [gpt-6-luna, gpt-5.1, gpt-5.2]
     default: gpt-6-luna
   help_center_article_generation:
     models:
       [
         gpt-6-luna,
-        gpt-5-mini,
         gpt-5.1,
         gpt-5.2,
         claude-haiku-4.5,
@@ -201,17 +184,17 @@ features:
     default: gpt-5.2
   onboarding_content_generation:
     models:
-      [gpt-6-luna, gpt-5-mini, gpt-5.1, gpt-5.2]
+      [gpt-6-luna, gpt-5.1, gpt-5.2]
     default: gpt-6-luna
   help_center_query_translation:
-    models: [gpt-6-luna, gpt-5-mini]
+    models: [gpt-6-luna]
     default: gpt-6-luna
   message_translation:
-    models: [gpt-6-luna, gpt-6.1-sol, gpt-5.2, gpt-5-mini]
+    models: [gpt-6-luna, gpt-6.1-sol, gpt-5.2]
     default: gpt-6-luna
   language_detection:
-    models: [gpt-5-mini, gpt-5-nano]
-    default: gpt-5-mini
+    models: [gpt-6-luna]
+    default: gpt-6-luna
   audio_transcription:
     models: [gpt-transcribe]
     default: gpt-transcribe

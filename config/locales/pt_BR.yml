@@ -301,6 +301,8 @@ pt_BR:
     data_import:
       data_type:
         invalid: Tipo de dado inválido
+      csv:
+        blank_format_marker: "O registro %{row_number} tem um valor em branco em %{column}. Mantenha %{version} nesta coluna em todas as linhas. Importe novos contatos em um CSV separado, sem esta coluna."
     contacts:
       import:
         failed: Arquivo vazio
@@ -456,6 +458,16 @@ pt_BR:
         unreachable: não pôde ser acessada. Verifique se o seu provedor de identidade está online e tem um certificado TLS válido
         too_large: retornou uma resposta grande demais para ser metadados SAML
         not_metadata: não retornou metadados de provedor de identidade SAML
+    bandwidth:
+      token_request_failed: "Não foi possível acessar a autenticação da Bandwidth. Tente novamente mais tarde."
+      invalid_configuration: "Informe um ID de conta, ID de aplicação, client ID e client secret válidos da Bandwidth."
+      authentication_failed: "Não foi possível autenticar na Bandwidth. Verifique seu client ID e client secret e tente novamente."
+    account_user:
+      no_work_preference: "Receber conversas ou Receber chamadas de voz deve permanecer ativado"
+      invalid_work_preference: "Receber conversas e Receber chamadas de voz devem ser verdadeiro ou falso"
+    articles:
+      meta:
+        noindex_not_boolean: "noindex deve ser verdadeiro ou falso"
   profile:
     mfa:
       enabled: MFA habilitado com sucesso
@@ -633,6 +645,10 @@ pt_BR:
       muted: '%{user_name} silenciou a conversa'
       unmuted: '%{user_name} reativou a conversa'
       auto_resolution_message: 'Resolvendo a conversa dado que está inativa por um tempo. Por favor, inicie uma nova conversa se precisar de mais ajuda.'
+      auto_translate:
+        disabled: "%{user_name} desativou a tradução automática nesta conversa"
+        enabled: "%{user_name} ativou a tradução automática nesta conversa"
+      via_copilot: "%{activity} via Copilot"
     templates:
       greeting_message_body: '%{account_name} normalmente responde em algumas horas.'
       ways_to_reach_you_message_body: 'Informe à equipe uma forma de contatá-lo.'
@@ -661,6 +677,10 @@ pt_BR:
       rate_conversation_link: 'aqui'
     survey:
       response: 'Por favor, classifique esta conversa, %{link}'
+    unverified_contact_match:
+      note: "Este visitante informou dados de contato que pertencem a um contato existente. Não foi possível verificar a identidade do visitante, então esta conversa não foi vinculada a esse contato e esses dados não foram salvos.\n\n%{matches}\n\nSe você confirmar que este visitante é a mesma pessoa, mescle os contatos pelo painel do contato."
+      email: "- E-mail: `%{value}`, corresponde a [`%{contact_name}`](%{contact_url})"
+      phone_number: "- Telefone: `%{value}`, corresponde a [`%{contact_name}`](%{contact_url})"
   contacts:
     online:
       delete: '%{contact_name} está Online, por favor, tente novamente mais tarde'
@@ -752,6 +772,21 @@ pt_BR:
       approval_already_decided: 'Esta alteração já foi aprovada ou rejeitada.'
       approval_expired: 'O agente não aprovou esta alteração em %{minutes} minutos.'
       approval_expired_notice: 'Esta alteração expirou. Peça ao Copilot para propô-la novamente.'
+      stopped: "O agente interrompeu isto antes de terminar."
+      still_working: "O Copilot ainda está trabalhando na sua última mensagem. Interrompa ou aguarde a resposta."
+      step_failed: "Não foi possível concluir esta etapa"
+      steps:
+        search_documentation: "Pesquisando na base de conhecimento"
+        search_articles: "Pesquisando artigos da central de ajuda"
+        get_article: "Lendo um artigo"
+        search_contacts: "Pesquisando contatos"
+        get_contact: "Consultando um contato"
+        get_conversation: "Lendo uma conversa"
+        search_linear_issues: "Pesquisando issues do Linear"
+        get_data: "Buscando registros correspondentes"
+        display: "Preparando os resultados"
+        get_report: "Lendo os relatórios"
+        get_account_directory: "Consultando agentes, caixas de entrada e times"
     documents:
       limit_exceeded: 'Limite de documento excedido'
       pdf_format_error: 'Deve ser um arquivo PDF'
@@ -937,6 +972,7 @@ pt_BR:
       category_not_found: 'Categoria não encontrada neste portal'
       no_articles_found: 'Nenhum artigo encontrado para processar'
       invalid_status: 'Valor de status inválido'
+      cannot_overwrite_original: "Não é possível traduzir para o idioma do artigo original. Edite o original diretamente."
     send_instructions:
       email_required: 'E-mail é obrigatório'
       invalid_email_format: 'Formato inválido de e-mail'
@@ -945,6 +981,8 @@ pt_BR:
       subject: 'Termine de configurar %{custom_domain}'
     ssl_status:
       custom_domain_not_configured: 'Domínio personalizado não está configurado'
+    remove_locale:
+      default_locale: "O idioma padrão não pode ser removido"
   activerecord:
     errors:
       messages:
@@ -1184,6 +1222,12 @@ pt_BR:
       password: 'Senha'
       password_placeholder: 'Senha'
       submit: 'Entrar'
+      mfa_code: "Código de autenticação"
+      mfa_code_placeholder: "Código de 6 dígitos ou código de backup"
+      mfa_submit: "Verificar"
+      mfa_invalid: "Código inválido. Tente novamente."
+      mfa_expired: "Sua tentativa de login expirou. Entre novamente."
+      mfa_attempts_exhausted: "Muitos códigos inválidos. Tente novamente em alguns minutos."
     navigation:
       label: 'Super Administrador'
       suffix: 'Console do Super Administrador'
@@ -1381,3 +1425,27 @@ pt_BR:
       password_placeholder: 'Digite uma senha com 6 caracteres ou mais.'
       subscribe: 'Assine as notas de versão e newsletters e participe de pesquisas de opinião sobre o produto.'
       submit: 'Concluir Configuração'
+  instagram:
+    no_accounts: "Nenhuma conta do Instagram foi compartilhada. Conecte novamente e selecione uma conta profissional do Instagram."
+    connection_expired: "Esta conexão do Instagram expirou. Comece novamente."
+    authorization_expired: "Esta autorização do Instagram expirou. Inicie a conexão novamente."
+    wrong_account: "Reconecte usando a conta do Instagram já vinculada a esta caixa de entrada."
+    invalid_account: "Selecione uma conta do Instagram compartilhada durante esta conexão."
+    subscription_failed: "Não foi possível ativar as mensagens do Instagram. Verifique as permissões do aplicativo e conecte novamente."
+    missing_credentials: "Configure o ID do app, o segredo e o ID de configuração do Meta Unified Login no Super Admin antes de conectar o Instagram."
+    request_failed: "O Instagram não conseguiu concluir a solicitação. Tente novamente."
+    encryption_required: "Configure as chaves de criptografia do Active Record antes de ativar o Instagram Unified Login."
+  conversation_monitors:
+    slack_alert:
+      not_connected: "precisa de uma integração do Slack conectada"
+      title: "Monitor acionado: %{name}"
+      matched: "Monitor acionado"
+      summary: "%{conversation} com %{contact}"
+      conversation: "Conversa #%{id}"
+      inbox: "Caixa de entrada"
+      assignee: "Responsável"
+      unassigned: "Não atribuída"
+      status: "Status"
+      confidence: "Confiança"
+      unknown: "Desconhecido"
+      condition: "Condição"

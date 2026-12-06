@@ -27,7 +27,7 @@
     "LIST": {
       "404": "未找到宏",
       "TABLE_HEADER": {
-        "NAME": "姓名：",
+        "NAME": "宏名称",
         "CREATED BY": "创建者",
         "LAST_UPDATED_BY": "最后更新者",
         "VISIBILITY": "可视性",
@@ -64,8 +64,8 @@
         "GLOBAL": {
           "LABEL": "公开的",
           "DESCRIPTION": "此宏对此帐户中的所有代理公开可用",
-          "CREATE_DISABLED_DESCRIPTION": "Only administrators can create public macros.",
-          "EDIT_DISABLED_DESCRIPTION": "Only administrators can edit public macros."
+          "CREATE_DISABLED_DESCRIPTION": "仅管理员可以创建公开的宏。",
+          "EDIT_DISABLED_DESCRIPTION": "仅管理员可以编辑公开的宏。"
         },
         "PERSONAL": {
           "LABEL": "私人的",

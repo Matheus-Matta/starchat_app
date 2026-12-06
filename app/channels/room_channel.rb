@@ -6,7 +6,7 @@ class RoomChannel < ApplicationCable::Channel
     current_account
     ensure_stream
     update_subscription
-    
+
     if @current_user.is_a?(User)
       # Sync Redis status with DB status on connection to ensure consistency.
       # This respects manual 'offline'/'busy' status if set in DB.
@@ -40,11 +40,11 @@ class RoomChannel < ApplicationCable::Channel
 
     # Log no audit se o usuário (não Contact) ainda estiver offline após PRESENCE_DURATION
     # (ou seja, não reconectou dentro da janela)
-    if @current_user.is_a?(User)
-      Starchat::LogUserOfflineJob
-        .set(wait: ::OnlineStatusTracker::PRESENCE_DURATION + 5.seconds)
-        .perform_later(@current_user.id, @current_account.id, 'connection_lost')
-    end
+    return unless @current_user.is_a?(User)
+
+    Starchat::LogUserOfflineJob
+      .set(wait: ::OnlineStatusTracker::PRESENCE_DURATION + 5.seconds)
+      .perform_later(@current_user.id, @current_account.id, 'connection_lost')
   end
 
   private
@@ -62,9 +62,16 @@ class RoomChannel < ApplicationCable::Channel
     return if @current_account.blank?
 
     data = { account_id: @current_account.id, users: ::OnlineStatusTracker.get_available_users(@current_account.id) }
-    data[:contacts] = ::OnlineStatusTracker.get_available_contacts(@current_account.id) if @current_user.is_a? User
+    if @current_user.is_a? User
+      data[:contacts] = ::OnlineStatusTracker.get_available_contacts(@current_account.id)
+      data[:work_preferences] = work_preferences
+    end
 
     ActionCable.server.broadcast(pubsub_token, { event: 'presence.update', data: data })
+  end
+
+  def work_preferences
+    @current_user.account_users.find_by!(account_id: @current_account.id).slice(:accepts_conversations, :accepts_calls)
   end
 
   def ensure_stream

@@ -859,6 +859,14 @@
       },
       "FORM": {
         "UPDATE": "Atualizar",
+        "AVATAR": {
+          "LABEL": "Avatar",
+          "HELP_TEXT": "Mostrado ao lado das respostas deste assistente. Use uma imagem quadrada em JPEG, PNG, GIF ou WebP.",
+          "UPLOAD_SUCCESS": "Avatar atualizado",
+          "UPLOAD_ERROR": "Não foi possível atualizar o avatar. Tente novamente.",
+          "DELETE_SUCCESS": "Avatar removido",
+          "DELETE_ERROR": "Não foi possível remover o avatar. Tente novamente."
+        },
         "SECTIONS": {
           "BASIC_INFO": "Informações Básicas",
           "SYSTEM_MESSAGES": "Mensagens do Sistema",

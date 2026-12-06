@@ -1,4 +1,6 @@
 class Api::V1::Accounts::ContactsController < Api::V1::Accounts::BaseController
+  wrap_parameters format: []
+
   include Sift
   sort_on :email, type: :string
   sort_on :name, internal_name: :order_on_name, type: :scope, scope_params: [:direction]
@@ -32,14 +34,15 @@ class Api::V1::Accounts::ContactsController < Api::V1::Accounts::BaseController
   end
 
   def import
-    render json: { error: I18n.t('errors.contacts.import.failed') }, status: :unprocessable_entity and return if params[:import_file].blank?
+    return render json: { error: I18n.t('errors.contacts.import.failed') }, status: :unprocessable_entity if params[:import_file].blank?
 
-    ActiveRecord::Base.transaction do
-      import = Current.account.data_imports.create!(data_type: 'contacts')
-      import.import_file.attach(params[:import_file])
-    end
+    source_params = { source_provider: 'csv', import_file: params[:import_file] }
+    data_import = DataImports::CreationService.new(account: Current.account, initiated_by: Current.user, source_params: source_params).perform
+    return render json: { error: 'Another data import is already in progress.' }, status: :unprocessable_entity unless data_import
 
     head :ok
+  rescue ArgumentError => e
+    render json: { error: e.message }, status: :unprocessable_entity
   end
 
   def export
@@ -47,6 +50,8 @@ class Api::V1::Accounts::ContactsController < Api::V1::Accounts::BaseController
     filter_params = { payload: params.permit!['payload'], label: params.permit!['label'] }
     Account::ContactsExportJob.perform_later(Current.account.id, Current.user.id, filter_params, format)
     head :ok, message: I18n.t('errors.contacts.export.success')
+  rescue ArgumentError => e
+    render json: { error: e.message }, status: :unprocessable_entity
   end
 
   def export_download
@@ -141,8 +146,7 @@ class Api::V1::Accounts::ContactsController < Api::V1::Accounts::BaseController
     if ::OnlineStatusTracker.get_presence(
       @contact.account.id, 'Contact', @contact.id
     )
-      return render_error({ message: I18n.t('contacts.online.delete', contact_name: @contact.name.capitalize) },
-                          :unprocessable_entity)
+      return render json: { message: I18n.t('contacts.online.delete', contact_name: @contact.name.capitalize) }, status: :unprocessable_entity
     end
 
     @contact.destroy!
@@ -332,7 +336,7 @@ class Api::V1::Accounts::ContactsController < Api::V1::Accounts::BaseController
       ['Criado em', contact.created_at&.strftime('%d/%m/%Y %H:%M:%S')],
       ['Última atividade', contact.last_activity_at&.strftime('%d/%m/%Y %H:%M:%S')]
     ].select { |_label, value| value.present? }
-     .map { |label, value| "#{label.ljust(18)}:  #{value}" }
+      .map { |label, value| "#{label.ljust(18)}:  #{value}" }
   end
 
   def build_text_transcript(contact, conversations)

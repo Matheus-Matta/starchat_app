@@ -14,6 +14,10 @@ class Cosmos::Copilot::Actions::AddLabels < Cosmos::Copilot::Actions::BaseAction
     :applied
   end
 
+  def card(_ids)
+    super.merge(values: { labels: labels })
+  end
+
   private
 
   def labels

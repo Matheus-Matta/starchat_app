@@ -46,7 +46,7 @@ RSpec.describe Cosmos::Llm::ConversationFaqService do
       end
 
       it 'uses the conversation FAQ default ahead of the legacy global installation model' do
-        InstallationConfig.find_or_initialize_by(name: 'COSMOS_OPEN_AI_MODEL').update!(value: 'gpt-5-mini')
+        InstallationConfig.find_or_initialize_by(name: 'COSMOS_OPEN_AI_MODEL').update!(value: 'gpt-5.1')
 
         expect(RubyLLM).to receive(:chat).with(
           hash_including(model: Llm::Models.default_model_for('conversation_faq_generation'), protocol: :responses)
@@ -57,9 +57,9 @@ RSpec.describe Cosmos::Llm::ConversationFaqService do
 
       it 'keeps account conversation FAQ model overrides ahead of the feature default' do
         InstallationConfig.find_or_initialize_by(name: 'COSMOS_OPEN_AI_MODEL').update!(value: 'gpt-5.1')
-        conversation.account.update!(cosmos_models: { 'conversation_faq_generation' => 'gpt-5-mini' })
+        conversation.account.update!(cosmos_models: { 'conversation_faq_generation' => 'gpt-5.1' })
 
-        expect(RubyLLM).to receive(:chat).with(hash_including(model: 'gpt-5-mini', protocol: :responses)).and_return(mock_chat)
+        expect(RubyLLM).to receive(:chat).with(hash_including(model: 'gpt-5.1', protocol: :responses)).and_return(mock_chat)
 
         described_class.new(cosmos_assistant, conversation).generate_suggestions
       end
@@ -217,9 +217,9 @@ RSpec.describe Cosmos::Llm::ConversationFaqService do
       end
 
       it 'uses the account model override for conversation FAQ matching' do
-        conversation.account.update!(cosmos_models: { 'conversation_faq_matching' => 'gpt-5-mini' })
+        conversation.account.update!(cosmos_models: { 'conversation_faq_matching' => 'gpt-5.1' })
 
-        expect(RubyLLM).to receive(:chat).with(hash_including(model: 'gpt-5-mini', protocol: :responses)).at_least(:once).and_return(mock_chat)
+        expect(RubyLLM).to receive(:chat).with(hash_including(model: 'gpt-5.1', protocol: :responses)).at_least(:once).and_return(mock_chat)
 
         service.generate_suggestions
       end

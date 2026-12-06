@@ -29,6 +29,11 @@ module Starchat::AutoAssignment::AssignmentService
     super
   end
 
+  # A run's batch can predate the call, so a conversation is rechecked before it is claimed
+  def assignable?(conversation)
+    super && !(inbox.twilio? && conversation.calls.holding_assignment.exists?)
+  end
+
   # Extend agent finding to add capacity checks
   def find_available_agent
     agents = filter_agents_by_rate_limit(inbox.available_agents)
@@ -137,6 +142,9 @@ module Starchat::AutoAssignment::AssignmentService
 
     # Then apply the capacity policy's exclusion rules (labels and age)
     scope = apply_exclusion_rules(scope)
+
+    # A conversation whose inbound Twilio call is ringing waits for the agent who answers
+    scope = scope.where.not(id: inbox.calls.holding_assignment.select(:conversation_id)) if inbox.twilio?
 
     # Apply conversation priority using enum methods if policy exists
     scope = if policy&.longest_waiting?

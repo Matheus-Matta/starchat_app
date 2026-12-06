@@ -89,11 +89,19 @@ class Cosmos::Copilot::ReplySuggestionService
     @copilot_thread.with_lock do
       existing_message = @copilot_thread.copilot_messages.assistant.first
       next response_from(existing_message) if existing_message
+      next discard_stopped_request if @copilot_thread.copilot_messages.user.first.message['status'] == 'stopped'
       next create_failure_response unless conversation_accessible?(conversation)
       next create_discarded_response if latest_public_message(conversation)&.id != target_message.id
 
       create_reply_suggestion(response, content)
     end
+  end
+
+  # A reply suggestion has no turn, so Stop marks the agent's request instead. A stopped suggestion is dropped without a
+  # message or a credit, the same as the answer of a stopped turn.
+  def discard_stopped_request
+    @discarded = true
+    { 'discarded' => true }
   end
 
   def create_reply_suggestion(response, content)
@@ -135,7 +143,7 @@ class Cosmos::Copilot::ReplySuggestionService
     response = failure_response
     @copilot_thread.copilot_messages.create!(
       message_type: :assistant,
-      message: { content: response['response'] }
+      message: { content: response['response'], status: 'failed' }
     )
 
     response

@@ -2,7 +2,7 @@
   "LOGIN": {
     "TITLE": "登录到Starchats",
     "EMAIL": {
-      "LABEL": "Email",
+      "LABEL": "电子邮件",
       "PLACEHOLDER": "实例 {'@'}companyname.com",
       "ERROR": "请输入一个有效的电子邮件"
     },
@@ -33,9 +33,9 @@
         "LABEL": "Work email",
         "PLACEHOLDER": "Enter your work email"
       },
-      "SUBMIT": "Continue with SSO",
+      "SUBMIT": "继续使用 SSO",
       "API": {
-        "ERROR_MESSAGE": "SSO authentication failed. Please check your credentials and try again."
+        "ERROR_MESSAGE": "SSO 身份验证失败，请检查您的凭据后重试。"
       }
     }
   }

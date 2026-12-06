@@ -55,6 +55,7 @@ module Redis::RedisKeys
   # SSO Auth Tokens
   USER_SSO_AUTH_TOKEN = 'USER_SSO_AUTH_TOKEN::%<user_id>d::%<token>s'.freeze
   USER_SSO_IMPERSONATOR = 'USER_SSO_IMPERSONATOR::%<user_id>d::%<token>s'.freeze
+  SUPER_ADMIN_MFA_FAILED_ATTEMPTS = 'SUPER_ADMIN_MFA_FAILED_ATTEMPTS::%<user_id>d'.freeze
 
   ## Online Status Keys
   # hash containing user_id key and status as value
@@ -122,4 +123,8 @@ module Redis::RedisKeys
   COSMOS_EMAIL_VERIFICATION_EMAIL_SENDS = 'COSMOS::EMAIL_VERIFICATION::EMAIL_SENDS::%<email_digest>s'.freeze
   # Email address verified in the conversation
   COSMOS_EMAIL_VERIFICATION_VERIFIED = 'COSMOS::EMAIL_VERIFICATION::VERIFIED::%<conversation_id>d'.freeze
+
+  ## Cosmos MCP servers
+  # MCP server an OAuth sign-in started for, keyed by the OAuth state, so the callback finds the server
+  COSMOS_MCP_OAUTH_STATE = 'COSMOS::MCP::OAUTH_STATE::%<state>s'.freeze
 end

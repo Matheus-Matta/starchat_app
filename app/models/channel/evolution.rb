@@ -38,7 +38,7 @@ class Channel::Evolution < ApplicationRecord
   INSTANCE_NAME_PREFIX = 'evo-'
   WEBHOOK_PATH_PREFIX  = '/webhooks/evolution'
 
-  enum state: {
+  enum :state, {
     disconnected: 'disconnected',
     close: 'close',
     connecting: 'connecting',

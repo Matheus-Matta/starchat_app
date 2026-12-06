@@ -176,7 +176,16 @@
       "SNOOZED_UNTIL": "Snoozed until",
       "WHATSAPP_CALL": "WhatsApp call",
       "WHATSAPP_CALL_FAILED": "Could not start the WhatsApp call. Try again.",
+      "VOICE_CALL": "Start call",
+      "VOICE_CALL_FAILED": "Could not start the call.",
       "WHATSAPP_CALL_PERMISSION_PENDING": "A call permission request was already sent. Wait for the contact to accept it.",
+      "AUTO_TRANSLATE": {
+        "TURN_OFF": "Turn off auto-translate",
+        "TURN_ON": "Turn on auto-translate",
+        "TURNED_OFF": "Auto-translate is off for this conversation",
+        "TURNED_ON": "Auto-translate is on for this conversation",
+        "UPDATE_FAILED": "Could not change auto-translate for this conversation. Please try again."
+      },
       "WHATSAPP_CALL_PERMISSION_REQUESTED": "Permission request sent. You can call after the contact accepts it."
     },
     "RESOLVE_DROPDOWN": {

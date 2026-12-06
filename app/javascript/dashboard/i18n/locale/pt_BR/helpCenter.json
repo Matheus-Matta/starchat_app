@@ -319,6 +319,11 @@
         }
       },
       "DELETE_LOCALE": {
+        "DIALOG": {
+          "TITLE": "Excluir {locale}?",
+          "DESCRIPTION": "Isso vai excluir permanentemente {articles} e {categories} neste idioma. Esta ação não pode ser desfeita.",
+          "CONFIRM": "Excluir idioma"
+        },
         "API": {
           "SUCCESS_MESSAGE": "Localização removida do portal com sucesso",
           "ERROR_MESSAGE": "Não é possível remover a localidade do portal. Tente novamente."
@@ -561,6 +566,13 @@
           "PUBLISHED": "Publicado",
           "ARCHIVED": "Arquivado"
         },
+        "AUTHOR": {
+          "LABEL": "Filtrar por autor: {author}",
+          "ALL": "Todos os autores",
+          "ME": "Eu",
+          "SELECTED": "Autor selecionado",
+          "SEARCH_PLACEHOLDER": "Buscar colegas..."
+        },
         "CATEGORY": {
           "ALL": "Todas as categorias"
         },
@@ -575,6 +587,10 @@
           "TITLE": "Escreva um artigo",
           "SUBTITLE": "Escreva um artigo rico, vamos começar!",
           "BUTTON_LABEL": "Novo artigo"
+        },
+        "AUTHOR": {
+          "TITLE": "Nenhum artigo encontrado",
+          "SUBTITLE": "Tente outro autor ou altere os filtros selecionados."
         },
         "MINE": {
           "TITLE": "Você não escreveu nenhum artigo aqui",
@@ -803,6 +819,8 @@
           "SAVED": "Salvo"
         },
         "PREVIEW": "Pré-visualizar",
+        "PREVIEW_ERROR": "Não foi possível abrir a prévia. Tente novamente.",
+        "PREVIEW_POPUP_BLOCKED": "Permita pop-ups neste site para abrir a prévia.",
         "PUBLISH": "Publicar",
         "PUBLISH_CHANGES": "Publicar alterações",
         "PUBLISH_CHANGES_SUCCESS": "Alterações publicadas com sucesso",
@@ -817,8 +835,12 @@
         "VIEW_CHANGES": "Ver alterações não publicadas",
         "DRAFT": "Rascunho",
         "ARCHIVE": "Arquivar",
-        "BACK_TO_ARTICLES": "Voltar aos artigos",
-        "CREATE_IN_PROGRESS": "O artigo ainda está sendo criado. Adicione os arquivos novamente em instantes."
+        "BACK_TO_ARTICLES": "Voltar aos artigos"
+      },
+      "NEWER_VERSION": {
+        "LABEL": "Carregar a versão mais recente",
+        "TOOLTIP": "Este artigo foi alterado por um colega ou em outra aba. Clique para carregar a versão mais recente.",
+        "LOAD_ERROR": "Não foi possível carregar a versão mais recente. Tente novamente."
       },
       "PENDING_CHANGES_POPOVER": {
         "TITLE": "Alterações não publicadas",
@@ -838,12 +860,19 @@
       },
       "ARTICLE_PROPERTIES": {
         "ARTICLE_PROPERTIES": "Propriedades do artigo",
+        "ORIGINAL_ARTICLE": "Artigo original",
+        "ORIGINAL_ARTICLE_PLACEHOLDER": "Este é o artigo original",
+        "ORIGINAL_ARTICLE_SEARCH": "Buscar artigos...",
+        "ORIGINAL_ARTICLE_EMPTY": "Nenhum artigo encontrado",
         "META_DESCRIPTION": "Meta descrição",
         "META_DESCRIPTION_PLACEHOLDER": "Adicionar meta descrição",
         "META_TITLE": "Meta título",
         "META_TITLE_PLACEHOLDER": "Adicionar meta título",
         "META_TAGS": "Meta tags",
         "META_TAGS_PLACEHOLDER": "Adicionar meta tags",
+        "SEARCH_ENGINE_VISIBILITY": "Mostrar nos resultados de busca",
+        "SEARCH_ENGINE_VISIBILITY_DESCRIPTION": "Desative para manter este artigo fora do Google e de outros buscadores. Ele continua publicado e visível na sua central de ajuda.",
+        "SEARCH_ENGINE_VISIBILITY_PORTAL_OVERRIDE": "Desativado porque esta central de ajuda está oculta dos resultados de busca. Altere em Configurações → SEO.",
         "SLUG": "Slug",
         "SLUG_PLACEHOLDER": "Adicionar slug",
         "SLUG_USE_TITLE": "Usar título como slug",
@@ -885,6 +914,9 @@
       "FORM": {
         "AVATAR": {
           "LABEL": "Logotipo",
+          "ADD_DARK_MODE": "Adicionar logo para o modo escuro",
+          "LIGHT_MODE": "Modo claro",
+          "DARK_MODE": "Modo escuro",
           "IMAGE_UPLOAD_ERROR": "Não foi possível fazer o upload da imagem! Tente novamente",
           "IMAGE_UPLOAD_SUCCESS": "Imagem adicionada com sucesso. Por favor, clique em salvar as alterações para salvar o logotipo",
           "IMAGE_DELETE_SUCCESS": "Logo deletada com sucesso",
@@ -973,6 +1005,14 @@
         },
         "EDIT_CONFIGURATION": "Alterar configuração"
       },
+      "SEO": {
+        "HEADER": "SEO",
+        "DESCRIPTION": "Controle como os buscadores encontram sua central de ajuda.",
+        "SEARCH_ENGINE_VISIBILITY": {
+          "LABEL": "Mostrar nos resultados de busca",
+          "DESCRIPTION": "Permita que buscadores como o Google listem esta central de ajuda. Quando desativado, a central funciona exatamente igual para os visitantes. Ela só deixa de aparecer nos resultados dos buscadores, o que pode levar de alguns dias a algumas semanas."
+        }
+      },
       "LAYOUT_CONTENT": {
         "HEADER": "Tema",
         "DESCRIPTION": "Escolha o leiaute adequado à leitura de seus visitantes.",
@@ -1059,6 +1099,7 @@
         "GENERAL": "Geral",
         "DOMAIN": "Domínio",
         "APPEARANCE": "Tema",
+        "SEO": "SEO",
         "INTEGRATIONS": "Integrações"
       },
       "API": {

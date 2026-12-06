@@ -47,10 +47,10 @@ class Campaign < ApplicationRecord
   belongs_to :inbox
   belongs_to :sender, class_name: 'User', optional: true
 
-  enum campaign_type: { ongoing: 0, one_off: 1 }
+  enum :campaign_type, { ongoing: 0, one_off: 1 }
   # `draft` keeps value 2: existing rows already store it and upstream's own
   # `processing` (also 2 upstream) is mapped to 3 here so neither meaning shifts.
-  enum campaign_status: { active: 0, completed: 1, draft: 2, processing: 3 }
+  enum :campaign_status, { active: 0, completed: 1, draft: 2, processing: 3 }
 
   has_many :conversations, dependent: :nullify, autosave: true
   has_many :campaign_contacts, dependent: :destroy

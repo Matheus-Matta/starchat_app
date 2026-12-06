@@ -402,6 +402,15 @@
       "SETTINGS": "Configurações"
     },
     "CHANNELS": "Canais",
+    "ACCEPT_CONVERSATIONS": {
+      "TEXT": "Receber conversas",
+      "INFO_SHORT": "Receba novas conversas atribuídas a você automaticamente."
+    },
+    "ACCEPT_CALLS": {
+      "TEXT": "Receber chamadas de voz",
+      "INFO_SHORT": "Receba chamadas na web e no celular."
+    },
+    "WORK_PAUSED": "Você não vai receber novas conversas nem chamadas até voltar a ficar Online.",
     "SET_AUTO_OFFLINE": {
       "TEXT": "Marcar offline automaticamente",
       "INFO_TEXT": "Deixe o sistema marcar você automaticamente quando você não estiver usando o app ou o painel de controle.",
@@ -451,6 +460,7 @@
     "LOADING": "Carregando importações",
     "DEFAULT_IMPORT_NAME": "Importação do Intercom",
     "DEFAULT_IMPORT_NAMES": {
+      "CSV": "Importação de contatos - {date}",
       "INTERCOM": "Importação do Intercom",
       "FRESHDESK": "Importação do Freshdesk"
     },
@@ -484,6 +494,34 @@
       "CANCEL": "Cancelar",
       "IMPORT": "Importar"
     },
+    "CSV": {
+      "ROW_ERRORS": "Erros nas linhas",
+      "SOURCE": "Arquivo CSV",
+      "FILE": "Arquivo CSV de contatos",
+      "HELP": "Use os nomes de coluna do exemplo e etiquetas existentes. Até 250.000 linhas e 1 MiB por campo.",
+      "SILENT_UPDATES": "Os contatos correspondentes são atualizados. As importações não disparam automações de contato nem webhooks.",
+      "INVALID_FILE": "Escolha um arquivo CSV não vazio de até 50 MiB.",
+      "SAMPLE": "Baixar CSV de exemplo",
+      "UPLOADING": "Enviando {percent}%. O processamento começa quando o envio terminar.",
+      "OUTCOMES": "{created} criados · {updated} atualizados · {failed} com falha",
+      "PROCESSED": "de {total} processados",
+      "REJECTED_HELP": "Baixe as linhas recusadas, faça as correções e envie-as em uma nova importação. Os arquivos ficam disponíveis por 30 dias.",
+      "DOWNLOAD_REJECTED": "Baixar linhas recusadas",
+      "EXPIRED": "Os arquivos de origem e de linhas recusadas expiraram. Envie um novo arquivo para importar estes contatos de novo.",
+      "FILE_REMOVED": "Este arquivo foi removido após 30 dias.",
+      "CHOOSE_FILE": "Clique para enviar ou arraste e solte",
+      "FILE_LIMIT": "Somente CSV · até 50 MiB",
+      "REMOVE_FILE": "Remover arquivo",
+      "PREVIEW_TITLE": "Prévia do arquivo",
+      "PREVIEW_DESCRIPTION": "Mostrando até {count} linhas. O arquivo é enviado quando você inicia a importação.",
+      "PREVIEW_LOADING": "Lendo a prévia...",
+      "PREVIEW_ERROR": "Não foi possível gerar a prévia deste CSV. Você ainda pode iniciar a importação para verificar o arquivo.",
+      "PREVIEW_EMPTY": "Nenhuma linha de dados encontrada neste arquivo.",
+      "REJECTED_TITLE": "Algumas linhas precisam de atenção",
+      "CREATED": "Criados",
+      "UPDATED": "Atualizados",
+      "FAILED": "Com falha"
+    },
     "EXPORT": {
       "TITLE": "As exportações estão a caminho",
       "DESCRIPTION": "Exporte seus contatos e conversas para fora desta conta. Este fluxo de trabalho estará disponível em breve.",
@@ -504,6 +542,7 @@
       "IMPORTED": "Importado",
       "CREATED": "Criado",
       "RETRY": "Tentar novamente",
+      "RESUME": "Retomar",
       "ABANDON": "Cancelar"
     },
     "DETAIL": {
@@ -539,6 +578,7 @@
       "STAGES": {
         "unknown": "Aguardando atualização",
         "queued": "Na fila",
+        "preparing": "Validando e preparando o CSV",
         "contacts": "Importando contatos",
         "conversations": "Importando conversas",
         "finalizing": "Finalizando a importação",
@@ -549,11 +589,56 @@
       }
     },
     "ALERTS": {
+      "LOAD_FAILED": "Não foi possível atualizar as importações e exportações. Tente novamente.",
       "IMPORT_STARTED": "A importação foi iniciada.",
       "IMPORT_RETRIED": "A importação foi adicionada à fila para ser retomada.",
       "IMPORT_RETRY_FAILED": "Não foi possível tentar a importação novamente.",
       "IMPORT_ABANDONED": "A importação foi abandonada.",
       "IMPORT_FAILED": "Não foi possível iniciar a importação."
+    },
+    "STATUS": {
+      "PENDING": "Na fila",
+      "PROCESSING": "Em andamento",
+      "COMPLETED": "Concluída",
+      "COMPLETED_WITH_ERRORS": "Concluída com erros",
+      "FAILED": "Com falha",
+      "ABANDONED": "Abandonada"
+    }
+  },
+  "DATA_EXPORTS": {
+    "INITIATOR": "Iniciada por {name} em {date}",
+    "TITLE": "Exportação de contatos",
+    "NEW": "Exportar contatos",
+    "START": "Iniciar exportação",
+    "EMPTY": "Nenhuma exportação ainda",
+    "ALL_CONTACTS": "Todos os contatos",
+    "FILTERED_CONTACTS": "Contatos que correspondem aos filtros atuais",
+    "SCOPE": "Contatos a exportar: {scope}",
+    "DESCRIPTION": "Exporte os contatos selecionados para CSV. Os dados são capturados quando a exportação roda.",
+    "PROCESSED": "{count} contatos exportados",
+    "ESTIMATE": "Total estimado: {count}. Pode mudar enquanto os contatos são atualizados.",
+    "DOWNLOAD": "Baixar CSV",
+    "RERUN": "Executar de novo",
+    "STALLED": "Esta exportação parou de informar o progresso. Execute de novo para criar uma nova exportação.",
+    "EXPIRED": "Este download expirou. Execute a exportação de novo para criar um novo arquivo.",
+    "RETENTION": "Os arquivos de exportação ficam disponíveis por 30 dias após a conclusão.",
+    "ERROR": "Não foi possível carregar ou iniciar esta exportação. Tente novamente.",
+    "LOAD_ERROR": "Não foi possível carregar esta exportação. Tente novamente.",
+    "RETRY": "Tentar novamente",
+    "LOAD_OLDER": "Carregar exportações anteriores",
+    "LOAD_OLDER_ERROR": "Não foi possível carregar as exportações anteriores. Tente novamente.",
+    "DOWNLOAD_ERROR": "Este arquivo não está mais disponível. Atualize a página para ver o status atual.",
+    "DRAFT_UNAVAILABLE": "A seleção para exportação está indisponível ou expirou. Volte para Contatos e escolha Exportar de novo. Nenhuma exportação foi iniciada.",
+    "EMPTY_DESCRIPTION": "Exporte seus contatos para um arquivo CSV. Seu histórico de exportações e os downloads aparecem aqui.",
+    "NOTIFICATION": "Vamos avisar por e-mail quando o CSV estiver pronto. Você também pode acompanhar o progresso e baixá-lo aqui.",
+    "FILE_FORMAT": "Arquivo CSV (.csv)",
+    "SELECTION": "Contatos",
+    "PROGRESS": "Progresso da exportação",
+    "FILE_READY": "Sua exportação está pronta",
+    "IN_PROGRESS": "Preparando seu CSV. Você pode sair desta página enquanto a exportação roda.",
+    "TABLE": {
+      "EXPORTED": "Exportado",
+      "COUNT": "Mostrando {count} exportação | Mostrando {count} exportações"
     }
   },
   "COSMOS_SETTINGS": {

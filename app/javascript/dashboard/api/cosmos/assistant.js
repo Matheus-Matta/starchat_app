@@ -19,6 +19,16 @@ class CosmosAssistant extends ApiClient {
     });
   }
 
+  uploadAvatar(id, file) {
+    const formData = new FormData();
+    formData.append('assistant[avatar]', file);
+    return this.update(id, formData);
+  }
+
+  deleteAvatar(id) {
+    return axios.delete(`${this.url}/${id}/avatar`);
+  }
+
   playground({ assistantId, messageContent, messageHistory, signal }) {
     return axios.post(
       `${this.url}/${assistantId}/playground`,

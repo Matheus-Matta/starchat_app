@@ -21,6 +21,21 @@ RSpec.describe RoomChannel do
     expect(subscription).to have_stream_for(user.pubsub_token)
     expect(subscription).to have_stream_for("account_#{account.id}")
   end
+
+  it 'sends the agent their work preferences with presence' do
+    user.account_users.find_by(account: account).update!(accepts_calls: false)
+
+    expect { subscribe(user_id: user.id, pubsub_token: user.pubsub_token, account_id: account.id) }
+      .to have_broadcasted_to(user.pubsub_token).with(
+        hash_including(data: hash_including(work_preferences: { 'accepts_conversations' => true, 'accepts_calls' => false }))
+      )
+  end
+
+  it 'does not send work preferences to a contact' do
+    expect { subscribe(pubsub_token: contact_inbox.pubsub_token) }
+      .to have_broadcasted_to(contact_inbox.pubsub_token).with(hash_including(data: hash_excluding(:work_preferences)))
+  end
+
   describe 'presence synchronization' do
     let(:account) { create(:account) }
     let(:user) { create(:user) }
@@ -81,15 +96,15 @@ RSpec.describe RoomChannel do
       before { subscribe(user_id: user.id, pubsub_token: user.pubsub_token, account_id: account.id) }
 
       it 'enqueues Starchat::LogUserOfflineJob with correct arguments after unsubscription' do
-        expect {
+        expect do
           unsubscribe
-        }.to have_enqueued_job(Starchat::LogUserOfflineJob)
+        end.to have_enqueued_job(Starchat::LogUserOfflineJob)
           .with(user.id, account.id, 'connection_lost')
       end
 
       it 'enqueues Starchat::LogUserOfflineJob with a delay of PRESENCE_DURATION + 5 seconds' do
         freeze_time do
-          expected_wait = ::OnlineStatusTracker::PRESENCE_DURATION + 5.seconds
+          expected_wait = OnlineStatusTracker::PRESENCE_DURATION + 5.seconds
           unsubscribe
           expect(Starchat::LogUserOfflineJob).to have_been_enqueued
             .at(Time.current + expected_wait)
@@ -97,9 +112,9 @@ RSpec.describe RoomChannel do
       end
 
       it 'enqueues PresenceBroadcastJob after unsubscription' do
-        expect {
+        expect do
           unsubscribe
-        }.to have_enqueued_job(PresenceBroadcastJob).with(account.id)
+        end.to have_enqueued_job(PresenceBroadcastJob).with(account.id)
       end
     end
 
@@ -109,9 +124,9 @@ RSpec.describe RoomChannel do
       before { subscribe(pubsub_token: contact_inbox.pubsub_token) }
 
       it 'does NOT enqueue Starchat::LogUserOfflineJob' do
-        expect {
+        expect do
           unsubscribe
-        }.not_to have_enqueued_job(Starchat::LogUserOfflineJob)
+        end.not_to have_enqueued_job(Starchat::LogUserOfflineJob)
       end
     end
   end

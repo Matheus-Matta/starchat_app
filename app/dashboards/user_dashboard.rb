@@ -28,7 +28,7 @@ class UserDashboard < Administrate::BaseDashboard
     confirmed_at: ConfirmedAtField,
     confirmation_sent_at: Field::DateTime,
     unconfirmed_email: Field::String,
-    mfa: Field::String,
+    mfa: Field::String.with_options(searchable: false),
     name: Field::String.with_options(searchable: true),
     display_name: Field::String,
     email: Field::String.with_options(searchable: true),

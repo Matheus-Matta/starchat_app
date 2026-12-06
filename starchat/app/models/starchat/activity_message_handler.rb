@@ -1,22 +1,62 @@
 module Starchat::ActivityMessageHandler
   def automation_status_change_activity_content
-    if Current.executed_by.instance_of?(Cosmos::Assistant)
-      locale = Current.executed_by.account.locale
-      if resolved?
-        I18n.t(
-          'conversations.activity.cosmos.resolved',
-          user_name: Current.executed_by.name,
-          locale: locale
-        )
-      elsif open?
-        I18n.t(
-          'conversations.activity.cosmos.open',
-          user_name: Current.executed_by.name,
-          locale: locale
-        )
-      end
-    else
-      super
-    end
+    return user_status_change_activity_content(Current.user.name) if Current.executed_by.instance_of?(CopilotRun::Action)
+    return super unless Current.executed_by.instance_of?(Cosmos::Assistant)
+
+    locale = Current.executed_by.account.locale
+    key = cosmos_activity_key
+    return unless key
+
+    I18n.t(key, user_name: Current.executed_by.name, reason: cosmos_status_reason, locale: locale)
+  end
+
+  private
+
+  def create_activity
+    super
+    handle_auto_translate_change(determine_user_name)
+  end
+
+  def handle_auto_translate_change(user_name)
+    return unless user_name && saved_change_to_additional_attributes?
+
+    before, after = previous_changes['additional_attributes']
+    # nil (never set) and false both mean auto-translate is on, so nil -> false is not a change
+    was_disabled = (before || {})['auto_translate_disabled'] == true
+    now_disabled = (after || {})['auto_translate_disabled'] == true
+    return if was_disabled == now_disabled
+
+    change_type = now_disabled ? 'disabled' : 'enabled'
+    content = I18n.t("conversations.activity.auto_translate.#{change_type}", user_name: user_name)
+    ::Conversations::ActivityMessageJob.perform_later(self, activity_message_params(content))
+  end
+
+  # Every activity message is built here, whichever concern creates it, so this one override covers them all.
+  def activity_message_params(content, content_attributes: nil)
+    return super unless Current.executed_by.instance_of?(CopilotRun::Action)
+
+    super(I18n.t('conversations.activity.via_copilot', activity: content), content_attributes: content_attributes)
+  end
+
+  def cosmos_status_reason
+    cosmos_activity_reason.presence
+  end
+
+  def cosmos_activity_key
+    return cosmos_resolved_activity_key if resolved?
+    return cosmos_open_activity_key if open?
+  end
+
+  def cosmos_resolved_activity_key
+    return 'conversations.activity.cosmos.resolved_by_tool' if cosmos_activity_reason_type == :tool && cosmos_status_reason.present?
+    return 'conversations.activity.cosmos.resolved_with_reason' if cosmos_status_reason.present?
+
+    'conversations.activity.cosmos.resolved'
+  end
+
+  def cosmos_open_activity_key
+    return 'conversations.activity.cosmos.open_with_reason' if cosmos_status_reason.present?
+
+    'conversations.activity.cosmos.open'
   end
 end

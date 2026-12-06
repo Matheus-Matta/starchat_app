@@ -262,7 +262,7 @@ class Api::V1::Accounts::Channels::EvolutionChannelController < Api::V1::Account
   private
 
   def migrate_whatsapp_params
-    params.require(:whatsapp_channel).permit(:phone_number, :api_key, :phone_number_id, :business_account_id)
+    params.require(:whatsapp_channel).permit(:phone_number, :api_key, :phone_number_id, :business_account_id, :app_secret)
   end
 
   def handle_qr_and_render(channel, qr)

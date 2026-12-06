@@ -43,7 +43,7 @@ class Cosmos::AssistantResponse < ApplicationRecord
   scope :by_account, ->(account_id) { where(account_id: account_id) }
   scope :by_assistant, ->(assistant_id) { where(assistant_id: assistant_id) }
 
-  enum status: { approved: 1 }
+  enum :status, { approved: 1 }
 
   # Cosine distance beyond which an FAQ no longer relates to the query, the cutoff catalog search uses too.
   # Without it the nearest FAQs come back even when none is about the question, and the model answers from them.

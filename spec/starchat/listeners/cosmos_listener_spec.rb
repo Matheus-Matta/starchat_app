@@ -14,6 +14,7 @@ describe CosmosListener do
     let(:event) { Events::Base.new(event_name, Time.zone.now.change(usec: 0), conversation: conversation) }
 
     before do
+      account.enable_features!('cosmos_integration')
       create(:cosmos_inbox, cosmos_assistant: assistant, inbox: inbox)
     end
 

@@ -28,7 +28,7 @@ class ProtocolPolicy < ApplicationRecord
   has_many :inboxes, dependent: :nullify
   has_many :conversations, dependent: :nullify
 
-  enum scope: { daily: 0, global: 1 }
+  enum :scope, { daily: 0, global: 1 }
 
   validates :name, presence: true
   validates :prefix, presence: true

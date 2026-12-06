@@ -43,7 +43,7 @@ class Protocol < ApplicationRecord
   end
 
   # Status do protocolo (independente do status da conversa)
-  enum status: { open: 0, closed: 1, archived: 2 }
+  enum :status, { open: 0, closed: 1, archived: 2 }
 
   belongs_to :account
   belongs_to :contact,         optional: true
@@ -51,7 +51,7 @@ class Protocol < ApplicationRecord
   belongs_to :protocol_policy
 
   # Um protocolo pode abranger múltiplas conversas quando reutilizado pelo contato
-  has_many :conversations, foreign_key: :protocol_id, dependent: :nullify, inverse_of: :protocol
+  has_many :conversations, dependent: :nullify, inverse_of: :protocol
   has_many :protocol_comments, dependent: :destroy
 
   # Anexos diretos via ActiveStorage (documentos, imagens, etc.)
@@ -62,7 +62,7 @@ class Protocol < ApplicationRecord
   validates :date,   presence: true
   validates :reason, length: { maximum: 500 }, allow_blank: true
 
-  scope :open_for_contact, ->(contact_id, policy_id) {
+  scope :open_for_contact, lambda { |contact_id, policy_id|
     where(contact_id: contact_id, protocol_policy_id: policy_id, status: :open)
   }
 

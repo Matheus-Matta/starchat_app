@@ -25,8 +25,8 @@ class AutomationRules::ActionService < ActionService
   def assign_agent(agent_ids = [])
     if agent_ids[0] == 'last_responding_agent'
       last_agent = @conversation.messages.outgoing.where.not(sender_id: nil)
-                                 .order(created_at: :desc)
-                                 .first&.sender
+                                .order(created_at: :desc)
+                                .first&.sender
       return @conversation.update!(assignee: last_agent) if last_agent.is_a?(User)
 
       return
@@ -66,10 +66,13 @@ class AutomationRules::ActionService < ActionService
   end
 
   def send_email_to_team(params)
-    teams = Team.where(id: params[0][:team_ids])
+    teams = @account.teams.where(id: params[0][:team_ids])
 
     teams.each do |team|
+      break unless @account.within_email_rate_limit?
+
       TeamNotifications::AutomationNotificationMailer.conversation_creation(@conversation, team, params[0][:message])&.deliver_now
+      @account.increment_email_sent_count
     end
   end
 end

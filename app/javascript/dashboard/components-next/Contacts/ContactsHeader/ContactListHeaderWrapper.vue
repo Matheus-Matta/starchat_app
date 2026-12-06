@@ -22,6 +22,8 @@ import ContactsHeader from 'dashboard/components-next/Contacts/ContactsHeader/Co
 import CreateNewContactDialog from 'dashboard/components-next/Contacts/ContactsForm/CreateNewContactDialog.vue';
 import ContactExportDialog from 'dashboard/components-next/Contacts/ContactsForm/ContactExportDialog.vue';
 import ContactImportDialog from 'dashboard/components-next/Contacts/ContactsForm/ContactImportDialog.vue';
+import { usePageCommands } from 'dashboard/modules/command-bar/composables/usePageCommands';
+import { usePolicy } from 'dashboard/composables/usePolicy';
 import CreateSegmentDialog from 'dashboard/components-next/Contacts/ContactsForm/CreateSegmentDialog.vue';
 import DeleteSegmentDialog from 'dashboard/components-next/Contacts/ContactsForm/DeleteSegmentDialog.vue';
 import ContactsFilter from 'dashboard/components-next/filter/ContactsFilter.vue';
@@ -49,6 +51,8 @@ const emit = defineEmits([
 const { t } = useI18n();
 const store = useStore();
 const router = useRouter();
+
+const { checkPermissions } = usePolicy();
 
 const createNewContactDialogRef = ref(null);
 const contactExportDialogRef = ref(null);
@@ -284,6 +288,26 @@ const onToggleFilters = () => {
 defineExpose({
   onToggleFilters,
 });
+
+usePageCommands(() => [
+  {
+    id: 'new_contact',
+    title: t('CONTACTS_LAYOUT.HEADER.ACTIONS.CONTACT_CREATION.ADD_CONTACT'),
+    run: openCreateNewContactDialog,
+  },
+  ...(checkPermissions(['administrator', 'contact_manage'])
+    ? [
+        {
+          id: 'import_contacts',
+          title: t(
+            'CONTACTS_LAYOUT.HEADER.ACTIONS.CONTACT_CREATION.IMPORT_CONTACT'
+          ),
+          icon: 'i-lucide-upload',
+          run: openContactImportDialog,
+        },
+      ]
+    : []),
+]);
 </script>
 
 <template>

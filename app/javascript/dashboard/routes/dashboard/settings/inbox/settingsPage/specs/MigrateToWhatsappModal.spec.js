@@ -50,11 +50,12 @@ const createWrapper = ({ migrateToWhatsapp } = {}) => {
 
 const fillForm = async wrapper => {
   const inputs = wrapper.findAll('input');
-  // Order matches the template: phoneNumber, phoneNumberId, businessAccountId, apiKey
+  // Order matches the template: phoneNumber, phoneNumberId, businessAccountId, apiKey, appSecret
   await inputs[0].setValue('+1234567890');
   await inputs[1].setValue('111');
   await inputs[2].setValue('222');
   await inputs[3].setValue('cloud_key');
+  await inputs[4].setValue('app_secret');
 };
 
 describe('MigrateToWhatsappModal', () => {
@@ -87,6 +88,7 @@ describe('MigrateToWhatsappModal', () => {
         api_key: 'cloud_key',
         phone_number_id: '111',
         business_account_id: '222',
+        app_secret: 'app_secret',
       },
     });
   });

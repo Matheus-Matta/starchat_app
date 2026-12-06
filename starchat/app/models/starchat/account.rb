@@ -70,6 +70,11 @@ module Starchat::Account
     translation_provider.presence || 'cosmos'
   end
 
+  # The zone Copilot cuts report days in. An account without a reporting time zone reports in UTC.
+  def report_time_zone
+    reporting_timezone.presence || 'UTC'
+  end
+
   def google_translate_hook
     hooks.find_by(app_id: 'google_translate')
   end

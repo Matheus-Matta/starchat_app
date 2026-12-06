@@ -11,7 +11,8 @@ RSpec.describe Evolution::MigrateToWhatsappService do
       phone_number: '+1234567890',
       api_key: 'test_key',
       phone_number_id: '111',
-      business_account_id: '222'
+      business_account_id: '222',
+      app_secret: 'app_secret'
     }
   end
 
@@ -87,7 +88,8 @@ RSpec.describe Evolution::MigrateToWhatsappService do
       expect(result.whatsapp_channel.provider_config).to include(
         'api_key' => 'test_key',
         'phone_number_id' => '111',
-        'business_account_id' => '222'
+        'business_account_id' => '222',
+        'app_secret' => 'app_secret'
       )
     end
 

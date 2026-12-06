@@ -1,8 +1,9 @@
 <script setup>
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { useRoute, useRouter } from 'vue-router';
+import { useRoute } from 'vue-router';
 import { useMapGetter } from 'dashboard/composables/store.js';
+import { useAssistantSwitcher } from './useAssistantSwitcher';
 
 import Button from 'dashboard/components-next/button/Button.vue';
 import Avatar from 'dashboard/components-next/avatar/Avatar.vue';
@@ -11,7 +12,7 @@ const emit = defineEmits(['close', 'createAssistant']);
 
 const { t } = useI18n();
 const route = useRoute();
-const router = useRouter();
+const { switchAssistant } = useAssistantSwitcher();
 
 const assistants = useMapGetter('cosmosAssistants/getRecords');
 
@@ -24,17 +25,7 @@ const isAssistantActive = assistant => {
 const handleAssistantChange = async assistant => {
   if (isAssistantActive(assistant)) return;
 
-  const currentRouteName = route.name;
-  const targetRouteName =
-    currentRouteName || 'cosmos_assistants_overview_index';
-
-  await router.push({
-    name: targetRouteName,
-    params: {
-      accountId: route.params.accountId,
-      assistantId: assistant.id,
-    },
-  });
+  await switchAssistant(assistant);
 
   emit('close');
 };
@@ -94,10 +85,10 @@ const openCreateAssistantDialog = () => {
         </span>
         <Avatar
           v-if="assistant"
+          :src="assistant.avatar_url"
           :name="assistant.name"
           :size="20"
-          icon-name="i-lucide-bot"
-          rounded-full
+          icon-name="i-woot-cosmos"
         />
       </Button>
     </div>

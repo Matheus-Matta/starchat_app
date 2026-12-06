@@ -2,8 +2,8 @@ module Linear::Mutations
   def self.graphql_value(value)
     case value
     when String
-      # Strings must be enclosed in double quotes
-      "\"#{value.gsub("\n", '\\n')}\""
+      # JSON encoding quotes and escapes the string, so ids cannot break out of the argument
+      value.to_json
     when Array
       # Arrays need to be recursively converted
       "[#{value.map { |v| graphql_value(v) }.join(', ')}]"
@@ -60,7 +60,7 @@ module Linear::Mutations
   def self.unlink_issue(link_id)
     <<~GRAPHQL
       mutation {
-        attachmentDelete(id: "#{link_id}") {
+        attachmentDelete(id: #{graphql_value(link_id)}) {
           success
         }
       }

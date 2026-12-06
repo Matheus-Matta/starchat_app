@@ -1,5 +1,5 @@
 class Cosmos::AutomationConditionService
-  MODEL = 'jev-latest'.freeze
+  MODEL = Cosmos::JevClient::DEFAULT_MODEL
   FEATURE = 'cosmos_classifier'.freeze
   ATTRIBUTE_KEY = 'cosmos_condition'.freeze
   OPERATORS = %w[detects does_not_detect].freeze

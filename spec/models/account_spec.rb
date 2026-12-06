@@ -503,11 +503,11 @@ RSpec.describe Account do
 
     describe 'with saved model preferences' do
       it 'returns saved preferences merged with defaults' do
-        account.update!(cosmos_models: { 'editor' => 'gpt-5-mini', 'assistant' => 'gpt-5.2' })
+        account.update!(cosmos_models: { 'editor' => 'gpt-5.1', 'assistant' => 'gpt-5.2' })
 
         prefs = account.cosmos_preferences
 
-        expect(prefs[:models]['editor']).to eq('gpt-5-mini')
+        expect(prefs[:models]['editor']).to eq('gpt-5.1')
         expect(prefs[:models]['assistant']).to eq('gpt-5.2')
         expect(prefs[:models]['copilot']).to eq(Llm::Models.default_model_for('copilot'))
       end
@@ -534,7 +534,7 @@ RSpec.describe Account do
       end
 
       it 'accepts valid model for a feature' do
-        account.cosmos_models = { 'editor' => 'gpt-6-luna', 'label_suggestion' => 'gpt-5-mini' }
+        account.cosmos_models = { 'editor' => 'gpt-5.1', 'help_center_query_translation' => 'gpt-6-luna' }
 
         expect(account).to be_valid
       end

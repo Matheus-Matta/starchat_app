@@ -1,7 +1,7 @@
 class Cosmos::Copilot::ScreeningService
   include Cosmos::Copilot::Tracing
 
-  MODEL = 'jev-latest'.freeze
+  MODEL = Cosmos::JevClient::DEFAULT_MODEL
   # The review model confirms every conversation that passes, so screening favours recall. Jev scores borderline
   # matches low: on a 45-conversation billing sample, 0.3 kept 3 of the 6 matches the review model found and 0.1 kept 5.
   THRESHOLD = 0.1
@@ -61,7 +61,8 @@ class Cosmos::Copilot::ScreeningService
     return unless messages
 
     state = { conversation: { messages: messages } }
-    question = { type: 'noul', instructions: { question: @run.question, evidence: Cosmos::PromptRenderer.render('copilot_screening_evidence') } }
+    evidence = Cosmos::PromptRenderer.render('copilot_screening_evidence', selection: @run.source_run.selection)
+    question = { type: 'noul', instructions: { question: @run.question, evidence: evidence } }
     body = Cosmos::JevClient.request_body(model: MODEL, state: state, questions: { match: question })
     response = @client.call(body: body)
     record_cost(response.dig('usage', 'cost'))

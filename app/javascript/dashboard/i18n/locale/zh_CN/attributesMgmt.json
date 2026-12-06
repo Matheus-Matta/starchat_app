@@ -14,7 +14,7 @@
       "TEXT": "文本",
       "NUMBER": "号码",
       "LINK": "链接",
-      "DATE": "Date",
+      "DATE": "日期",
       "LIST": "列表",
       "CHECKBOX": "复选框"
     },
@@ -66,8 +66,8 @@
           "LABEL": "启用正则表达式验证"
         },
         "BADGES": {
-          "PRE_CHAT": "Pre-chat",
-          "RESOLUTION": "Resolution"
+          "PRE_CHAT": "对话前",
+          "RESOLUTION": "解决"
         }
       },
       "API": {
@@ -140,8 +140,8 @@
     "SEARCH_PLACEHOLDER": "搜索属性...",
     "NO_RESULTS": "No attributes found matching your search",
     "BADGES": {
-      "PRE_CHAT": "Pre-chat",
-      "RESOLUTION": "Resolution"
+      "PRE_CHAT": "对话前",
+      "RESOLUTION": "解决"
     }
   }
 }

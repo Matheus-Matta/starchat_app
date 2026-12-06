@@ -89,9 +89,9 @@ class User < ApplicationRecord
   accepts_nested_attributes_for :account_users
 
   has_many :assigned_conversations, foreign_key: 'assignee_id', class_name: 'Conversation', dependent: :nullify, inverse_of: :assignee
-  alias_method :conversations, :assigned_conversations
+  alias conversations assigned_conversations
   has_many :csat_survey_responses, foreign_key: 'assigned_agent_id', dependent: :nullify, inverse_of: :assigned_agent
-  has_many :contact_responsible_agents, foreign_key: :user_id, dependent: :destroy
+  has_many :contact_responsible_agents, dependent: :destroy
   has_many :responsible_contacts, through: :contact_responsible_agents, class_name: 'Contact', source: :contact
   has_many :conversation_participants, dependent: :destroy_async
   has_many :participating_conversations, through: :conversation_participants, source: :conversation
@@ -103,6 +103,7 @@ class User < ApplicationRecord
 
   has_many :user_sessions, dependent: :destroy
   has_many :custom_filters, dependent: :destroy_async
+  has_many :initiated_data_exports, class_name: 'DataExport', foreign_key: :initiated_by_id, dependent: :nullify, inverse_of: :initiated_by
   has_many :dashboard_apps, dependent: :nullify
   has_many :mentions, dependent: :destroy_async
   has_many :notes, dependent: :nullify

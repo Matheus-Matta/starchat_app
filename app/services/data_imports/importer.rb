@@ -1,4 +1,3 @@
-# rubocop:disable Metrics/ClassLength, Metrics/AbcSize, Metrics/CyclomaticComplexity, Metrics/PerceivedComplexity, Metrics/MethodLength, Rails/SkipsModelValidations
 class DataImports::Importer
   class InvalidMessagePayloadError < StandardError; end
 
@@ -30,6 +29,7 @@ class DataImports::Importer
   def initialize(data_import:, run_id: nil, source: nil)
     @data_import = data_import
     @run_id = run_id
+    @run_state = DataImports::RunState.new(data_import, run_id)
     @account = data_import.account
     @source = source || DataImports::Source.for(data_import)
     @placeholder_inboxes = @source.placeholder_inbox_builder(account: @account)
@@ -51,15 +51,11 @@ class DataImports::Importer
   end
 
   def start!
-    return if @data_import.reload.abandoned?
-
-    @data_import.update!(status: :processing, started_at: @data_import.started_at || Time.current)
+    @run_state.start!
   end
 
   def finish!
-    @data_import.with_lock do
-      next if @data_import.abandoned? || stale_import_run?
-
+    @run_state.with_lock do
       error_count = @data_import.import_errors.non_skip_logs.count + @data_import.import_errors.failed.count
       @stats['errors']['count'] = error_count
       status = error_count.positive? ? :completed_with_errors : :completed
@@ -74,9 +70,7 @@ class DataImports::Importer
   end
 
   def fail!(error)
-    @data_import.with_lock do
-      next if @data_import.abandoned? || stale_import_run?
-
+    @run_state.with_lock do
       record_run_error(error)
       @data_import.update!(status: :failed, last_error_at: Time.current)
     end
@@ -195,9 +189,7 @@ class DataImports::Importer
     end
 
     starchats_conversation = mapped_conversation || create_conversation(conversation, contact, contact_inbox, inbox, source_type)
-    if mapped_conversation
-      record_mapping('conversation', source_id, starchats_conversation, metadata: conversation_metadata(conversation, inbox, source_type))
-    end
+    record_mapping('conversation', source_id, starchats_conversation, metadata: conversation_metadata(conversation, inbox, source_type)) if mapped_conversation
     item.update!(status: :imported, starchats_record_type: 'Conversation', starchats_record_id: starchats_conversation.id)
     if already_handled
       reconcile_item_stats('conversation')
@@ -509,9 +501,7 @@ class DataImports::Importer
       validate_message_payload!(entry.part)
       content = content_for(entry.part)
       content_by_source_id[entry.source_id] = content
-      if content.present? && entry.message.blank?
-        attributes_by_source_id[entry.source_id] = message_attributes(conversation, contact, entry.part, entry.source_id, content)
-      end
+      attributes_by_source_id[entry.source_id] = message_attributes(conversation, contact, entry.part, entry.source_id, content) if content.present? && entry.message.blank?
       true
     rescue InvalidMessagePayloadError => e
       failed_entries << [entry, e]
@@ -555,9 +545,7 @@ class DataImports::Importer
     end
 
     participant = part.dig('event_details', 'participant')
-    unless participant.nil? || participant.is_a?(Hash)
-      raise InvalidMessagePayloadError, "#{@source.display_name} message event_details.participant must be an object"
-    end
+    raise InvalidMessagePayloadError, "#{@source.display_name} message event_details.participant must be an object" unless participant.nil? || participant.is_a?(Hash)
 
     %w[created_at updated_at].each do |field|
       value = part[field]

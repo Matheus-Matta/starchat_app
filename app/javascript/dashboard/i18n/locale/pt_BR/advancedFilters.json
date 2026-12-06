@@ -19,7 +19,7 @@
       "OR": "OU"
     },
     "INPUT_PLACEHOLDER": "Inserir valor",
-    "MULTI_VALUE_INPUT_PLACEHOLDER": "Digite um valor e pressione Enter para adicionar mais",
+    "MULTI_VALUE_INPUT_PLACEHOLDER": "Digite um valor e pressione Enter para adicionar outros",
     "MULTI_VALUE_INPUT_PLACEHOLDER_SHORT": "Digite um valor",
     "CONTACT_SEARCH_PLACEHOLDER": "Pesquisar contatos",
     "CONTACT_FALLBACK": "Contato #{id}",
@@ -75,6 +75,7 @@
       "VALUE_REQUIRED": "Valor obrigatório",
       "ATTRIBUTE_KEY_REQUIRED": "A chave do atributo é necessária",
       "FILTER_OPERATOR_REQUIRED": "Operador do filtro é necessário",
+      "INVALID_FILTER_OPERATOR": "Selecione um operador válido para este atributo",
       "VALUE_MUST_BE_BETWEEN_1_AND_998": "O valor deve ser entre 1 e 998"
     },
     "GROUPS": {
@@ -121,8 +122,6 @@
           "ERROR_MESSAGE": "Erro ao excluir segmento."
         }
       }
-    },
-    "MULTI_VALUE_INPUT_PLACEHOLDER": "Digite um valor e pressione Enter para adicionar outros",
-    "MULTI_VALUE_INPUT_PLACEHOLDER_SHORT": "Digite um valor"
+    }
   }
 }

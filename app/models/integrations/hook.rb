@@ -25,6 +25,7 @@ class Integrations::Hook < ApplicationRecord
   encrypts :access_token, deterministic: true if Starchats.encryption_configured?
 
   validates :account_id, presence: true
+  validate :inbox_must_belong_to_account
   validates :app_id, presence: true
   validates :inbox_id, presence: true, if: -> { hook_type == 'inbox' }
   validate :validate_settings_json_schema
@@ -32,17 +33,22 @@ class Integrations::Hook < ApplicationRecord
   validate :ensure_exclusive_bot_provider, if: -> { dialogflow? && enabled? }
   validate :validate_openai_api_key, if: :validate_openai_api_key?
   validate :validate_cloudflare_realtimekit_credentials, if: :validate_cloudflare_realtimekit_credentials?
+  validate :validate_google_translate_credentials, if: -> { google_translate? && will_save_change_to_settings? }
   validates :app_id, uniqueness: { scope: [:account_id], unless: -> { app.present? && app.params[:allow_multiple_hooks].present? } }
 
   # TODO: This seems to be only used for slack at the moment
   # We can add a validator when storing the integration settings and toggle this in future
-  enum status: { disabled: 0, enabled: 1 }
+  enum :status, { disabled: 0, enabled: 1 }
 
   belongs_to :account
   belongs_to :inbox, optional: true
   has_secure_token :access_token
 
-  enum hook_type: { account: 0, inbox: 1 }
+  enum :hook_type, { account: 0, inbox: 1 }
+
+  def inbox_belongs_to_account?
+    inbox.present? && inbox.account_id == account_id
+  end
 
   scope :account_hooks, -> { where(hook_type: 'account') }
   scope :inbox_hooks, -> { where(hook_type: 'inbox') }
@@ -67,6 +73,10 @@ class Integrations::Hook < ApplicationRecord
 
   def openai?
     app_id == 'openai'
+  end
+
+  def google_translate?
+    app_id == 'google_translate'
   end
 
   def dyte?
@@ -101,8 +111,19 @@ class Integrations::Hook < ApplicationRecord
 
   private
 
+  def inbox_must_belong_to_account
+    # Existing invalid links must remain disableable; their inbox and account are readonly.
+    return if persisted? && disabled?
+    return if inbox_id.blank? && inbox.blank?
+    return if inbox_belongs_to_account?
+
+    errors.add(:inbox_id, 'must belong to the same account as the hook')
+  end
+
   def ensure_exclusive_bot_provider
-    provider = inbox&.conflicting_bot_provider(:dialogflow)
+    return unless inbox_belongs_to_account?
+
+    provider = inbox.conflicting_bot_provider(:dialogflow)
     errors.add(:base, I18n.t('errors.inboxes.bot_provider_conflict', current_provider: provider, requested_provider: 'Dialogflow')) if provider
   end
 
@@ -166,6 +187,12 @@ class Integrations::Hook < ApplicationRecord
     errors.add(:base, I18n.t("errors.cloudflare.realtimekit.#{result.error}"))
   end
 
+  def validate_google_translate_credentials
+    return if Integrations::GoogleTranslate::CredentialsValidator.valid?(self)
+
+    errors.add(:base, I18n.t('errors.google_translate.invalid_credentials'))
+  end
+
   def settings_api_key(value)
     settings_value(value, 'api_key')
   end
@@ -195,3 +222,4 @@ class Integrations::Hook < ApplicationRecord
     %w[leadsquared].include?(app_id)
   end
 end
+Integrations::Hook.include_mod_with('Concerns::IntegrationsHook')

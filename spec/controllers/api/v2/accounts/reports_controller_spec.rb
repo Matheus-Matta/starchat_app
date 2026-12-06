@@ -199,20 +199,22 @@ RSpec.describe Api::V2::Accounts::ReportsController, type: :request do
 
   describe 'CSV report exports with a date range filter' do
     let!(:label) { create(:label, account: account, title: 'sales') }
-
-    before do
-      [Time.utc(2026, 6, 8, 10, 0), Time.utc(2026, 6, 9, 10, 0)].each do |time|
-        conversation = create(:conversation, account: account, inbox: inbox, assignee: agent, created_at: time)
-        conversation.update!(label_list: [label.title])
-      end
-    end
-
     let(:date_range_params) do
       {
         since: Time.utc(2026, 6, 8).beginning_of_day.to_i.to_s,
         until: Time.utc(2026, 6, 9).end_of_day.to_i.to_s,
         timezone_offset: 0
       }
+    end
+
+    # The offset resolves to the first zone with that offset today, so pin today inside the reported summer range
+    around { |example| travel_to(Time.utc(2026, 6, 10)) { example.run } }
+
+    before do
+      [Time.utc(2026, 6, 8, 10, 0), Time.utc(2026, 6, 9, 10, 0)].each do |time|
+        conversation = create(:conversation, account: account, inbox: inbox, assignee: agent, created_at: time)
+        conversation.update!(label_list: [label.title])
+      end
     end
 
     it 'lists a total row followed by one row per day, dates formatted for the en locale' do

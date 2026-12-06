@@ -195,6 +195,11 @@ class FilterService
 
       raise CustomExceptions::CustomFilter::InvalidValue.new(attribute_name: @attribute_key.to_s)
     end
+
+    operators = Filters::CustomAttributeFilterHelper::NUMERIC_FILTER_OPERATORS
+    return if operators.include?(query_hash['filter_operator'])
+
+    raise CustomExceptions::CustomFilter::InvalidOperator.new(attribute_name: @attribute_key, allowed_keys: operators)
   end
 
   def custom_attribute(attribute_key, account, custom_attribute_type)

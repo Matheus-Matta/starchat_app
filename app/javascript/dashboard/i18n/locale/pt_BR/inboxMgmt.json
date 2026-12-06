@@ -61,6 +61,9 @@
       },
       "INSTAGRAM": {
         "CONTINUE_WITH_INSTAGRAM": "Continuar com o Instagram",
+        "SELECT_ACCOUNT": "Escolha uma conta do Instagram",
+        "CONNECT_ACCOUNT": "Conectar conta",
+        "START_AGAIN": "Começar de novo",
         "CONNECT_YOUR_INSTAGRAM_PROFILE": "Conecte seu perfil do Instagram",
         "HELP": "Para adicionar seu perfil do Instagram como um canal, você precisa autenticar seu perfil do Instagram clicando em 'Continuar com o Instagram' ",
         "ERROR_MESSAGE": "Houve um erro ao conectar ao Instagram, por favor, tente novamente",
@@ -209,6 +212,16 @@
           "ERROR_MESSAGE": "Não foi possível salvar o canal SMS"
         },
         "BANDWIDTH": {
+          "CALLBACK_AUTH": {
+            "TITLE": "Credenciais de callback",
+            "DESCRIPTION": "Adicione estas credenciais como credenciais de callback de entrada e de saída na sua aplicação da Bandwidth. Se várias caixas de entrada compartilham uma aplicação da Bandwidth, use a URL de callback e as credenciais de uma delas.",
+            "RESET_SUCCESS": "Senha de callback redefinida. Atualize-a na sua aplicação da Bandwidth.",
+            "RESET_ERROR": "Não foi possível redefinir a senha de callback. Tente novamente.",
+            "USERNAME": "Usuário",
+            "PASSWORD": "Senha",
+            "ENFORCE": "Exigir credenciais de callback",
+            "ENFORCE_DESCRIPTION": "Recusa callbacks que não usam estas credenciais. Ative depois de adicionar as credenciais na sua aplicação da Bandwidth."
+          },
           "ACCOUNT_ID": {
             "LABEL": "ID da Conta",
             "PLACEHOLDER": "Por favor, insira o ID de sua conta no Bandwidth",
@@ -246,6 +259,30 @@
           "API_CALLBACK": {
             "TITLE": "URL de Callback",
             "SUBTITLE": "Você precisa configurar a URL de callback de mensagem no Bandwidth com a URL mencionada aqui."
+          },
+          "CLIENT_ID": {
+            "LABEL": "Client ID",
+            "PLACEHOLDER": "Digite o Client ID da Bandwidth",
+            "ERROR": "Este campo é obrigatório"
+          },
+          "CLIENT_SECRET": {
+            "LABEL": "Client Secret",
+            "PLACEHOLDER": "Digite o Client Secret da Bandwidth",
+            "ERROR": "Este campo é obrigatório"
+          },
+          "OAUTH": {
+            "TITLE": "Credenciais da API",
+            "MIGRATE": "Atualizar credenciais",
+            "READ_ONLY": "Somente leitura",
+            "SHOW_SECRET": "Mostrar client secret",
+            "HIDE_SECRET": "Ocultar client secret",
+            "LEGACY_DESCRIPTION": "Atualize suas credenciais da Bandwidth antes de 2 de dezembro de 2026 para manter esta caixa de entrada conectada.",
+            "DESCRIPTION": "Esta caixa de entrada usa OAuth. Digite um novo Client ID e Client Secret para substituir as credenciais.",
+            "SAVE": "Verificar e salvar credenciais",
+            "SUCCESS": "Credenciais OAuth da Bandwidth salvas.",
+            "LOAD_ERROR": "Não foi possível carregar as credenciais da Bandwidth. Recarregue a página para tentar novamente.",
+            "ERROR": "Não foi possível salvar as credenciais da Bandwidth. Tente novamente.",
+            "CALLBACK_DESCRIPTION": "Use esta URL para os callbacks de mensagens recebidas e de status de entrega na sua aplicação da Bandwidth."
           }
         }
       },
@@ -302,6 +339,11 @@
           "PLACEHOLDER": "Chave da API",
           "ERROR": "Por favor, insira um valor válido."
         },
+        "APP_SECRET": {
+          "LABEL": "App secret",
+          "PLACEHOLDER": "App secret do seu app da Meta",
+          "ERROR": "Digite um valor válido."
+        },
         "API_CALLBACK": {
           "TITLE": "URL de callback",
           "SUBTITLE": "Você deve configurar a URL do webhook e o token de verificação no portal do desenvolvedor do Facebook com os valores mostrados abaixo.",
@@ -355,7 +397,10 @@
             "PHONE_ID_LABEL": "ID do Número de Telefone",
             "PHONE_ID_PLACEHOLDER": "Informe o ID do número de telefone",
             "TOKEN_LABEL": "Token de acesso permanente",
-            "TOKEN_PLACEHOLDER": "Colar token de acesso"
+            "TOKEN_PLACEHOLDER": "Colar token de acesso",
+            "APP_SECRET_LABEL": "App secret",
+            "APP_SECRET_PLACEHOLDER": "Cole o app secret",
+            "APP_SECRET_HELP": "Encontre-o no seu app da Meta em Configurações do app > Básico. Ele é usado para verificar os webhooks recebidos."
           },
           "REVIEW": {
             "TITLE": "Crie sua caixa de entrada do WhatsApp",
@@ -979,6 +1024,22 @@
         "VOICE_CALLING": {
           "LABEL": "Chamadas de voz",
           "TOOLTIP": "Se as chamadas estão ativadas nesta caixa de entrada"
+        },
+        "SENDER_STATUS": {
+          "LABEL": "Status do remetente do WhatsApp",
+          "TOOLTIP": "O remetente precisa estar online para enviar e receber mensagens do WhatsApp"
+        },
+        "DISPLAY_NAME": {
+          "LABEL": "Nome de exibição no WhatsApp",
+          "TOOLTIP": "O nome da empresa mostrado aos clientes no WhatsApp"
+        },
+        "QUALITY_RATING": {
+          "LABEL": "Classificação de qualidade",
+          "TOOLTIP": "A classificação de qualidade do remetente do WhatsApp informada pela Twilio"
+        },
+        "MESSAGING_LIMIT": {
+          "LABEL": "Limite de mensagens",
+          "TOOLTIP": "O limite de mensagens do WhatsApp informado pela Twilio"
         }
       },
       "VALUES": {
@@ -997,10 +1058,25 @@
         },
         "SENDER_TYPES": {
           "PHONE_NUMBER": "Número de telefone",
-          "MESSAGING_SERVICE": "Serviço de mensagens"
+          "MESSAGING_SERVICE": "Serviço de mensagens",
+          "WHATSAPP_SENDER": "Remetente do WhatsApp"
         },
         "ENABLED": "Ativado",
-        "DISABLED": "Desativado"
+        "DISABLED": "Desativado",
+        "SENDER_STATUSES": {
+          "ONLINE": "Online",
+          "OFFLINE": "Offline",
+          "CREATING": "Criando",
+          "VERIFYING": "Verificando",
+          "UPDATING": "Atualizando",
+          "DELETING": "Excluindo",
+          "UNKNOWN": "Desconhecido"
+        },
+        "QUALITY_RATINGS": {
+          "HIGH": "Alta",
+          "MEDIUM": "Média",
+          "LOW": "Baixa"
+        }
       },
       "WEBHOOKS": {
         "TITLE": "Webhooks",
@@ -1219,6 +1295,7 @@
       }
     },
     "SETTINGS": "Configurações",
+    "VIEW_CONVERSATIONS": "Ver conversas",
     "FEATURES": {
       "LABEL": "Funcionalidades",
       "DISPLAY_FILE_PICKER": "Exibir seletor de arquivos no widget",
@@ -1293,6 +1370,10 @@
       "WHATSAPP_SECTION_UPDATE_TITLE": "Atualizar Chave de API",
       "WHATSAPP_SECTION_UPDATE_PLACEHOLDER": "Digite a nova chave de API aqui",
       "WHATSAPP_SECTION_UPDATE_BUTTON": "Atualizar",
+      "WHATSAPP_APP_SECRET_TITLE": "App Secret",
+      "WHATSAPP_APP_SECRET_SUBHEADER": "Digite o app secret do seu app da Meta (Configurações do app > Básico). Ele é usado para verificar que os webhooks recebidos vêm da Meta.",
+      "WHATSAPP_APP_SECRET_MISSING": "Os webhooks recebidos por esta caixa de entrada ainda não são verificados. Adicione o app secret da Meta para concluir a configuração.",
+      "WHATSAPP_APP_SECRET_PLACEHOLDER": "Digite o app secret aqui",
       "WHATSAPP_BUSINESS_MANAGEMENT_TOKEN_ADD_TITLE": "Adicionar Token de Gerenciamento de Negócios",
       "WHATSAPP_BUSINESS_MANAGEMENT_TOKEN_REPLACE_TITLE": "Substituir Token de Gerenciamento de Negócios",
       "WHATSAPP_BUSINESS_MANAGEMENT_TOKEN_CONFIGURED": "Token de gerenciamento de negócios configurado",
@@ -1362,6 +1443,8 @@
           "DISPLAY_PHONE_NUMBER_HELP": "O número do WhatsApp exibido aos clientes. Ele não pode ser alterado durante a migração.",
           "ACCESS_TOKEN": "Token de acesso permanente ou token do usuário do sistema",
           "ACCESS_TOKEN_PLACEHOLDER": "Colar token de acesso",
+          "APP_SECRET": "App secret",
+          "APP_SECRET_PLACEHOLDER": "App secret em Configurações do app > Básico no seu app da Meta",
           "TOKEN_HELP_PREFIX": "O token deve incluir",
           "TOKEN_HELP_MIDDLE": "Adicionar",
           "TOKEN_HELP_SUFFIX": "para gerenciamento de modelos de sincronização e templates.",

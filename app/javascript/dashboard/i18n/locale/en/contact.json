@@ -403,6 +403,8 @@
       },
       "NAME": "Name",
       "EDIT_SEGMENT": "Edit segment",
+      "INVALID_SEGMENT": "This segment has an invalid filter. Edit the segment to fix it.",
+      "LOAD_ERROR": "Could not load filtered contacts. Try again.",
       "REFERER_LINK": "Referer link",
       "BLOCKED_TRUE": "True",
       "PHONE_NUMBER": "Phone number",

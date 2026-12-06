@@ -13,8 +13,9 @@ module Starchat::Concerns::Conversation
     has_many :catalog_orders, class_name: 'Catalog::Order', dependent: :nullify
     has_many :monitor_automation_deliveries, class_name: 'ConversationMonitors::AutomationDelivery', dependent: :delete_all
     scope :with_sla_applicable_contact, -> { left_joins(:contact).where(contacts: { blocked: [false, nil] }) }
-    # The conversations of the given messages, such as the records in a Copilot saved set.
-    scope :of_messages, ->(message_ids) { where(id: Message.where(id: message_ids).select(:conversation_id)) }
+
+    store_accessor :additional_attributes, :auto_translate_disabled
+    validates :auto_translate_disabled, inclusion: { in: [true, false] }, allow_nil: true
 
     before_validation :validate_sla_policy, if: -> { sla_policy_id_changed? }
     around_save :ensure_applied_sla_is_created, if: -> { sla_policy_id_changed? }
@@ -22,6 +23,10 @@ module Starchat::Concerns::Conversation
 
   def sla_applicable?
     !contact&.blocked?
+  end
+
+  def auto_translate_enabled?
+    account.auto_translate_enabled? && !auto_translate_disabled
   end
 
   private

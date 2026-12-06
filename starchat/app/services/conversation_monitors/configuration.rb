@@ -1,5 +1,5 @@
 class ConversationMonitors::Configuration
-  MODEL = 'typesafe/jev-1.13'.freeze
+  MODEL = Cosmos::JevClient::DEFAULT_MODEL
   ENDPOINT = Cosmos::JevClient::ENDPOINT
   THRESHOLD = 0.6
   MAX_MONITORS = 20

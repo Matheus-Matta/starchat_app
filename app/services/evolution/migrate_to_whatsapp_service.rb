@@ -21,7 +21,8 @@ class Evolution::MigrateToWhatsappService
         provider_config: {
           'api_key' => @whatsapp_params[:api_key],
           'phone_number_id' => @whatsapp_params[:phone_number_id],
-          'business_account_id' => @whatsapp_params[:business_account_id]
+          'business_account_id' => @whatsapp_params[:business_account_id],
+          'app_secret' => @whatsapp_params[:app_secret]
         }
       )
 

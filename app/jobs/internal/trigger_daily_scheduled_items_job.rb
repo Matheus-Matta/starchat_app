@@ -4,6 +4,7 @@ class Internal::TriggerDailyScheduledItemsJob < ApplicationJob
   def perform
     # Schedule daily deferred jobs here so each installation can spread load
     # across the day without changing its slot on deploys or restarts.
+    Internal::ExpireDataOperationFilesJob.perform_later
   end
 end
 

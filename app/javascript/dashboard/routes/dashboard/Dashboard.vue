@@ -14,6 +14,9 @@ import wootConstants from 'dashboard/constants/globals';
 const CommandBar = defineAsyncComponent(
   () => import('./commands/commandbar.vue')
 );
+const CommandBarV2 = defineAsyncComponent(
+  () => import('dashboard/modules/command-bar/CommandBar.vue')
+);
 
 const FloatingCallWidget = defineAsyncComponent(
   () => import('dashboard/components-next/call/FloatingCallWidget.vue')
@@ -29,6 +32,7 @@ export default {
   components: {
     NextSidebar,
     CommandBar,
+    CommandBarV2,
     WootKeyShortcutModal,
     AddAccountModal,
     CopilotLauncher,
@@ -62,6 +66,9 @@ export default {
   computed: {
     isSmallScreen() {
       return this.windowWidth < wootConstants.SMALL_SCREEN_BREAKPOINT;
+    },
+    hasCommandBarV2() {
+      return this.uiSettings.command_bar_v2 === true;
     },
     previouslyUsedDisplayType() {
       const {
@@ -126,10 +133,11 @@ export default {
     />
 
     <main
-      class="flex flex-1 h-full w-full min-h-0 px-0 overflow-hidden bg-n-surface-1"
+      class="relative flex flex-1 h-full w-full min-h-0 px-0 overflow-hidden bg-n-surface-1"
     >
       <router-view />
-      <CommandBar />
+      <CommandBarV2 v-if="hasCommandBarV2" />
+      <CommandBar v-else />
       <CopilotLauncher />
       <MobileSidebarLauncher
         :is-mobile-sidebar-open="isMobileSidebarOpen"

@@ -31,6 +31,7 @@ const state = reactive({
   apiKey: '',
   phoneNumberId: '',
   businessAccountId: '',
+  appSecret: '',
 });
 
 const rules = {
@@ -38,6 +39,7 @@ const rules = {
   apiKey: { required },
   phoneNumberId: { required, isNumber },
   businessAccountId: { required, isNumber },
+  appSecret: { required },
 };
 
 const v$ = useVuelidate(rules, state);
@@ -47,6 +49,7 @@ const resetForm = () => {
   state.apiKey = '';
   state.phoneNumberId = '';
   state.businessAccountId = '';
+  state.appSecret = '';
   v$.value.$reset();
 };
 
@@ -70,6 +73,7 @@ const handleConfirm = async () => {
         api_key: state.apiKey,
         phone_number_id: state.phoneNumberId,
         business_account_id: state.businessAccountId,
+        app_secret: state.appSecret,
       },
     });
 
@@ -156,6 +160,19 @@ defineExpose({ open, close });
         "
         :message-type="v$.apiKey.$error ? 'error' : 'info'"
         @blur="v$.apiKey.$touch"
+      />
+      <Input
+        v-model="state.appSecret"
+        type="password"
+        :label="$t('INBOX_MGMT.ADD.WHATSAPP.APP_SECRET.LABEL')"
+        :placeholder="$t('INBOX_MGMT.ADD.WHATSAPP.APP_SECRET.PLACEHOLDER')"
+        :message="
+          v$.appSecret.$error
+            ? $t('INBOX_MGMT.ADD.WHATSAPP.APP_SECRET.ERROR')
+            : ''
+        "
+        :message-type="v$.appSecret.$error ? 'error' : 'info'"
+        @blur="v$.appSecret.$touch"
       />
     </div>
   </Dialog>

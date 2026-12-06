@@ -1,6 +1,19 @@
 {
   "MONITORS": {
     "TITLE": "Monitores",
+    "SLACK_ALERT": {
+      "TITLE": "Alertas no Slack",
+      "DESCRIPTION": "Publica em um canal do Slack quando este monitor identifica pela primeira vez uma conversa a partir de nova atividade ao vivo.",
+      "NONE": "Não enviar alertas",
+      "PLACEHOLDER": "Selecione um canal",
+      "LOADING": "Carregando canais…",
+      "CONNECT": "Conectar Slack",
+      "ON": "Ativado",
+      "OFF": "Desativado",
+      "SAVED": "Alertas no Slack atualizados.",
+      "FETCH_FAILED": "Não foi possível carregar os canais. Abra para tentar de novo.",
+      "SAVE_FAILED": "Não foi possível atualizar os alertas no Slack. Tente novamente."
+    },
     "AUTOMATIONS": {
       "TITLE": "Automações",
       "DESCRIPTION": "Execute ações quando este monitor corresponder pela primeira vez a uma conversa com base em uma nova atividade em tempo real.",
