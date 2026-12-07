@@ -4,7 +4,7 @@
       "HEADER": "Shopify",
       "DELETE": {
         "TITLE": "Fshi Integrimin Shopify",
-        "MESSAGE": "A jeni i sigurt që dëshironi të fshini integrimin e Shopify?"
+        "MESSAGE": "Are you sure you want to delete the Shopify integration? Any saved custom app configuration and credentials for this workspace will also be deleted."
       },
       "STORE_URL": {
         "TITLE": "Lidhu me dyqanin Shopify",
@@ -449,7 +449,6 @@
     }
   },
   "COSMOS": {
-    "NAME": "Kapiten",
     "HEADER_KNOW_MORE": "Mëso më shumë",
     "OVERVIEW": {
       "HEADER": "Përmbledhje",
@@ -599,7 +598,7 @@
           "UNSUPPORTED_REQUEST": "Unsupported request",
           "POLICY_RESTRICTION": "Policy restriction",
           "TOOL_FAILURE": "Tool failure",
-          "PENDING_CLARIFICATION": "Pending customer clarification",
+          "PENDING_CLARIFICATION": "Unresolved after inactivity",
           "PERCENTAGE": "({value}%)",
           "USAGE_LIMIT": "Usage limit",
           "UNCLASSIFIED": "Unclassified"
@@ -654,7 +653,7 @@
       "KICK_OFF_MESSAGE": "Keni nevojë për një përmbledhje të shpejtë, doni të kontrolloni bisedat e kaluara, apo të hartoni një përgjigje më të mirë? Copilot është këtu për të përshpejtuar punën.",
       "SEND_MESSAGE": "Dërgo mesazh...",
       "EMPTY_MESSAGE": "Ndodhi një gabim gjatë gjenerimit të përgjigjes. Ju lutemi provoni përsëri.",
-      "LOADER": "Kapiteni po mendon",
+      "LOADER": "Copilot po mendon",
       "YOU": "Ju",
       "USE": "Përdor këtë",
       "RESET": "Rivendos",
@@ -686,6 +685,19 @@
         "LIST_CONTACTS": {
           "LABEL": "Listo kontaktet",
           "CONTENT": "Më trego listën e 10 kontakteve kryesore. Përfshi emrin, emailin ose numrin e telefonit (nëse është i disponueshëm), kohën e fundit kur janë parë, etiketat (nëse ka)."
+        }
+      },
+      "APPROVAL": {
+        "APPROVE": "Mirato",
+        "REJECT": "Reject",
+        "ERROR": "Could not save your decision. Please try again.",
+        "MORE_TARGETS": "and {count} more",
+        "ACTIONS": {
+          "ADD_LABELS": "Add {labels} to {count} conversation | Add {labels} to {count} conversations"
+        },
+        "STATUS": {
+          "REJECTED": "Refuzuar",
+          "EXPIRED": "Expired"
         }
       }
     },
@@ -821,6 +833,14 @@
       },
       "FORM": {
         "UPDATE": "Përditëso",
+        "AVATAR": {
+          "LABEL": "Avatar",
+          "HELP_TEXT": "Shown next to this assistant's replies. Use a square JPEG, PNG, GIF or WebP image.",
+          "UPLOAD_SUCCESS": "Avatar updated",
+          "UPLOAD_ERROR": "Could not update the avatar. Please try again.",
+          "DELETE_SUCCESS": "Avatar removed",
+          "DELETE_ERROR": "Could not remove the avatar. Please try again."
+        },
         "SECTIONS": {
           "BASIC_INFO": "Informacion bazë",
           "SYSTEM_MESSAGES": "Mesazhet e Sistemit",
@@ -1626,6 +1646,7 @@
         "TITLE": "Asnjë Postë e Lidhur",
         "SUBTITLE": "Lidhja e një kutie postare i lejon asistentit të trajtojë pyetjet fillestare nga klientët tuaj para se t’ua transferojë atyre."
       }
-    }
+    },
+    "NAME": "Kapiten"
   }
 }

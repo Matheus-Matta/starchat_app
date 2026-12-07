@@ -4,7 +4,7 @@
       "HEADER": "Shopify",
       "DELETE": {
         "TITLE": "Delete Shopify Integration",
-        "MESSAGE": "Are you sure you want to delete the Shopify integration?"
+        "MESSAGE": "Are you sure you want to delete the Shopify integration? Any saved custom app configuration and credentials for this workspace will also be deleted."
       },
       "STORE_URL": {
         "TITLE": "Connect Shopify Store",
@@ -449,7 +449,6 @@
     }
   },
   "COSMOS": {
-    "NAME": "Capitán",
     "HEADER_KNOW_MORE": "Más información",
     "OVERVIEW": {
       "HEADER": "Resumen",
@@ -599,7 +598,7 @@
           "UNSUPPORTED_REQUEST": "Solicitud no soportada",
           "POLICY_RESTRICTION": "Restricción de política",
           "TOOL_FAILURE": "Fallo de herramienta",
-          "PENDING_CLARIFICATION": "Pendiente de clarificación del cliente",
+          "PENDING_CLARIFICATION": "Unresolved after inactivity",
           "PERCENTAGE": "({value}%)",
           "USAGE_LIMIT": "Límite de uso",
           "UNCLASSIFIED": "No clasificado"
@@ -654,7 +653,7 @@
       "KICK_OFF_MESSAGE": "¿Necesitas un resumen rápido, revisar conversaciones anteriores o redactar una mejor respuesta? Copilot está aquí para agilizarlo.",
       "SEND_MESSAGE": "Enviar mensaje...",
       "EMPTY_MESSAGE": "Se produjo un error al generar la respuesta. Inténtalo de nuevo.",
-      "LOADER": "Cosmos está pensando",
+      "LOADER": "Copilot está pensando",
       "YOU": "Tú",
       "USE": "Usar esto",
       "RESET": "Restablecer",
@@ -686,6 +685,19 @@
         "LIST_CONTACTS": {
           "LABEL": "Listar contactos",
           "CONTENT": "Muéstrame la lista de los 10 contactos principales. Incluye el nombre, el correo electrónico o número de teléfono (si está disponible), la hora de la última actividad y las etiquetas (si las hay)."
+        }
+      },
+      "APPROVAL": {
+        "APPROVE": "Aprobar",
+        "REJECT": "Rechazar",
+        "ERROR": "Could not save your decision. Please try again.",
+        "MORE_TARGETS": "and {count} more",
+        "ACTIONS": {
+          "ADD_LABELS": "Add {labels} to {count} conversation | Add {labels} to {count} conversations"
+        },
+        "STATUS": {
+          "REJECTED": "Rejected",
+          "EXPIRED": "Caducado"
         }
       }
     },
@@ -821,6 +833,14 @@
       },
       "FORM": {
         "UPDATE": "Actualizar",
+        "AVATAR": {
+          "LABEL": "Avatar",
+          "HELP_TEXT": "Shown next to this assistant's replies. Use a square JPEG, PNG, GIF or WebP image.",
+          "UPLOAD_SUCCESS": "Avatar updated",
+          "UPLOAD_ERROR": "Could not update the avatar. Please try again.",
+          "DELETE_SUCCESS": "Avatar removed",
+          "DELETE_ERROR": "Could not remove the avatar. Please try again."
+        },
         "SECTIONS": {
           "BASIC_INFO": "Basic Information",
           "SYSTEM_MESSAGES": "System Messages",
@@ -1626,6 +1646,7 @@
         "TITLE": "No Connected Inboxes",
         "SUBTITLE": "Connecting an inbox allows the assistant to handle initial questions from your customers before transferring them to you."
       }
-    }
+    },
+    "NAME": "Capitán"
   }
 }

@@ -4,7 +4,7 @@
       "HEADER": "Shopify",
       "DELETE": {
         "TITLE": "የShopify አገናኝ ማጥፊያ",
-        "MESSAGE": "እርግጠኛ ነዎት የShopify አገናኝነትን ማጥፊያ ይፈልጋሉ?"
+        "MESSAGE": "Are you sure you want to delete the Shopify integration? Any saved custom app configuration and credentials for this workspace will also be deleted."
       },
       "STORE_URL": {
         "TITLE": "የShopify ሱቅ ያገናኙ",
@@ -449,7 +449,6 @@
     }
   },
   "COSMOS": {
-    "NAME": "ካፕቴን",
     "HEADER_KNOW_MORE": "ተጨማሪ ያውቁ",
     "OVERVIEW": {
       "HEADER": "አጠቃላይ እይታ",
@@ -599,7 +598,7 @@
           "UNSUPPORTED_REQUEST": "Unsupported request",
           "POLICY_RESTRICTION": "Policy restriction",
           "TOOL_FAILURE": "Tool failure",
-          "PENDING_CLARIFICATION": "Pending customer clarification",
+          "PENDING_CLARIFICATION": "Unresolved after inactivity",
           "PERCENTAGE": "({value}%)",
           "USAGE_LIMIT": "Usage limit",
           "UNCLASSIFIED": "Unclassified"
@@ -654,7 +653,7 @@
       "KICK_OFF_MESSAGE": "ፈጣን ማጠቃለያ ይፈልጋሉ? ያለፉትን ውይይቶች ማረጋገጥ ይፈልጋሉ? ወይም የተሻለ መልስ ማዘጋጀት ይፈልጋሉ? Copilot እዚህ ነው ነገሮችን ለማሳካት።",
       "SEND_MESSAGE": "መልእክት ላክ...",
       "EMPTY_MESSAGE": "መልስ ለመፍጠር ስህተት ተከስቷል። እባክዎ እንደገና ይሞክሩ።",
-      "LOADER": "Cosmos እየሰራ ነው",
+      "LOADER": "ኮፒሎት እየሰማራ ነው",
       "YOU": "አንተ",
       "USE": "ይጠቀሙበት",
       "RESET": "እንደገና ማስጀመር",
@@ -686,6 +685,19 @@
         "LIST_CONTACTS": {
           "LABEL": "እያካተቱ ያሉ ሰዎችን ዝርዝር አሳይ",
           "CONTENT": "ከፍተኛ 10 እያካተቱ ያሉ ሰዎችን ዝርዝር አሳይ። ስም, ኢሜል ወይም ስልክ ቁጥር (ካለ), የመጨረሻ ጊዜ እና መለያዎች (ካሉ) አካትተው።"
+        }
+      },
+      "APPROVAL": {
+        "APPROVE": "አረጋግጥ",
+        "REJECT": "Reject",
+        "ERROR": "Could not save your decision. Please try again.",
+        "MORE_TARGETS": "and {count} more",
+        "ACTIONS": {
+          "ADD_LABELS": "Add {labels} to {count} conversation | Add {labels} to {count} conversations"
+        },
+        "STATUS": {
+          "REJECTED": "ተቀባይነት አልተሰጠም",
+          "EXPIRED": "Expired"
         }
       }
     },
@@ -821,6 +833,14 @@
       },
       "FORM": {
         "UPDATE": "አዘምን",
+        "AVATAR": {
+          "LABEL": "Avatar",
+          "HELP_TEXT": "Shown next to this assistant's replies. Use a square JPEG, PNG, GIF or WebP image.",
+          "UPLOAD_SUCCESS": "Avatar updated",
+          "UPLOAD_ERROR": "Could not update the avatar. Please try again.",
+          "DELETE_SUCCESS": "Avatar removed",
+          "DELETE_ERROR": "Could not remove the avatar. Please try again."
+        },
         "SECTIONS": {
           "BASIC_INFO": "መሠረታዊ መረጃ",
           "SYSTEM_MESSAGES": "የስርዓት መልእክቶች",
@@ -1626,6 +1646,7 @@
         "TITLE": "ተገናኝቷ ያልሆኑ ኢንቦክሶች የሉም",
         "SUBTITLE": "ኢንቦክስ ማገናኘት አገልጋይዎ ከደንበኞችዎ የመጀመሪያ ጥያቄዎችን ማስተካከል እና ከዚያ በኋላ ወደ እርስዎ ለማስተላለፍ ያስችላል።"
       }
-    }
+    },
+    "NAME": "ካፕቴን"
   }
 }

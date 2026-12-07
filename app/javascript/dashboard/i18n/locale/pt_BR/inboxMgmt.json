@@ -444,7 +444,7 @@
           },
           "ERRORS": {
             "IDS_REQUIRED": "Insira o ID do número de telefone e o ID da conta do WhatsApp Business.",
-            "REQUIRED": "Insira o ID do número de telefone, o ID da conta do WhatsApp Business e o token de acesso permanente.",
+            "REQUIRED": "Insira o ID do número de telefone, o ID da conta do WhatsApp Business, o token de acesso permanente e o segredo do aplicativo.",
             "INVALID_TOKEN": "Este token de acesso é inválido ou expirou. Gere um novo token permanente e tente novamente.",
             "GENERIC": "Não foi possível concluir a configuração do WhatsApp. Verifique os dados e tente novamente."
           }
@@ -933,58 +933,24 @@
       "EVOLUTION": "Evolution",
       "INACTIVITY_POLICY": "Política de inatividade"
     },
-    "VOICE_CONFIGURATION": {
-      "ENABLE_VOICE": {
-        "LABEL": "Habilitar Chamada de Voz",
-        "DESCRIPTION": "Habilite chamadas de voz nesta caixa de entrada. Agentes poderão fazer e receber chamadas telefônicas."
-      },
-      "CREDENTIALS": {
-        "DESCRIPTION": "Chamadas de voz exigem um Token de Autenticação da Conta para verificação do webhook e credenciais de chave de API para realizar chamadas."
-      },
-      "INBOUND": {
-        "LABEL": "Permitir chamadas de entrada",
-        "DESCRIPTION": "Permita que os clientes liguem para este número. Quando desativado, as chamadas recebidas são recusadas automaticamente — os atendentes não são notificados e nenhuma conversa é criada. Os atendentes ainda podem realizar chamadas de saída."
-      },
-      "RECORDING": {
-        "LABEL": "Gravar chamadas",
-        "DESCRIPTION": "Grave as chamadas e anexe as gravações à conversa. Desative esta opção onde a gravação de chamadas não for permitida."
-      },
-      "TRANSCRIPTION": {
-        "LABEL": "Transcrever gravações",
-        "DESCRIPTION": "Transforme cada gravação em uma transcrição de texto. Usa o Cosmos e requer que a transcrição de áudio esteja habilitada para a conta."
-      },
-      "BUSINESS_HOURS": {
-        "LABEL": "Aplicar horário comercial às chamadas",
-        "DESCRIPTION": "Fora do horário comercial desta caixa de entrada, as chamadas recebidas não tocam para os agentes. Quem liga ouve sua mensagem de fora do horário e a chamada é registrada como perdida.",
-        "HOURS_NOT_ENABLED": "O horário comercial está desativado nesta caixa de entrada, então as chamadas continuam tocando. Ative-o na aba Horário comercial.",
-        "MESSAGE": {
-          "LABEL": "Mensagem fora do horário",
-          "PLACEHOLDER": "Nossa equipe de atendimento está disponível de segunda a sexta, das 9h às 18h. Ligue novamente durante o horário comercial.",
-          "TWILIO_HELP": "Ao salvar, o anúncio falado é gerado usando um crédito de resposta do Cosmos. Você pode ouvir o áudio salvo abaixo."
-        },
-        "READ_BY_TWILIO": "O Cosmos não está disponível. Você pode salvar o texto para a Twilio ler.",
-        "ACTIVE": "Anúncio atual",
-        "SAVE": "Salvar anúncio"
-      }
-    },
     "WHATSAPP_CALLING": {
+      "ENABLE_FAILED": "As chamadas de voz não puderam ser ativadas para este número — ele ainda não está cadastrado na API de Chamadas do WhatsApp Business. Entre em contato com a Meta ou com seu provedor de soluções WhatsApp Business para realizar o cadastro e tente novamente depois.",
       "ENABLE": {
         "LABEL": "Ativar chamadas do WhatsApp",
         "DESCRIPTION": "Permita que os atendentes recebam e realizem chamadas do WhatsApp Cloud nesta caixa de entrada. Os clientes poderão ligar diretamente para este número comercial pelo WhatsApp."
       },
-      "ENABLE_FAILED": "As chamadas de voz não puderam ser ativadas para este número — ele ainda não está cadastrado na API de Chamadas do WhatsApp Business. Entre em contato com a Meta ou com seu provedor de soluções WhatsApp Business para realizar o cadastro e tente novamente depois.",
       "PHONE_NUMBER": {
         "LABEL": "Número de telefone comercial",
         "HELP_TEXT": "Número do WhatsApp para o qual os clientes poderão ligar."
-      },
-      "HOW_IT_WORKS": {
-        "LABEL": "Como funciona",
-        "DESCRIPTION": "As chamadas são realizadas ponto a ponto entre o navegador do atendente e a Meta — nenhuma credencial adicional é necessária. Certifique-se de que o navegador do atendente tenha permissão para usar o microfone neste site."
       },
       "PERMISSION_REQUEST_BODY": {
         "LABEL": "Mensagem de solicitação de permissão de chamada",
         "HELP_TEXT": "Exibido ao contato quando ele ainda não consentiu em receber chamadas. Deixe em branco para usar a mensagem padrão.",
         "PLACEHOLDER": "Gostaríamos de ligar para você em relação à sua conversa."
+      },
+      "HOW_IT_WORKS": {
+        "LABEL": "Como funciona",
+        "DESCRIPTION": "As chamadas são realizadas ponto a ponto entre o navegador do atendente e a Meta — nenhuma credencial adicional é necessária. Certifique-se de que o navegador do atendente tenha permissão para usar o microfone neste site."
       }
     },
     "CHANNEL_PREFERENCES": "Preferências do Canal",
@@ -1472,7 +1438,7 @@
           },
           "ACCESS_TOKEN": {
             "TITLE": "Token de acesso",
-            "DESCRIPTION": "Cole um token de acesso permanente ou de usuário do sistema com as permissões do WhatsApp."
+            "DESCRIPTION": "Cole um token de acesso permanente ou um token de usuário do sistema com permissões do WhatsApp, além do segredo do seu aplicativo da Meta."
           },
           "REVIEW_MIGRATION": {
             "TITLE": "Revisar a migração",
@@ -1911,6 +1877,40 @@
         "DISCONNECTED": "desconectado",
         "UNAVAILABLE": "WebSocket indisponível",
         "ERROR": "Falha no WebSocket"
+      }
+    },
+    "VOICE_CONFIGURATION": {
+      "ENABLE_VOICE": {
+        "LABEL": "Habilitar Chamada de Voz",
+        "DESCRIPTION": "Habilite chamadas de voz nesta caixa de entrada. Agentes poderão fazer e receber chamadas telefônicas."
+      },
+      "CREDENTIALS": {
+        "DESCRIPTION": "Chamadas de voz exigem um Token de Autenticação da Conta para verificação do webhook e credenciais de chave de API para realizar chamadas."
+      },
+      "INBOUND": {
+        "LABEL": "Permitir chamadas de entrada",
+        "DESCRIPTION": "Permita que os clientes liguem para este número. Quando desativado, as chamadas recebidas são recusadas automaticamente — os atendentes não são notificados e nenhuma conversa é criada. Os atendentes ainda podem realizar chamadas de saída."
+      },
+      "RECORDING": {
+        "LABEL": "Gravar chamadas",
+        "DESCRIPTION": "Grave as chamadas e anexe as gravações à conversa. Desative esta opção onde a gravação de chamadas não for permitida."
+      },
+      "TRANSCRIPTION": {
+        "LABEL": "Transcrever gravações",
+        "DESCRIPTION": "Transforme cada gravação em uma transcrição de texto. Usa o Cosmos e requer que a transcrição de áudio esteja habilitada para a conta."
+      },
+      "BUSINESS_HOURS": {
+        "LABEL": "Aplicar horário comercial às chamadas",
+        "DESCRIPTION": "Fora do horário comercial desta caixa de entrada, as chamadas recebidas não tocam para os agentes. Quem liga ouve sua mensagem de fora do horário e a chamada é registrada como perdida.",
+        "HOURS_NOT_ENABLED": "O horário comercial está desativado nesta caixa de entrada, então as chamadas continuam tocando. Ative-o na aba Horário comercial.",
+        "MESSAGE": {
+          "LABEL": "Mensagem fora do horário",
+          "PLACEHOLDER": "Nossa equipe de atendimento está disponível de segunda a sexta, das 9h às 18h. Ligue novamente durante o horário comercial.",
+          "TWILIO_HELP": "Ao salvar, o anúncio falado é gerado usando um crédito de resposta do Cosmos. Você pode ouvir o áudio salvo abaixo."
+        },
+        "READ_BY_TWILIO": "O Cosmos não está disponível. Você pode salvar o texto para a Twilio ler.",
+        "ACTIVE": "Anúncio atual",
+        "SAVE": "Salvar anúncio"
       }
     }
   },

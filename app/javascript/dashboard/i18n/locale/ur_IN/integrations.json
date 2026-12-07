@@ -4,7 +4,7 @@
       "HEADER": "Shopify",
       "DELETE": {
         "TITLE": "Shopify انٹیگریشن حذف کریں",
-        "MESSAGE": "کیا آپ واقعی Shopify انٹیگریشن حذف کرنا چاہتے ہیں؟"
+        "MESSAGE": "Are you sure you want to delete the Shopify integration? Any saved custom app configuration and credentials for this workspace will also be deleted."
       },
       "STORE_URL": {
         "TITLE": "Shopify اسٹور سے جڑیں",
@@ -449,7 +449,6 @@
     }
   },
   "COSMOS": {
-    "NAME": "کپٹن",
     "HEADER_KNOW_MORE": "مزید جانیں",
     "OVERVIEW": {
       "HEADER": "جائزہ",
@@ -599,7 +598,7 @@
           "UNSUPPORTED_REQUEST": "Unsupported request",
           "POLICY_RESTRICTION": "Policy restriction",
           "TOOL_FAILURE": "Tool failure",
-          "PENDING_CLARIFICATION": "Pending customer clarification",
+          "PENDING_CLARIFICATION": "Unresolved after inactivity",
           "PERCENTAGE": "({value}%)",
           "USAGE_LIMIT": "Usage limit",
           "UNCLASSIFIED": "Unclassified"
@@ -654,7 +653,7 @@
       "KICK_OFF_MESSAGE": "کیا آپ کو فوری خلاصہ چاہیے، پچھلی بات چیت چیک کرنا چاہتے ہیں، یا بہتر جواب تیار کرنا چاہتے ہیں؟ کوپائلٹ یہاں ہے تاکہ کام تیز ہو جائے۔",
       "SEND_MESSAGE": "پیغام بھیجیں...",
       "EMPTY_MESSAGE": "جواب تیار کرنے میں خرابی ہوئی۔ براہ کرم دوبارہ کوشش کریں۔",
-      "LOADER": "Cosmos سوچ رہا ہے",
+      "LOADER": "کوپائلٹ سوچ رہا ہے",
       "YOU": "آپ",
       "USE": "اسے استعمال کریں",
       "RESET": "ری سیٹ کریں",
@@ -686,6 +685,19 @@
         "LIST_CONTACTS": {
           "LABEL": "رابطے کی فہرست",
           "CONTENT": "مجھے ٹاپ 10 رابطوں کی فہرست دکھائیں۔ نام، ای میل یا فون نمبر (اگر دستیاب ہو)، آخری بار دیکھنے کا وقت، ٹیگز (اگر کوئی ہوں) شامل کریں۔"
+        }
+      },
+      "APPROVAL": {
+        "APPROVE": "منظور کریں",
+        "REJECT": "Reject",
+        "ERROR": "Could not save your decision. Please try again.",
+        "MORE_TARGETS": "and {count} more",
+        "ACTIONS": {
+          "ADD_LABELS": "Add {labels} to {count} conversation | Add {labels} to {count} conversations"
+        },
+        "STATUS": {
+          "REJECTED": "رد شدہ",
+          "EXPIRED": "Expired"
         }
       }
     },
@@ -821,6 +833,14 @@
       },
       "FORM": {
         "UPDATE": "اپ ڈیٹ کریں",
+        "AVATAR": {
+          "LABEL": "Avatar",
+          "HELP_TEXT": "Shown next to this assistant's replies. Use a square JPEG, PNG, GIF or WebP image.",
+          "UPLOAD_SUCCESS": "Avatar updated",
+          "UPLOAD_ERROR": "Could not update the avatar. Please try again.",
+          "DELETE_SUCCESS": "Avatar removed",
+          "DELETE_ERROR": "Could not remove the avatar. Please try again."
+        },
         "SECTIONS": {
           "BASIC_INFO": "بنیادی معلومات",
           "SYSTEM_MESSAGES": "سسٹم پیغامات",
@@ -1626,6 +1646,7 @@
         "TITLE": "کوئی منسلک ان باکس نہیں",
         "SUBTITLE": "ان باکس منسلک کرنے سے اسسٹنٹ ابتدائی سوالات کو سنبھال سکتا ہے اور پھر انہیں آپ کو منتقل کر سکتا ہے۔"
       }
-    }
+    },
+    "NAME": "کپٹن"
   }
 }

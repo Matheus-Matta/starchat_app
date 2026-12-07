@@ -4,7 +4,7 @@
       "HEADER": "ஷாப்பிபை",
       "DELETE": {
         "TITLE": "Shopify ஒருங்கிணைப்பை நீக்கு",
-        "MESSAGE": "Shopify ஒருங்கிணைப்பை நீக்க விரும்புகிறீர்களா?"
+        "MESSAGE": "Are you sure you want to delete the Shopify integration? Any saved custom app configuration and credentials for this workspace will also be deleted."
       },
       "STORE_URL": {
         "TITLE": "Shopify கடையை இணைக்கவும்",
@@ -449,7 +449,6 @@
     }
   },
   "COSMOS": {
-    "NAME": "கேப்டன்",
     "HEADER_KNOW_MORE": "மேலும் அறியவும்",
     "OVERVIEW": {
       "HEADER": "Overview",
@@ -599,7 +598,7 @@
           "UNSUPPORTED_REQUEST": "Unsupported request",
           "POLICY_RESTRICTION": "Policy restriction",
           "TOOL_FAILURE": "Tool failure",
-          "PENDING_CLARIFICATION": "Pending customer clarification",
+          "PENDING_CLARIFICATION": "Unresolved after inactivity",
           "PERCENTAGE": "({value}%)",
           "USAGE_LIMIT": "Usage limit",
           "UNCLASSIFIED": "Unclassified"
@@ -654,7 +653,7 @@
       "KICK_OFF_MESSAGE": "விரைவான சுருக்கம் வேண்டும், முந்தைய உரையாடல்களை பார்க்க விரும்புகிறீர்களா அல்லது சிறந்த பதிலை உருவாக்க விரும்புகிறீர்களா? Copilot இங்கே வேகமாக உதவ.",
       "SEND_MESSAGE": "செய்தி அனுப்பு...",
       "EMPTY_MESSAGE": "பதில் உருவாக்குவதில் பிழை ஏற்பட்டது. தயவுசெய்து மீண்டும் முயற்சிக்கவும்.",
-      "LOADER": "கேப்டன் யோசித்து கொண்டிருக்கிறார்",
+      "LOADER": "கோபைலட் யோசிக்கிறது",
       "YOU": "நீங்கள்",
       "USE": "இதைப் பயன்படுத்தவும்",
       "RESET": "மீட்டமைக்கவும்",
@@ -686,6 +685,19 @@
         "LIST_CONTACTS": {
           "LABEL": "தொடர்புகளை பட்டியலிடு",
           "CONTENT": "மேல்தர 10 தொடர்புகளின் பட்டியலை எனக்கு காட்டவும். பெயர், மின்னஞ்சல் அல்லது தொலைபேசி எண் (இருப்பின்), கடைசியாக பார்க்கப்பட்ட நேரம், குறிச்சொற்கள் (இருப்பின்) ஆகியவற்றையும் சேர்க்கவும்."
+        }
+      },
+      "APPROVAL": {
+        "APPROVE": "அங்கீகரிக்கவும்",
+        "REJECT": "Reject",
+        "ERROR": "Could not save your decision. Please try again.",
+        "MORE_TARGETS": "and {count} more",
+        "ACTIONS": {
+          "ADD_LABELS": "Add {labels} to {count} conversation | Add {labels} to {count} conversations"
+        },
+        "STATUS": {
+          "REJECTED": "Rejected",
+          "EXPIRED": "Expired"
         }
       }
     },
@@ -821,6 +833,14 @@
       },
       "FORM": {
         "UPDATE": "புதுப்பிப்பு",
+        "AVATAR": {
+          "LABEL": "Avatar",
+          "HELP_TEXT": "Shown next to this assistant's replies. Use a square JPEG, PNG, GIF or WebP image.",
+          "UPLOAD_SUCCESS": "Avatar updated",
+          "UPLOAD_ERROR": "Could not update the avatar. Please try again.",
+          "DELETE_SUCCESS": "Avatar removed",
+          "DELETE_ERROR": "Could not remove the avatar. Please try again."
+        },
         "SECTIONS": {
           "BASIC_INFO": "அடிப்படை தகவல்",
           "SYSTEM_MESSAGES": "கணினி செய்திகள்",
@@ -1626,6 +1646,7 @@
         "TITLE": "இணைக்கப்பட்ட அஞ்சல் பெட்டிகள் எதுவும் இல்லை",
         "SUBTITLE": "ஒரு இன்பாக்ஸ் இணைப்பது, உதவியாளருக்கு உங்கள் வாடிக்கையாளர்களின் ஆரம்ப கேள்விகளை கையாள அனுமதிக்கும், பின்னர் அவற்றை உங்களுக்கு மாற்றும்."
       }
-    }
+    },
+    "NAME": "கேப்டன்"
   }
 }

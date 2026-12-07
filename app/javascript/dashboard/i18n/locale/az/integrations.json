@@ -4,7 +4,7 @@
       "HEADER": "Shopify",
       "DELETE": {
         "TITLE": "Shopify İnteqrasiyasını Sil",
-        "MESSAGE": "Shopify inteqrasiyasını silmək istədiyinizə əminsiniz?"
+        "MESSAGE": "Are you sure you want to delete the Shopify integration? Any saved custom app configuration and credentials for this workspace will also be deleted."
       },
       "STORE_URL": {
         "TITLE": "Shopify Mağazasını Bağla",
@@ -449,7 +449,6 @@
     }
   },
   "COSMOS": {
-    "NAME": "Cosmos",
     "HEADER_KNOW_MORE": "Daha ətraflı",
     "OVERVIEW": {
       "HEADER": "Ümumi Baxış",
@@ -599,7 +598,7 @@
           "UNSUPPORTED_REQUEST": "Unsupported request",
           "POLICY_RESTRICTION": "Policy restriction",
           "TOOL_FAILURE": "Tool failure",
-          "PENDING_CLARIFICATION": "Pending customer clarification",
+          "PENDING_CLARIFICATION": "Unresolved after inactivity",
           "PERCENTAGE": "({value}%)",
           "USAGE_LIMIT": "Usage limit",
           "UNCLASSIFIED": "Unclassified"
@@ -654,7 +653,7 @@
       "KICK_OFF_MESSAGE": "Qısa xülasəyə ehtiyacınız var, əvvəlki söhbətlərə baxmaq istəyirsiniz, yoxsa daha yaxşı cavab hazırlamaq istəyirsiniz? Copilot işləri sürətləndirmək üçün buradadır.",
       "SEND_MESSAGE": "Mesaj göndərin...",
       "EMPTY_MESSAGE": "Cavab yaradılarkən xəta baş verdi. Zəhmət olmasa yenidən cəhd edin.",
-      "LOADER": "Cosmos düşünür",
+      "LOADER": "Copilot düşünür",
       "YOU": "Siz",
       "USE": "Bunu istifadə et",
       "RESET": "Sıfırla",
@@ -686,6 +685,19 @@
         "LIST_CONTACTS": {
           "LABEL": "Əlaqələri siyahıla",
           "CONTENT": "Ən yaxşı 10 əlaqənin siyahısını göstər. Ad, e-poçt və ya telefon nömrəsi (əgər varsa), son görülmə vaxtı, etiketlər (əgər varsa) daxil et."
+        }
+      },
+      "APPROVAL": {
+        "APPROVE": "Təsdiqlə",
+        "REJECT": "İmtina et",
+        "ERROR": "Could not save your decision. Please try again.",
+        "MORE_TARGETS": "and {count} more",
+        "ACTIONS": {
+          "ADD_LABELS": "Add {labels} to {count} conversation | Add {labels} to {count} conversations"
+        },
+        "STATUS": {
+          "REJECTED": "Rədd edilib",
+          "EXPIRED": "Expired"
         }
       }
     },
@@ -821,6 +833,14 @@
       },
       "FORM": {
         "UPDATE": "Yenilə",
+        "AVATAR": {
+          "LABEL": "Avatar",
+          "HELP_TEXT": "Shown next to this assistant's replies. Use a square JPEG, PNG, GIF or WebP image.",
+          "UPLOAD_SUCCESS": "Avatar updated",
+          "UPLOAD_ERROR": "Could not update the avatar. Please try again.",
+          "DELETE_SUCCESS": "Avatar removed",
+          "DELETE_ERROR": "Could not remove the avatar. Please try again."
+        },
         "SECTIONS": {
           "BASIC_INFO": "Əsas Məlumat",
           "SYSTEM_MESSAGES": "Sistem Mesajları",
@@ -1626,6 +1646,7 @@
         "TITLE": "Bağlı poçt qutusu yoxdur",
         "SUBTITLE": "Poçt qutusu qoşmaq assistentin müştərilərinizin ilkin suallarını idarə etməsinə imkan verir və sonra sizi işə cəlb edir."
       }
-    }
+    },
+    "NAME": "Cosmos"
   }
 }

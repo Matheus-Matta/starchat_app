@@ -4,7 +4,7 @@
       "HEADER": "Shopify",
       "DELETE": {
         "TITLE": "Shopify 연동 삭제",
-        "MESSAGE": "Shopify 연동을 삭제하시겠습니까?"
+        "MESSAGE": "Are you sure you want to delete the Shopify integration? Any saved custom app configuration and credentials for this workspace will also be deleted."
       },
       "STORE_URL": {
         "TITLE": "Shopify 스토어 연결",
@@ -449,7 +449,6 @@
     }
   },
   "COSMOS": {
-    "NAME": "Cosmos",
     "HEADER_KNOW_MORE": "자세히 알아보기",
     "OVERVIEW": {
       "HEADER": "개요",
@@ -599,7 +598,7 @@
           "UNSUPPORTED_REQUEST": "Unsupported request",
           "POLICY_RESTRICTION": "Policy restriction",
           "TOOL_FAILURE": "Tool failure",
-          "PENDING_CLARIFICATION": "Pending customer clarification",
+          "PENDING_CLARIFICATION": "Unresolved after inactivity",
           "PERCENTAGE": "({value}%)",
           "USAGE_LIMIT": "Usage limit",
           "UNCLASSIFIED": "Unclassified"
@@ -654,7 +653,7 @@
       "KICK_OFF_MESSAGE": "빠른 요약이 필요하거나 이전 대화를 확인하거나 더 나은 답장을 작성하고 싶으신가요? Copilot이 도와드립니다.",
       "SEND_MESSAGE": "메시지 보내기...",
       "EMPTY_MESSAGE": "응답을 생성하는 중 오류가 발생했습니다. 다시 시도하십시오.",
-      "LOADER": "Cosmos이 생각 중입니다",
+      "LOADER": "Copilot이 생각하고 있습니다",
       "YOU": "나",
       "USE": "사용하기",
       "RESET": "초기화",
@@ -686,6 +685,19 @@
         "LIST_CONTACTS": {
           "LABEL": "연락처 목록",
           "CONTENT": "상위 10개 연락처 목록을 보여 주십시오. 이름, 이메일 또는 전화번호(가능한 경우), 마지막 접속 시간, 태그(있는 경우)를 포함하십시오."
+        }
+      },
+      "APPROVAL": {
+        "APPROVE": "승인",
+        "REJECT": "거부",
+        "ERROR": "Could not save your decision. Please try again.",
+        "MORE_TARGETS": "and {count} more",
+        "ACTIONS": {
+          "ADD_LABELS": "Add {labels} to {count} conversation | Add {labels} to {count} conversations"
+        },
+        "STATUS": {
+          "REJECTED": "거부됨",
+          "EXPIRED": "Expired"
         }
       }
     },
@@ -821,6 +833,14 @@
       },
       "FORM": {
         "UPDATE": "업데이트",
+        "AVATAR": {
+          "LABEL": "Avatar",
+          "HELP_TEXT": "Shown next to this assistant's replies. Use a square JPEG, PNG, GIF or WebP image.",
+          "UPLOAD_SUCCESS": "Avatar updated",
+          "UPLOAD_ERROR": "Could not update the avatar. Please try again.",
+          "DELETE_SUCCESS": "Avatar removed",
+          "DELETE_ERROR": "Could not remove the avatar. Please try again."
+        },
         "SECTIONS": {
           "BASIC_INFO": "기본 정보",
           "SYSTEM_MESSAGES": "시스템 메시지",
@@ -1626,6 +1646,7 @@
         "TITLE": "연결된 받은 편지함이 없습니다",
         "SUBTITLE": "받은 편지함을 연결하면 어시스턴트가 고객의 초기 질문을 처리한 후 상담원에게 전환할 수 있습니다."
       }
-    }
+    },
+    "NAME": "Cosmos"
   }
 }

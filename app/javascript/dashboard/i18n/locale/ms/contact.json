@@ -320,25 +320,6 @@
         "BLOCK_ERROR_MESSAGE": "Unable to block contact. Please try again later.",
         "UNBLOCK_SUCCESS_MESSAGE": "This contact is unblocked successfully",
         "UNBLOCK_ERROR_MESSAGE": "Unable to unblock contact. Please try again later.",
-        "IMPORT_CONTACT": {
-          "TITLE": "Import contacts",
-          "DESCRIPTION": "Import contacts through a CSV file.",
-          "DOWNLOAD_LABEL": "Download a sample csv.",
-          "LABEL": "CSV File:",
-          "CHOOSE_FILE": "Choose file",
-          "CHANGE": "Change",
-          "CANCEL": "Batalkan",
-          "IMPORT": "Import",
-          "SUCCESS_MESSAGE": "You will be notified via email when the import is complete.",
-          "ERROR_MESSAGE": "There was an error, please try again"
-        },
-        "EXPORT_CONTACT": {
-          "TITLE": "Export contacts",
-          "DESCRIPTION": "Quickly export a csv file with comprehensive details of your contacts",
-          "CONFIRM": "Export",
-          "SUCCESS_MESSAGE": "Export is in progress, You will be notified via email when export file is ready to download.",
-          "ERROR_MESSAGE": "There was an error, please try again"
-        },
         "SORT_BY": {
           "LABEL": "Sort by",
           "OPTIONS": {
@@ -377,6 +358,23 @@
             "SUCCESS_MESSAGE": "Filter deleted successfully",
             "ERROR_MESSAGE": "Unable to delete filter. Please try again later."
           }
+        },
+        "EXPORT_CONTACT": {
+          "TITLE": "Export contacts",
+          "SUCCESS_MESSAGE": "Export is in progress, You will be notified via email when export file is ready to download.",
+          "ERROR_MESSAGE": "There was an error, please try again"
+        },
+        "IMPORT_CONTACT": {
+          "DESCRIPTION": "Import contacts through a CSV file.",
+          "DOWNLOAD_LABEL": "Download a sample csv.",
+          "LABEL": "CSV File:",
+          "IMPORT": "Import",
+          "TITLE": "Import contacts",
+          "ERROR_MESSAGE": "There was an error, please try again",
+          "CHOOSE_FILE": "Choose file",
+          "CHANGE": "Change",
+          "SUCCESS_MESSAGE": "You will be notified via email when the import is complete.",
+          "CANCEL": "Batalkan"
         }
       }
     },
@@ -405,6 +403,8 @@
       },
       "TITLE": "Filter contacts",
       "EDIT_SEGMENT": "Edit segment",
+      "INVALID_SEGMENT": "This segment has an invalid filter. Edit the segment to fix it.",
+      "LOAD_ERROR": "Could not load filtered contacts. Try again.",
       "SEGMENT": {
         "LABEL": "Segment name",
         "INPUT_PLACEHOLDER": "Enter the name of the segment"

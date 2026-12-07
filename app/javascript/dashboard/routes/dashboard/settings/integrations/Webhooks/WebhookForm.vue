@@ -22,6 +22,9 @@ const SUPPORTED_WEBHOOK_EVENTS = [
   'conversation_typing_on',
   'conversation_typing_off',
   'conversation_sla_breached',
+  'article_created',
+  'article_updated',
+  'article_deleted',
 ];
 
 export default {

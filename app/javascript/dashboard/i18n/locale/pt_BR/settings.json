@@ -457,8 +457,8 @@
   },
   "DATA_IMPORTS": {
     "HEADER": "Dados",
-    "DESCRIPTION": "Importe seus contatos existentes e conversas anteriores de outra ferramenta de atendimento para esta conta. Cada importação é executada em segundo plano, para que você possa continuar trabalhando enquanto ela é concluída, acompanhar seu progresso e revisar tudo o que foi ignorado durante o processo.",
-    "LOADING": "Carregando importações",
+    "DESCRIPTION": "Importe os dados dos seus clientes e gerencie as exportações de contatos.",
+    "LOADING": "Carregando importações e exportações",
     "DEFAULT_IMPORT_NAME": "Importação do Intercom",
     "DEFAULT_IMPORT_NAMES": {
       "CSV": "Importação de contatos - {date}",
@@ -466,8 +466,8 @@
       "FRESHDESK": "Importação do Freshdesk"
     },
     "TABS": {
-      "IMPORT": "Importar",
-      "EXPORT": "Exportar"
+      "IMPORT": "Importações",
+      "EXPORT": "Exportações"
     },
     "TYPES": {
       "CONTACTS": "Contatos",
@@ -491,7 +491,7 @@
       "VALIDATING": "Validando chave de acesso...",
       "VALID_KEY": "Chave de acesso validada.",
       "INVALID_KEY": "Não foi possível validar esta chave de acesso.",
-      "ACTIVE_IMPORT": "Espere a importação ativa terminar antes de iniciar outra.",
+      "ACTIVE_IMPORT": "Já existe uma importação em andamento nesta conta. Aguarde a conclusão antes de iniciar outra.",
       "CANCEL": "Cancelar",
       "IMPORT": "Importar"
     },
@@ -531,8 +531,8 @@
     "TABLE": {
       "TITLE": "Importações recentes",
       "EMPTY": "Nenhuma importação ainda",
-      "EMPTY_DESCRIPTION": "Inicie uma importação para trazer o histórico dos seus clientes para esta conta.",
-      "NEW_IMPORT": "Importar",
+      "EMPTY_DESCRIPTION": "Importe contatos de um arquivo CSV ou traga o histórico de clientes de outra ferramenta de atendimento.",
+      "NEW_IMPORT": "Nova importação",
       "COUNT": "{count} importações",
       "UNNAMED": "Importação sem título",
       "IMPORTED_COUNT": "{count} importados",
@@ -547,7 +547,7 @@
       "ABANDON": "Cancelar"
     },
     "DETAIL": {
-      "BACK": "Voltar às importações",
+      "BACK": "Voltar para importações e exportações",
       "ERRORS": "Erros",
       "SKIP_LOGS": "Pular registros",
       "SOURCE": "Fonte",

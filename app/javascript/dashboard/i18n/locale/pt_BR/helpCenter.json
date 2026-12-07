@@ -561,10 +561,10 @@
       "ARTICLES_HEADER": {
         "TABS": {
           "ALL": "Todos os artigos",
-          "MINE": "Minhas",
           "DRAFT": "Rascunho",
           "PUBLISHED": "Publicado",
-          "ARCHIVED": "Arquivado"
+          "ARCHIVED": "Arquivado",
+          "MINE": "Minhas"
         },
         "AUTHOR": {
           "LABEL": "Filtrar por autor: {author}",
@@ -1007,10 +1007,10 @@
       },
       "SEO": {
         "HEADER": "SEO",
-        "DESCRIPTION": "Controle como os buscadores encontram sua central de ajuda.",
+        "DESCRIPTION": "Controle como os mecanismos de busca encontram sua Central de Ajuda.",
         "SEARCH_ENGINE_VISIBILITY": {
-          "LABEL": "Mostrar nos resultados de busca",
-          "DESCRIPTION": "Permita que buscadores como o Google listem esta central de ajuda. Quando desativado, a central funciona exatamente igual para os visitantes. Ela só deixa de aparecer nos resultados dos buscadores, o que pode levar de alguns dias a algumas semanas."
+          "LABEL": "Mostrar nos resultados de pesquisa",
+          "DESCRIPTION": "Permita que mecanismos de busca como o Google exibam esta Central de Ajuda. Se desativar a opção, a Central de Ajuda continuará funcionando normalmente para os visitantes. Ela deixará de aparecer nos resultados de pesquisa, o que pode levar alguns dias ou semanas."
         }
       },
       "LAYOUT_CONTENT": {

@@ -38,4 +38,8 @@ class AccountPolicy < ApplicationPolicy
   def topup_options?
     @account_user.administrator?
   end
+
+  def legal_compliance?
+    @account_user.administrator?
+  end
 end

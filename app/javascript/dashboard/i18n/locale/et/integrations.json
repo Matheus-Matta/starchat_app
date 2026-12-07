@@ -4,7 +4,7 @@
       "HEADER": "Shopify",
       "DELETE": {
         "TITLE": "Kustuta Shopify integratsioon",
-        "MESSAGE": "Kas oled kindel, et soovid Shopify integratsiooni kustutada?"
+        "MESSAGE": "Are you sure you want to delete the Shopify integration? Any saved custom app configuration and credentials for this workspace will also be deleted."
       },
       "STORE_URL": {
         "TITLE": "Ühenda Shopify pood",
@@ -449,7 +449,6 @@
     }
   },
   "COSMOS": {
-    "NAME": "Kapten",
     "HEADER_KNOW_MORE": "Lisateave",
     "OVERVIEW": {
       "HEADER": "Ülevaade",
@@ -599,7 +598,7 @@
           "UNSUPPORTED_REQUEST": "Unsupported request",
           "POLICY_RESTRICTION": "Policy restriction",
           "TOOL_FAILURE": "Tool failure",
-          "PENDING_CLARIFICATION": "Pending customer clarification",
+          "PENDING_CLARIFICATION": "Unresolved after inactivity",
           "PERCENTAGE": "({value}%)",
           "USAGE_LIMIT": "Usage limit",
           "UNCLASSIFIED": "Unclassified"
@@ -654,7 +653,7 @@
       "KICK_OFF_MESSAGE": "Vajad kiiret kokkuvõtet, soovid vaadata varasemaid vestlusi või koostada paremat vastust? Copilot aitab sul asju kiiremini teha.",
       "SEND_MESSAGE": "Saada sõnum...",
       "EMPTY_MESSAGE": "Vastus ei õnnestunud genereerida. Palun proovi uuesti.",
-      "LOADER": "Cosmos mõtleb",
+      "LOADER": "Copilot mõtleb",
       "YOU": "Sina",
       "USE": "Kasuta seda",
       "RESET": "Lähtesta",
@@ -686,6 +685,19 @@
         "LIST_CONTACTS": {
           "LABEL": "Kuva kontaktid",
           "CONTENT": "Näita mulle 10 parima kontakti nimekirja. Lisa nimi, e-post või telefoninumber (kui on), viimane nähtud aeg, sildid (kui on)."
+        }
+      },
+      "APPROVAL": {
+        "APPROVE": "Kinnita",
+        "REJECT": "Keeldu",
+        "ERROR": "Could not save your decision. Please try again.",
+        "MORE_TARGETS": "and {count} more",
+        "ACTIONS": {
+          "ADD_LABELS": "Add {labels} to {count} conversation | Add {labels} to {count} conversations"
+        },
+        "STATUS": {
+          "REJECTED": "Rejected",
+          "EXPIRED": "Expired"
         }
       }
     },
@@ -821,6 +833,14 @@
       },
       "FORM": {
         "UPDATE": "Uuenda",
+        "AVATAR": {
+          "LABEL": "Avatar",
+          "HELP_TEXT": "Shown next to this assistant's replies. Use a square JPEG, PNG, GIF or WebP image.",
+          "UPLOAD_SUCCESS": "Avatar updated",
+          "UPLOAD_ERROR": "Could not update the avatar. Please try again.",
+          "DELETE_SUCCESS": "Avatar removed",
+          "DELETE_ERROR": "Could not remove the avatar. Please try again."
+        },
         "SECTIONS": {
           "BASIC_INFO": "Põhiandmed",
           "SYSTEM_MESSAGES": "Süsteemisõnumid",
@@ -1626,6 +1646,7 @@
         "TITLE": "Ühendatud postkaste pole",
         "SUBTITLE": "Postkasti ühendamine võimaldab assistendil käsitleda klientide esialgseid küsimusi enne nende teie juurde suunamist."
       }
-    }
+    },
+    "NAME": "Kapten"
   }
 }

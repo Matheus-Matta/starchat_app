@@ -4,7 +4,7 @@
       "HEADER": "Shopify",
       "DELETE": {
         "TITLE": "Delete Shopify Integration",
-        "MESSAGE": "Are you sure you want to delete the Shopify integration?"
+        "MESSAGE": "Are you sure you want to delete the Shopify integration? Any saved custom app configuration and credentials for this workspace will also be deleted."
       },
       "STORE_URL": {
         "TITLE": "Connect Shopify Store",
@@ -449,7 +449,6 @@
     }
   },
   "COSMOS": {
-    "NAME": "Cosmos",
     "HEADER_KNOW_MORE": "Tudjon meg többet",
     "OVERVIEW": {
       "HEADER": "Áttekintés",
@@ -599,7 +598,7 @@
           "UNSUPPORTED_REQUEST": "Nem támogatott kérés",
           "POLICY_RESTRICTION": "Szabályzati korlátozás",
           "TOOL_FAILURE": "Eszközhiba",
-          "PENDING_CLARIFICATION": "Ügyfél pontosítására vár",
+          "PENDING_CLARIFICATION": "Unresolved after inactivity",
           "PERCENTAGE": "({value}%)",
           "USAGE_LIMIT": "Használati korlát",
           "UNCLASSIFIED": "Besorolatlan"
@@ -654,7 +653,7 @@
       "KICK_OFF_MESSAGE": "Gyors összefoglalóra van szüksége, szeretné áttekinteni a korábbi beszélgetéseket, vagy jobb választ megfogalmazni? A Copilot gyorsítja a folyamatot.",
       "SEND_MESSAGE": "Üzenet elküldése...",
       "EMPTY_MESSAGE": "Hiba történt a válasz elkészítésekor. Kérjük, próbálja újra.",
-      "LOADER": "Cosmos gondolkodik",
+      "LOADER": "Copilot gondolkodik",
       "YOU": "Ön",
       "USE": "Használja ezt",
       "RESET": "Alaphelyzetbe állítás",
@@ -686,6 +685,19 @@
         "LIST_CONTACTS": {
           "LABEL": "Kapcsolatok listázása",
           "CONTENT": "Mutassa meg a 10 legfontosabb kapcsolat listáját. Tartalmazza a nevet, e-mailt vagy telefonszámot (ha elérhető), az utolsó megtekintés idejét, címkéket (ha vannak)."
+        }
+      },
+      "APPROVAL": {
+        "APPROVE": "Approve",
+        "REJECT": "Reject",
+        "ERROR": "Could not save your decision. Please try again.",
+        "MORE_TARGETS": "and {count} more",
+        "ACTIONS": {
+          "ADD_LABELS": "Add {labels} to {count} conversation | Add {labels} to {count} conversations"
+        },
+        "STATUS": {
+          "REJECTED": "Rejected",
+          "EXPIRED": "Lejárt"
         }
       }
     },
@@ -821,6 +833,14 @@
       },
       "FORM": {
         "UPDATE": "Frissítés",
+        "AVATAR": {
+          "LABEL": "Avatar",
+          "HELP_TEXT": "Shown next to this assistant's replies. Use a square JPEG, PNG, GIF or WebP image.",
+          "UPLOAD_SUCCESS": "Avatar updated",
+          "UPLOAD_ERROR": "Could not update the avatar. Please try again.",
+          "DELETE_SUCCESS": "Avatar removed",
+          "DELETE_ERROR": "Could not remove the avatar. Please try again."
+        },
         "SECTIONS": {
           "BASIC_INFO": "Basic Information",
           "SYSTEM_MESSAGES": "System Messages",
@@ -1626,6 +1646,7 @@
         "TITLE": "No Connected Inboxes",
         "SUBTITLE": "Connecting an inbox allows the assistant to handle initial questions from your customers before transferring them to you."
       }
-    }
+    },
+    "NAME": "Cosmos"
   }
 }

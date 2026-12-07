@@ -4,7 +4,7 @@
       "HEADER": "Shopify",
       "DELETE": {
         "TITLE": "מחק אינטגרציה של Shopify",
-        "MESSAGE": "האם אתה בטוח שברצונך למחוק את האינטגרציה של Shopify?"
+        "MESSAGE": "Are you sure you want to delete the Shopify integration? Any saved custom app configuration and credentials for this workspace will also be deleted."
       },
       "STORE_URL": {
         "TITLE": "חבר חנות Shopify",
@@ -449,7 +449,6 @@
     }
   },
   "COSMOS": {
-    "NAME": "קפטן",
     "HEADER_KNOW_MORE": "דע יותר",
     "OVERVIEW": {
       "HEADER": "סקירה כללית",
@@ -599,7 +598,7 @@
           "UNSUPPORTED_REQUEST": "Unsupported request",
           "POLICY_RESTRICTION": "Policy restriction",
           "TOOL_FAILURE": "Tool failure",
-          "PENDING_CLARIFICATION": "Pending customer clarification",
+          "PENDING_CLARIFICATION": "Unresolved after inactivity",
           "PERCENTAGE": "({value}%)",
           "USAGE_LIMIT": "Usage limit",
           "UNCLASSIFIED": "Unclassified"
@@ -654,7 +653,7 @@
       "KICK_OFF_MESSAGE": "צריך סיכום מהיר, רוצה לבדוק שיחות קודמות, או לנסח תשובה טובה יותר? Copilot כאן כדי להאיץ את הדברים.",
       "SEND_MESSAGE": "שלח הודעה...",
       "EMPTY_MESSAGE": "אירעה שגיאה ביצירת התגובה. אנא נסה שוב.",
-      "LOADER": "קפטן חושב",
+      "LOADER": "Copilot חושב",
       "YOU": "אתה",
       "USE": "השתמש בזה",
       "RESET": "איפוס",
@@ -686,6 +685,19 @@
         "LIST_CONTACTS": {
           "LABEL": "רשום אנשי קשר",
           "CONTENT": "הצג לי את רשימת 10 אנשי הקשר המובילים. כלול שם, דוא\"ל או מספר טלפון (אם זמין), זמן נראה אחרון, תגים (אם יש)."
+        }
+      },
+      "APPROVAL": {
+        "APPROVE": "אשר",
+        "REJECT": "Reject",
+        "ERROR": "Could not save your decision. Please try again.",
+        "MORE_TARGETS": "and {count} more",
+        "ACTIONS": {
+          "ADD_LABELS": "Add {labels} to {count} conversation | Add {labels} to {count} conversations"
+        },
+        "STATUS": {
+          "REJECTED": "נדחה",
+          "EXPIRED": "Expired"
         }
       }
     },
@@ -821,6 +833,14 @@
       },
       "FORM": {
         "UPDATE": "עדכן",
+        "AVATAR": {
+          "LABEL": "Avatar",
+          "HELP_TEXT": "Shown next to this assistant's replies. Use a square JPEG, PNG, GIF or WebP image.",
+          "UPLOAD_SUCCESS": "Avatar updated",
+          "UPLOAD_ERROR": "Could not update the avatar. Please try again.",
+          "DELETE_SUCCESS": "Avatar removed",
+          "DELETE_ERROR": "Could not remove the avatar. Please try again."
+        },
         "SECTIONS": {
           "BASIC_INFO": "מידע בסיסי",
           "SYSTEM_MESSAGES": "הודעות מערכת",
@@ -1626,6 +1646,7 @@
         "TITLE": "אין תיבות דואר נכנס מחוברות",
         "SUBTITLE": "חיבור תיבת דואר נכנס מאפשר לעוזר לטפל בשאלות ראשוניות של הלקוחות שלך לפני העברתן אליך."
       }
-    }
+    },
+    "NAME": "קפטן"
   }
 }

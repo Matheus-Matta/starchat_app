@@ -54,18 +54,6 @@ describe Integrations::Dialogflow::ProcessorService do
       end
     end
 
-    context 'when dilogflow settings are not present' do
-      it 'will get empty response' do
-        last_count = conversation.reload.messages.count
-        allow(processor).to receive(:get_response).and_return({})
-        hook.settings = { 'project_id' => 'something_invalid', 'credentials' => {} }
-        hook.save!
-        processor.perform
-
-        expect(conversation.reload.messages.count).to eql(last_count)
-      end
-    end
-
     context 'when dialogflow returns fullfillment text to be empty' do
       let(:dialogflow_response) do
         ActiveSupport::HashWithIndifferentAccess.new(
@@ -157,7 +145,6 @@ describe Integrations::Dialogflow::ProcessorService do
     let(:processor) { described_class.new(event_name: event_name, hook: hook, event_data: event_data) }
 
     before do
-      hook.update(settings: { 'project_id' => 'test', 'credentials' => 'creds' })
       allow(google_dialogflow).to receive(:new).and_return(session_client)
       allow(session_client).to receive(:detect_intent).and_return({ session: session, query_input: query_input })
     end
@@ -174,36 +161,63 @@ describe Integrations::Dialogflow::ProcessorService do
       expect { processor.send(:get_response, conversation.contact_inbox.source_id, message.content) }
         .to change(hook, :status).from('enabled').to('disabled')
     end
+
+    it 'skips an existing file-backed credential configuration before constructing a client' do
+      credentials = { 'type' => 'external_account', 'credential_source' => { 'file' => 'unsupported' } }
+      hook.update_columns(settings: hook.settings.merge('credentials' => credentials))
+
+      expect(processor.send(:get_response, 'test-session', 'Hello')).to be_nil
+      expect(google_dialogflow).not_to have_received(:new)
+    end
+
+    it 'skips an existing configuration with a non-Google token URL' do
+      credentials = hook.settings.fetch('credentials').merge('token_uri' => 'https://example.test/token')
+      hook.update_columns(settings: hook.settings.merge('credentials' => credentials))
+
+      expect(processor.send(:get_response, 'test-session', 'Hello')).to be_nil
+      expect(google_dialogflow).not_to have_received(:new)
+    end
+
+    it 'skips an existing configuration with an unsupported region' do
+      hook.update_columns(settings: hook.settings.merge('region' => 'invalid-region'))
+
+      expect(processor.send(:get_response, 'test-session', 'Hello')).to be_nil
+      expect(google_dialogflow).not_to have_received(:new)
+    end
   end
 
   describe 'region configuration' do
     let(:processor) { described_class.new(event_name: event_name, hook: hook, event_data: event_data) }
 
     context 'when region is global or not specified' do
-      it 'uses global endpoint and session path' do
-        hook.update(settings: { 'project_id' => 'test-project', 'credentials' => {} })
+      it 'uses the global session path' do
+        hook.update!(settings: hook.settings.except('region').merge('project_id' => 'test-project'))
 
-        expect(processor.send(:dialogflow_endpoint)).to eq('dialogflow.googleapis.com')
         expect(processor.send(:build_session_path, 'test-session')).to eq('projects/test-project/agent/sessions/test-session')
       end
     end
 
     context 'when region is specified' do
-      it 'uses regional endpoint and session path' do
-        hook.update(settings: { 'project_id' => 'test-project', 'credentials' => {}, 'region' => 'europe-west1' })
+      it 'uses the regional session path' do
+        hook.update!(settings: hook.settings.merge('project_id' => 'test-project', 'region' => 'europe-west1'))
 
-        expect(processor.send(:dialogflow_endpoint)).to eq('europe-west1-dialogflow.googleapis.com')
         expect(processor.send(:build_session_path, 'test-session')).to eq('projects/test-project/locations/europe-west1/agent/sessions/test-session')
       end
     end
 
-    it 'configures client with correct endpoint' do
-      hook.update(settings: { 'project_id' => 'test', 'credentials' => {}, 'region' => 'europe-west1' })
+    it 'configures each client with the regional endpoint and only the SDK key fields' do
+      key = hook.settings.fetch('credentials')
+      credentials = key.merge('token_uri' => 'https://oauth2.googleapis.com/token')
+      hook.update!(settings: hook.settings.merge('credentials' => credentials, 'region' => 'europe-west1'))
+      client_class = Google::Cloud::Dialogflow::V2::Sessions::Client
+      client = instance_double(client_class, detect_intent: nil)
       config = OpenStruct.new
-      expect(Google::Cloud::Dialogflow::V2::Sessions::Client).to receive(:configure).and_yield(config)
+      allow(client_class).to receive(:new).and_yield(config).and_return(client)
 
-      processor.send(:configure_dialogflow_client_defaults)
+      processor.send(:get_response, 'test-session', 'Hello')
       expect(config.endpoint).to eq('europe-west1-dialogflow.googleapis.com')
+      expect(config.credentials).to eq(key)
+      expect(config.timeout).to eq(10.0)
     end
 
     context 'when calling detect_intent' do
@@ -214,25 +228,25 @@ describe Integrations::Dialogflow::ProcessorService do
       end
 
       it 'uses global session path when region is not specified' do
-        hook.update(settings: { 'project_id' => 'test-project', 'credentials' => {} })
+        hook.update!(settings: hook.settings.except('region').merge('project_id' => 'test-project'))
 
         expect(mock_client).to receive(:detect_intent).with(
           session: 'projects/test-project/agent/sessions/test-session',
           query_input: { text: { text: 'Hello', language_code: 'en-US' } }
         )
 
-        processor.send(:detect_intent, 'test-session', 'Hello')
+        processor.send(:get_response, 'test-session', 'Hello')
       end
 
       it 'uses regional session path when region is specified' do
-        hook.update(settings: { 'project_id' => 'test-project', 'credentials' => {}, 'region' => 'europe-west1' })
+        hook.update!(settings: hook.settings.merge('project_id' => 'test-project', 'region' => 'europe-west1'))
 
         expect(mock_client).to receive(:detect_intent).with(
           session: 'projects/test-project/locations/europe-west1/agent/sessions/test-session',
           query_input: { text: { text: 'Hello', language_code: 'en-US' } }
         )
 
-        processor.send(:detect_intent, 'test-session', 'Hello')
+        processor.send(:get_response, 'test-session', 'Hello')
       end
     end
   end

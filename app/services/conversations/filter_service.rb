@@ -50,6 +50,6 @@ class Conversations::FilterService < FilterService
 
   def conversations
     # Wrap the filtered result in a subquery via ID to avoid DISTINCT + ORDER BY conflicts with PostgreSQL
-    Conversations::SortService.apply(Conversation.where(id: @conversations), @params[:sort_by]).page(current_page)
+    Conversations::SortService.apply(Conversation.where(id: @conversations), @params[:sort_by], account: @account).page(current_page)
   end
 end

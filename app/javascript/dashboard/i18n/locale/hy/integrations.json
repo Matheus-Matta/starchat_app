@@ -4,7 +4,7 @@
       "HEADER": "Shopify",
       "DELETE": {
         "TITLE": "Ջնջել Shopify ինտեգրումը",
-        "MESSAGE": "Համոզվա՞ծ եք, որ ցանկանում եք ջնջել Shopify ինտեգրումը։"
+        "MESSAGE": "Are you sure you want to delete the Shopify integration? Any saved custom app configuration and credentials for this workspace will also be deleted."
       },
       "STORE_URL": {
         "TITLE": "Միացնել Shopify խանութը",
@@ -449,7 +449,6 @@
     }
   },
   "COSMOS": {
-    "NAME": "Cosmos",
     "HEADER_KNOW_MORE": "Իմանալ ավելին",
     "OVERVIEW": {
       "HEADER": "Ընդհանուր տեսք",
@@ -599,7 +598,7 @@
           "UNSUPPORTED_REQUEST": "Unsupported request",
           "POLICY_RESTRICTION": "Policy restriction",
           "TOOL_FAILURE": "Tool failure",
-          "PENDING_CLARIFICATION": "Pending customer clarification",
+          "PENDING_CLARIFICATION": "Unresolved after inactivity",
           "PERCENTAGE": "({value}%)",
           "USAGE_LIMIT": "Usage limit",
           "UNCLASSIFIED": "Unclassified"
@@ -654,7 +653,7 @@
       "KICK_OFF_MESSAGE": "Ցանկանու՞մ եք արագ ամփոփում, ստուգել անցյալ զրույցները կամ կազմել ավելի լավ պատասխան։ Կոպիլոտը այստեղ է՝ արագացնելու գործընթացը։",
       "SEND_MESSAGE": "Ուղարկել հաղորդագրություն...",
       "EMPTY_MESSAGE": "Սխալ է տեղի ունեցել պատասխանի ստեղծման ժամանակ։ Խնդրում ենք փորձել կրկին։",
-      "LOADER": "Cosmos-ը մտածում է",
+      "LOADER": "Copilot-ը մտածում է",
       "YOU": "Դուք",
       "USE": "Օգտագործել սա",
       "RESET": "Վերականգնել",
@@ -686,6 +685,19 @@
         "LIST_CONTACTS": {
           "LABEL": "Ցուցադրել կոնտակտները",
           "CONTENT": "Ցույց տվեք լավագույն 10 կոնտակտների ցուցակը։ Ներառեք անունը, էլ.փոստը կամ հեռախոսահամարը (եթե առկա է), վերջին անգամ տեսնելու ժամանակը, պիտակները (եթե կան)։"
+        }
+      },
+      "APPROVAL": {
+        "APPROVE": "Հաստատել",
+        "REJECT": "Reject",
+        "ERROR": "Could not save your decision. Please try again.",
+        "MORE_TARGETS": "and {count} more",
+        "ACTIONS": {
+          "ADD_LABELS": "Add {labels} to {count} conversation | Add {labels} to {count} conversations"
+        },
+        "STATUS": {
+          "REJECTED": "Մերժված",
+          "EXPIRED": "Expired"
         }
       }
     },
@@ -821,6 +833,14 @@
       },
       "FORM": {
         "UPDATE": "Թարմացնել",
+        "AVATAR": {
+          "LABEL": "Avatar",
+          "HELP_TEXT": "Shown next to this assistant's replies. Use a square JPEG, PNG, GIF or WebP image.",
+          "UPLOAD_SUCCESS": "Avatar updated",
+          "UPLOAD_ERROR": "Could not update the avatar. Please try again.",
+          "DELETE_SUCCESS": "Avatar removed",
+          "DELETE_ERROR": "Could not remove the avatar. Please try again."
+        },
         "SECTIONS": {
           "BASIC_INFO": "Հիմնական տեղեկություններ",
           "SYSTEM_MESSAGES": "Համակարգի հաղորդագրություններ",
@@ -1626,6 +1646,7 @@
         "TITLE": "Կապված մուտքային արկղեր չկան",
         "SUBTITLE": "Մուտքային արկղի միացումը թույլ է տալիս օգնականին կառավարել հաճախորդների սկզբնական հարցերը, նախքան դրանք փոխանցելը ձեզ։"
       }
-    }
+    },
+    "NAME": "Cosmos"
   }
 }

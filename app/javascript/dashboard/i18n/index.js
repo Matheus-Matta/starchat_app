@@ -17,6 +17,7 @@ const localeFiles = import.meta.glob(
     './locale/fr/*.json',
     './locale/he/*.json',
     './locale/hi/*.json',
+    './locale/hr/*.json',
     './locale/hu/*.json',
     './locale/id/*.json',
     './locale/is/*.json',

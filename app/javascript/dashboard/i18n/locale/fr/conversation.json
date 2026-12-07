@@ -52,6 +52,7 @@
     "CLICK_HERE": "Cliquez ici",
     "LOADING_INBOXES": "Chargement des boîtes de réception",
     "LOADING_CONVERSATIONS": "Chargement des conversations",
+    "ANONYMOUS_CALLER_CANNOT_REPLY": "Messages cannot be sent because this caller’s phone number is unavailable.",
     "CANNOT_REPLY": "Vous ne pouvez pas répondre en raison de",
     "24_HOURS_WINDOW": "Restriction de fenêtre de message de 24 heures",
     "48_HOURS_WINDOW": "Restriction de fenêtre de message de 48 heures",
@@ -140,6 +141,7 @@
       "MISSED_CALL": "Appel manqué",
       "MISSED_CALL_INBOUND_SUBTEXT": "Aucun agent n’a répondu",
       "MISSED_CALL_DECLINED_BY": "Refusé par {agentName}",
+      "MISSED_CALL_OUTSIDE_HOURS": "Outside business hours",
       "CALL_ENDED": "Appel terminé",
       "HANDLED_BY": "Pris en charge par {agentName}",
       "NOT_ANSWERED_YET": "Pas encore répondu",
@@ -171,6 +173,13 @@
       "VOICE_CALL_FAILED": "Impossible de démarrer l'appel.",
       "WHATSAPP_CALL_PERMISSION_REQUESTED": "Une demande d’autorisation d’appel a été envoyée au contact. Réessayez après son acceptation.",
       "WHATSAPP_CALL_PERMISSION_PENDING": "La demande de permission d'appel a déjà été envoyée récemment. Réessayez une fois que le contact a accepté.",
+      "AUTO_TRANSLATE": {
+        "TURN_OFF": "Turn off auto-translate",
+        "TURN_ON": "Turn on auto-translate",
+        "TURNED_OFF": "Auto-translate is off for this conversation",
+        "TURNED_ON": "Auto-translate is on for this conversation",
+        "UPDATE_FAILED": "Could not change auto-translate for this conversation. Please try again."
+      },
       "SLA_STATUS": {
         "FRT": "FRT {status}",
         "NRT": "NRT {status}",

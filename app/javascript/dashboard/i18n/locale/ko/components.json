@@ -7,6 +7,7 @@
     "PLACEHOLDER": "Select an option...",
     "EMPTY_SEARCH_RESULTS": "No items found for the search term `{searchTerm}`",
     "EMPTY_STATE": "검색 결과가 없습니다.",
+    "LOADING": "불러오는 중...",
     "SEARCH_PLACEHOLDER": "Search...",
     "MORE": "+{count} more"
   },

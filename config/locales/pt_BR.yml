@@ -447,6 +447,9 @@ pt_BR:
       date_range_too_long: O intervalo de datas não pode exceder 6 meses
     notification_subscription:
       voip_attributes_required: 'Uma assinatura push VoIP precisa de um device_id e um push_token'
+    dialogflow:
+      invalid_credentials: 'Informe uma chave JSON de uma conta de serviço do Google Cloud para o Dialogflow.'
+      invalid_region: 'Selecione uma região do Dialogflow compatível.'
     google_translate:
       invalid_credentials: 'Esta chave do Google Cloud não está funcionando. Verifique o ID do projeto e o arquivo da chave e tente novamente.'
     account_saml_settings:
@@ -677,10 +680,6 @@ pt_BR:
       rate_conversation_link: 'aqui'
     survey:
       response: 'Por favor, classifique esta conversa, %{link}'
-    unverified_contact_match:
-      note: "Este visitante informou dados de contato que pertencem a um contato existente. Não foi possível verificar a identidade do visitante, então esta conversa não foi vinculada a esse contato e esses dados não foram salvos.\n\n%{matches}\n\nSe você confirmar que este visitante é a mesma pessoa, mescle os contatos pelo painel do contato."
-      email: "- E-mail: `%{value}`, corresponde a [`%{contact_name}`](%{contact_url})"
-      phone_number: "- Telefone: `%{value}`, corresponde a [`%{contact_name}`](%{contact_url})"
   contacts:
     online:
       delete: '%{contact_name} está Online, por favor, tente novamente mais tarde'
@@ -848,7 +847,7 @@ pt_BR:
       results_for: "Resultados da pesquisa para '%{query}'"
       no_results: "Nenhum resultado encontrado para '%{query}'"
       found_results:
-        one: Um resultado encontrado
+        one: '%{count} resultado encontrado'
         other: 'Encontrados %{count} resultados'
       submit: Pesquisar
     toc_header: 'Nesta página'

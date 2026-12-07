@@ -4,7 +4,7 @@
       "HEADER": "Shopify",
       "DELETE": {
         "TITLE": "刪除 Shopify 整合",
-        "MESSAGE": "您確定要刪除 Shopify 整合嗎？"
+        "MESSAGE": "Are you sure you want to delete the Shopify integration? Any saved custom app configuration and credentials for this workspace will also be deleted."
       },
       "STORE_URL": {
         "TITLE": "連接 Shopify 商店",
@@ -449,7 +449,6 @@
     }
   },
   "COSMOS": {
-    "NAME": "Cosmos",
     "HEADER_KNOW_MORE": "瞭解更多",
     "OVERVIEW": {
       "HEADER": "總覽",
@@ -599,7 +598,7 @@
           "UNSUPPORTED_REQUEST": "Unsupported request",
           "POLICY_RESTRICTION": "Policy restriction",
           "TOOL_FAILURE": "Tool failure",
-          "PENDING_CLARIFICATION": "Pending customer clarification",
+          "PENDING_CLARIFICATION": "Unresolved after inactivity",
           "PERCENTAGE": "({value}%)",
           "USAGE_LIMIT": "Usage limit",
           "UNCLASSIFIED": "Unclassified"
@@ -654,7 +653,7 @@
       "KICK_OFF_MESSAGE": "需要快速摘要、想查看過去的對話，或草擬更好的回覆？Copilot 在此幫您加速處理。",
       "SEND_MESSAGE": "傳送訊息...",
       "EMPTY_MESSAGE": "生成回應時發生錯誤，請重試。",
-      "LOADER": "Cosmos 正在思考",
+      "LOADER": "Copilot 正在思考",
       "YOU": "您",
       "USE": "使用此內容",
       "RESET": "重設",
@@ -686,6 +685,19 @@
         "LIST_CONTACTS": {
           "LABEL": "列出聯絡人",
           "CONTENT": "請顯示前 10 名聯絡人。包含名稱、電子郵件或電話號碼（如有）、最後上線時間、標籤（如有）。"
+        }
+      },
+      "APPROVAL": {
+        "APPROVE": "核准",
+        "REJECT": "拒接",
+        "ERROR": "Could not save your decision. Please try again.",
+        "MORE_TARGETS": "and {count} more",
+        "ACTIONS": {
+          "ADD_LABELS": "Add {labels} to {count} conversation | Add {labels} to {count} conversations"
+        },
+        "STATUS": {
+          "REJECTED": "已拒絕",
+          "EXPIRED": "Expired"
         }
       }
     },
@@ -821,6 +833,14 @@
       },
       "FORM": {
         "UPDATE": "更新",
+        "AVATAR": {
+          "LABEL": "Avatar",
+          "HELP_TEXT": "Shown next to this assistant's replies. Use a square JPEG, PNG, GIF or WebP image.",
+          "UPLOAD_SUCCESS": "Avatar updated",
+          "UPLOAD_ERROR": "Could not update the avatar. Please try again.",
+          "DELETE_SUCCESS": "Avatar removed",
+          "DELETE_ERROR": "Could not remove the avatar. Please try again."
+        },
         "SECTIONS": {
           "BASIC_INFO": "基本資訊",
           "SYSTEM_MESSAGES": "系統訊息",
@@ -1626,6 +1646,7 @@
         "TITLE": "沒有已連接的收件匣",
         "SUBTITLE": "連接收件匣可讓助理在轉接給您之前，先處理客戶的初始問題。"
       }
-    }
+    },
+    "NAME": "Cosmos"
   }
 }

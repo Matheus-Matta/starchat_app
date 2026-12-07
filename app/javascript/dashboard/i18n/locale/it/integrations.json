@@ -4,7 +4,7 @@
       "HEADER": "Shopify",
       "DELETE": {
         "TITLE": "Elimina Integrazione Shopify",
-        "MESSAGE": "Sei sicuro di voler eliminare l'integrazione Shopify?"
+        "MESSAGE": "Are you sure you want to delete the Shopify integration? Any saved custom app configuration and credentials for this workspace will also be deleted."
       },
       "STORE_URL": {
         "TITLE": "Connetti Store Shopify",
@@ -449,7 +449,6 @@
     }
   },
   "COSMOS": {
-    "NAME": "Cosmos",
     "HEADER_KNOW_MORE": "Scopri di più",
     "OVERVIEW": {
       "HEADER": "Panoramica",
@@ -599,7 +598,7 @@
           "UNSUPPORTED_REQUEST": "Richiesta non supportata",
           "POLICY_RESTRICTION": "Limite delle regole",
           "TOOL_FAILURE": "Errore di uno strumento",
-          "PENDING_CLARIFICATION": "In attesa di chiarimenti dal cliente",
+          "PENDING_CLARIFICATION": "Unresolved after inactivity",
           "PERCENTAGE": "({value}%)",
           "USAGE_LIMIT": "Limite di utilizzo",
           "UNCLASSIFIED": "Non classificato"
@@ -654,7 +653,7 @@
       "KICK_OFF_MESSAGE": "Hai bisogno di un riassunto rapido, vuoi controllare le conversazioni passate o vuoi scrivere risposte migliori? Copilot è qui per te.",
       "SEND_MESSAGE": "Invia messaggio...",
       "EMPTY_MESSAGE": "Si è verificato un errore durante la generazione della risposta. Riprova.",
-      "LOADER": "Cosmos sta pensando",
+      "LOADER": "Copilot sta pensando",
       "YOU": "Tu",
       "USE": "Usa questo",
       "RESET": "Reimposta",
@@ -686,6 +685,19 @@
         "LIST_CONTACTS": {
           "LABEL": "Elenca contatti",
           "CONTENT": "Mostrami l'elenco dei primi 10 contatti. Includi nome, email o numero di telefono (se disponibile), orario di ultima lettura, tag (se presenti)."
+        }
+      },
+      "APPROVAL": {
+        "APPROVE": "Approva",
+        "REJECT": "Rifiuta",
+        "ERROR": "Could not save your decision. Please try again.",
+        "MORE_TARGETS": "and {count} more",
+        "ACTIONS": {
+          "ADD_LABELS": "Add {labels} to {count} conversation | Add {labels} to {count} conversations"
+        },
+        "STATUS": {
+          "REJECTED": "Rifiutato",
+          "EXPIRED": "Scaduto"
         }
       }
     },
@@ -821,6 +833,14 @@
       },
       "FORM": {
         "UPDATE": "Aggiorna",
+        "AVATAR": {
+          "LABEL": "Avatar",
+          "HELP_TEXT": "Shown next to this assistant's replies. Use a square JPEG, PNG, GIF or WebP image.",
+          "UPLOAD_SUCCESS": "Avatar updated",
+          "UPLOAD_ERROR": "Could not update the avatar. Please try again.",
+          "DELETE_SUCCESS": "Avatar removed",
+          "DELETE_ERROR": "Could not remove the avatar. Please try again."
+        },
         "SECTIONS": {
           "BASIC_INFO": "Informazioni di Base",
           "SYSTEM_MESSAGES": "System Messages",
@@ -1626,6 +1646,7 @@
         "TITLE": "Nessuna Inbox Connessa",
         "SUBTITLE": "Connettendo una inbox, l'assistente potrà gestire le richieste iniziali dei clienti, ed eventualmente trasferirle a voi."
       }
-    }
+    },
+    "NAME": "Cosmos"
   }
 }

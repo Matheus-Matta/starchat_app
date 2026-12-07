@@ -135,7 +135,7 @@
       "INCOMING_CALL": "Chamada recebida",
       "OUTGOING_CALL": "Chamada realizada",
       "CALL_IN_PROGRESS": "Chamada em andamento",
-      "MISSED_CALL_OUTSIDE_HOURS": "Fora do horário comercial",
+      "MISSED_CALL_OUTSIDE_HOURS": "Fora do horário de atendimento",
       "NO_ANSWER": "Sem resposta",
       "NO_ANSWER_OUTBOUND_LABEL": "Sem resposta",
       "NO_ANSWER_OUTBOUND_SUBTEXT": "O contato não atendeu",

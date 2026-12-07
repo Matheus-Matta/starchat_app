@@ -4,7 +4,7 @@
       "HEADER": "Shopify",
       "DELETE": {
         "TITLE": "Excluir Integração com o Shopify",
-        "MESSAGE": "Tem certeza que você deseja excluir a integração com o Shopify?"
+        "MESSAGE": "Tem certeza de que deseja excluir a integração com a Shopify? As configurações e credenciais salvas do aplicativo personalizado deste espaço de trabalho também serão excluídas."
       },
       "STORE_URL": {
         "TITLE": "Conectar Loja Shopify",
@@ -258,7 +258,8 @@
     "DELETE": {
       "BUTTON_TEXT": "Excluir",
       "API": {
-        "SUCCESS_MESSAGE": "Integração excluída com sucesso"
+        "SUCCESS_MESSAGE": "Integração excluída com sucesso",
+        "ERROR_MESSAGE": "Não foi possível desconectar a integração. Tente novamente."
       }
     },
     "CONNECT": {
@@ -452,7 +453,6 @@
     }
   },
   "COSMOS": {
-    "NAME": "Cosmos",
     "HEADER_KNOW_MORE": "Saiba mais",
     "OVERVIEW": {
       "HEADER": "Visão geral",
@@ -1829,6 +1829,7 @@
     "TITLE": "Cosmos",
     "DESCRIPTION": "Assistente com IA para atendimento ao cliente",
     "BUTTON_TXT": "Configurar o Cosmos",
-    "UPGRADE": "Faça upgrade para desbloquear os recursos do Cosmos"
+    "UPGRADE": "Faça upgrade para desbloquear os recursos do Cosmos",
+    "NAME": "Cosmos"
   }
 }

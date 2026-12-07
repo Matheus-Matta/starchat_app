@@ -4,7 +4,7 @@
       "HEADER": "Shopify",
       "DELETE": {
         "TITLE": "Shopify ইন্টিগ্রেশন মুছুন",
-        "MESSAGE": "আপনি কি নিশ্চিত যে Shopify ইন্টিগ্রেশন মুছতে চান?"
+        "MESSAGE": "Are you sure you want to delete the Shopify integration? Any saved custom app configuration and credentials for this workspace will also be deleted."
       },
       "STORE_URL": {
         "TITLE": "Shopify স্টোর সংযুক্ত করুন",
@@ -449,7 +449,6 @@
     }
   },
   "COSMOS": {
-    "NAME": "ক্যাপ্টেন",
     "HEADER_KNOW_MORE": "আরও জানুন",
     "OVERVIEW": {
       "HEADER": "সারাংশ",
@@ -599,7 +598,7 @@
           "UNSUPPORTED_REQUEST": "Unsupported request",
           "POLICY_RESTRICTION": "Policy restriction",
           "TOOL_FAILURE": "Tool failure",
-          "PENDING_CLARIFICATION": "Pending customer clarification",
+          "PENDING_CLARIFICATION": "Unresolved after inactivity",
           "PERCENTAGE": "({value}%)",
           "USAGE_LIMIT": "Usage limit",
           "UNCLASSIFIED": "Unclassified"
@@ -654,7 +653,7 @@
       "KICK_OFF_MESSAGE": "দ্রুত সারসংক্ষেপ দরকার, পূর্ববর্তী কথোপকথন পরীক্ষা করতে চান, অথবা একটি ভালো উত্তর খসড়া করতে চান? কপিলট এখানে দ্রুততা আনার জন্য।",
       "SEND_MESSAGE": "বার্তা পাঠান...",
       "EMPTY_MESSAGE": "প্রতিক্রিয়া তৈরি করতে ত্রুটি হয়েছে। অনুগ্রহ করে আবার চেষ্টা করুন।",
-      "LOADER": "Cosmos চিন্তা করছে",
+      "LOADER": "Copilot ভাবছে",
       "YOU": "আপনি",
       "USE": "এটি ব্যবহার করুন",
       "RESET": "রিসেট",
@@ -686,6 +685,19 @@
         "LIST_CONTACTS": {
           "LABEL": "যোগাযোগের তালিকা",
           "CONTENT": "আমাকে শীর্ষ 10 জন যোগাযোগের তালিকা দেখান। নাম, ইমেল বা ফোন নম্বর (যদি পাওয়া যায়), সর্বশেষ দেখা সময়, ট্যাগ (যদি থাকে) অন্তর্ভুক্ত করুন।"
+        }
+      },
+      "APPROVAL": {
+        "APPROVE": "অনুমোদন করুন",
+        "REJECT": "প্রত্যাখ্যান করুন",
+        "ERROR": "Could not save your decision. Please try again.",
+        "MORE_TARGETS": "and {count} more",
+        "ACTIONS": {
+          "ADD_LABELS": "Add {labels} to {count} conversation | Add {labels} to {count} conversations"
+        },
+        "STATUS": {
+          "REJECTED": "প্রত্যাখ্যাত",
+          "EXPIRED": "Expired"
         }
       }
     },
@@ -821,6 +833,14 @@
       },
       "FORM": {
         "UPDATE": "আপডেট করুন",
+        "AVATAR": {
+          "LABEL": "Avatar",
+          "HELP_TEXT": "Shown next to this assistant's replies. Use a square JPEG, PNG, GIF or WebP image.",
+          "UPLOAD_SUCCESS": "Avatar updated",
+          "UPLOAD_ERROR": "Could not update the avatar. Please try again.",
+          "DELETE_SUCCESS": "Avatar removed",
+          "DELETE_ERROR": "Could not remove the avatar. Please try again."
+        },
         "SECTIONS": {
           "BASIC_INFO": "মৌলিক তথ্য",
           "SYSTEM_MESSAGES": "সিস্টেম বার্তা",
@@ -1626,6 +1646,7 @@
         "TITLE": "কোনো সংযুক্ত ইনবক্স নেই।",
         "SUBTITLE": "একটি ইনবক্স সংযোগ করলে সহকারী আপনার গ্রাহকদের প্রাথমিক প্রশ্নগুলি পরিচালনা করতে পারে, তারপর প্রয়োজনে আপনাকে হস্তান্তর করে।"
       }
-    }
+    },
+    "NAME": "ক্যাপ্টেন"
   }
 }

@@ -55,6 +55,9 @@
       },
       "INSTAGRAM": {
         "CONTINUE_WITH_INSTAGRAM": "Instagram सँग जारी राख्नुहोस्",
+        "SELECT_ACCOUNT": "Choose an Instagram account",
+        "CONNECT_ACCOUNT": "Connect account",
+        "START_AGAIN": "Start again",
         "CONNECT_YOUR_INSTAGRAM_PROFILE": "आफ्नो Instagram प्रोफाइल जडान गर्नुहोस्",
         "HELP": "तपाईंको Instagram प्रोफाइललाई च्यानलको रूपमा थप्न, 'Instagram सँग जारी राख्नुहोस्' मा क्लिक गरी आफ्नो Instagram प्रोफाइल प्रमाणित गर्नु आवश्यक छ। ",
         "ERROR_MESSAGE": "Instagram सँग जडान गर्दा त्रुटि भयो, कृपया फेरि प्रयास गर्नुहोस्",
@@ -202,6 +205,16 @@
           "ERROR_MESSAGE": "हामी SMS च्यानल सुरक्षित गर्न सकिएन।"
         },
         "BANDWIDTH": {
+          "CALLBACK_AUTH": {
+            "TITLE": "Callback credentials",
+            "DESCRIPTION": "Add these as the inbound and outbound callback credentials in your Bandwidth application. If several inboxes share one Bandwidth application, use the callback URL and credentials of one of them.",
+            "RESET_SUCCESS": "Callback password reset. Update it in your Bandwidth application.",
+            "RESET_ERROR": "Could not reset the callback password. Please try again.",
+            "USERNAME": "प्रयोगकर्ता नाम",
+            "PASSWORD": "Password",
+            "ENFORCE": "Require callback credentials",
+            "ENFORCE_DESCRIPTION": "Reject callbacks that do not use these credentials. Turn this on after adding the credentials to your Bandwidth application."
+          },
           "ACCOUNT_ID": {
             "LABEL": "खाता ID",
             "PLACEHOLDER": "कृपया आफ्नो Bandwidth खाता ID प्रविष्ट गर्नुहोस्।",
@@ -239,6 +252,30 @@
           "API_CALLBACK": {
             "TITLE": "कलब्याक URL",
             "SUBTITLE": "Bandwidth मा सन्देश कलब्याक URL यहाँ उल्लेख गरिएको URL सँग कन्फिगर गर्नुपर्छ।"
+          },
+          "CLIENT_ID": {
+            "LABEL": "Client ID",
+            "PLACEHOLDER": "Enter your Bandwidth Client ID",
+            "ERROR": "यो फिल्ड आवश्यक छ"
+          },
+          "CLIENT_SECRET": {
+            "LABEL": "Client Secret",
+            "PLACEHOLDER": "Enter your Bandwidth Client Secret",
+            "ERROR": "यो फिल्ड आवश्यक छ"
+          },
+          "OAUTH": {
+            "TITLE": "API credentials",
+            "MIGRATE": "Update credentials",
+            "READ_ONLY": "Read-only",
+            "SHOW_SECRET": "Show client secret",
+            "HIDE_SECRET": "Hide client secret",
+            "LEGACY_DESCRIPTION": "Update your Bandwidth credentials before December 2, 2026 to keep this inbox connected.",
+            "DESCRIPTION": "This inbox uses OAuth. Enter a new Client ID and Client Secret to replace its credentials.",
+            "SAVE": "Verify and save credentials",
+            "SUCCESS": "Bandwidth OAuth credentials saved.",
+            "LOAD_ERROR": "Unable to load Bandwidth credentials. Reload this page to try again.",
+            "ERROR": "Unable to save Bandwidth credentials. Please try again.",
+            "CALLBACK_DESCRIPTION": "Use this URL for inbound messages and delivery status callbacks in your Bandwidth application."
           }
         }
       },
@@ -289,6 +326,11 @@
           "LABEL": "API कुञ्जी",
           "SUBTITLE": "WhatsApp API कुञ्जी कन्फिगर गर्नुहोस्।",
           "PLACEHOLDER": "API कुञ्जी",
+          "ERROR": "कृपया मान्य मान प्रविष्ट गर्नुहोस्।"
+        },
+        "APP_SECRET": {
+          "LABEL": "App secret",
+          "PLACEHOLDER": "App secret of your Meta app",
           "ERROR": "कृपया मान्य मान प्रविष्ट गर्नुहोस्।"
         },
         "API_CALLBACK": {
@@ -344,7 +386,10 @@
             "PHONE_ID_LABEL": "Phone Number ID",
             "PHONE_ID_PLACEHOLDER": "Enter Phone Number ID",
             "TOKEN_LABEL": "Permanent access token",
-            "TOKEN_PLACEHOLDER": "Paste access token"
+            "TOKEN_PLACEHOLDER": "Paste access token",
+            "APP_SECRET_LABEL": "App secret",
+            "APP_SECRET_PLACEHOLDER": "Paste app secret",
+            "APP_SECRET_HELP": "Find it in your Meta app under App settings > Basic. It is used to verify incoming webhooks."
           },
           "REVIEW": {
             "TITLE": "Create your WhatsApp inbox",
@@ -388,7 +433,7 @@
           },
           "ERRORS": {
             "IDS_REQUIRED": "Enter the Phone Number ID and WhatsApp Business Account ID.",
-            "REQUIRED": "Enter the Phone Number ID, WhatsApp Business Account ID, and permanent access token.",
+            "REQUIRED": "Enter the Phone Number ID, WhatsApp Business Account ID, permanent access token, and app secret.",
             "INVALID_TOKEN": "This access token is invalid or expired. Generate a new permanent token and try again.",
             "GENERIC": "We could not complete the WhatsApp setup. Check your details and try again."
           }
@@ -766,48 +811,27 @@
       "BOT_CONFIGURATION": "बोट कन्फिगरेसन",
       "ACCOUNT_HEALTH": "खाता स्वास्थ्य",
       "CSAT": "CSAT",
-      "VOICE": "भ्वाइस",
-      "CALLS": "Calls"
-    },
-    "VOICE_CONFIGURATION": {
-      "ENABLE_VOICE": {
-        "LABEL": "Enable Voice Calling",
-        "DESCRIPTION": "Enable voice calling on this inbox. Agents will be able to make and receive phone calls."
-      },
-      "CREDENTIALS": {
-        "DESCRIPTION": "Voice calling requires an Account Auth Token for webhook verification and API key credentials for calls."
-      },
-      "INBOUND": {
-        "LABEL": "Allow incoming calls",
-        "DESCRIPTION": "Let customers call this number. When turned off, incoming calls are declined automatically — agents aren't notified and no conversation is created. Agents can still place outgoing calls."
-      },
-      "RECORDING": {
-        "LABEL": "Record calls",
-        "DESCRIPTION": "Record calls and attach the recording to the conversation. Turn this off where recording calls isn't permitted."
-      },
-      "TRANSCRIPTION": {
-        "LABEL": "Transcribe recordings",
-        "DESCRIPTION": "Turn each recording into a text transcript. Uses Cosmos and requires audio transcription to be enabled for the account."
-      }
+      "CALLS": "Calls",
+      "VOICE": "भ्वाइस"
     },
     "WHATSAPP_CALLING": {
+      "ENABLE_FAILED": "Voice calling couldn't be turned on for this number — it isn't enrolled in the WhatsApp Business Calling API yet. Reach out to Meta or your WhatsApp Business Solution Provider to onboard it, then try again.",
       "ENABLE": {
         "LABEL": "Enable WhatsApp Calling",
         "DESCRIPTION": "Allow agents to receive and place WhatsApp Cloud calls on this inbox. Customers can call this business number directly from WhatsApp."
       },
-      "ENABLE_FAILED": "Voice calling couldn't be turned on for this number — it isn't enrolled in the WhatsApp Business Calling API yet. Reach out to Meta or your WhatsApp Business Solution Provider to onboard it, then try again.",
       "PHONE_NUMBER": {
         "LABEL": "Business phone number",
         "HELP_TEXT": "WhatsApp number that customers will call."
-      },
-      "HOW_IT_WORKS": {
-        "LABEL": "How it works",
-        "DESCRIPTION": "Calls are placed peer-to-peer between the agent's browser and Meta — no extra credentials are required. Make sure the agent's browser has microphone permission for this site."
       },
       "PERMISSION_REQUEST_BODY": {
         "LABEL": "Call permission request message",
         "HELP_TEXT": "Shown to the contact when they haven't yet consented to receive calls. Leave blank to use the default.",
         "PLACEHOLDER": "We would like to call you regarding your conversation."
+      },
+      "HOW_IT_WORKS": {
+        "LABEL": "How it works",
+        "DESCRIPTION": "Calls are placed peer-to-peer between the agent's browser and Meta — no extra credentials are required. Make sure the agent's browser has microphone permission for this site."
       }
     },
     "CHANNEL_PREFERENCES": "च्यानल प्राथमिकता",
@@ -847,6 +871,22 @@
         "VOICE_CALLING": {
           "LABEL": "Voice calling",
           "TOOLTIP": "Whether calling is turned on for this inbox"
+        },
+        "SENDER_STATUS": {
+          "LABEL": "WhatsApp sender status",
+          "TOOLTIP": "The sender must be online to send and receive WhatsApp messages"
+        },
+        "DISPLAY_NAME": {
+          "LABEL": "WhatsApp display name",
+          "TOOLTIP": "The business name shown to customers on WhatsApp"
+        },
+        "QUALITY_RATING": {
+          "LABEL": "गुणस्तर मूल्याङ्कन",
+          "TOOLTIP": "The WhatsApp sender quality rating reported by Twilio"
+        },
+        "MESSAGING_LIMIT": {
+          "LABEL": "Messaging limit",
+          "TOOLTIP": "The WhatsApp messaging limit reported by Twilio"
         }
       },
       "VALUES": {
@@ -865,10 +905,25 @@
         },
         "SENDER_TYPES": {
           "PHONE_NUMBER": "फोन नम्बर",
-          "MESSAGING_SERVICE": "Messaging service"
+          "MESSAGING_SERVICE": "Messaging service",
+          "WHATSAPP_SENDER": "WhatsApp sender"
         },
         "ENABLED": "सक्षम",
-        "DISABLED": "असक्षम"
+        "DISABLED": "असक्षम",
+        "SENDER_STATUSES": {
+          "ONLINE": "अनलाइन",
+          "OFFLINE": "अफलाइन",
+          "CREATING": "Creating",
+          "VERIFYING": "पुष्टि हुँदैछ",
+          "UPDATING": "Updating",
+          "DELETING": "Deleting",
+          "UNKNOWN": "Unknown"
+        },
+        "QUALITY_RATINGS": {
+          "HIGH": "उच्च",
+          "MEDIUM": "मध्यम",
+          "LOW": "तल्लो"
+        }
       },
       "WEBHOOKS": {
         "TITLE": "Webhooks",
@@ -1086,6 +1141,7 @@
       }
     },
     "SETTINGS": "सेटिङहरू",
+    "VIEW_CONVERSATIONS": "View conversations",
     "FEATURES": {
       "LABEL": "विशेषताहरू",
       "DISPLAY_FILE_PICKER": "विजेटमा फाइल चयनकर्ता देखाउनु",
@@ -1160,6 +1216,10 @@
       "WHATSAPP_SECTION_UPDATE_TITLE": "API कुञ्जी अपडेट गर्नुहोस्।",
       "WHATSAPP_SECTION_UPDATE_PLACEHOLDER": "यहाँ नयाँ API कुञ्जी प्रविष्ट गर्नुहोस्।",
       "WHATSAPP_SECTION_UPDATE_BUTTON": "अपडेट गर्नुहोस्।",
+      "WHATSAPP_APP_SECRET_TITLE": "App Secret",
+      "WHATSAPP_APP_SECRET_SUBHEADER": "Enter the app secret of your Meta app (App settings > Basic). It is used to verify that incoming webhooks come from Meta.",
+      "WHATSAPP_APP_SECRET_MISSING": "Incoming webhooks for this inbox are not verified yet. Add your Meta app secret to complete the setup.",
+      "WHATSAPP_APP_SECRET_PLACEHOLDER": "Enter the app secret here",
       "WHATSAPP_BUSINESS_MANAGEMENT_TOKEN_ADD_TITLE": "Add Business Management Token",
       "WHATSAPP_BUSINESS_MANAGEMENT_TOKEN_REPLACE_TITLE": "Replace Business Management Token",
       "WHATSAPP_BUSINESS_MANAGEMENT_TOKEN_CONFIGURED": "Business management token configured",
@@ -1229,6 +1289,8 @@
           "DISPLAY_PHONE_NUMBER_HELP": "The customer-facing WhatsApp number. This cannot be changed during migration.",
           "ACCESS_TOKEN": "Permanent access token or system user token",
           "ACCESS_TOKEN_PLACEHOLDER": "Paste access token",
+          "APP_SECRET": "App secret",
+          "APP_SECRET_PLACEHOLDER": "App secret from App settings > Basic in your Meta app",
           "TOKEN_HELP_PREFIX": "The token must include",
           "TOKEN_HELP_MIDDLE": "थप्नुहोस्",
           "TOKEN_HELP_SUFFIX": "for template sync and template management.",
@@ -1256,7 +1318,7 @@
           },
           "ACCESS_TOKEN": {
             "TITLE": "Access token",
-            "DESCRIPTION": "Paste a permanent access token or system user token with WhatsApp permissions."
+            "DESCRIPTION": "Paste a permanent access token or system user token with WhatsApp permissions, and the app secret of your Meta app."
           },
           "REVIEW_MIGRATION": {
             "TITLE": "Review migration",
@@ -1634,6 +1696,27 @@
       "INSTAGRAM": "Instagram",
       "TIKTOK": "TikTok",
       "VOICE": "भ्वाइस"
+    },
+    "VOICE_CONFIGURATION": {
+      "ENABLE_VOICE": {
+        "LABEL": "Enable Voice Calling",
+        "DESCRIPTION": "Enable voice calling on this inbox. Agents will be able to make and receive phone calls."
+      },
+      "CREDENTIALS": {
+        "DESCRIPTION": "Voice calling requires an Account Auth Token for webhook verification and API key credentials for calls."
+      },
+      "INBOUND": {
+        "LABEL": "Allow incoming calls",
+        "DESCRIPTION": "Let customers call this number. When turned off, incoming calls are declined automatically — agents aren't notified and no conversation is created. Agents can still place outgoing calls."
+      },
+      "RECORDING": {
+        "LABEL": "Record calls",
+        "DESCRIPTION": "Record calls and attach the recording to the conversation. Turn this off where recording calls isn't permitted."
+      },
+      "TRANSCRIPTION": {
+        "LABEL": "Transcribe recordings",
+        "DESCRIPTION": "Turn each recording into a text transcript. Uses Cosmos and requires audio transcription to be enabled for the account."
+      }
     }
   }
 }
