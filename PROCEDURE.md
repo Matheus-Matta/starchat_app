@@ -337,3 +337,34 @@ never synced at all. It is now a single interval applied to every account
 The frontend billing screen and `PaymentPendingBanner` were left in place: both are gated on
 `isOnStarchatsCloud` / `installationTypes: [CLOUD]`, and `DEPLOYMENT_ENV` is `self-hosted`,
 so they are already unreachable. Remove them during the dashboard port.
+
+## v4.18.0 -> v4.20.3 port (branch release/v2.8.0-star)
+
+One commit per tag (`chore: port upstream vX.Y.Z`), each made with `git cherry-pick -n` of the
+translated upstream commit, then resolved by the merge policy in AGENTS.md. The test DB for this run
+was `chatwoot_test418`. Ruby is now 3.4.13 (`.ruby-version`, `Gemfile`, `mise.toml`, the root
+`Dockerfile`).
+
+Rejected on purpose. Do not bring these back in a later port without a product decision:
+- Copilot rework: ask bar, copilot settings pages and route, the `copilot` account setting, the
+  sidebar entry, and the assistant index `approved_responses_count`/`inbox_ids`.
+- Shopify storefront widget, custom app and `Shopify::OrderLookup`. Our Shopify controller stays.
+- Voice/WhatsApp calling changes, including the call payload preload in `MessageSummaryLoader`.
+- Billing, compliance, DPA, Stripe, premium features and Cloudflare.
+- Embeddings-in-row migration, which used raw SQL.
+- The upstream custom-role overlay in `starchat/app/listeners/starchat/action_cable_listener.rb`.
+  Our `restricted_user_tokens` already handles custom roles, including team access, and the
+  overlay dropped team agents.
+
+Accepted with adaptation:
+- `last_message_sort`: flag appended at the end of `features.yml`, enabled by default.
+  `record_message_activity!` reads back only `last_message_at` instead of calling `reload`;
+  `reload` cleared association caches the cosmos jobs rely on.
+- Agent notification e-mails: our five pt_BR templates had literal `<`/`\"` escapes and
+  rendered broken HTML. They are now decoded and use `| escape` the way upstream does.
+- `Api::V1::Accounts::InboxesController#update` ran `update_channel` twice, a leftover from an
+  earlier merge, and returned 500 on IMAP/SMTP errors. It is now one transaction.
+- Help Center draft locales: our `_header`/`_mobile_menu` switchers use `public_locale_codes`.
+- Cosmos contact prompt snippet: the attribute-data fence from upstream, keeping `| default:`.
+- `config.active_support.message_serializer = :json`. Tokens signed by Marshal that are not
+  plain ids or hashes stop verifying after deploy.
