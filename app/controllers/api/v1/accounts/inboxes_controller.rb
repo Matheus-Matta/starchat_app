@@ -48,13 +48,6 @@ class Api::V1::Accounts::InboxesController < Api::V1::Accounts::BaseController
   end
 
   def update
-    inbox_params = permitted_params.except(:channel, :csat_config)
-    inbox_params[:csat_config] = format_csat_config(permitted_params[:csat_config]) if permitted_params[:csat_config].present?
-    inbox_params[:anti_spam_config] = anti_spam_config if params.key?(:anti_spam_config)
-    @inbox.update!(inbox_params)
-    update_conversation_flow if params.key?(:conversation_flow_id)
-    update_inbox_working_hours
-    update_channel if channel_update_required?
     continue_update = false
 
     ActiveRecord::Base.transaction do
@@ -63,9 +56,11 @@ class Api::V1::Accounts::InboxesController < Api::V1::Accounts::BaseController
 
       inbox_params = permitted_params.except(:channel, :csat_config)
       inbox_params[:csat_config] = format_csat_config(permitted_params[:csat_config]) if permitted_params[:csat_config].present?
+      inbox_params[:anti_spam_config] = anti_spam_config if params.key?(:anti_spam_config)
       @inbox.update!(inbox_params)
-      update_inbox_working_hours
+      update_conversation_flow if params.key?(:conversation_flow_id)
       update_channel if channel_update_required?
+      update_inbox_working_hours
     end
 
     return unless continue_update
@@ -169,14 +164,10 @@ class Api::V1::Accounts::InboxesController < Api::V1::Accounts::BaseController
         'values' => config.dig('survey_rules', 'values') || []
       },
       'button_text' => config['button_text'] || 'Please rate us',
-      'language' => config['language'] || 'en'
+      'language' => config['language'] || 'en',
+      'response_window_days' => config.fetch('response_window_days', @inbox.csat_response_window_days)
     }
-    format_template_config(config, formatted)
-    formatted
-  end
-
-  def format_template_config(config, formatted)
-    formatted['template'] = config['template'] if config['template'].present?
+    formatted.merge({ 'template' => config['template'].presence }.compact)
   end
 
   def anti_spam_config
@@ -219,7 +210,7 @@ class Api::V1::Accounts::InboxesController < Api::V1::Accounts::BaseController
      :enable_auto_assignment, :working_hours_enabled, :out_of_office_message, :timezone, :allow_messages_after_resolved,
      :lock_to_single_conversation, :portal_id, :sender_name_type, :business_name,
      { anti_spam_config: [:active, :max_messages, :time_window],
-       csat_config: [:display_type, :message, :button_text, :language,
+       csat_config: [:display_type, :message, :button_text, :language, :response_window_days,
                      { survey_rules: [:operator, { values: [] }],
                        template: [:name, :template_id, :friendly_name, :content_sid, :approval_sid, :created_at, :language, :status] }] }]
   end

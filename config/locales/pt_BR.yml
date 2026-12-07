@@ -293,6 +293,12 @@ pt_BR:
       feature_not_enabled: SAML não está habilitado para esta conta
       sso_not_enabled: O SSO via SAML não está habilitado para esta instalação
       multi_account_invitation_not_allowed: Usuários associados a outra conta não podem ser adicionados enquanto o SAML estiver habilitado
+      saml_user_invitation_not_allowed: Este usuário entra com SAML por outra conta e não pode ser adicionado a esta conta
+    csat_survey:
+      expired:
+        one: 'Não é possível alterar a pesquisa CSAT após %{count} dia'
+        other: 'Não é possível alterar a pesquisa CSAT após %{count} dias'
+      invalid_response_window: 'O prazo de resposta deve ser um número inteiro positivo de dias'
     conversations:
       resolved: A conversa está resolvida e não aceita novas mensagens
       unread_counts:
@@ -394,6 +400,8 @@ pt_BR:
         host_unreachable_error: Servidor inacessível, por favor, verifique o endereço e a porta de IMAP e tente novamente.
         connection_timed_out_error: Tempo esgotado de conexão para %{address}:%{port}
         connection_closed_error: Conexão fechada.
+        connection_error: Não foi possível conectar ao servidor IMAP. Verifique o endereço e a porta do IMAP.
+        ssl_error: Erro de SSL/TLS. Por favor, verifique suas configurações de criptografia.
       smtp:
         authentication_error: Autenticação SMTP falhou. Por favor, verifique suas credenciais de acesso.
         connection_error: Não foi possível conectar ao servidor SMTP. Por favor, verifique o endereço do servidor e a porta.
@@ -452,6 +460,8 @@ pt_BR:
       invalid_region: 'Selecione uma região do Dialogflow compatível.'
     google_translate:
       invalid_credentials: 'Esta chave do Google Cloud não está funcionando. Verifique o ID do projeto e o arquivo da chave e tente novamente.'
+    leadsquared:
+      invalid_endpoint_url: 'A URL do endpoint deve ser uma URL da API do LeadSquared.'
     account_saml_settings:
       invalid_certificate: deve ser um certificado X.509 válido em formato PEM
       metadata_url:

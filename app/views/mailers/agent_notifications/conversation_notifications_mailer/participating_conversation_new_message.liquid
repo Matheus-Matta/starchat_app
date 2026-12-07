@@ -1,11 +1,11 @@
-\u003cp\u003eOlá {{user.available_name}},\u003c/p\u003e
+<p>Olá {{ user.available_name | escape }},</p>
 
-\u003cp style=\"color: #374151; line-height: 1.6;\"\u003e
-  Nova mensagem na sua conversa participante (\u003ca href=\"{{ action_url }}\" style=\"color: #7C3AED; text-decoration: none; font-weight: 600;\"\u003e#{{conversation.display_id}}\u003c/a\u003e).
-\u003c/p\u003e
+<p style="color: #374151; line-height: 1.6;">
+  Nova mensagem na sua conversa participante (<a href="{{ action_url }}" style="color: #7C3AED; text-decoration: none; font-weight: 600;">#{{conversation.display_id}}</a>).
+</p>
 
-\u003cp style=\"margin-top: 24px;\"\u003e
-  \u003ca href=\"{{ action_url }}\" style=\"display: inline-block; padding: 12px 24px; background-color: #7C3AED; color: #ffffff; text-decoration: none; border-radius: 6px; font-weight: 600; text-align: center;\"\u003e
+<p style="margin-top: 24px;">
+  <a href="{{ action_url }}" style="display: inline-block; padding: 12px 24px; background-color: #7C3AED; color: #ffffff; text-decoration: none; border-radius: 6px; font-weight: 600; text-align: center;">
     Ver Mensagem
-  \u003c/a\u003e
-\u003c/p\u003e
+  </a>
+</p>

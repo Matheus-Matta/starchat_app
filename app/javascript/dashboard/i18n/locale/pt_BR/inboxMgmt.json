@@ -691,7 +691,8 @@
           },
           "VOICE": {
             "TITLE": "Voz",
-            "DESCRIPTION": "Integre com o Twilio Voice"
+            "DESCRIPTION": "Integre com o Twilio Voice",
+            "NOT_ENABLED": "A voz não está habilitada para esta conta."
           }
         }
       },
@@ -1623,6 +1624,11 @@
       "API": {
         "SUCCESS_MESSAGE": "Configurações de CSAT atualizadas com sucesso",
         "ERROR_MESSAGE": "Não foi possível atualizar as configurações do CSAT. Por favor, tente novamente mais tarde."
+      },
+      "RESPONSE_WINDOW": {
+        "LABEL": "Prazo de resposta da pesquisa (dias)",
+        "DESCRIPTION": "Os clientes podem enviar ou alterar a avaliação durante esse número de dias após o envio da pesquisa. As alterações também valem para pesquisas já enviadas.",
+        "ERROR": "Informe um número inteiro de dias maior que zero."
       }
     },
     "BUSINESS_HOURS": {

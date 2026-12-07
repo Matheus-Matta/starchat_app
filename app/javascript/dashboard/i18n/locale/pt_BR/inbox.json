@@ -10,7 +10,8 @@
       "NO_MESSAGES_AVAILABLE": "Ops! Não é possível obter mensagens",
       "SNOOZED_UNTIL": "Adiar até",
       "SNOOZED_UNTIL_TOMORROW": "Adiado até amanhã",
-      "SNOOZED_UNTIL_NEXT_WEEK": "Adiada até a próxima semana"
+      "SNOOZED_UNTIL_NEXT_WEEK": "Adiada até a próxima semana",
+      "CONVERSATION_UNAVAILABLE": "Conversa não está mais disponível"
     },
     "ACTION_HEADER": {
       "SNOOZE": "Adiar notificação",

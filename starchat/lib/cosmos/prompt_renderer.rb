@@ -5,7 +5,7 @@ class Cosmos::PromptRenderer
     def render(template_name, context = {})
       template = load_template(template_name)
       liquid_template = Liquid::Template.parse(template)
-      liquid_template.render(stringify_keys(context), registers: { file_system: snippet_file_system })
+      liquid_template.render(stringify_keys(context), registers: { file_system: snippet_file_system }, filters: [Cosmos::PromptFilters])
     end
 
     private
