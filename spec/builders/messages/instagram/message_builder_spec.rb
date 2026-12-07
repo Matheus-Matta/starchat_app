@@ -25,6 +25,13 @@ describe Messages::Instagram::MessageBuilder do
     let(:conversation) { create(:conversation, account: account, inbox: instagram_inbox) }
     let(:other_connection) { Conversation.connection_pool.checkout }
 
+    # Inbox audits come from the outer let! blocks, so clear them around the whole example.
+    around do |example|
+      audit_floor = Audited::Audit.maximum(:id).to_i
+      example.run
+      Audited::Audit.where(Audited::Audit.arel_table[:id].gt(audit_floor)).delete_all
+    end
+
     after do
       Conversation.connection_pool.checkin(other_connection)
       perform_enqueued_jobs(only: [ActiveRecord::DestroyAssociationAsyncJob, ActiveStorage::PurgeJob]) do
