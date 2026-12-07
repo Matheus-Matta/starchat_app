@@ -1,6 +1,6 @@
 import { mapGetters } from 'vuex';
 import { useAlert } from 'dashboard/composables';
-import { checkFileSizeLimit } from 'shared/helpers/FileHelper';
+import { checkFileSizeLimit, isBlockedFile } from 'shared/helpers/FileHelper';
 import { getMaxUploadSizeByChannel } from '@chatwoot/utils';
 import { DirectUpload } from 'activestorage';
 import { setDirectUploadAuthHeaders } from 'dashboard/helper/directUploadsHelper';
@@ -55,6 +55,10 @@ export default {
       );
     },
     onFileUpload(file) {
+      if (isBlockedFile(file)) {
+        useAlert(this.$t('CONVERSATION.FILE_TYPE_NOT_ALLOWED'));
+        return;
+      }
       if (this.globalConfig.directUploadsEnabled) {
         this.onDirectFileUpload(file);
       } else {

@@ -3,6 +3,7 @@ import FileUpload from 'vue-upload-component';
 import Spinner from 'shared/components/Spinner.vue';
 import {
   checkFileSizeLimit,
+  isBlockedFile,
   resolveMaximumFileUploadSize,
 } from 'shared/helpers/FileHelper';
 import { ALLOWED_FILE_TYPES } from 'shared/constants/messages';
@@ -67,6 +68,12 @@ export default {
       return fileType.includes('image') ? 'image' : 'file';
     },
     async onFileUpload(file) {
+      if (isBlockedFile(file)) {
+        emitter.emit(BUS_EVENTS.SHOW_ALERT, {
+          message: this.$t('FILE_TYPE_NOT_ALLOWED'),
+        });
+        return;
+      }
       if (this.globalConfig.directUploadsEnabled) {
         await this.onDirectFileUpload(file);
       } else {

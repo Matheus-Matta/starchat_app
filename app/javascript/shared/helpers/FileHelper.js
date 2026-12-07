@@ -2,6 +2,13 @@ import { getAllowedFileTypesByChannel } from '@chatwoot/utils';
 import { INBOX_TYPES } from 'dashboard/helper/inbox';
 
 export const DEFAULT_MAXIMUM_FILE_UPLOAD_SIZE = 40;
+export const BLOCKED_FILE_EXTENSIONS = ['js'];
+
+export const isBlockedFile = file => {
+  const name = file?.file?.name || file?.name || '';
+  const extension = name.split('.').pop().toLowerCase();
+  return name.includes('.') && BLOCKED_FILE_EXTENSIONS.includes(extension);
+};
 
 export const formatBytes = (bytes, decimals = 2) => {
   if (bytes === 0) return '0 Bytes';

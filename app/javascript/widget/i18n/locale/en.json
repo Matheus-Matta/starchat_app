@@ -94,6 +94,7 @@
     "REGEX_ERROR": "Please provide a valid input"
   },
   "FILE_SIZE_LIMIT": "File exceeds the {MAXIMUM_FILE_UPLOAD_SIZE} attachment limit",
+  "FILE_TYPE_NOT_ALLOWED": "JavaScript (.js) files cannot be attached",
   "CHAT_FORM": {
     "INVALID": {
       "FIELD": "Invalid field"

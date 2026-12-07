@@ -3,7 +3,7 @@ import { useAlert } from 'dashboard/composables';
 import { useI18n } from 'vue-i18n';
 import { DirectUpload } from 'activestorage';
 import { setDirectUploadAuthHeaders } from 'dashboard/helper/directUploadsHelper';
-import { checkFileSizeLimit } from 'shared/helpers/FileHelper';
+import { checkFileSizeLimit, isBlockedFile } from 'shared/helpers/FileHelper';
 import { getMaxUploadSizeByChannel } from '@chatwoot/utils';
 import {
   DEFAULT_MAXIMUM_FILE_UPLOAD_SIZE,
@@ -107,6 +107,10 @@ export const useFileUpload = ({ inbox, attachFile, isPrivateNote = false }) => {
   };
 
   const onFileUpload = file => {
+    if (isBlockedFile(file)) {
+      useAlert(t('CONVERSATION.FILE_TYPE_NOT_ALLOWED'));
+      return;
+    }
     // The direct upload endpoint needs a conversation, so a file added before
     // one exists is sent along with the message instead.
     if (globalConfig.value.directUploadsEnabled && currentChat.value.id) {

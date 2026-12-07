@@ -67,6 +67,7 @@ class Message < ApplicationRecord
 
   before_validation :ensure_content_type
   before_validation :prevent_message_flooding
+  before_validation :discard_blocked_channel_attachments, on: :create
   before_save :ensure_processed_message_content
   before_save :ensure_in_reply_to
 
@@ -380,6 +381,15 @@ class Message < ApplicationRecord
       in_reply_to: in_reply_to,
       in_reply_to_external_id: in_reply_to_external_id
     ).perform
+  end
+
+  # Channels deliver whatever the customer sends. Drop blocked files so the rest of the message still arrives;
+  # uploads through the widget and the APIs fail validation on the attachment instead.
+  def discard_blocked_channel_attachments
+    return unless incoming? && !inbox.web_widget? && !inbox.api?
+
+    blocked = attachments.select { |attachment| attachment.new_record? && attachment.blocked_file? }
+    attachments.delete(*blocked) if blocked.any?
   end
 
   def ensure_content_type

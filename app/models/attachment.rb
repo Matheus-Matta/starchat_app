@@ -38,11 +38,13 @@ class Attachment < ApplicationRecord
   ].freeze
   ACCEPTABLE_FILE_EXTENSIONS = %w[pfx xml].freeze
   GENERIC_FILE_CONTENT_TYPES = %w[application/octet-stream].freeze
+  BLOCKED_FILE_EXTENSIONS = %w[js].freeze
   belongs_to :account
   belongs_to :message
   has_one_attached :file
   before_save :set_extension
   validate :acceptable_file
+  validate :allowed_file_extension
   validate :file_blob_within_account, if: -> { attachment_changes['file']&.attachable.is_a?(String) }
   validates :external_url, length: { maximum: Limits::URL_LENGTH_LIMIT }
   enum :file_type, { image: 0, audio: 1, video: 2, file: 3, location: 4, fallback: 5, share: 6, story_mention: 7,
@@ -78,6 +80,10 @@ class Attachment < ApplicationRecord
 
   def with_attached_file?
     [:image, :audio, :video, :file].include?(file_type.to_sym)
+  end
+
+  def blocked_file?
+    file.attached? && BLOCKED_FILE_EXTENSIONS.include?(file_extension)
   end
 
   private
@@ -197,6 +203,10 @@ class Attachment < ApplicationRecord
 
     validate_file_size(file.byte_size)
     validate_file_content_type(file.content_type)
+  end
+
+  def allowed_file_extension
+    errors.add(:file, 'type not supported') if blocked_file?
   end
 
   def file_blob_within_account
