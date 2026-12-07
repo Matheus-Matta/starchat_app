@@ -253,7 +253,12 @@ class Api::V1::Accounts::Channels::EvolutionChannelController < Api::V1::Account
       channel: result.whatsapp_channel.as_json(methods: :phone_number),
       needs_reauthorization: result.needs_reauthorization
     }
-  rescue ActiveRecord::RecordInvalid, ActiveRecord::RecordNotFound => e
+  rescue ActiveRecord::RecordNotFound => e
+    render_error(e)
+  rescue StandardError => e
+    # The embedded signup path talks to Meta, so failures arrive as plain
+    # StandardError (token exchange, WABA validation) rather than as validations.
+    Rails.logger.error("[Evolution] migrate_to_whatsapp error: #{e.class} #{e.message}")
     render_error(e)
   end
 
@@ -261,8 +266,13 @@ class Api::V1::Accounts::Channels::EvolutionChannelController < Api::V1::Account
 
   private
 
+  # Accepts either manual Cloud API credentials or an Embedded Signup
+  # authorization code (code/business_id/waba_id), which needs no tokens.
   def migrate_whatsapp_params
-    params.require(:whatsapp_channel).permit(:phone_number, :api_key, :phone_number_id, :business_account_id, :app_secret)
+    params.require(:whatsapp_channel).permit(
+      :phone_number, :api_key, :phone_number_id, :business_account_id, :app_secret,
+      :code, :business_id, :waba_id
+    )
   end
 
   def handle_qr_and_render(channel, qr)
@@ -363,8 +373,8 @@ class Api::V1::Accounts::Channels::EvolutionChannelController < Api::V1::Account
 
   def local_only_settings
     stored = (@channel.provider_config || {})['settings'] || {}
-    LOCAL_ONLY_SETTINGS.each_with_object({}) do |key, h|
-      h[key] = stored.key?(key) ? stored[key] : default_local_setting(key)
+    LOCAL_ONLY_SETTINGS.index_with do |key|
+      stored.key?(key) ? stored[key] : default_local_setting(key)
     end
   end
 
@@ -372,7 +382,6 @@ class Api::V1::Accounts::Channels::EvolutionChannelController < Api::V1::Account
     case key
     when 'syncContactName' then false
     when 'sendAgentName'   then false
-    else nil
     end
   end
 

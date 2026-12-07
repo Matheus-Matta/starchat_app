@@ -795,7 +795,11 @@
           "CONFIRM_BUTTON": "Migrar caixa de entrada",
           "SUCCESS": "Caixa de entrada migrada para o WhatsApp oficial com sucesso.",
           "NEEDS_REAUTH": "A migração foi concluída, mas o canal oficial do WhatsApp precisa ser reautorizado. A sessão anterior da Evolution foi mantida como alternativa até que isso seja resolvido.",
-          "ERROR": "Não foi possível migrar esta caixa de entrada para o WhatsApp oficial. Verifique as credenciais e tente novamente."
+          "ERROR": "Não foi possível migrar esta caixa de entrada para o WhatsApp oficial. Verifique as credenciais e tente novamente.",
+          "WARNING_EMBEDDED": "Isso vai desconectar a sessão atual do Evolution/WhatsApp Web e mudar essa caixa de entrada para a WhatsApp Business Platform oficial (Meta Cloud API). Conversas, contatos e mensagens serão mantidos. Entre com o Facebook para conectar seu número — sem precisar de tokens.",
+          "EMBEDDED_BUTTON": "Continuar com o Facebook",
+          "MANUAL_LINK": "Prefiro informar as credenciais da API manualmente",
+          "EMBEDDED_LINK": "Usar login incorporado do Facebook (sem tokens)"
         },
         "SETTINGS": {
           "TITLE": "Configurações da instância",
