@@ -38,8 +38,14 @@ export class AnalyticsHelper {
           setUserId: () => {},
           track: () => {},
           Identify: class {
-            constructor() { this.payload = {}; }
-            set(k, v) { this.payload[k] = v; return this; }
+            constructor() {
+              this.payload = {};
+            }
+
+            set(k, v) {
+              this.payload[k] = v;
+              return this;
+            }
           },
           groupIdentify: () => {},
         };

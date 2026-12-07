@@ -372,7 +372,7 @@
         "REMOVE": "Remove quoted text"
       }
     },
-    "VISIBLE_TO_AGENTS": "Privati ​​pastaba: matoma tik jums ir jūsų komandai",
+    "VISIBLE_TO_AGENTS": "Privati \u200b\u200bpastaba: matoma tik jums ir jūsų komandai",
     "CHANGE_STATUS": "Pokalbio būsena pakeista",
     "CHANGE_STATUS_FAILED": "Pokalbio būsenos nepavyko pakeisti",
     "CHANGE_AGENT": "Pasikeitė pokalbiui priskirtas asmuo",

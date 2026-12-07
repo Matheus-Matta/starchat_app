@@ -1127,7 +1127,7 @@
       "UPLOADED_BY": "Téléchargé par",
       "GENERATE_FAQS": "Générer une FAQ",
       "GENERATING": "Génération en cours...",
-      "CONFIRM_DELETE": "Êtes-vous sûr de vouloir supprimer {filename} ?",
+      "CONFIRM_DELETE": "Êtes-vous sûr de vouloir supprimer {filename}\u202f?",
       "EMPTY_STATE": {
         "TITLE": "Pas encore de documents PDF",
         "DESCRIPTION": "Téléversez des documents PDF pour générer automatiquement des FAQ grâce à l’IA"

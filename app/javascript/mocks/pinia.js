@@ -3,7 +3,8 @@ export function defineStore(id, options) {
   // Return a factory that creates a mock store instance
   return function useStore() {
     // Initialize state from Pinia-like options
-    const initialState = typeof options.state === 'function' ? options.state() : options.state;
+    const initialState =
+      typeof options.state === 'function' ? options.state() : options.state;
     // shallow clone to avoid mutating shared objects
     const store = {
       ...initialState,
@@ -14,11 +15,11 @@ export function defineStore(id, options) {
       get() {
         const arr = (store.records || []).slice();
         return arr.sort((a, b) => (b.id ?? 0) - (a.id ?? 0));
-      }
+      },
     });
 
     // Getter: getRecord(id) -> returns object or {}
-    store.getRecord = (id) => {
+    store.getRecord = id => {
       return (store.records || []).find(r => r.id === Number(id)) || {};
     };
 
@@ -26,12 +27,12 @@ export function defineStore(id, options) {
     Object.defineProperty(store, 'getUIFlags', {
       get() {
         return store.uiFlags;
-      }
+      },
     });
     Object.defineProperty(store, 'getMeta', {
       get() {
         return store.meta;
-      }
+      },
     });
 
     // Actions
@@ -47,45 +48,50 @@ export function defineStore(id, options) {
     };
 
     // CRUD actions using provided API
-    store.get = async (params) => {
+    store.get = async params => {
       if (!options.API || !options.API.get) return [];
       const resp = await options.API.get(params);
       const data = resp?.data?.payload ?? resp?.data ?? [];
       if (Array.isArray(data)) store.records = data;
       if (resp?.data?.meta) {
         const m = resp.data.meta;
-        store.meta = { totalCount: m.total_count ?? m.totalCount ?? 0, page: m.page ?? 1 };
+        store.meta = {
+          totalCount: m.total_count ?? m.totalCount ?? 0,
+          page: m.page ?? 1,
+        };
       }
       return data;
     };
-    store.show = async (id) => {
+    store.show = async id => {
       if (!options.API || !options.API.show) return {};
       const resp = await options.API.show(id);
       const data = resp?.data?.payload ?? resp?.data ?? resp?.data;
       if (data) {
         const idx = (store.records || []).findIndex(r => r.id === data.id);
-        if (idx >= 0) store.records[idx] = data; else (store.records ||= []).push(data);
+        if (idx >= 0) store.records[idx] = data;
+        else (store.records ||= []).push(data);
       }
       return data;
     };
-    store.create = async (obj) => {
+    store.create = async obj => {
       if (!options.API || !options.API.create) return {};
       const resp = await options.API.create(obj);
       const data = resp?.data?.payload ?? resp?.data ?? resp?.data;
       if (data) (store.records ||= []).push(data);
       return data;
     };
-    store.update = async (payload) => {
+    store.update = async payload => {
       if (!options.API || !options.API.update) return {};
       const resp = await options.API.update(payload.id, payload);
       const data = resp?.data?.payload ?? resp?.data ?? resp?.data;
       if (data) {
         const idx = (store.records || []).findIndex(r => r.id === data.id);
-        if (idx >= 0) store.records[idx] = data; else (store.records ||= []).push(data);
+        if (idx >= 0) store.records[idx] = data;
+        else (store.records ||= []).push(data);
       }
       return data;
     };
-    store.delete = async (id) => {
+    store.delete = async id => {
       if (!options.API || !options.API.delete) return id;
       await options.API.delete(id);
       store.records = (store.records || []).filter(r => r.id !== id);
@@ -106,7 +112,10 @@ export function defineStore(id, options) {
 
     // Merge additional actions defined by user
     if (options.actions) {
-      const extra = typeof options.actions === 'function' ? options.actions() : options.actions;
+      const extra =
+        typeof options.actions === 'function'
+          ? options.actions()
+          : options.actions;
       Object.assign(store, extra || {});
     }
 
@@ -123,8 +132,12 @@ export function storeToRefs(store) {
   Object.keys(store).forEach(key => {
     if (typeof store[key] !== 'function') {
       refs[key] = {
-        get value() { return store[key]; },
-        set value(v) { store[key] = v; },
+        get value() {
+          return store[key];
+        },
+        set value(v) {
+          store[key] = v;
+        },
       };
     }
   });
@@ -132,5 +145,9 @@ export function storeToRefs(store) {
 }
 
 let _activePinia = null;
-export function setActivePinia(pin) { _activePinia = pin; }
-export function getActivePinia() { return _activePinia; }
+export function setActivePinia(pin) {
+  _activePinia = pin;
+}
+export function getActivePinia() {
+  return _activePinia;
+}

@@ -36,7 +36,7 @@
         "LABEL": "SLA Name",
         "PLACEHOLDER": "SLA Name",
         "REQUIRED_ERROR": "SLA name is required",
-        "MINIMUM_LENGTH_ERROR": "ชื่อป้ายกำกับต้องยาวอย่างน้อย 2 ตัวอักษร",
+        "MINIMUM_LENGTH_ERROR": "ชื่อป้ายกำกับต้องยาวอย่างน้อย\u00a02 ตัวอักษร",
         "VALID_ERROR": "ชื่อป้ายกำกับต้องเป็นตัวอักษรภาษาอังกฤษ ตัวเลข ขีดกลาง'-' และ ขีดล่าง'_' เท่านั้น"
       },
       "DESCRIPTION": {

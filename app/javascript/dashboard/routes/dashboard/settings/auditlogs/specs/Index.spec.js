@@ -7,7 +7,7 @@ import { useStore, useStoreGetters } from 'dashboard/composables/store';
 // Mocks globais
 // ---------------------------------------------------------------------------
 vi.mock('dashboard/composables/store');
-vi.mock('vue-router', async (importOriginal) => {
+vi.mock('vue-router', async importOriginal => {
   const actual = await importOriginal();
   return {
     ...actual,
@@ -15,7 +15,7 @@ vi.mock('vue-router', async (importOriginal) => {
     useRouter: () => ({ push: vi.fn() }),
   };
 });
-vi.mock('vue-i18n', async (importOriginal) => {
+vi.mock('vue-i18n', async importOriginal => {
   const actual = await importOriginal();
   return {
     ...actual,
@@ -27,18 +27,18 @@ vi.mock('vue-i18n', async (importOriginal) => {
     }),
   };
 });
-vi.mock('dashboard/composables', async (importOriginal) => {
+vi.mock('dashboard/composables', async importOriginal => {
   const actual = await importOriginal();
   return {
     ...actual,
     useAlert: vi.fn(),
   };
 });
-vi.mock('shared/helpers/timeHelper', async (importOriginal) => {
+vi.mock('shared/helpers/timeHelper', async importOriginal => {
   const actual = await importOriginal();
   return {
     ...actual,
-    messageTimestamp: (ts) => `ts:${ts}`,
+    messageTimestamp: ts => `ts:${ts}`,
   };
 });
 
@@ -124,7 +124,9 @@ describe('AuditLog Index.vue', () => {
     });
 
     it('não exibe mensagem 404', () => {
-      const records = [makeRecord({ auditable_type: 'Inbox', action: 'create' })];
+      const records = [
+        makeRecord({ auditable_type: 'Inbox', action: 'create' }),
+      ];
       const wrapper = mountIndex(records);
       expect(wrapper.find('p').exists()).toBe(false);
     });
@@ -137,7 +139,7 @@ describe('AuditLog Index.vue', () => {
     it('filtra registros com auditable_type desconhecido', () => {
       const records = [
         makeRecord({ auditable_type: 'Profile', action: 'update' }), // desconhecido
-        makeRecord({ auditable_type: 'Inbox', action: 'create' }),   // válido
+        makeRecord({ auditable_type: 'Inbox', action: 'create' }), // válido
       ];
       const wrapper = mountIndex(records);
       expect(wrapper.findAll('tbody tr')).toHaveLength(1);
@@ -202,18 +204,19 @@ describe('AuditLog Index.vue', () => {
 
     it('filtra mix de válidos e inválidos corretamente', () => {
       const records = [
-        makeRecord({ auditable_type: 'Profile', action: 'update' }),  // inválido
-        makeRecord({ auditable_type: 'Inbox', action: 'create' }),    // válido
+        makeRecord({ auditable_type: 'Profile', action: 'update' }), // inválido
+        makeRecord({ auditable_type: 'Inbox', action: 'create' }), // válido
         makeRecord({ auditable_type: 'Unknown', action: 'create' }), // inválido
-        makeRecord({ auditable_type: 'Team', action: 'destroy' }),   // válido
-        makeRecord({                                                   // inválido (duplicata)
+        makeRecord({ auditable_type: 'Team', action: 'destroy' }), // válido
+        makeRecord({
+          // inválido (duplicata)
           auditable_type: 'AccountUser',
           action: 'update',
           user_id: 1,
           audited_changes: { availability: [0, 1] },
           auditable: { user_id: 1 },
         }),
-        makeRecord({ auditable_type: 'Webhook', action: 'create' }),  // válido
+        makeRecord({ auditable_type: 'Webhook', action: 'create' }), // válido
       ];
       const wrapper = mountIndex(records);
       expect(wrapper.findAll('tbody tr')).toHaveLength(3);
@@ -229,7 +232,11 @@ describe('AuditLog Index.vue', () => {
       const getters = {
         'auditlogs/getAuditLogs': computed(() => []),
         'auditlogs/getUIFlags': computed(() => ({ fetchingList: true })),
-        'auditlogs/getMeta': computed(() => ({ currentPage: 1, totalEntries: 0, perPage: 25 })),
+        'auditlogs/getMeta': computed(() => ({
+          currentPage: 1,
+          totalEntries: 0,
+          perPage: 25,
+        })),
         'agents/getAgents': computed(() => []),
         'accounts/isFeatureEnabledonAccount': computed(() => () => true),
         getCurrentAccountId: computed(() => 1),
@@ -264,7 +271,11 @@ describe('AuditLog Index.vue', () => {
       const getters = {
         'auditlogs/getAuditLogs': computed(() => []),
         'auditlogs/getUIFlags': computed(() => ({ fetchingList: false })),
-        'auditlogs/getMeta': computed(() => ({ currentPage: 1, totalEntries: 0, perPage: 25 })),
+        'auditlogs/getMeta': computed(() => ({
+          currentPage: 1,
+          totalEntries: 0,
+          perPage: 25,
+        })),
         'agents/getAgents': computed(() => []),
         'accounts/isFeatureEnabledonAccount': computed(() => () => true),
         getCurrentAccountId: computed(() => 1),
@@ -285,7 +296,9 @@ describe('AuditLog Index.vue', () => {
       });
 
       expect(store.dispatch).toHaveBeenCalledWith('agents/get');
-      expect(store.dispatch).toHaveBeenCalledWith('auditlogs/fetch', { page: 1 });
+      expect(store.dispatch).toHaveBeenCalledWith('auditlogs/fetch', {
+        page: 1,
+      });
     });
   });
 });

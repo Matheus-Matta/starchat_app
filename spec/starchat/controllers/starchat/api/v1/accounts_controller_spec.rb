@@ -185,11 +185,6 @@ RSpec.describe '', type: :request do
     end
   end
 
-
-  describe 'POST /starchat/api/v1/accounts/{account.id}/toggle_deletion' do
-end
-
-
   describe 'POST /starchat/api/v1/accounts/{account.id}/toggle_deletion' do
     context 'when it is an unauthenticated user' do
       it 'returns unauthorized' do
@@ -209,7 +204,6 @@ end
           expect(response).to have_http_status(:unauthorized)
         end
       end
-
 
       context 'when it is an admin' do
         before do
