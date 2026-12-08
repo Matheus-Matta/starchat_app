@@ -114,6 +114,15 @@ class Catalog::Order < ApplicationRecord
     subtotal + freight_value
   end
 
+  # Tells the customer in the order's conversation, in the account language.
+  def message_customer(key, sender:)
+    return unless conversation
+
+    content = I18n.with_locale(account.locale) { I18n.t("catalog.order.#{key}", number: number, total: Catalog.format_price(total)) }
+    conversation.messages.create!(message_type: :outgoing, account_id: account_id, inbox_id: conversation.inbox_id, sender: sender,
+                                  content: content, content_attributes: { catalog_generated: true })
+  end
+
   private
 
   def close_stale_checkout

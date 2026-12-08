@@ -32,9 +32,6 @@ export const IMPORT_TEMPLATE_URL =
   '/downloads/import-catalog-products-sample.csv';
 export const IMPORT_ACCEPTED_FILES = '.csv,.xlsx,.xls';
 
-// "Color=Blue; Size=M" <-> { Color: 'Blue', Size: 'M' }, the same format as the spreadsheet.
-export const OPTIONS_SEPARATOR = ';';
-
 export const ORDER_OVERALL_STATUSES = [
   'open',
   'awaiting_payment',

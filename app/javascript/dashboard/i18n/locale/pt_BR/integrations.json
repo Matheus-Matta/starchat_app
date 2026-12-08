@@ -212,7 +212,7 @@
         "GRAMMAR": "Corrigir gramática e ortografia",
         "SUGGESTION": "Sugerir uma resposta",
         "SUMMARIZE": "Resumir a conversa",
-        "ASK_COPILOT": "Perguntar ao Copilot",
+        "ASK_COPILOT": "Perguntar ao Cosmos",
         "PRODUCT_SUGGESTION": "Sugerir produto",
         "ASK_COSMOS": "Perguntar ao Cosmos"
       },
@@ -655,10 +655,10 @@
       "EMPTY_LIST": "Nenhum assistente encontrado. Crie um para começar"
     },
     "COPILOT": {
-      "TITLE": "Copilot",
+      "TITLE": "Cosmos",
       "TRY_THESE_PROMPTS": "Experimente estes comandos",
-      "PANEL_TITLE": "Comece a usar o Copilot",
-      "KICK_OFF_MESSAGE": "Precisa de um resumo rápido, quer verificar conversas passadas ou redigir uma resposta melhor? O Copilot está aqui para acelerar as coisas.",
+      "PANEL_TITLE": "Comece a usar o Cosmos",
+      "KICK_OFF_MESSAGE": "Precisa de um resumo rápido, quer verificar conversas passadas ou redigir uma resposta melhor? O Cosmos está aqui para acelerar as coisas.",
       "SEND_MESSAGE": "Enviar mensagem...",
       "EMPTY_MESSAGE": "Houve um erro ao gerar a resposta. Por favor, tente novamente.",
       "LOADER": "Cosmos está pensando",
@@ -667,7 +667,7 @@
       "RESET": "Reiniciar",
       "NEW_CHAT": "Novo chat",
       "HISTORY": "Chats anteriores",
-      "NO_HISTORY": "Seus chats anteriores com o Copilot aparecerão aqui.",
+      "NO_HISTORY": "Seus chats anteriores com o Cosmos aparecerão aqui.",
       "LOAD_MORE": "Carregar mais chats",
       "LOADING_CHAT": "Carregando chat...",
       "LOADING_HISTORY": "Carregando chats anteriores...",
@@ -698,7 +698,7 @@
       "SUPERVISION": {
         "TITLE": "Supervisão",
         "OPEN": "Alertas de supervisão",
-        "BACK_TO_CHAT": "Voltar ao Copilot",
+        "BACK_TO_CHAT": "Voltar ao Cosmos",
         "EMPTY_TITLE": "Nenhum alerta ainda",
         "EMPTY_DESCRIPTION": "Quando a mensagem de um atendente sair das regras de supervisão, o Cosmos avisa aqui. Depois você pode perguntar sobre ela.",
         "POPUP": "{agent} saiu das regras de supervisão na conversa #{conversationId}",
@@ -722,7 +722,7 @@
         "STATUS": {
           "APPROVED": "Aprovada",
           "REJECTED": "Rejeitada",
-          "EXPIRED": "Expirou. Peça ao Copilot para propô-la novamente."
+          "EXPIRED": "Expirou. Peça ao Cosmos para propô-la novamente."
         }
       }
     },
@@ -822,13 +822,13 @@
     "PAYWALL": {
       "TITLE": "Atualize para usar o Cosmos AI",
       "AVAILABLE_ON": "O Cosmos não está disponível no plano gratuito.",
-      "UPGRADE_PROMPT": "Atualize seu plano para ter acesso aos nossos assistentes, Copilot e muito mais.",
+      "UPGRADE_PROMPT": "Atualize seu plano para ter acesso aos nossos assistentes de IA e muito mais.",
       "UPGRADE_NOW": "Atualizar agora",
       "CANCEL_ANYTIME": "Você pode alterar ou cancelar seu plano a qualquer momento"
     },
     "ENTERPRISE_PAYWALL": {
       "AVAILABLE_ON": "O Cosmos AI está disponível apenas nos planos Enterprise.",
-      "UPGRADE_PROMPT": "Atualize seu plano para ter acesso aos nossos assistentes, Copilot e muito mais.",
+      "UPGRADE_PROMPT": "Atualize seu plano para ter acesso aos nossos assistentes de IA e muito mais.",
       "ASK_ADMIN": "Entre em contato com seu administrador para fazer a atualização."
     },
     "BANNER": {

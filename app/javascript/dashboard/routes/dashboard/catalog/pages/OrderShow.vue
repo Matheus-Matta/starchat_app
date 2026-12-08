@@ -84,6 +84,32 @@ const topLevelItems = computed(() =>
 const childrenOf = item =>
   order.value.items.filter(child => child.parent_item_id === item.id);
 
+const contactLink = computed(() => ({
+  name: 'contacts_edit',
+  params: { contactId: order.value.contact_id },
+}));
+
+// Where the order stands, as the marketplaces show it: each step lights up once done.
+const progressSteps = computed(() => {
+  const {
+    created_at: createdAt,
+    confirmed_at: confirmedAt,
+    payment_status: paymentStatus,
+    ready_at: readyAt,
+    shipped_at: shippedAt,
+    delivered_at: deliveredAt,
+    delivers,
+  } = order.value;
+  return [
+    { key: 'CREATED', done: Boolean(createdAt) },
+    { key: 'CONFIRMED', done: Boolean(confirmedAt) },
+    { key: 'PAID', done: paymentStatus === 'paid' },
+    { key: 'READY', done: Boolean(readyAt) },
+    ...(delivers ? [{ key: 'SHIPPED', done: Boolean(shippedAt) }] : []),
+    { key: delivers ? 'DELIVERED' : 'PICKED_UP', done: Boolean(deliveredAt) },
+  ];
+});
+
 const conversationLink = computed(() =>
   frontendURL(
     conversationUrl({
@@ -305,10 +331,46 @@ fetchCheckoutOptions();
 
     <div v-if="order" class="flex flex-col gap-6 lg:flex-row">
       <div class="flex flex-col flex-1 min-w-0 gap-6">
-        <div class="flex flex-wrap items-center gap-2">
-          <CatalogOrderStatusBadge :status="order.overall_status" />
-          <CatalogOrderStatusBadge :status="order.payment_status" payment />
-        </div>
+        <section
+          class="flex flex-col gap-4 p-5 border rounded-xl border-n-weak bg-n-solid-1"
+        >
+          <div class="flex flex-wrap items-center gap-2">
+            <CatalogOrderStatusBadge :status="order.overall_status" />
+            <CatalogOrderStatusBadge :status="order.payment_status" payment />
+          </div>
+          <ol v-if="!isCancelled" class="flex items-start !m-0 list-none">
+            <li
+              v-for="(step, index) in progressSteps"
+              :key="step.key"
+              class="relative flex flex-col items-center flex-1 gap-1.5 text-center"
+            >
+              <span
+                v-if="index"
+                class="absolute top-3 h-0.5 -translate-y-1/2 end-1/2 w-full"
+                :class="step.done ? 'bg-n-teal-9' : 'bg-n-slate-6'"
+              />
+              <span
+                class="relative grid rounded-full size-6 place-items-center"
+                :class="
+                  step.done
+                    ? 'bg-n-teal-9 text-white'
+                    : 'bg-n-slate-3 text-n-slate-10 outline outline-1 outline-n-slate-6'
+                "
+              >
+                <span
+                  :class="step.done ? 'i-lucide-check' : 'i-lucide-circle'"
+                  class="size-3.5"
+                />
+              </span>
+              <span
+                class="text-label-small"
+                :class="step.done ? 'text-n-slate-12' : 'text-n-slate-10'"
+              >
+                {{ t(`CATALOG.ORDERS.PROGRESS.${step.key}`) }}
+              </span>
+            </li>
+          </ol>
+        </section>
         <p
           v-if="order.cancel_reason"
           class="!m-0 px-3 py-2 rounded-lg text-body-main bg-n-ruby-3 text-n-ruby-11"
@@ -321,7 +383,7 @@ fetchCheckoutOptions();
         </p>
 
         <section
-          class="flex flex-col gap-3 p-4 border rounded-xl border-n-weak"
+          class="flex flex-col gap-3 p-5 border rounded-xl border-n-weak bg-n-solid-1"
         >
           <span class="text-heading-3 text-n-slate-12">
             {{ t('CATALOG.ORDERS.ITEMS') }}
@@ -334,6 +396,18 @@ fetchCheckoutOptions();
                 class="flex items-center gap-3 py-2"
                 :class="{ 'ps-6': line.parent_item_id }"
               >
+                <span
+                  class="grid rounded-lg size-10 place-items-center shrink-0 bg-n-alpha-2 text-n-slate-10"
+                >
+                  <span
+                    class="size-5"
+                    :class="
+                      line.kind === 'service'
+                        ? 'i-lucide-wrench'
+                        : 'i-lucide-package'
+                    "
+                  />
+                </span>
                 <div class="flex flex-col flex-1 min-w-0">
                   <span class="text-body-main text-n-slate-12">
                     {{ line.name }}
@@ -421,7 +495,7 @@ fetchCheckoutOptions();
         </section>
 
         <section
-          class="flex flex-col gap-3 p-4 border rounded-xl border-n-weak"
+          class="flex flex-col gap-3 p-5 border rounded-xl border-n-weak bg-n-solid-1"
         >
           <div class="flex flex-wrap items-center justify-between gap-2">
             <span class="text-heading-3 text-n-slate-12">
@@ -548,7 +622,7 @@ fetchCheckoutOptions();
         </section>
 
         <section
-          class="flex flex-col gap-3 p-4 border rounded-xl border-n-weak"
+          class="flex flex-col gap-3 p-5 border rounded-xl border-n-weak bg-n-solid-1"
         >
           <div class="flex items-center justify-between gap-2">
             <span class="text-heading-3 text-n-slate-12">
@@ -622,7 +696,7 @@ fetchCheckoutOptions();
         </section>
 
         <section
-          class="flex flex-col gap-2 p-4 border rounded-xl border-n-weak"
+          class="flex flex-col gap-2 p-5 border rounded-xl border-n-weak bg-n-solid-1"
         >
           <span class="text-heading-3 text-n-slate-12">
             {{ t('CATALOG.ORDERS.NOTES') }}
@@ -647,12 +721,21 @@ fetchCheckoutOptions();
 
       <aside class="flex flex-col gap-4 lg:w-80 shrink-0">
         <section
-          class="flex flex-col gap-2 p-4 border rounded-xl border-n-weak"
+          class="flex flex-col gap-2 p-5 border rounded-xl border-n-weak bg-n-solid-1"
         >
           <span class="text-label-small text-n-slate-11">
             {{ t('CATALOG.ORDERS.CUSTOMER') }}
           </span>
-          <span class="text-body-main text-n-slate-12">
+          <router-link
+            v-if="order.contact_id"
+            v-tooltip.top="t('CATALOG.ORDERS.OPEN_CONTACT')"
+            :to="contactLink"
+            class="flex items-center gap-1 text-body-main text-n-blue-11 hover:underline"
+          >
+            {{ order.customer_name }}
+            <span class="i-lucide-external-link size-3.5 shrink-0" />
+          </router-link>
+          <span v-else class="text-body-main text-n-slate-12">
             {{ order.customer_name }}
           </span>
           <span class="text-label-small text-n-slate-11">
@@ -676,7 +759,7 @@ fetchCheckoutOptions();
         </section>
 
         <section
-          class="flex flex-col gap-2 p-4 border rounded-xl border-n-weak"
+          class="flex flex-col gap-2 p-5 border rounded-xl border-n-weak bg-n-solid-1"
         >
           <span class="text-label-small text-n-slate-11">
             {{ t('CATALOG.ORDERS.DELIVERY') }}
@@ -713,7 +796,7 @@ fetchCheckoutOptions();
 
         <section
           v-if="order.payment_method || order.pay_on_delivery"
-          class="flex flex-col gap-2 p-4 border rounded-xl border-n-weak"
+          class="flex flex-col gap-2 p-5 border rounded-xl border-n-weak bg-n-solid-1"
         >
           <span class="text-label-small text-n-slate-11">
             {{ t('CATALOG.ORDERS.PAYMENT_CHOICE') }}
@@ -751,7 +834,7 @@ fetchCheckoutOptions();
         </section>
 
         <section
-          class="flex flex-col gap-3 p-4 border rounded-xl border-n-weak"
+          class="flex flex-col gap-3 p-5 border rounded-xl border-n-weak bg-n-solid-1"
         >
           <span class="text-label-small text-n-slate-11">
             {{ t('CATALOG.ORDERS.HISTORY') }}

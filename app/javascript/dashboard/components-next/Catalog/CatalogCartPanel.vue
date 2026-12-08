@@ -46,6 +46,8 @@ const topLevelItems = computed(() =>
 );
 const childrenOf = item =>
   items.value.filter(child => child.parent_item_id === item.id);
+// The order is invoiced to the customer's CPF or CNPJ; without a freight it is picked up at the store.
+const missingDocument = computed(() => !cart.value?.customer_document);
 const unitsCount = computed(() =>
   items.value.reduce((sum, item) => sum + Number(item.quantity), 0)
 );
@@ -360,11 +362,21 @@ watch(conversationId, fetchCart, { immediate: true });
           <span class="text-body-main">{{ t('CATALOG.CART.TOTAL') }}</span>
           <span class="text-heading-2">{{ formatPrice(cart.total) }}</span>
         </div>
+        <p v-if="missingDocument" class="!m-0 text-label-small text-n-amber-11">
+          {{ t('CATALOG.CART.MISSING_DOCUMENT') }}
+        </p>
+        <p
+          v-else-if="!cart.freight"
+          class="!m-0 text-label-small text-n-slate-11"
+        >
+          {{ t('CATALOG.CART.PICKUP_HINT') }}
+        </p>
         <Button
           :label="t('CATALOG.CART.CREATE_ORDER')"
           icon="i-lucide-receipt"
           size="sm"
           class="justify-center"
+          :disabled="missingDocument"
           :is-loading="isCreatingOrder"
           @click="placeOrder"
         />

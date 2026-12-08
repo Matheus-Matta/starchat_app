@@ -1,4 +1,4 @@
-import { OPTIONS_SEPARATOR, CATALOG_CURRENCY } from './constants';
+import { CATALOG_CURRENCY } from './constants';
 
 const priceFormatter = new Intl.NumberFormat(undefined, {
   minimumFractionDigits: 2,
@@ -18,19 +18,6 @@ export const formatCurrency = (value, locale) =>
         style: 'currency',
         currency: CATALOG_CURRENCY,
       }).format(Number(value));
-
-export const formatOptions = options =>
-  Object.entries(options || {})
-    .map(([key, value]) => `${key}=${value}`)
-    .join(`${OPTIONS_SEPARATOR} `);
-
-export const parseOptions = text =>
-  Object.fromEntries(
-    text
-      .split(OPTIONS_SEPARATOR)
-      .map(pair => pair.split('=').map(part => part.trim()))
-      .filter(([key, value]) => key && value)
-  );
 
 // A CEP's 8 digits as 01001-000.
 export const formatZip = zip =>

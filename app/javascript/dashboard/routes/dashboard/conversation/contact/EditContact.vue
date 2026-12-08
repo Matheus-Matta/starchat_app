@@ -1,9 +1,13 @@
 <script setup>
+import { computed } from 'vue';
+import { useRoute } from 'vue-router';
 import { useStore } from 'dashboard/composables/store';
 import { useMapGetter } from 'dashboard/composables/store';
 import { useKeyboardEvents } from 'dashboard/composables/useKeyboardEvents';
+import { useCatalogCart } from 'dashboard/composables/useCatalogCart';
 import ContactForm from './ContactForm.vue';
 import Button from 'dashboard/components-next/button/Button.vue';
+import CatalogCustomerDetails from 'dashboard/components-next/Catalog/CatalogCustomerDetails.vue';
 
 const props = defineProps({
   show: { type: Boolean, default: false },
@@ -16,6 +20,14 @@ const store = useStore();
 const uiFlags = useMapGetter('contacts/getUIFlags');
 
 const onCancel = () => emit('cancel');
+
+// The CPF/CNPJ and addresses the sale needs; saving them quotes the freight of the open cart.
+const route = useRoute();
+const conversationId = computed(() => route.params.conversation_id);
+const { isCatalogEnabled, refreshFreight } = useCatalogCart(conversationId);
+const onCatalogChanged = () => {
+  if (conversationId.value) refreshFreight();
+};
 
 const onSubmit = async contactItem => {
   await store.dispatch('contacts/update', contactItem);
@@ -77,6 +89,19 @@ useKeyboardEvents({
         @success="onCancel"
         @cancel="onCancel"
       />
+      <section
+        v-if="isCatalogEnabled && contact.id"
+        class="flex flex-col gap-3 pt-6 mx-8 mb-8 border-t border-n-weak"
+      >
+        <h3 class="text-heading-3 text-n-slate-12">
+          {{ $t('EDIT_CONTACT.CATALOG_DETAILS') }}
+        </h3>
+        <CatalogCustomerDetails
+          :contact-id="contact.id"
+          class="!px-0"
+          @changed="onCatalogChanged"
+        />
+      </section>
     </div>
   </transition>
 </template>

@@ -68,7 +68,8 @@
   "EDIT_CONTACT": {
     "BUTTON_LABEL": "Editar Contato",
     "TITLE": "Editar contato",
-    "DESC": "Alterar detalhes do contato"
+    "DESC": "Alterar detalhes do contato",
+    "CATALOG_DETAILS": "Dados de venda e endereços"
   },
   "DELETE_CONTACT": {
     "BUTTON_LABEL": "Excluir Contato",
@@ -536,7 +537,8 @@
         "HISTORY": "Histórico",
         "NOTES": "Notas",
         "MEDIA": "Mídia",
-        "MERGE": "Mesclar"
+        "MERGE": "Mesclar",
+        "SALES": "Vendas"
       },
       "HISTORY": {
         "EMPTY_STATE": "Não há conversas anteriores associadas a este contato",

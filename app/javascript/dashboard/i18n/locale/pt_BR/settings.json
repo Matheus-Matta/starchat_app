@@ -653,7 +653,7 @@
       "DESCRIPTION": "Escolha o modelo de IA usado por cada recurso do Cosmos.",
       "COMING_SOON": "Em breve",
       "COPILOT": {
-        "TITLE": "Copilot",
+        "TITLE": "Cosmos",
         "DESCRIPTION": "Fornece sugestões contextuais em tempo real, recomendações da base de conhecimento e insights proativos durante as conversas."
       },
       "CUSTOMER_FEATURES": "Recursos de atendimento",
@@ -662,7 +662,7 @@
       "FEATURES": {
         "editor": "Editor",
         "assistant": "Assistente",
-        "copilot": "Copiloto",
+        "copilot": "Cosmos para agentes",
         "label_suggestion": "Sugestão de etiquetas",
         "supervision": "Supervisão das mensagens dos atendentes",
         "document_faq_generation": "Geração de FAQs a partir de documentos",

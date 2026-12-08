@@ -196,7 +196,9 @@
         "TOMORROW": "Tomorrow",
         "NEXT_REPLY": "Next reply",
         "NEXT_WEEK": "Next week"
-      }
+      },
+      "RETURN_TO_COSMOS": "Return to Cosmos",
+      "RETURNED_TO_COSMOS": "Cosmos is handling this conversation again"
     },
     "MENTION": {
       "AGENTS": "Agents",

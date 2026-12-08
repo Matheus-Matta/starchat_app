@@ -14,6 +14,10 @@ import ContactHistory from 'dashboard/components-next/Contacts/ContactsSidebar/C
 import ContactMedia from 'dashboard/components-next/Contacts/ContactsSidebar/ContactMedia.vue';
 import ContactMerge from 'dashboard/components-next/Contacts/ContactsSidebar/ContactMerge.vue';
 import ContactCustomAttributes from 'dashboard/components-next/Contacts/ContactsSidebar/ContactCustomAttributes.vue';
+import CatalogCustomerDetails from 'dashboard/components-next/Catalog/CatalogCustomerDetails.vue';
+import CatalogContactOrders from 'dashboard/components-next/Catalog/CatalogContactOrders.vue';
+import { useAccount } from 'dashboard/composables/useAccount';
+import { FEATURE_FLAGS } from 'dashboard/featureFlags';
 
 const store = useStore();
 const route = useRoute();
@@ -38,23 +42,33 @@ const showSpinner = computed(
 
 const { t } = useI18n();
 
+const { isCloudFeatureEnabled } = useAccount();
+const isCatalogEnabled = computed(() =>
+  isCloudFeatureEnabled(FEATURE_FLAGS.CATALOG)
+);
+
 const CONTACT_TABS_OPTIONS = [
   { key: 'ATTRIBUTES', value: 'attributes' },
+  // The CPF/CNPJ, addresses and orders the catalog keeps for the contact.
+  { key: 'SALES', value: 'sales', catalog: true },
   { key: 'HISTORY', value: 'history' },
   { key: 'NOTES', value: 'notes' },
   { key: 'MEDIA', value: 'media' },
   { key: 'MERGE', value: 'merge' },
 ];
+const visibleTabOptions = computed(() =>
+  CONTACT_TABS_OPTIONS.filter(tab => !tab.catalog || isCatalogEnabled.value)
+);
 
 const tabs = computed(() => {
-  return CONTACT_TABS_OPTIONS.map(tab => ({
+  return visibleTabOptions.value.map(tab => ({
     label: t(`CONTACTS_LAYOUT.SIDEBAR.TABS.${tab.key}`),
     value: tab.value,
   }));
 });
 
 const activeTabIndex = computed(() => {
-  return CONTACT_TABS_OPTIONS.findIndex(v => v.value === activeTab.value);
+  return visibleTabOptions.value.findIndex(v => v.value === activeTab.value);
 });
 
 const goToContactsList = () => {
@@ -183,6 +197,14 @@ watch(contactId, fetchContact);
             v-if="activeTab === 'attributes'"
             :selected-contact="selectedContact"
           />
+          <div
+            v-if="activeTab === 'sales'"
+            :key="contactId"
+            class="flex flex-col gap-4 py-2"
+          >
+            <CatalogCustomerDetails :contact-id="contactId" />
+            <CatalogContactOrders :contact-id="Number(contactId)" />
+          </div>
           <ContactNotes v-if="activeTab === 'notes'" :key="contactId" />
           <ContactHistory v-if="activeTab === 'history'" :key="contactId" />
           <ContactMedia v-if="activeTab === 'media'" :key="contactId" />

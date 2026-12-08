@@ -198,7 +198,9 @@
         "NEXT_REPLY": "Próxima resposta",
         "TOMORROW": "Amanhã",
         "NEXT_WEEK": "Próxima semana"
-      }
+      },
+      "RETURN_TO_COSMOS": "Devolver ao Cosmos",
+      "RETURNED_TO_COSMOS": "O Cosmos voltou a atender esta conversa"
     },
     "MENTION": {
       "AGENTS": "Agentes",
@@ -320,7 +322,7 @@
       "MESSAGING_RESTRICTED_WHATSAPP": "Você só pode responder usando uma mensagem de modelo devido à restrição da janela de 24 horas",
       "MESSAGING_RESTRICTED_API": "Você só pode responder usando uma mensagem de template devido à restrição da janela de mensagens",
       "MESSAGE_SIGNATURE_NOT_CONFIGURED": "A assinatura da mensagem não está configurada. Por favor, configure-a nas configurações do perfil.",
-      "COPILOT_MSG_INPUT": "Forneça instruções adicionais ao Copilot ou pergunte algo mais... Pressione Enter para enviar",
+      "COPILOT_MSG_INPUT": "Forneça instruções adicionais ao Cosmos ou pergunte algo mais... Pressione Enter para enviar",
       "CLICK_HERE": "Clique aqui para atualizar",
       "WHATSAPP_TEMPLATES": "Modelos do Whatsapp"
     },
@@ -342,7 +344,7 @@
       "IMAGE_UPLOAD_SUCCESS": "Imagem enviada com sucesso",
       "START_AUDIO_RECORDING": "Iniciar gravação de áudio",
       "STOP_AUDIO_RECORDING": "Parar gravação de áudio",
-      "COPILOT_THINKING": "O Copilot está pensando",
+      "COPILOT_THINKING": "O Cosmos está pensando",
       "EMAIL_HEAD": {
         "TO": "Para",
         "CC": {
@@ -447,7 +449,7 @@
     },
     "SIDEBAR": {
       "CONTACT": "Contatos",
-      "COPILOT": "Copilot",
+      "COPILOT": "Cosmos",
       "CATALOG": "Vendas"
     },
     "VOICE_WIDGET": {

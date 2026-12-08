@@ -12,7 +12,9 @@ RSpec.describe 'Catalog orders API', type: :request do
 
   before do
     account.enable_features!('catalog')
-    Catalog::CartService.new(conversation: conversation, added_by: 'agent').add_item(variant: sofa.default_variant)
+    cart_service = Catalog::CartService.new(conversation: conversation, added_by: 'agent')
+    cart_service.add_item(variant: sofa.default_variant)
+    cart_service.cart.update!(customer_document: '52998224725')
   end
 
   def create_order(user)

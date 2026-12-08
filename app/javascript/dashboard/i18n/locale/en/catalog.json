@@ -43,7 +43,10 @@
         "VARIANTS": "Variants",
         "KIT": "Kit components",
         "IMAGES": "Images",
-        "SUGGESTIONS": "Offered alongside"
+        "SUGGESTIONS": "Offered alongside",
+        "STATUS": "Status",
+        "ORGANIZATION": "Organization",
+        "INVENTORY": "Inventory"
       },
       "FIELDS": {
         "NAME": "Name",
@@ -58,8 +61,6 @@
         "ACTIVE": "Active",
         "SKU": "SKU",
         "VARIANT_NAME": "Variant",
-        "OPTIONS": "Options",
-        "OPTIONS_PLACEHOLDER": "Color=Blue; Size=M",
         "PRICE": "Price",
         "PROMOTIONAL_PRICE": "Promotional price",
         "STOCK": "Stock",
@@ -93,7 +94,15 @@
       "MANAGE_RULES": "Manage rules",
       "VARIANT_IMAGE": "Variant image",
       "UPLOAD_VARIANT_IMAGE": "Upload variant image",
-      "REMOVE_VARIANT_IMAGE": "Remove variant image"
+      "REMOVE_VARIANT_IMAGE": "Remove variant image",
+      "MAIN_IMAGE": "Main",
+      "IMAGES_EMPTY": "No images yet. The first one is the product's main image.",
+      "VARIANTS_DESCRIPTION": "Name the attributes that set the variants apart, like Color or Size, then fill in each variant's values.",
+      "ATTRIBUTES": "Variation attributes",
+      "ATTRIBUTE_NAME_PLACEHOLDER": "Color, Size...",
+      "ADD_ATTRIBUTE": "Add attribute",
+      "REMOVE_ATTRIBUTE": "Remove attribute",
+      "VARIANT_NUMBER": "Variant {number}"
     },
     "RULE_KINDS": {
       "service": "Service",
@@ -237,7 +246,9 @@
       "INCREASE": "Increase quantity",
       "EACH": "{price} each",
       "UNITS": "{count} unit | {count} units",
-      "CREATE_ORDER": "Create order"
+      "CREATE_ORDER": "Create order",
+      "MISSING_DOCUMENT": "Save the customer's CPF or CNPJ in the contact details before creating the order.",
+      "PICKUP_HINT": "No freight chosen: the customer picks the order up at the store."
     },
     "BUBBLE": {
       "PRODUCTS": "Products",
@@ -291,7 +302,8 @@
       "CATALOG_SENT": "Catalog sent to the customer.",
       "CART_TITLE": "Cart",
       "BACK_TO_PRODUCTS": "Back to products",
-      "HISTORY_TITLE": "Previous sales"
+      "HISTORY_TITLE": "Previous sales",
+      "VIEW_PRODUCT": "View product details"
     },
     "FREIGHT": {
       "TITLE": "Freight",
@@ -522,7 +534,17 @@
       "OPEN_LINK": "Open",
       "COPY_LINK": "Copy link",
       "LINK_COPIED": "Link copied.",
-      "BY_MERCADO_PAGO": "by Mercado Pago"
+      "BY_MERCADO_PAGO": "by Mercado Pago",
+      "OPEN_CONTACT": "Open contact",
+      "PROGRESS": {
+        "CREATED": "Created",
+        "CONFIRMED": "Confirmed",
+        "PAID": "Paid",
+        "READY": "Ready",
+        "SHIPPED": "Shipped",
+        "DELIVERED": "Delivered",
+        "PICKED_UP": "Picked up"
+      }
     },
     "PAYMENT_METHODS": {
       "pix": "Pix",
@@ -577,6 +599,11 @@
       "PREVIEW_EMPTY": "A seller takes the payment: Cosmos hands over the ready sale.",
       "DELIVERY_METHODS": "Ways to pay on delivery",
       "DELIVERY_METHODS_HINT": "The customer picks one from a list after choosing to pay on delivery."
+    },
+    "PRODUCT_DETAILS": {
+      "OPTIONS": "Options",
+      "UNLIMITED_STOCK": "Not limited",
+      "ALL_VARIANTS": "All variants"
     }
   }
 }

@@ -63,7 +63,8 @@
   "EDIT_CONTACT": {
     "TITLE": "Edit contact",
     "DESC": "Edit contact details",
-    "BUTTON_LABEL": "Edit Contact"
+    "BUTTON_LABEL": "Edit Contact",
+    "CATALOG_DETAILS": "Sales details and addresses"
   },
   "DELETE_CONTACT": {
     "DESC": "Delete contact details",
@@ -523,7 +524,8 @@
         "HISTORY": "History",
         "NOTES": "Notes",
         "MEDIA": "Media",
-        "MERGE": "Merge"
+        "MERGE": "Merge",
+        "SALES": "Sales"
       },
       "HISTORY": {
         "EMPTY_STATE": "There are no previous conversations associated to this contact",

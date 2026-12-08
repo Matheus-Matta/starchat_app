@@ -140,7 +140,18 @@ onMounted(fetchOrders);
           </BaseTableCell>
           <BaseTableCell>
             <div class="flex flex-col min-w-0">
-              <span class="truncate text-n-slate-12">
+              <router-link
+                v-if="order.contact_id"
+                :to="{
+                  name: 'contacts_edit',
+                  params: { contactId: order.contact_id },
+                }"
+                class="truncate text-n-blue-11 hover:underline"
+                @click.stop
+              >
+                {{ order.customer_name }}
+              </router-link>
+              <span v-else class="truncate text-n-slate-12">
                 {{ order.customer_name }}
               </span>
               <span

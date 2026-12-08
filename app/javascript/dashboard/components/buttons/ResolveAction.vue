@@ -33,9 +33,39 @@ const resolveAttributesModalRef = ref(null);
 
 const [showActionsDropdown, toggleDropdown] = useToggle();
 const closeDropdown = () => toggleDropdown(false);
-const openDropdown = () => toggleDropdown(true);
 
 const currentChat = computed(() => getters.getSelectedChat.value);
+
+// The inbox's Cosmos assistant, which takes the conversation back when it is assigned to it.
+const COSMOS_ASSIGNEE_TYPE = 'Cosmos::Assistant';
+const cosmosAssistant = computed(() =>
+  getters['inboxAssignableAgents/getAssignableAgents']
+    .value(currentChat.value.inbox_id, { includeAIAssignees: true })
+    .find(agent => agent.assignee_type === COSMOS_ASSIGNEE_TYPE)
+);
+const canReturnToCosmos = computed(
+  () =>
+    cosmosAssistant.value &&
+    currentChat.value.meta?.assignee_type !== COSMOS_ASSIGNEE_TYPE
+);
+
+const openDropdown = () => {
+  toggleDropdown(true);
+  store.dispatch('inboxAssignableAgents/fetch', {
+    inboxIds: [currentChat.value.inbox_id],
+    includeAIAssignees: true,
+  });
+};
+
+const returnToCosmos = async () => {
+  closeDropdown();
+  await store.dispatch('assignAgent', {
+    conversationId: currentChat.value.id,
+    agentId: cosmosAssistant.value.id,
+    assigneeType: COSMOS_ASSIGNEE_TYPE,
+  });
+  useAlert(t('CONVERSATION.RESOLVE_DROPDOWN.RETURNED_TO_COSMOS'));
+};
 
 const isOpen = computed(
   () => currentChat.value.status === wootConstants.STATUS_TYPE.OPEN
@@ -251,6 +281,18 @@ useEmitter(CMD_RESOLVE_CONVERSATION, onCmdResolveConversation);
             icon="i-lucide-circle-dot-dashed"
             class="w-full"
             @click="() => toggleStatus(wootConstants.STATUS_TYPE.PENDING)"
+          />
+        </WootDropdownItem>
+        <WootDropdownItem v-if="canReturnToCosmos">
+          <Button
+            :label="t('CONVERSATION.RESOLVE_DROPDOWN.RETURN_TO_COSMOS')"
+            ghost
+            slate
+            sm
+            start
+            icon="i-lucide-bot"
+            class="w-full"
+            @click="returnToCosmos"
           />
         </WootDropdownItem>
       </WootDropdownMenu>

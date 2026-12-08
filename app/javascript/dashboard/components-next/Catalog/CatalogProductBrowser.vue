@@ -14,7 +14,9 @@ import Spinner from 'dashboard/components-next/spinner/Spinner.vue';
 import IntersectionObserver from 'dashboard/components/IntersectionObserver.vue';
 import Input from 'dashboard/components-next/input/Input.vue';
 import CatalogProductCard from './CatalogProductCard.vue';
+import CatalogProductDetails from './CatalogProductDetails.vue';
 import {
+  PRODUCT_KINDS,
   SEARCH_DEBOUNCE_MS,
   CATALOG_MESSAGE_MAX_PRODUCTS,
 } from 'dashboard/routes/dashboard/catalog/constants';
@@ -37,6 +39,7 @@ const query = ref('');
 const categoryId = ref(null);
 const categories = ref([]);
 const categoriesStrip = ref(null);
+const productDetailsRef = ref(null);
 const products = ref([]);
 const page = ref(1);
 const totalCount = ref(0);
@@ -52,6 +55,8 @@ const fetchProducts = async (nextPage = 1) => {
       CatalogProductsAPI.get(
         {
           q: query.value || undefined,
+          // Services are offered from the cart and the product details, not listed for sale.
+          kind: PRODUCT_KINDS.GOODS,
           category_id: categoryId.value || undefined,
           active: true,
           page: nextPage,
@@ -222,6 +227,7 @@ onMounted(() => {
             :product="product"
             @add="addVariant"
             @send="sendVariant"
+            @view="productDetailsRef.open($event)"
           />
         </li>
       </ul>
@@ -256,5 +262,10 @@ onMounted(() => {
         @click="sendSummary"
       />
     </footer>
+    <CatalogProductDetails
+      ref="productDetailsRef"
+      @add="addVariant"
+      @send="sendVariant"
+    />
   </div>
 </template>

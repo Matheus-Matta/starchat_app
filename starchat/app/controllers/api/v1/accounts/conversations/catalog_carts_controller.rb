@@ -36,9 +36,14 @@ class Api::V1::Accounts::Conversations::CatalogCartsController < Api::V1::Accoun
   def send_products
     variants = Current.account.catalog_variants.includes(product: :category).find(params.require(:variant_ids))
     whole_catalog = ActiveModel::Type::Boolean.new.cast(params[:whole_catalog])
+    # The other photos go first as an album, so the product card with its photo, text and button closes the sequence.
+    if Current.account.catalog_send_product_photos && !whole_catalog
+      variants.each do |variant|
+        Catalog::ProductPhotosService.new(conversation: @conversation, variant: variant, sender: Current.user, except_display_image: true).perform
+      end
+    end
     Catalog::ProductMessageService.new(conversation: @conversation, variants: variants, sender: Current.user, text: params[:text],
                                        whole_catalog: whole_catalog).perform
-    variants.each { |variant| Catalog::ProductPhotosService.new(conversation: @conversation, variant: variant, sender: Current.user).perform } if Current.account.catalog_send_product_photos && !whole_catalog
     head :ok
   rescue ArgumentError => e
     render json: { error: e.message }, status: :unprocessable_entity
@@ -66,8 +71,12 @@ class Api::V1::Accounts::Conversations::CatalogCartsController < Api::V1::Accoun
   def create_order
     cart = Catalog::Cart.open_for(@conversation)
     raise CustomExceptions::Catalog::OrderError.new(reason: :empty_cart) unless cart
+    # The order is invoiced to the customer's CPF or CNPJ; a delivery already has its address with the freight.
+    # Cosmos asks for both in its own flow (Catalog::SalesFlowService).
+    raise CustomExceptions::Catalog::OrderError.new(reason: :missing_document) if cart.customer_document.blank?
 
     @order = Catalog::OrderCreationService.new(cart: cart, source: 'agent', user: Current.user).perform
+    @order.message_customer(:created_message, sender: Current.user)
     render 'api/v1/accounts/catalog/orders/show'
   end
 

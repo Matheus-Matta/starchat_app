@@ -37,6 +37,7 @@ class Api::V1::Accounts::Catalog::OrdersController < Api::V1::Accounts::Catalog:
   def add_payment
     order_service.add_payment(payment_method: params.require(:payment_method), amount: params.require(:amount),
                               tendered_amount: params[:tendered_amount], reference: params[:reference], receipt: params[:receipt])
+    @order.message_customer(:paid_message, sender: Current.user) if @order.payment_status == 'paid'
     render :show
   end
 

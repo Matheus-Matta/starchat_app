@@ -163,6 +163,8 @@ en:
       estimated_km: '%{km} km estimated (straight line × 1.3; route unavailable)'
       zip_not_found: 'Could not locate CEP %{zip}'
     order:
+      created_message: 'We received your order #%{number}! Total: %{total}. Thank you for your purchase.'
+      paid_message: 'Payment for order #%{number} is complete: %{total} received. Thank you!'
       activity:
         created: 'Order #%{number} created, total %{total}'
     flow:
@@ -255,6 +257,7 @@ en:
         freight_unavailable: 'This delivery option is not available for the address'
       order:
         empty_cart: 'Add items to the cart before creating the order'
+        missing_document: 'Save the customer''s CPF or CNPJ before creating the order'
         cart_closed: 'This cart already became an order'
         not_open: 'Only open orders can be confirmed'
         invalid_step: 'This step does not apply to the order now'
@@ -590,7 +593,7 @@ en:
       voice_call_missed: 'Missed call · %{inbox_name}'
       cosmos_supervision_alert: 'A message in conversation (#%{display_id}) broke the supervision rules'
     notification_body:
-      cosmos_supervision_alert: 'Message from %{agent}. See the details in Copilot, under Supervision.'
+      cosmos_supervision_alert: 'Message from %{agent}. See the details in Cosmos, under Supervision.'
     email_subject:
       conversation_creation: '%{agent_name}, A new conversation [ID - %{display_id}] has been created in %{inbox_name}.'
       conversation_assignment: '%{agent_name}, A new conversation [ID - %{display_id}] has been assigned to you.'
@@ -676,7 +679,7 @@ en:
         not_sent_due_to_messaging_window: 'Auto-resolve message not sent due to outgoing message restrictions'
       muted: '%{user_name} has muted the conversation'
       unmuted: '%{user_name} has unmuted the conversation'
-      via_copilot: '%{activity} via Copilot'
+      via_copilot: '%{activity} via Cosmos'
       auto_resolution_message: 'Resolving the conversation as it has been inactive for a while. Please start a new conversation if you need further assistance.'
     templates:
       greeting_message_body: '%{account_name} typically replies in a few hours.'
@@ -779,10 +782,10 @@ en:
       condition: Condition
   cosmos:
     copilot_message_required: Message is required
-    copilot_error: 'Please connect an assistant to this inbox to use Copilot'
-    copilot_limit: 'You are out of Copilot credits. You can buy more credits from the billing section.'
-    copilot_failed: 'Copilot could not answer right now. Please try again.'
-    copilot_workflows_disabled: 'Copilot workflows are turned off for this account.'
+    copilot_error: 'Please connect an assistant to this inbox to use Cosmos'
+    copilot_limit: 'You are out of Cosmos credits. You can buy more credits from the billing section.'
+    copilot_failed: 'Cosmos could not answer right now. Please try again.'
+    copilot_workflows_disabled: 'Cosmos workflows are turned off for this account.'
     upgrade: 'Upgrade your plan to enable Cosmos AI'
     disabled: 'Cosmos AI is disabled for this account.'
     api_key_missing: 'Cosmos AI API key is not configured.'
@@ -809,12 +812,12 @@ en:
       approval_rejected: 'The agent rejected this change.'
       approval_already_decided: 'This change has already been approved or rejected.'
       approval_expired: 'The agent did not approve this change within %{minutes} minutes.'
-      approval_expired_notice: 'This change expired. Ask Copilot to propose it again.'
+      approval_expired_notice: 'This change expired. Ask Cosmos to propose it again.'
       stopped: 'The agent stopped this before it finished.'
-      still_working: 'Copilot is still working on your last message. Stop it or wait for the answer.'
+      still_working: 'Cosmos is still working on your last message. Stop it or wait for the answer.'
       completed_tool_call: 'Completed %{function_name} tool call'
-      reply_suggestion_discarded: 'The conversation changed while Copilot was drafting, so the suggestion was discarded.'
-      reply_suggestion_failed: "Copilot couldn't generate a reply. Please try again."
+      reply_suggestion_discarded: 'The conversation changed while Cosmos was drafting, so the suggestion was discarded.'
+      reply_suggestion_failed: "Cosmos couldn't generate a reply. Please try again."
       step_failed: "Couldn't finish this step"
       steps:
         search_documentation: 'Searching the knowledge base'
@@ -1113,10 +1116,10 @@ en:
         conversation_completion: 'Inactive conversation completion evaluator'
         editor: 'Editor'
         assistant: 'Assistant'
-        copilot: 'Copilot'
+        copilot: 'Cosmos for agents'
         label_suggestion: 'Label suggestion'
         supervision: 'Agent message supervision'
-        copilot_workflows: 'Copilot workflows'
+        copilot_workflows: 'Cosmos workflows'
         document_faq_generation: 'Document FAQ generation'
         conversation_faq_generation: 'Conversation FAQ generation'
         conversation_faq_matching: 'Conversation FAQ matching'

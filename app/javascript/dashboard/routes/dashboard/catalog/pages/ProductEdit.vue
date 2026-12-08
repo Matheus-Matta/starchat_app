@@ -22,7 +22,7 @@ import {
   SALE_METHODS,
   UNITS,
 } from '../constants';
-import { formatOptions, formatPrice, parseOptions } from '../helpers';
+import { formatPrice } from '../helpers';
 
 const props = defineProps({
   productId: { type: String, default: '' },
@@ -34,11 +34,19 @@ const router = useRouter();
 
 const DESCRIPTION_MAX_LENGTH = 5000;
 
+// Variation attributes (Color, Size) are named once for the product; each variant
+// fills in its own values, keyed by the attribute's local id so renaming keeps them.
+let attributeSeq = 0;
+const newAttribute = (name = '') => {
+  attributeSeq += 1;
+  return { id: attributeSeq, name };
+};
+
 const newVariant = isDefault => ({
   id: null,
   sku: '',
   name: '',
-  optionsText: '',
+  optionValues: {},
   price: '',
   promotional_price: '',
   stock_quantity: 0,
@@ -65,6 +73,7 @@ const emptyForm = productType => ({
 const form = ref(
   emptyForm(route.query.kind === PRODUCT_KINDS.SERVICES ? 'service' : 'simple')
 );
+const attributes = ref([]);
 const images = ref([]);
 const suggestions = ref([]);
 const categories = ref([]);
@@ -124,7 +133,21 @@ const brandOptions = computed(() => [
   ...brands.value.map(brand => ({ value: brand.id, label: brand.name })),
 ]);
 
+const optionsToValues = options =>
+  Object.fromEntries(
+    Object.entries(options || {}).map(([name, value]) => [
+      attributes.value.find(attribute => attribute.name === name).id,
+      value,
+    ])
+  );
+
 const applyProduct = product => {
+  const names = [
+    ...new Set(
+      product.variants.flatMap(variant => Object.keys(variant.options))
+    ),
+  ];
+  attributes.value = names.map(name => newAttribute(name));
   form.value = {
     name: product.name,
     reference: product.reference || '',
@@ -139,7 +162,7 @@ const applyProduct = product => {
     variants: product.variants.map(variant => ({
       ...variant,
       name: variant.name || '',
-      optionsText: formatOptions(variant.options),
+      optionValues: optionsToValues(variant.options),
       promotional_price: variant.promotional_price ?? '',
       stock_quantity: Number(variant.stock_quantity),
       _destroy: false,
@@ -160,6 +183,20 @@ const fetchSuggestions = async () => {
 
 const blankToNull = value => (value === '' ? null : value);
 
+const variantOptions = variant =>
+  Object.fromEntries(
+    attributes.value
+      .map(attribute => [
+        attribute.name.trim(),
+        (variant.optionValues[attribute.id] || '').trim(),
+      ])
+      .filter(([name, value]) => name && value)
+  );
+
+// Without a name of its own, a variant is called by its values ("Blue / M").
+const variantName = variant =>
+  variant.name.trim() || Object.values(variantOptions(variant)).join(' / ');
+
 const buildPayload = () => ({
   product: {
     name: form.value.name,
@@ -175,8 +212,8 @@ const buildPayload = () => ({
     variants_attributes: form.value.variants.map(variant => ({
       id: variant.id,
       sku: variant.sku,
-      name: variant.name,
-      options: parseOptions(variant.optionsText),
+      name: variantName(variant),
+      options: variantOptions(variant),
       price: variant.price,
       promotional_price: blankToNull(variant.promotional_price),
       stock_quantity: variant.stock_quantity,
@@ -231,6 +268,15 @@ const deleteProduct = async () => {
 };
 
 const addVariant = () => form.value.variants.push(newVariant(false));
+
+const addAttribute = () => attributes.value.push(newAttribute());
+
+const removeAttribute = attribute => {
+  attributes.value = attributes.value.filter(item => item !== attribute);
+  form.value.variants.forEach(variant => {
+    delete variant.optionValues[attribute.id];
+  });
+};
 
 const removeVariant = variant => {
   if (variant.id) {
@@ -372,20 +418,394 @@ watch(() => props.productId, load, { immediate: true });
       />
     </template>
 
-    <div class="flex flex-col gap-8">
-      <section class="flex flex-col gap-4">
-        <h3 class="text-heading-2 text-n-slate-12">
-          {{ t('CATALOG.PRODUCT_FORM.SECTIONS.DETAILS') }}
-        </h3>
-        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+    <div
+      class="grid items-start grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_18rem]"
+    >
+      <div class="flex flex-col min-w-0 gap-6">
+        <section
+          class="flex flex-col gap-4 p-5 border rounded-xl border-n-weak bg-n-solid-1"
+        >
+          <h3 class="text-heading-3 text-n-slate-12">
+            {{ t('CATALOG.PRODUCT_FORM.SECTIONS.DETAILS') }}
+          </h3>
           <Input
             v-model="form.name"
             :label="t('CATALOG.PRODUCT_FORM.FIELDS.NAME')"
           />
-          <Input
-            v-model="form.reference"
-            :label="t('CATALOG.PRODUCT_FORM.FIELDS.REFERENCE')"
+          <TextArea
+            v-model="form.description"
+            :label="t('CATALOG.PRODUCT_FORM.FIELDS.DESCRIPTION')"
+            :max-length="DESCRIPTION_MAX_LENGTH"
+            auto-height
           />
+        </section>
+
+        <section
+          class="flex flex-col gap-4 p-5 border rounded-xl border-n-weak bg-n-solid-1"
+        >
+          <div class="flex items-center justify-between">
+            <h3 class="text-heading-3 text-n-slate-12">
+              {{ t('CATALOG.PRODUCT_FORM.SECTIONS.IMAGES') }}
+            </h3>
+            <Button
+              v-if="isPersisted"
+              icon="i-lucide-upload"
+              :label="t('CATALOG.PRODUCT_FORM.UPLOAD_IMAGES')"
+              variant="faded"
+              size="sm"
+              @click="fileInputRef.click()"
+            />
+            <input
+              ref="fileInputRef"
+              type="file"
+              accept="image/jpeg,image/png,image/webp"
+              multiple
+              class="hidden"
+              @change="uploadImages"
+            />
+          </div>
+          <p v-if="!isPersisted" class="text-body-main text-n-slate-11">
+            {{ t('CATALOG.PRODUCT_FORM.IMAGES_AFTER_SAVE') }}
+          </p>
+          <p v-else-if="!images.length" class="text-body-main text-n-slate-11">
+            {{ t('CATALOG.PRODUCT_FORM.IMAGES_EMPTY') }}
+          </p>
+          <div v-else class="flex flex-wrap gap-3">
+            <div
+              v-for="(image, index) in images"
+              :key="image.id"
+              class="relative group"
+            >
+              <img
+                :src="image.thumb_url"
+                :alt="form.name"
+                class="object-cover border rounded-lg size-28 border-n-weak"
+              />
+              <span
+                v-if="index === 0"
+                class="absolute px-1.5 rounded-md bottom-1 start-1 text-label-small bg-n-solid-1/90 text-n-slate-12"
+              >
+                {{ t('CATALOG.PRODUCT_FORM.MAIN_IMAGE') }}
+              </span>
+              <Button
+                icon="i-lucide-trash-2"
+                color="ruby"
+                size="xs"
+                class="absolute hidden top-1 end-1 group-hover:flex"
+                :aria-label="t('CATALOG.PRODUCT_FORM.DELETE_IMAGE')"
+                @click="deleteImage(image)"
+              />
+            </div>
+          </div>
+        </section>
+
+        <section
+          v-if="!showsVariantTable"
+          class="flex flex-col gap-4 p-5 border rounded-xl border-n-weak bg-n-solid-1"
+        >
+          <h3 class="text-heading-3 text-n-slate-12">
+            {{ t('CATALOG.PRODUCT_FORM.SECTIONS.PRICING') }}
+          </h3>
+          <div
+            v-if="defaultVariant"
+            class="grid grid-cols-2 gap-4 sm:grid-cols-4"
+          >
+            <Input
+              v-model="defaultVariant.sku"
+              :label="t('CATALOG.PRODUCT_FORM.FIELDS.SKU')"
+            />
+            <Input
+              v-model="defaultVariant.price"
+              type="number"
+              min="0"
+              :label="t('CATALOG.PRODUCT_FORM.FIELDS.PRICE')"
+            />
+            <Input
+              v-model="defaultVariant.promotional_price"
+              type="number"
+              min="0"
+              :label="t('CATALOG.PRODUCT_FORM.FIELDS.PROMOTIONAL_PRICE')"
+            />
+            <Input
+              v-if="form.track_stock && !isService && !isKit"
+              v-model="defaultVariant.stock_quantity"
+              type="number"
+              :label="t('CATALOG.PRODUCT_FORM.FIELDS.STOCK')"
+            />
+          </div>
+        </section>
+
+        <section
+          v-else
+          class="flex flex-col gap-5 p-5 border rounded-xl border-n-weak bg-n-solid-1"
+        >
+          <div class="flex flex-col gap-1">
+            <h3 class="text-heading-3 text-n-slate-12">
+              {{ t('CATALOG.PRODUCT_FORM.SECTIONS.VARIANTS') }}
+            </h3>
+            <p class="text-body-main text-n-slate-11">
+              {{ t('CATALOG.PRODUCT_FORM.VARIANTS_DESCRIPTION') }}
+            </p>
+          </div>
+
+          <div class="flex flex-col gap-2">
+            <span class="text-label-small text-n-slate-12">
+              {{ t('CATALOG.PRODUCT_FORM.ATTRIBUTES') }}
+            </span>
+            <div class="flex flex-wrap items-center gap-2">
+              <div
+                v-for="attribute in attributes"
+                :key="attribute.id"
+                class="flex items-center gap-1"
+              >
+                <Input
+                  v-model="attribute.name"
+                  size="sm"
+                  :placeholder="
+                    t('CATALOG.PRODUCT_FORM.ATTRIBUTE_NAME_PLACEHOLDER')
+                  "
+                />
+                <Button
+                  icon="i-lucide-x"
+                  variant="ghost"
+                  color="slate"
+                  size="xs"
+                  :aria-label="t('CATALOG.PRODUCT_FORM.REMOVE_ATTRIBUTE')"
+                  @click="removeAttribute(attribute)"
+                />
+              </div>
+              <Button
+                icon="i-lucide-plus"
+                :label="t('CATALOG.PRODUCT_FORM.ADD_ATTRIBUTE')"
+                variant="link"
+                size="sm"
+                @click="addAttribute"
+              />
+            </div>
+          </div>
+
+          <div
+            v-for="(variant, index) in visibleVariants"
+            :key="variant.id || `new-${index}`"
+            class="flex flex-col gap-3 p-4 border rounded-lg border-n-weak"
+          >
+            <div class="flex items-center justify-between gap-3">
+              <div class="flex items-center min-w-0 gap-3">
+                <VariantImageInput
+                  v-if="variant.id"
+                  v-model="variant.image_url"
+                  :product-id="productId"
+                  :variant-id="variant.id"
+                />
+                <span class="truncate text-heading-3 text-n-slate-12">
+                  {{
+                    variantName(variant) ||
+                    t('CATALOG.PRODUCT_FORM.VARIANT_NUMBER', {
+                      number: index + 1,
+                    })
+                  }}
+                </span>
+              </div>
+              <div class="flex items-center gap-3 shrink-0">
+                <label
+                  class="flex items-center gap-1 text-label-small text-n-slate-11"
+                >
+                  <input
+                    type="radio"
+                    :checked="variant.is_default"
+                    @change="setDefaultVariant(variant)"
+                  />
+                  {{ t('CATALOG.PRODUCT_FORM.FIELDS.DEFAULT') }}
+                </label>
+                <label
+                  class="flex items-center gap-1 text-label-small text-n-slate-11"
+                >
+                  <Switch v-model="variant.active" />
+                  {{ t('CATALOG.PRODUCT_FORM.FIELDS.ACTIVE') }}
+                </label>
+                <Button
+                  icon="i-lucide-trash-2"
+                  variant="ghost"
+                  color="ruby"
+                  size="sm"
+                  :disabled="visibleVariants.length === 1"
+                  :aria-label="t('CATALOG.PRODUCT_FORM.REMOVE_VARIANT')"
+                  @click="removeVariant(variant)"
+                />
+              </div>
+            </div>
+            <div
+              v-if="attributes.length"
+              class="grid grid-cols-2 gap-3 sm:grid-cols-3"
+            >
+              <Input
+                v-for="attribute in attributes"
+                :key="attribute.id"
+                v-model="variant.optionValues[attribute.id]"
+                :label="
+                  attribute.name ||
+                  t('CATALOG.PRODUCT_FORM.ATTRIBUTE_NAME_PLACEHOLDER')
+                "
+              />
+            </div>
+            <div class="grid grid-cols-2 gap-3 sm:grid-cols-5">
+              <Input
+                v-model="variant.name"
+                :label="t('CATALOG.PRODUCT_FORM.FIELDS.VARIANT_NAME')"
+                :placeholder="variantName({ ...variant, name: '' })"
+              />
+              <Input
+                v-model="variant.sku"
+                :label="t('CATALOG.PRODUCT_FORM.FIELDS.SKU')"
+              />
+              <Input
+                v-model="variant.price"
+                type="number"
+                min="0"
+                :label="t('CATALOG.PRODUCT_FORM.FIELDS.PRICE')"
+              />
+              <Input
+                v-model="variant.promotional_price"
+                type="number"
+                min="0"
+                :label="t('CATALOG.PRODUCT_FORM.FIELDS.PROMOTIONAL_PRICE')"
+              />
+              <Input
+                v-if="form.track_stock"
+                v-model="variant.stock_quantity"
+                type="number"
+                :label="t('CATALOG.PRODUCT_FORM.FIELDS.STOCK')"
+              />
+            </div>
+          </div>
+          <Button
+            icon="i-lucide-plus"
+            :label="t('CATALOG.PRODUCT_FORM.ADD_VARIANT')"
+            variant="faded"
+            size="sm"
+            class="self-start"
+            @click="addVariant"
+          />
+        </section>
+
+        <section
+          v-if="isKit"
+          class="flex flex-col gap-4 p-5 border rounded-xl border-n-weak bg-n-solid-1"
+        >
+          <h3 class="text-heading-3 text-n-slate-12">
+            {{ t('CATALOG.PRODUCT_FORM.SECTIONS.KIT') }}
+          </h3>
+          <ComboBox
+            model-value=""
+            :options="componentOptions"
+            :placeholder="t('CATALOG.PRODUCT_FORM.COMPONENT_SEARCH')"
+            :search-placeholder="t('CATALOG.PRODUCT_FORM.COMPONENT_SEARCH')"
+            :empty-state="t('CATALOG.PRODUCT_FORM.COMPONENT_EMPTY')"
+            use-api-results
+            @open="searchComponents('')"
+            @search="searchComponents"
+            @update:model-value="addComponent"
+          />
+          <p
+            v-if="!form.kit_components.some(component => !component._destroy)"
+            class="text-body-main text-n-slate-11"
+          >
+            {{ t('CATALOG.PRODUCT_FORM.COMPONENTS_EMPTY') }}
+          </p>
+          <template v-for="component in form.kit_components">
+            <div
+              v-if="!component._destroy"
+              :key="component.variant_id"
+              class="flex items-end gap-3"
+            >
+              <span class="flex-1 pb-2 text-body-main text-n-slate-12">
+                {{ component.name }}
+                <span class="text-n-slate-10">({{ component.sku }})</span>
+              </span>
+              <Input
+                v-model="component.quantity"
+                type="number"
+                min="0"
+                :label="t('CATALOG.PRODUCT_FORM.FIELDS.QUANTITY')"
+              />
+              <Button
+                icon="i-lucide-trash-2"
+                variant="ghost"
+                color="ruby"
+                size="sm"
+                :aria-label="t('CATALOG.PRODUCT_FORM.REMOVE_COMPONENT')"
+                @click="removeComponent(component)"
+              />
+            </div>
+          </template>
+        </section>
+
+        <section
+          v-if="isPersisted && !isService"
+          class="flex flex-col gap-4 p-5 border rounded-xl border-n-weak bg-n-solid-1"
+        >
+          <div class="flex items-center justify-between">
+            <div class="flex flex-col gap-1">
+              <h3 class="text-heading-3 text-n-slate-12">
+                {{ t('CATALOG.PRODUCT_FORM.SECTIONS.SUGGESTIONS') }}
+              </h3>
+              <p class="text-body-main text-n-slate-11">
+                {{ t('CATALOG.PRODUCT_FORM.SUGGESTIONS_DESCRIPTION') }}
+              </p>
+            </div>
+            <Button
+              :label="t('CATALOG.PRODUCT_FORM.MANAGE_RULES')"
+              variant="link"
+              size="sm"
+              @click="router.push({ name: 'catalog_rules_index' })"
+            />
+          </div>
+          <p v-if="!suggestions.length" class="text-body-main text-n-slate-11">
+            {{ t('CATALOG.PRODUCT_FORM.SUGGESTIONS_EMPTY') }}
+          </p>
+          <ul v-else class="flex flex-col !m-0 divide-y divide-n-weak">
+            <li
+              v-for="suggestion in suggestions"
+              :key="suggestion.product_id"
+              class="flex items-center justify-between gap-3 py-2"
+            >
+              <span
+                class="flex items-center gap-2 text-body-main text-n-slate-12"
+              >
+                <span
+                  class="px-2 py-0.5 rounded-md text-label-small bg-n-alpha-2 text-n-slate-11"
+                >
+                  {{ t(`CATALOG.RULE_KINDS.${suggestion.kind}`) }}
+                </span>
+                {{ suggestion.name }}
+              </span>
+              <span class="text-body-main text-n-slate-12">
+                {{ formatPrice(suggestion.price) }}
+              </span>
+            </li>
+          </ul>
+        </section>
+      </div>
+
+      <aside class="flex flex-col gap-6 lg:sticky lg:top-0">
+        <section
+          class="flex flex-col gap-4 p-5 border rounded-xl border-n-weak bg-n-solid-1"
+        >
+          <h3 class="text-heading-3 text-n-slate-12">
+            {{ t('CATALOG.PRODUCT_FORM.SECTIONS.STATUS') }}
+          </h3>
+          <label class="flex items-center gap-2 text-body-main text-n-slate-12">
+            <Switch v-model="form.active" />
+            {{ t('CATALOG.PRODUCT_FORM.FIELDS.ACTIVE') }}
+          </label>
+        </section>
+
+        <section
+          class="flex flex-col gap-4 p-5 border rounded-xl border-n-weak bg-n-solid-1"
+        >
+          <h3 class="text-heading-3 text-n-slate-12">
+            {{ t('CATALOG.PRODUCT_FORM.SECTIONS.ORGANIZATION') }}
+          </h3>
           <label class="flex flex-col gap-1 text-label-small text-n-slate-12">
             {{ t('CATALOG.PRODUCT_FORM.FIELDS.TYPE') }}
             <Select v-model="form.product_type" :options="typeOptions" />
@@ -398,24 +818,26 @@ watch(() => props.productId, load, { immediate: true });
             {{ t('CATALOG.PRODUCT_FORM.FIELDS.BRAND') }}
             <Select v-model="form.brand_id" :options="brandOptions" />
           </label>
-          <div class="flex gap-4">
-            <label class="flex flex-col gap-1 text-label-small text-n-slate-12">
-              {{ t('CATALOG.PRODUCT_FORM.FIELDS.UNIT') }}
-              <Select v-model="form.unit" :options="unitOptions" />
-            </label>
-            <label class="flex flex-col gap-1 text-label-small text-n-slate-12">
-              {{ t('CATALOG.PRODUCT_FORM.FIELDS.SALE_METHOD') }}
-              <Select v-model="form.sale_method" :options="saleMethodOptions" />
-            </label>
-          </div>
-        </div>
-        <TextArea
-          v-model="form.description"
-          :label="t('CATALOG.PRODUCT_FORM.FIELDS.DESCRIPTION')"
-          :max-length="DESCRIPTION_MAX_LENGTH"
-          auto-height
-        />
-        <div class="flex flex-wrap gap-6">
+          <Input
+            v-model="form.reference"
+            :label="t('CATALOG.PRODUCT_FORM.FIELDS.REFERENCE')"
+          />
+        </section>
+
+        <section
+          class="flex flex-col gap-4 p-5 border rounded-xl border-n-weak bg-n-solid-1"
+        >
+          <h3 class="text-heading-3 text-n-slate-12">
+            {{ t('CATALOG.PRODUCT_FORM.SECTIONS.INVENTORY') }}
+          </h3>
+          <label class="flex flex-col gap-1 text-label-small text-n-slate-12">
+            {{ t('CATALOG.PRODUCT_FORM.FIELDS.UNIT') }}
+            <Select v-model="form.unit" :options="unitOptions" />
+          </label>
+          <label class="flex flex-col gap-1 text-label-small text-n-slate-12">
+            {{ t('CATALOG.PRODUCT_FORM.FIELDS.SALE_METHOD') }}
+            <Select v-model="form.sale_method" :options="saleMethodOptions" />
+          </label>
           <label
             v-if="!isService"
             class="flex items-center gap-2 text-body-main text-n-slate-12"
@@ -423,254 +845,8 @@ watch(() => props.productId, load, { immediate: true });
             <Switch v-model="form.track_stock" />
             {{ t('CATALOG.PRODUCT_FORM.FIELDS.TRACK_STOCK') }}
           </label>
-          <label class="flex items-center gap-2 text-body-main text-n-slate-12">
-            <Switch v-model="form.active" />
-            {{ t('CATALOG.PRODUCT_FORM.FIELDS.ACTIVE') }}
-          </label>
-        </div>
-      </section>
-
-      <section v-if="!showsVariantTable" class="flex flex-col gap-4">
-        <h3 class="text-heading-2 text-n-slate-12">
-          {{ t('CATALOG.PRODUCT_FORM.SECTIONS.PRICING') }}
-        </h3>
-        <div
-          v-if="defaultVariant"
-          class="grid grid-cols-2 gap-4 sm:grid-cols-4"
-        >
-          <Input
-            v-model="defaultVariant.sku"
-            :label="t('CATALOG.PRODUCT_FORM.FIELDS.SKU')"
-          />
-          <Input
-            v-model="defaultVariant.price"
-            type="number"
-            min="0"
-            :label="t('CATALOG.PRODUCT_FORM.FIELDS.PRICE')"
-          />
-          <Input
-            v-model="defaultVariant.promotional_price"
-            type="number"
-            min="0"
-            :label="t('CATALOG.PRODUCT_FORM.FIELDS.PROMOTIONAL_PRICE')"
-          />
-          <Input
-            v-if="form.track_stock && !isService && !isKit"
-            v-model="defaultVariant.stock_quantity"
-            type="number"
-            :label="t('CATALOG.PRODUCT_FORM.FIELDS.STOCK')"
-          />
-        </div>
-      </section>
-
-      <section v-else class="flex flex-col gap-4">
-        <div class="flex items-center justify-between">
-          <h3 class="text-heading-2 text-n-slate-12">
-            {{ t('CATALOG.PRODUCT_FORM.SECTIONS.VARIANTS') }}
-          </h3>
-          <Button
-            icon="i-lucide-plus"
-            :label="t('CATALOG.PRODUCT_FORM.ADD_VARIANT')"
-            variant="faded"
-            size="sm"
-            @click="addVariant"
-          />
-        </div>
-        <div
-          v-for="(variant, index) in visibleVariants"
-          :key="variant.id || `new-${index}`"
-          class="grid items-end grid-cols-2 gap-3 p-3 border rounded-lg sm:grid-cols-[minmax(0,1fr)_minmax(0,2fr)_repeat(3,minmax(0,1fr))_auto] border-n-weak"
-        >
-          <Input
-            v-model="variant.name"
-            :label="t('CATALOG.PRODUCT_FORM.FIELDS.VARIANT_NAME')"
-          />
-          <Input
-            v-model="variant.optionsText"
-            :label="t('CATALOG.PRODUCT_FORM.FIELDS.OPTIONS')"
-            :placeholder="t('CATALOG.PRODUCT_FORM.FIELDS.OPTIONS_PLACEHOLDER')"
-          />
-          <Input
-            v-model="variant.sku"
-            :label="t('CATALOG.PRODUCT_FORM.FIELDS.SKU')"
-          />
-          <Input
-            v-model="variant.price"
-            type="number"
-            min="0"
-            :label="t('CATALOG.PRODUCT_FORM.FIELDS.PRICE')"
-          />
-          <Input
-            v-if="form.track_stock"
-            v-model="variant.stock_quantity"
-            type="number"
-            :label="t('CATALOG.PRODUCT_FORM.FIELDS.STOCK')"
-          />
-          <div class="flex items-center justify-end gap-3 pb-2">
-            <VariantImageInput
-              v-if="variant.id"
-              v-model="variant.image_url"
-              :product-id="productId"
-              :variant-id="variant.id"
-            />
-            <label
-              class="flex items-center gap-1 text-label-small text-n-slate-11"
-            >
-              <input
-                type="radio"
-                :checked="variant.is_default"
-                @change="setDefaultVariant(variant)"
-              />
-              {{ t('CATALOG.PRODUCT_FORM.FIELDS.DEFAULT') }}
-            </label>
-            <Button
-              icon="i-lucide-trash-2"
-              variant="ghost"
-              color="ruby"
-              size="sm"
-              :disabled="visibleVariants.length === 1"
-              :aria-label="t('CATALOG.PRODUCT_FORM.REMOVE_VARIANT')"
-              @click="removeVariant(variant)"
-            />
-          </div>
-        </div>
-      </section>
-
-      <section v-if="isKit" class="flex flex-col gap-4">
-        <h3 class="text-heading-2 text-n-slate-12">
-          {{ t('CATALOG.PRODUCT_FORM.SECTIONS.KIT') }}
-        </h3>
-        <ComboBox
-          model-value=""
-          :options="componentOptions"
-          :placeholder="t('CATALOG.PRODUCT_FORM.COMPONENT_SEARCH')"
-          :search-placeholder="t('CATALOG.PRODUCT_FORM.COMPONENT_SEARCH')"
-          :empty-state="t('CATALOG.PRODUCT_FORM.COMPONENT_EMPTY')"
-          use-api-results
-          @open="searchComponents('')"
-          @search="searchComponents"
-          @update:model-value="addComponent"
-        />
-        <p
-          v-if="!form.kit_components.some(component => !component._destroy)"
-          class="text-body-main text-n-slate-11"
-        >
-          {{ t('CATALOG.PRODUCT_FORM.COMPONENTS_EMPTY') }}
-        </p>
-        <template v-for="component in form.kit_components">
-          <div
-            v-if="!component._destroy"
-            :key="component.variant_id"
-            class="flex items-end gap-3"
-          >
-            <span class="flex-1 pb-2 text-body-main text-n-slate-12">
-              {{ component.name }}
-              <span class="text-n-slate-10">({{ component.sku }})</span>
-            </span>
-            <Input
-              v-model="component.quantity"
-              type="number"
-              min="0"
-              :label="t('CATALOG.PRODUCT_FORM.FIELDS.QUANTITY')"
-            />
-            <Button
-              icon="i-lucide-trash-2"
-              variant="ghost"
-              color="ruby"
-              size="sm"
-              :aria-label="t('CATALOG.PRODUCT_FORM.REMOVE_COMPONENT')"
-              @click="removeComponent(component)"
-            />
-          </div>
-        </template>
-      </section>
-
-      <section class="flex flex-col gap-4">
-        <div class="flex items-center justify-between">
-          <h3 class="text-heading-2 text-n-slate-12">
-            {{ t('CATALOG.PRODUCT_FORM.SECTIONS.IMAGES') }}
-          </h3>
-          <Button
-            v-if="isPersisted"
-            icon="i-lucide-upload"
-            :label="t('CATALOG.PRODUCT_FORM.UPLOAD_IMAGES')"
-            variant="faded"
-            size="sm"
-            @click="fileInputRef.click()"
-          />
-          <input
-            ref="fileInputRef"
-            type="file"
-            accept="image/jpeg,image/png,image/webp"
-            multiple
-            class="hidden"
-            @change="uploadImages"
-          />
-        </div>
-        <p v-if="!isPersisted" class="text-body-main text-n-slate-11">
-          {{ t('CATALOG.PRODUCT_FORM.IMAGES_AFTER_SAVE') }}
-        </p>
-        <div v-else class="flex flex-wrap gap-3">
-          <div v-for="image in images" :key="image.id" class="relative group">
-            <img
-              :src="image.thumb_url"
-              :alt="form.name"
-              class="object-cover rounded-lg size-28"
-            />
-            <Button
-              icon="i-lucide-trash-2"
-              color="ruby"
-              size="xs"
-              class="absolute hidden top-1 end-1 group-hover:flex"
-              :aria-label="t('CATALOG.PRODUCT_FORM.DELETE_IMAGE')"
-              @click="deleteImage(image)"
-            />
-          </div>
-        </div>
-      </section>
-
-      <section v-if="isPersisted && !isService" class="flex flex-col gap-4">
-        <div class="flex items-center justify-between">
-          <div class="flex flex-col gap-1">
-            <h3 class="text-heading-2 text-n-slate-12">
-              {{ t('CATALOG.PRODUCT_FORM.SECTIONS.SUGGESTIONS') }}
-            </h3>
-            <p class="text-body-main text-n-slate-11">
-              {{ t('CATALOG.PRODUCT_FORM.SUGGESTIONS_DESCRIPTION') }}
-            </p>
-          </div>
-          <Button
-            :label="t('CATALOG.PRODUCT_FORM.MANAGE_RULES')"
-            variant="link"
-            size="sm"
-            @click="router.push({ name: 'catalog_rules_index' })"
-          />
-        </div>
-        <p v-if="!suggestions.length" class="text-body-main text-n-slate-11">
-          {{ t('CATALOG.PRODUCT_FORM.SUGGESTIONS_EMPTY') }}
-        </p>
-        <ul v-else class="flex flex-col divide-y divide-n-weak">
-          <li
-            v-for="suggestion in suggestions"
-            :key="suggestion.product_id"
-            class="flex items-center justify-between gap-3 py-2"
-          >
-            <span
-              class="flex items-center gap-2 text-body-main text-n-slate-12"
-            >
-              <span
-                class="px-2 py-0.5 rounded-md text-label-small bg-n-alpha-2 text-n-slate-11"
-              >
-                {{ t(`CATALOG.RULE_KINDS.${suggestion.kind}`) }}
-              </span>
-              {{ suggestion.name }}
-            </span>
-            <span class="text-body-main text-n-slate-12">
-              {{ formatPrice(suggestion.price) }}
-            </span>
-          </li>
-        </ul>
-      </section>
+        </section>
+      </aside>
     </div>
 
     <CatalogDeleteDialog

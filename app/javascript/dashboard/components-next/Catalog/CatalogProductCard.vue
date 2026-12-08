@@ -10,7 +10,7 @@ const props = defineProps({
   product: { type: Object, required: true },
 });
 
-const emit = defineEmits(['add', 'send']);
+const emit = defineEmits(['add', 'send', 'view']);
 
 const { t } = useI18n();
 
@@ -46,9 +46,10 @@ const pendingAction = ref(null);
 const variantMenuItems = computed(() =>
   variants.value.map(variant => ({
     label: [
-      variant.name || variant.sku,
+      variant.name,
       formatPrice(priceOf(variant)),
       isOutOfStock(variant) ? t('CATALOG.PANEL.OUT_OF_STOCK') : null,
+      variant.sku,
     ]
       .filter(Boolean)
       .join(' · '),
@@ -81,8 +82,12 @@ const chooseVariant = ({ action, value }) => {
   <article
     class="flex flex-col h-full border rounded-xl border-n-weak bg-n-solid-1"
   >
-    <div
-      class="relative flex items-center justify-center h-28 p-2 overflow-hidden rounded-t-xl"
+    <button
+      v-tooltip.top="t('CATALOG.PANEL.VIEW_PRODUCT')"
+      type="button"
+      class="relative flex items-center justify-center h-28 p-2 overflow-hidden rounded-t-xl hover:opacity-80"
+      :aria-label="t('CATALOG.PANEL.VIEW_PRODUCT')"
+      @click="emit('view', product)"
     >
       <img
         v-if="imageUrl"
@@ -103,7 +108,7 @@ const chooseVariant = ({ action, value }) => {
       >
         {{ t('CATALOG.PANEL.OUT_OF_STOCK') }}
       </span>
-    </div>
+    </button>
 
     <div class="flex flex-col flex-1 gap-2 px-3 pb-3">
       <h4

@@ -137,6 +137,8 @@ pt_BR:
       estimated_km: '%{km} km estimados (linha reta × 1,3; rota indisponível)'
       zip_not_found: 'Não foi possível localizar o CEP %{zip}'
     order:
+      created_message: 'Recebemos seu pedido #%{number}! Total: %{total}. Obrigado pela compra.'
+      paid_message: 'O pagamento do pedido #%{number} foi concluído: %{total} recebido. Obrigado!'
       activity:
         created: 'Pedido #%{number} criado, total %{total}'
     flow:
@@ -229,6 +231,7 @@ pt_BR:
         item_missing: 'O item não está mais no carrinho'
       order:
         empty_cart: 'Adicione itens ao carrinho antes de criar o pedido'
+        missing_document: 'Salve o CPF ou CNPJ do cliente antes de criar o pedido'
         not_open: 'Só pedidos abertos podem ser confirmados'
         invalid_step: 'Esta etapa não se aplica ao pedido agora'
         cancelled: 'O pedido está cancelado'
@@ -573,7 +576,7 @@ pt_BR:
       cosmos_supervision_alert: 'Uma mensagem na conversa (#%{display_id}) saiu das regras de supervisão'
       voice_call_missed: 'Chamada perdida · %{inbox_name}'
     notification_body:
-      cosmos_supervision_alert: 'Mensagem de %{agent}. Veja os detalhes no Copilot, em Supervisão.'
+      cosmos_supervision_alert: 'Mensagem de %{agent}. Veja os detalhes no Cosmos, em Supervisão.'
     email_subject:
       conversation_creation: '%{agent_name}, uma nova conversa [ID - %{display_id}] foi criada em %{inbox_name}.'
       conversation_assignment: '%{agent_name}, uma nova conversa [ID - %{display_id}] foi atribuída a você.'
@@ -661,7 +664,7 @@ pt_BR:
       auto_translate:
         disabled: "%{user_name} desativou a tradução automática nesta conversa"
         enabled: "%{user_name} ativou a tradução automática nesta conversa"
-      via_copilot: "%{activity} via Copilot"
+      via_copilot: "%{activity} via Cosmos"
     templates:
       greeting_message_body: '%{account_name} normalmente responde em algumas horas.'
       ways_to_reach_you_message_body: 'Informe à equipe uma forma de contatá-lo.'
@@ -749,8 +752,8 @@ pt_BR:
       description: 'Sincronize seus contatos e conversas com LeadSquared CRM. Essa integração cria automaticamente leads em LeadSquared quando novos contatos são adicionados, e registra a atividade de conversação para fornecer à sua equipe de vendas um contexto completo.'
   cosmos:
     copilot_message_required: A mensagem é obrigatória
-    copilot_error: 'Conecte com um assistente a esta caixa de entrada para usar Copilot'
-    copilot_limit: 'Você está sem créditos de Copilot. Pode comprar mais créditos na seção de faturamento.'
+    copilot_error: 'Conecte com um assistente a esta caixa de entrada para usar Cosmos'
+    copilot_limit: 'Você está sem créditos do Cosmos. Pode comprar mais créditos na seção de faturamento.'
     upgrade: 'Atualize seu plano para habilitar o Cosmos AI'
     disabled: 'O Cosmos AI está desativado para esta conta.'
     api_key_missing: 'A chave de API do Cosmos AI não está configurada.'
@@ -763,8 +766,8 @@ pt_BR:
       broken_rules: 'Regras não seguidas:'
       better_reply: 'Como poderia ser:'
       sales_rule: 'Informar ao cliente apenas preços, totais, descontos e condições que batem com o catálogo e o pedido'
-    copilot_failed: 'O Copilot não conseguiu responder agora. Tente novamente.'
-    copilot_workflows_disabled: 'Os fluxos de trabalho do Copilot estão desativados para esta conta.'
+    copilot_failed: 'O Cosmos não conseguiu responder agora. Tente novamente.'
+    copilot_workflows_disabled: 'Os fluxos de trabalho do Cosmos estão desativados para esta conta.'
     auto_resolve:
       resolved_note: 'Resolvida automaticamente: %{reason}'
       handoff_note: 'Transferida automaticamente: %{reason}'
@@ -774,15 +777,15 @@ pt_BR:
     copilot:
       using_tool: 'Usando a ferramenta %{function_name}'
       completed_tool_call: 'Uso da ferramenta %{function_name} concluída'
-      reply_suggestion_discarded: 'A conversa mudou enquanto o Copilot escrevia, então a sugestão foi descartada.'
-      reply_suggestion_failed: 'O Copilot não conseguiu gerar uma resposta. Tente novamente.'
+      reply_suggestion_discarded: 'A conversa mudou enquanto o Cosmos escrevia, então a sugestão foi descartada.'
+      reply_suggestion_failed: 'O Cosmos não conseguiu gerar uma resposta. Tente novamente.'
       approval_superseded: 'O agente enviou uma nova mensagem em vez de aprovar esta alteração.'
       approval_rejected: 'O agente rejeitou esta alteração.'
       approval_already_decided: 'Esta alteração já foi aprovada ou rejeitada.'
       approval_expired: 'O agente não aprovou esta alteração em %{minutes} minutos.'
-      approval_expired_notice: 'Esta alteração expirou. Peça ao Copilot para propô-la novamente.'
+      approval_expired_notice: 'Esta alteração expirou. Peça ao Cosmos para propô-la novamente.'
       stopped: "O agente interrompeu isto antes de terminar."
-      still_working: "O Copilot ainda está trabalhando na sua última mensagem. Interrompa ou aguarde a resposta."
+      still_working: "O Cosmos ainda está trabalhando na sua última mensagem. Interrompa ou aguarde a resposta."
       step_failed: "Não foi possível concluir esta etapa"
       steps:
         search_documentation: "Pesquisando na base de conhecimento"
@@ -1068,7 +1071,7 @@ pt_BR:
         conversation_completion: 'Avaliador de conclusão de conversas inativas'
         editor: 'Editores'
         assistant: 'Assistente'
-        copilot: 'Copiloto'
+        copilot: 'Cosmos para agentes'
         label_suggestion: 'Sugestão de etiqueta'
         supervision: 'Supervisão das mensagens dos atendentes'
         document_faq_generation: 'Geração de FAQs para documentos'
@@ -1082,7 +1085,7 @@ pt_BR:
         audio_transcription: 'Transcrição de áudio'
         help_center_search: 'Pesquisa na central de ajuda'
         conversation_completion: 'Avaliador de conclusão de conversas inativas'
-        copilot_workflows: 'Fluxos de trabalho do Copilot'
+        copilot_workflows: 'Fluxos de trabalho do Cosmos'
     record:
       overview: 'Visão geral'
       profile: 'Perfil'

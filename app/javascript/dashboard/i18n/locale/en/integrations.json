@@ -641,7 +641,7 @@
       "RESET": "Reset",
       "NEW_CHAT": "New chat",
       "HISTORY": "Past chats",
-      "NO_HISTORY": "Your past Copilot chats will appear here.",
+      "NO_HISTORY": "Your past Cosmos chats will appear here.",
       "LOAD_MORE": "Load more chats",
       "LOADING_CHAT": "Loading chat...",
       "LOADING_HISTORY": "Loading past chats...",
@@ -672,7 +672,7 @@
       "SUPERVISION": {
         "TITLE": "Supervision",
         "OPEN": "Supervision alerts",
-        "BACK_TO_CHAT": "Back to Copilot",
+        "BACK_TO_CHAT": "Back to Cosmos",
         "EMPTY_TITLE": "No alerts yet",
         "EMPTY_DESCRIPTION": "When an agent message breaks a supervision rule, Cosmos tells you here. You can then ask about it.",
         "POPUP": "{agent} broke the supervision rules in conversation #{conversationId}",
@@ -696,7 +696,7 @@
         "STATUS": {
           "APPROVED": "Approved",
           "REJECTED": "Rejected",
-          "EXPIRED": "Expired. Ask Copilot to propose it again."
+          "EXPIRED": "Expired. Ask Cosmos to propose it again."
         }
       }
     },

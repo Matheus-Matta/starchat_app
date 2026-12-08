@@ -43,7 +43,10 @@
         "VARIANTS": "Variações",
         "KIT": "Itens do kit",
         "IMAGES": "Imagens",
-        "SUGGESTIONS": "Oferecido junto"
+        "SUGGESTIONS": "Oferecido junto",
+        "STATUS": "Status",
+        "ORGANIZATION": "Organização",
+        "INVENTORY": "Estoque e venda"
       },
       "FIELDS": {
         "NAME": "Nome",
@@ -58,8 +61,6 @@
         "ACTIVE": "Ativo",
         "SKU": "SKU",
         "VARIANT_NAME": "Variação",
-        "OPTIONS": "Opções",
-        "OPTIONS_PLACEHOLDER": "Cor=Azul; Tamanho=M",
         "PRICE": "Preço",
         "PROMOTIONAL_PRICE": "Preço promocional",
         "STOCK": "Estoque",
@@ -93,7 +94,15 @@
       "MANAGE_RULES": "Gerenciar regras",
       "VARIANT_IMAGE": "Imagem da variação",
       "UPLOAD_VARIANT_IMAGE": "Enviar imagem da variação",
-      "REMOVE_VARIANT_IMAGE": "Remover imagem da variação"
+      "REMOVE_VARIANT_IMAGE": "Remover imagem da variação",
+      "MAIN_IMAGE": "Principal",
+      "IMAGES_EMPTY": "Nenhuma imagem ainda. A primeira é a imagem principal do produto.",
+      "VARIANTS_DESCRIPTION": "Nomeie os atributos que diferenciam as variações, como Cor ou Tamanho, e preencha os valores de cada variação.",
+      "ATTRIBUTES": "Atributos de variação",
+      "ATTRIBUTE_NAME_PLACEHOLDER": "Cor, Tamanho...",
+      "ADD_ATTRIBUTE": "Adicionar atributo",
+      "REMOVE_ATTRIBUTE": "Remover atributo",
+      "VARIANT_NUMBER": "Variação {number}"
     },
     "RULE_KINDS": {
       "service": "Serviço",
@@ -237,7 +246,9 @@
       "INCREASE": "Aumentar quantidade",
       "EACH": "{price} cada",
       "UNITS": "{count} unidade | {count} unidades",
-      "CREATE_ORDER": "Criar pedido"
+      "CREATE_ORDER": "Criar pedido",
+      "MISSING_DOCUMENT": "Salve o CPF ou CNPJ do cliente nos dados do contato antes de criar o pedido.",
+      "PICKUP_HINT": "Sem frete escolhido: o cliente retira o pedido na loja."
     },
     "BUBBLE": {
       "PRODUCTS": "Produtos",
@@ -291,7 +302,8 @@
       "CATALOG_SENT": "Catálogo enviado ao cliente.",
       "CART_TITLE": "Carrinho",
       "BACK_TO_PRODUCTS": "Voltar aos produtos",
-      "HISTORY_TITLE": "Vendas anteriores"
+      "HISTORY_TITLE": "Vendas anteriores",
+      "VIEW_PRODUCT": "Ver detalhes do produto"
     },
     "FREIGHT": {
       "TITLE": "Frete",
@@ -522,7 +534,17 @@
       "OPEN_LINK": "Abrir",
       "COPY_LINK": "Copiar link",
       "LINK_COPIED": "Link copiado.",
-      "BY_MERCADO_PAGO": "pelo Mercado Pago"
+      "BY_MERCADO_PAGO": "pelo Mercado Pago",
+      "OPEN_CONTACT": "Abrir contato",
+      "PROGRESS": {
+        "CREATED": "Criado",
+        "CONFIRMED": "Confirmado",
+        "PAID": "Pago",
+        "READY": "Pronto",
+        "SHIPPED": "Enviado",
+        "DELIVERED": "Entregue",
+        "PICKED_UP": "Retirado"
+      }
     },
     "PAYMENT_METHODS": {
       "pix": "Pix",
@@ -577,6 +599,11 @@
       "PREVIEW_EMPTY": "Um vendedor recebe o pagamento: o Cosmos passa a venda pronta.",
       "DELIVERY_METHODS": "Formas de pagamento na entrega",
       "DELIVERY_METHODS_HINT": "O cliente escolhe uma numa lista depois de optar por pagar na entrega."
+    },
+    "PRODUCT_DETAILS": {
+      "OPTIONS": "Opções",
+      "UNLIMITED_STOCK": "Sem limite",
+      "ALL_VARIANTS": "Todas as variações"
     }
   }
 }
