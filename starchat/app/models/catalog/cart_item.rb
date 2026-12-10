@@ -7,6 +7,7 @@
 #
 #  id             :bigint           not null, primary key
 #  added_by       :string           not null
+#  automatic      :boolean          default(FALSE), not null
 #  kind           :string           default("product"), not null
 #  name           :string           not null
 #  quantity       :decimal(14, 3)   default(1.0), not null

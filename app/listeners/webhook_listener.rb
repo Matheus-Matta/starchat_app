@@ -164,3 +164,5 @@ class WebhookListener < BaseListener
     deliver_api_inbox_webhooks(payload, inbox)
   end
 end
+
+WebhookListener.prepend_mod_with('WebhookListener')

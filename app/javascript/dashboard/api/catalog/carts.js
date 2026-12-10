@@ -65,6 +65,14 @@ class CatalogCarts extends ApiClient {
     });
   }
 
+  applyCoupon(conversationId, code) {
+    return axios.post(`${this.cartUrl(conversationId)}/coupon`, { code });
+  }
+
+  removeCoupon(conversationId) {
+    return axios.delete(`${this.cartUrl(conversationId)}/coupon`);
+  }
+
   refreshFreight(conversationId) {
     return axios.post(`${this.cartUrl(conversationId)}/refresh_freight`);
   }

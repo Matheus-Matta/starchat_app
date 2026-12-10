@@ -140,6 +140,25 @@ responses:
                   unit_price: *id001
                   total: *id001
                   added_by: *id003
+                  automatic:
+                    type: boolean
+                    description: Added by an automatic service rule
+            coupon_code:
+              type: string
+              nullable: true
+            coupon_discount:
+              type: string
+              description: Decimal as a string, e.g. "2499.00"
+            coupon_error:
+              type: string
+              nullable: true
+              description: Why the applied coupon no longer applies to this cart
+            payment_discount:
+              type: string
+              description: Discount of the chosen payment method
+            discount:
+              type: string
+              description: Coupon plus payment discount, never above items plus freight
           nullable: true
   '401':
     description: Unauthorized

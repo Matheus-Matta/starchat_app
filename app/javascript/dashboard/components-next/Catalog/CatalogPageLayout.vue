@@ -6,6 +6,7 @@ import PaginationFooter from 'dashboard/components-next/pagination/PaginationFoo
 
 defineProps({
   title: { type: String, required: true },
+  kicker: { type: String, default: '' },
   description: { type: String, default: '' },
   showSearch: { type: Boolean, default: false },
   searchPlaceholder: { type: String, default: '' },
@@ -26,6 +27,12 @@ const currentPage = defineModel('currentPage', { type: Number, default: 1 });
         class="flex flex-col sm:flex-row sm:items-center justify-between w-full py-6 gap-4 mx-auto max-w-5xl"
       >
         <div class="flex flex-col min-w-0 gap-1">
+          <span
+            v-if="kicker"
+            class="uppercase text-label-small tracking-wide text-n-brand"
+          >
+            {{ kicker }}
+          </span>
           <span class="text-heading-1 truncate text-n-slate-12">
             {{ title }}
           </span>

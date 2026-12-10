@@ -186,6 +186,11 @@ responses:
                     - delivered
                     - picked_up
                     - cancelled
+                    - shipment
+                    - shipment_pending
+                    - shipment_in_transit
+                    - shipment_delivered
+                    - shipment_returned
                   user_name:
                     type: string
                     nullable: true
@@ -271,6 +276,41 @@ responses:
                 url: *id001
                 amount: *id004
                 created_at: *id001
+            coupon_code:
+              type: string
+              nullable: true
+              description: Coupon applied when the order was closed
+            shipments:
+              type: array
+              items:
+                type: object
+                properties:
+                  id:
+                    type: integer
+                  status:
+                    type: string
+                    enum:
+                    - pending
+                    - in_transit
+                    - delivered
+                    - returned
+                  carrier: &id006
+                    type: string
+                    nullable: true
+                  tracking_code: *id006
+                  tracking_url:
+                    type: string
+                    nullable: true
+                    description: http(s) link to track the package
+                  shipped_at: &id007
+                    type: string
+                    format: date-time
+                    nullable: true
+                  delivered_at: *id007
+                  notes: *id006
+                  created_at:
+                    type: string
+                    format: date-time
   '401':
     description: Unauthorized
     content:

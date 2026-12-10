@@ -4,22 +4,23 @@
 #
 # Table name: catalog_products
 #
-#  id           :bigint           not null, primary key
-#  active       :boolean          default(TRUE), not null
-#  description  :text
-#  embedding    :vector(1536)
-#  metafields   :jsonb            not null
-#  name         :string           not null
-#  product_type :string           default("simple"), not null
-#  reference    :string
-#  sale_method  :string           default("unit"), not null
-#  track_stock  :boolean          default(TRUE), not null
-#  unit         :string           default("UN"), not null
-#  created_at   :datetime         not null
-#  updated_at   :datetime         not null
-#  account_id   :bigint           not null
-#  brand_id     :bigint
-#  category_id  :bigint
+#  id               :bigint           not null, primary key
+#  active           :boolean          default(TRUE), not null
+#  description      :text
+#  embedding        :vector(1536)
+#  metafields       :jsonb            not null
+#  name             :string           not null
+#  product_type     :string           default("simple"), not null
+#  reference        :string
+#  sale_method      :string           default("unit"), not null
+#  track_stock      :boolean          default(TRUE), not null
+#  unit             :string           default("UN"), not null
+#  created_at       :datetime         not null
+#  updated_at       :datetime         not null
+#  account_id       :bigint           not null
+#  brand_id         :bigint
+#  category_id      :bigint
+#  service_group_id :bigint
 #
 # Indexes
 #
@@ -29,6 +30,7 @@
 #  index_catalog_products_on_category_id               (category_id)
 #  index_catalog_products_on_embedding                 (embedding) USING ivfflat
 #  index_catalog_products_on_name                      (name) USING gin
+#  index_catalog_products_on_service_group_id          (service_group_id)
 #
 class Catalog::Product < ApplicationRecord
   self.table_name = 'catalog_products'
@@ -41,17 +43,21 @@ class Catalog::Product < ApplicationRecord
   belongs_to :account
   belongs_to :category, class_name: 'Catalog::Category', optional: true, inverse_of: :products
   belongs_to :brand, class_name: 'Catalog::Brand', optional: true, inverse_of: :products
+  belongs_to :service_group, class_name: 'Catalog::ServiceGroup', optional: true, inverse_of: :services
   has_many :variants, -> { order(:position, :id) }, class_name: 'Catalog::Variant', dependent: :destroy, inverse_of: :product
   has_one :default_variant, -> { where(is_default: true) }, class_name: 'Catalog::Variant', dependent: nil, inverse_of: :product
   has_many :kit_components, class_name: 'Catalog::KitComponent', foreign_key: :kit_id, dependent: :destroy, inverse_of: :kit
   has_many :suggestion_rules, class_name: 'Catalog::Rule', foreign_key: :suggested_product_id, dependent: :destroy,
                               inverse_of: :suggested_product
   has_many :rule_products, class_name: 'Catalog::RuleProduct', dependent: :delete_all
+  has_many :coupon_products, class_name: 'Catalog::CouponProduct', dependent: :delete_all
+  has_many :payment_discounts, -> { order(:id) }, class_name: 'Catalog::PaymentDiscount', dependent: :delete_all, inverse_of: :product
   has_many_attached :images
   has_neighbors :embedding, normalize: true
 
   accepts_nested_attributes_for :variants, allow_destroy: true
   accepts_nested_attributes_for :kit_components, allow_destroy: true
+  accepts_nested_attributes_for :payment_discounts, allow_destroy: true
 
   validates :name, presence: true
   validates :product_type, inclusion: { in: PRODUCT_TYPES }
@@ -66,6 +72,13 @@ class Catalog::Product < ApplicationRecord
   before_validation :assign_default_variant
   after_commit { Catalog::MetaCatalogSyncJob.schedule(account) }
   after_commit :index_for_search, on: [:create, :update], if: :search_text_changed?
+  after_create_commit { Rails.configuration.dispatcher.dispatch(Events::Types::CATALOG_PRODUCT_CREATED, Time.zone.now, product: self) }
+  after_update_commit :dispatch_update_event
+  # Variants and kit components are gone after the destroy, so the payload is taken before it.
+  before_destroy(prepend: true) { @deleted_webhook_data = webhook_data }
+  after_destroy_commit do
+    Rails.configuration.dispatcher.dispatch(Events::Types::CATALOG_PRODUCT_DELETED, Time.zone.now, product_data: @deleted_webhook_data)
+  end
 
   scope :ordered, -> { order(:name) }
   scope :services, -> { where(product_type: 'service') }
@@ -102,7 +115,24 @@ class Catalog::Product < ApplicationRecord
     kit_components.map { |component| (component.variant.stock_quantity / component.quantity).floor }.min
   end
 
+  def webhook_data
+    slice(:id, :account_id, :name, :reference, :product_type, :sale_method, :unit, :description, :track_stock, :active,
+          :created_at, :updated_at).merge(
+            stock_quantity: stock_quantity,
+            category: category&.slice(:id, :name),
+            brand: brand&.slice(:id, :name),
+            service_group: service_group&.slice(:id, :name),
+            variants: variants.map(&:webhook_data)
+          )
+  end
+
   private
+
+  # A variant change touches the product, so the event also carries price and stock changes.
+  def dispatch_update_event
+    Rails.configuration.dispatcher.dispatch(Events::Types::CATALOG_PRODUCT_UPDATED, Time.zone.now,
+                                            product: self, changed_attributes: previous_changes.except('updated_at'))
+  end
 
   # Cosmos searches the catalog by meaning only when it can sell from it.
   def index_for_search
@@ -138,5 +168,6 @@ class Catalog::Product < ApplicationRecord
   def related_records_belong_to_account
     errors.add(:category, :invalid) if category && category.account_id != account_id
     errors.add(:brand, :invalid) if brand && brand.account_id != account_id
+    errors.add(:service_group, :invalid) if service_group && (service_group.account_id != account_id || !service?)
   end
 end

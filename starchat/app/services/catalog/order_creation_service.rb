@@ -15,7 +15,7 @@ class Catalog::OrderCreationService
       raise CustomExceptions::Catalog::OrderError.new(reason: :cart_closed) unless cart.status == 'open'
       raise CustomExceptions::Catalog::OrderError.new(reason: :empty_cart) if cart.items.empty?
 
-      cart.account.catalog_orders.create!(order_attributes).tap do |created|
+      cart.account.catalog_orders.create!(order_attributes.merge(discount_attributes)).tap do |created|
         copy_items(created)
         cart.update!(status: 'closed')
       end
@@ -37,6 +37,19 @@ class Catalog::OrderCreationService
       payment_method: cart.payment_method, pay_on_delivery: cart.pay_on_delivery, change_for: cart.change_for,
       history: [{ 'event' => 'created', 'user_name' => user&.name, 'source' => source, 'at' => Time.current.iso8601 }.compact]
     }
+  end
+
+  # The coupon is checked again locked, so two orders at once can't pass its usage limit; a
+  # coupon that no longer holds stops the order with why.
+  def discount_attributes
+    coupon = cart.coupon
+    coupon_discount = 0
+    if coupon
+      coupon.lock!
+      coupon_discount = Catalog::CouponService.new(coupon: coupon, cart: cart).discount
+    end
+    discount = [coupon_discount + cart.payment_discount, cart.items_total + cart.freight_value].min
+    { coupon: coupon, coupon_code: coupon&.code, discount: discount }
   end
 
   def next_number

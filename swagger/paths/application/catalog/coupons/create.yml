@@ -1,0 +1,161 @@
+tags:
+- Catalog
+operationId: create-catalog-coupon
+summary: Create a coupon
+security:
+- userApiKey: []
+description: Administrators only.
+requestBody:
+  required: true
+  content:
+    application/json:
+      schema:
+        type: object
+        properties:
+          coupon:
+            type: object
+            properties:
+              code: &id006
+                type: string
+                description: Saved in upper case, unique per account
+              name: &id001
+                type: string
+                nullable: true
+              description: *id001
+              discount_type: &id007
+                type: string
+                enum:
+                - percentage
+                - fixed_amount
+                - free_shipping
+              value: &id008
+                type: string
+                description: Percentage or amount; not used for free shipping
+                nullable: true
+              active: &id009
+                type: boolean
+              starts_at: &id002
+                type: string
+                format: date-time
+                nullable: true
+              ends_at: *id002
+              weekdays: &id010
+                type: array
+                items:
+                  type: integer
+                  minimum: 0
+                  maximum: 6
+                description: 'Days it applies, 0 = Sunday. Empty: every day.'
+              start_time: &id011
+                type: string
+                nullable: true
+                description: HH:MM in the account time zone; a window may cross midnight
+              end_time: &id012
+                type: string
+                nullable: true
+                description: HH:MM
+              usage_limit: &id013
+                type: integer
+                nullable: true
+                description: Total uses, counted from orders that were not cancelled
+              usage_limit_per_customer: &id014
+                type: integer
+                nullable: true
+              min_subtotal: &id003
+                type: string
+                description: Decimal as a string, e.g. "2499.00"
+                nullable: true
+              max_subtotal: *id003
+              min_quantity: *id003
+              max_quantity: *id003
+              min_item_price: &id015
+                type: string
+                description: Only items priced from this amount count
+                nullable: true
+              max_item_price: *id003
+              product_scope: &id016
+                type: string
+                enum:
+                - all
+                - products
+                - categories
+              first_order_only: &id017
+                type: boolean
+              exclude_promotional: &id018
+                type: boolean
+                description: Items on sale get no coupon discount
+              product_ids:
+                type: array
+                items: &id004
+                  type: integer
+                description: 'With `product_scope: products`'
+              excluded_product_ids: &id005
+                type: array
+                items: *id004
+              category_ids:
+                type: array
+                items: *id004
+                description: 'With `product_scope: categories`; subcategories included'
+              excluded_category_ids: *id005
+responses:
+  '200':
+    description: Success
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            id:
+              type: integer
+            code: *id006
+            name: *id001
+            description: *id001
+            discount_type: *id007
+            value: *id008
+            active: *id009
+            starts_at: *id002
+            ends_at: *id002
+            weekdays: *id010
+            start_time: *id011
+            end_time: *id012
+            usage_limit: *id013
+            usage_limit_per_customer: *id014
+            min_subtotal: *id003
+            max_subtotal: *id003
+            min_quantity: *id003
+            max_quantity: *id003
+            min_item_price: *id015
+            max_item_price: *id003
+            product_scope: *id016
+            first_order_only: *id017
+            exclude_promotional: *id018
+            products: &id019
+              type: array
+              items:
+                type: object
+                properties:
+                  id:
+                    type: integer
+                  name:
+                    type: string
+            excluded_products: *id019
+            category_ids: *id005
+            excluded_category_ids: *id005
+            uses:
+              type: integer
+              description: Orders not cancelled that used the coupon
+  '401':
+    description: Unauthorized
+    content:
+      application/json:
+        schema:
+          $ref: '#/components/schemas/bad_request_error'
+  '422':
+    description: Invalid data
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            message:
+              type: string

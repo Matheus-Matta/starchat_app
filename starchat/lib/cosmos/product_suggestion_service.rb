@@ -71,7 +71,7 @@ class Cosmos::ProductSuggestionService < Cosmos::BaseTaskService
       description: ActionController::Base.helpers.strip_tags(product.description).to_s.truncate(200).presence,
       variants: variants.map do |variant|
         { name: variant.name.presence, options: variant.options.presence, price: variant.effective_price.to_s,
-          regular_price: (variant.price.to_s if variant.promotional_price) }.compact
+          regular_price: (variant.price.to_s if variant.on_sale?) }.compact
       end
     }.compact
   end

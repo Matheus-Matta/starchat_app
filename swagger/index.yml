@@ -90,7 +90,30 @@ tags:
   - name: Teams
     description: Team management APIs
   - name: Webhooks
-    description: Event notification webhooks
+    description: |
+      Event notification webhooks. Create, read, update and delete them with an administrator access token.
+
+      Each delivery is a `POST` with a JSON body whose `event` field names the event.
+
+      **Catalog events**
+
+      | Event | When | Body |
+      | --- | --- | --- |
+      | `catalog_product_created` | A product or service is created | The product |
+      | `catalog_product_updated` | The product or any of its variants changes, including price and stock | The product and `changed_attributes` of the product |
+      | `catalog_product_deleted` | A product is deleted | The product as it was before the delete |
+      | `catalog_order_created` | An order is closed from a cart | The order |
+      | `catalog_order_updated` | The order changes: confirmation, payments, delivery steps, shipments, cancellation | The order and `changed_attributes` |
+      | `catalog_order_status_changed` | The order `overall_status` changes | The order and `changed_attributes` with `overall_status` |
+
+      The product body has `id`, `account_id`, `name`, `reference`, `product_type`, `sale_method`, `unit`, `description`,
+      `track_stock`, `active`, `stock_quantity`, `category`, `brand`, `service_group` and `variants`. Each variant has its
+      prices, stock, barcode, dimensions, `on_sale` and `effective_price`.
+
+      The order body has its statuses, customer, addresses, freight, totals, `coupon_code`, `conversation_id`, `contact`,
+      `seller`, `items`, `payments` and `shipments`.
+
+      `changed_attributes` is a list of `{ "<attribute>": { "previous_value": ..., "current_value": ... } }`.
   - name: Automation Rule
     description: Workflow automation rules
   - name: Help Center

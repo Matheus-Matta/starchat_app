@@ -1,0 +1,51 @@
+tags:
+- Catalog
+operationId: create-catalog-service-group
+summary: Create a service group
+security:
+- userApiKey: []
+description: Administrators only.
+requestBody:
+  required: true
+  content:
+    application/json:
+      schema:
+        type: object
+        properties:
+          service_group:
+            type: object
+            properties:
+              name:
+                type: string
+              position:
+                type: integer
+responses:
+  '200':
+    description: Success
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            id:
+              type: integer
+            name:
+              type: string
+              description: Unique per account, ignoring case
+            position:
+              type: integer
+  '401':
+    description: Unauthorized
+    content:
+      application/json:
+        schema:
+          $ref: '#/components/schemas/bad_request_error'
+  '422':
+    description: Invalid data
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            message:
+              type: string

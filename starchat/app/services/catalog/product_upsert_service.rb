@@ -3,7 +3,8 @@
 # it has none; only the keys present in the payload are changed.
 class Catalog::ProductUpsertService
   PRODUCT_ATTRIBUTES = %w[reference name product_type sale_method unit description track_stock active metafields].freeze
-  VARIANT_ATTRIBUTES = %w[sku name options price promotional_price stock_quantity active is_default position].freeze
+  VARIANT_ATTRIBUTES = ['sku', 'name', 'options', 'price', 'promotional_price', 'stock_quantity', 'active', 'is_default', 'position',
+                        *Catalog::Variant::COMMERCE_ATTRIBUTES].freeze
 
   pattr_initialize [:account!, :attributes!]
 

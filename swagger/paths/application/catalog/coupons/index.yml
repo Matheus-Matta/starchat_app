@@ -1,0 +1,115 @@
+tags:
+- Catalog
+operationId: list-catalog-coupons
+summary: List coupons
+security:
+- userApiKey: []
+description: Coupons of the account with how many times each was used. Agents can read.
+responses:
+  '200':
+    description: Success
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            payload:
+              type: array
+              items:
+                type: object
+                properties:
+                  id:
+                    type: integer
+                  code:
+                    type: string
+                    description: Saved in upper case, unique per account
+                  name: &id001
+                    type: string
+                    nullable: true
+                  description: *id001
+                  discount_type:
+                    type: string
+                    enum:
+                    - percentage
+                    - fixed_amount
+                    - free_shipping
+                  value:
+                    type: string
+                    description: Percentage or amount; not used for free shipping
+                    nullable: true
+                  active:
+                    type: boolean
+                  starts_at: &id002
+                    type: string
+                    format: date-time
+                    nullable: true
+                  ends_at: *id002
+                  weekdays:
+                    type: array
+                    items:
+                      type: integer
+                      minimum: 0
+                      maximum: 6
+                    description: 'Days it applies, 0 = Sunday. Empty: every day.'
+                  start_time:
+                    type: string
+                    nullable: true
+                    description: HH:MM in the account time zone; a window may cross midnight
+                  end_time:
+                    type: string
+                    nullable: true
+                    description: HH:MM
+                  usage_limit:
+                    type: integer
+                    nullable: true
+                    description: Total uses, counted from orders that were not cancelled
+                  usage_limit_per_customer:
+                    type: integer
+                    nullable: true
+                  min_subtotal: &id003
+                    type: string
+                    description: Decimal as a string, e.g. "2499.00"
+                    nullable: true
+                  max_subtotal: *id003
+                  min_quantity: *id003
+                  max_quantity: *id003
+                  min_item_price:
+                    type: string
+                    description: Only items priced from this amount count
+                    nullable: true
+                  max_item_price: *id003
+                  product_scope:
+                    type: string
+                    enum:
+                    - all
+                    - products
+                    - categories
+                  first_order_only:
+                    type: boolean
+                  exclude_promotional:
+                    type: boolean
+                    description: Items on sale get no coupon discount
+                  products: &id004
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        id:
+                          type: integer
+                        name:
+                          type: string
+                  excluded_products: *id004
+                  category_ids: &id005
+                    type: array
+                    items:
+                      type: integer
+                  excluded_category_ids: *id005
+                  uses:
+                    type: integer
+                    description: Orders not cancelled that used the coupon
+  '401':
+    description: Unauthorized
+    content:
+      application/json:
+        schema:
+          $ref: '#/components/schemas/bad_request_error'

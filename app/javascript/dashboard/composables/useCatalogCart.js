@@ -10,6 +10,9 @@ const carts = reactive({});
 // The latest request per conversation: an older response arriving late is dropped,
 // so quick clicks end on the last choice.
 const latestRequests = {};
+// The panel, the sales panel and the reply suggestions all load the cart when a
+// conversation opens: one request in flight per conversation serves them all.
+const pendingFetches = {};
 
 export function useCatalogCart(conversationId) {
   const { isCloudFeatureEnabled } = useAccount();
@@ -37,7 +40,13 @@ export function useCatalogCart(conversationId) {
   return {
     cart,
     isCatalogEnabled,
-    fetchCart: () => run(id => CatalogCartsAPI.get(id)),
+    fetchCart: () => {
+      const id = toValue(conversationId);
+      pendingFetches[id] ||= run(() => CatalogCartsAPI.get(id)).finally(() => {
+        delete pendingFetches[id];
+      });
+      return pendingFetches[id];
+    },
     addItem: item => run(id => CatalogCartsAPI.addItem(id, item)),
     updateItem: (itemId, quantity) =>
       run(id => CatalogCartsAPI.updateItem(id, itemId, quantity)),
@@ -47,6 +56,8 @@ export function useCatalogCart(conversationId) {
     chooseFreight: tableId =>
       run(id => CatalogCartsAPI.chooseFreight(id, tableId)),
     refreshFreight: () => run(id => CatalogCartsAPI.refreshFreight(id)),
+    applyCoupon: code => run(id => CatalogCartsAPI.applyCoupon(id, code)),
+    removeCoupon: () => run(id => CatalogCartsAPI.removeCoupon(id)),
     choosePayment: payment =>
       run(id => CatalogCartsAPI.choosePayment(id, payment)),
     // The cart becomes the order and closes; resolves to the order, or null when refused.

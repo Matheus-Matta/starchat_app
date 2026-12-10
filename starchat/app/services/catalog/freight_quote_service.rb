@@ -26,7 +26,7 @@ class Catalog::FreightQuoteService
     quotes = account.catalog_freight_tables.where(active: true).includes(:zip_ranges).ordered.map do |table|
       quote(table, zip)
     rescue Catalog::GeoClient::Error => e
-      Quote.new(table: table, error: e.message, retryable: true)
+      reserve_quote(table) || Quote.new(table: table, error: e.message, retryable: true)
     rescue Unavailable => e
       Quote.new(table: table, error: e.message)
     end
@@ -61,6 +61,13 @@ class Catalog::FreightQuoteService
     value = [table.fixed_fee + (km * table.price_per_km).round(2), table.min_value].max
     Quote.new(table: table, value: value, lead_days: table.lead_days, distance_km: km,
               detail: I18n.t(exact ? 'catalog.freight.road_km' : 'catalog.freight.estimated_km', km: format_km(km)))
+  end
+
+  # The table's reserve value when the CEP can't be located at all, so the sale doesn't stop on it.
+  def reserve_quote(table)
+    return unless table.reserve_value
+
+    Quote.new(table: table, value: table.reserve_value, lead_days: table.lead_days, detail: I18n.t('catalog.freight.reserve_value'))
   end
 
   # [road km with one decimal, whether it came from a route rather than an estimate]

@@ -122,7 +122,15 @@ onMounted(async () => {
       <template #row="{ items }">
         <BaseTableRow v-for="rule in items" :key="rule.id" :item="rule">
           <BaseTableCell>
-            {{ t(`CATALOG.RULE_KINDS.${rule.kind}`) }}
+            <div class="flex items-center gap-2">
+              {{ t(`CATALOG.RULE_KINDS.${rule.kind}`) }}
+              <span
+                v-if="rule.automatic"
+                class="px-1.5 rounded-full text-label-small bg-n-blue-3 text-n-blue-11"
+              >
+                {{ t('CATALOG.RULES.AUTOMATIC') }}
+              </span>
+            </div>
           </BaseTableCell>
           <BaseTableCell>
             <span class="text-n-slate-12">{{

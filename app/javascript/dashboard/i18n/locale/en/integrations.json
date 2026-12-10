@@ -58,7 +58,17 @@
             "MESSAGE_CREATED": "Message created",
             "CONVERSATION_CREATED": "Conversation Created",
             "CONVERSATION_SLA_BREACHED": "Conversation SLA Breached",
-            "CONVERSATION_TYPING_ON": "Conversation Typing On"
+            "CONVERSATION_TYPING_ON": "Conversation Typing On",
+            "INBOX_UPDATED": "Inbox updated",
+            "ARTICLE_CREATED": "Help center article created",
+            "ARTICLE_UPDATED": "Help center article updated",
+            "ARTICLE_DELETED": "Help center article deleted",
+            "CATALOG_PRODUCT_CREATED": "Catalog product created",
+            "CATALOG_PRODUCT_UPDATED": "Catalog product updated (including price and stock)",
+            "CATALOG_PRODUCT_DELETED": "Catalog product deleted",
+            "CATALOG_ORDER_CREATED": "Order created",
+            "CATALOG_ORDER_UPDATED": "Order updated (payments, delivery, shipments)",
+            "CATALOG_ORDER_STATUS_CHANGED": "Order status changed"
           },
           "LABEL": "Events"
         },

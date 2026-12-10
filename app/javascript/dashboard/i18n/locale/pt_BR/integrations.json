@@ -71,7 +71,16 @@
             "CONVERSATION_TYPING_ON": "Status de Digitação ativado",
             "CONVERSATION_TYPING_OFF": "Status de Digitação desativado",
             "INBOX_UPDATED": "Caixa de entrada atualizada",
-            "CONVERSATION_SLA_BREACHED": "SLA da conversa violado"
+            "CONVERSATION_SLA_BREACHED": "SLA da conversa violado",
+            "ARTICLE_CREATED": "Artigo da central de ajuda criado",
+            "ARTICLE_UPDATED": "Artigo da central de ajuda atualizado",
+            "ARTICLE_DELETED": "Artigo da central de ajuda excluído",
+            "CATALOG_PRODUCT_CREATED": "Produto do catálogo criado",
+            "CATALOG_PRODUCT_UPDATED": "Produto do catálogo atualizado (inclui preço e estoque)",
+            "CATALOG_PRODUCT_DELETED": "Produto do catálogo excluído",
+            "CATALOG_ORDER_CREATED": "Pedido criado",
+            "CATALOG_ORDER_UPDATED": "Pedido atualizado (pagamentos, entrega, envios)",
+            "CATALOG_ORDER_STATUS_CHANGED": "Status do pedido alterado"
           }
         },
         "NAME": {

@@ -733,6 +733,11 @@ const menuItems = computed(() => {
           to: accountScopedRoute('catalog_freight_index'),
         },
         {
+          name: 'Catalog Coupons',
+          label: t('SIDEBAR.CATALOG_COUPONS'),
+          to: accountScopedRoute('catalog_coupons_index'),
+        },
+        {
           name: 'Catalog Payments',
           label: t('SIDEBAR.CATALOG_PAYMENTS'),
           to: accountScopedRoute('catalog_payments_index'),

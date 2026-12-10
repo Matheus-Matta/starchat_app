@@ -60,6 +60,16 @@ class Api::V1::Accounts::Conversations::CatalogCartsController < Api::V1::Accoun
     render_cart
   end
 
+  def apply_coupon
+    cart_service.apply_coupon(params.require(:code))
+    render_cart
+  end
+
+  def remove_coupon
+    cart_service.remove_coupon
+    render_cart
+  end
+
   # Quotes again now, for an agent who just changed the address or the freight tables.
   # Without an open cart there is nothing to deliver, and none is opened for it.
   def refresh_freight

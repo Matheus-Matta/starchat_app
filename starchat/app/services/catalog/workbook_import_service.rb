@@ -147,7 +147,19 @@ class Catalog::WorkbookImportService
     variant['promotional_price'] = decimal(row['promotional_price']) if row.key?('promotional_price')
     variant['stock_quantity'] = decimal(row['stock_quantity']) || 0 if row.key?('stock_quantity')
     variant['active'] = boolean(row['variant_active']) if row['variant_active'].present?
-    variant
+    variant.merge(commerce_columns(row))
+  end
+
+  # Only the columns the file has; an empty cell clears the value.
+  def commerce_columns(row)
+    row.slice(*Catalog::Variant::COMMERCE_ATTRIBUTES).to_h do |column, value|
+      case column
+      when 'barcode' then [column, value.presence]
+      when 'backorder' then [column, boolean(value)]
+      when 'promotion_starts_at', 'promotion_ends_at' then [column, value.present? ? Time.zone.parse(value.to_s) : nil]
+      else [column, decimal(value)]
+      end
+    end
   end
 
   def categories_by_path(value)

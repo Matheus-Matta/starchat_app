@@ -29,6 +29,7 @@ class Catalog::Category < ApplicationRecord
   has_many :children, class_name: 'Catalog::Category', foreign_key: :parent_id, dependent: :restrict_with_error, inverse_of: :parent
   has_many :products, class_name: 'Catalog::Product', dependent: :nullify, inverse_of: :category
   has_many :rule_categories, class_name: 'Catalog::RuleCategory', dependent: :delete_all
+  has_many :coupon_categories, class_name: 'Catalog::CouponCategory', dependent: :delete_all
 
   validates :name, presence: true, uniqueness: { scope: [:account_id, :parent_id], case_sensitive: false }
   validate :parent_belongs_to_account_and_is_not_descendant

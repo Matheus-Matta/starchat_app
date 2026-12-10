@@ -16,6 +16,7 @@ json.billing_address order.billing_address
 json.freight order.freight
 json.subtotal order.subtotal
 json.discount order.discount
+json.coupon_code order.coupon_code
 json.freight_value order.freight_value
 json.total order.total
 json.paid_amount order.paid_amount
@@ -53,6 +54,9 @@ json.attachments order.attachments do |attachment|
   json.byte_size attachment.byte_size
   json.url rails_blob_url(attachment)
   json.created_at attachment.created_at
+end
+json.shipments order.shipments do |shipment|
+  json.extract! shipment, :id, :status, :carrier, :tracking_code, :tracking_url, :shipped_at, :delivered_at, :notes, :created_at
 end
 json.items order.items do |item|
   json.id item.id

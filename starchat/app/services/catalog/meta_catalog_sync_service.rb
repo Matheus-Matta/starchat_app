@@ -45,6 +45,7 @@ class Catalog::MetaCatalogSyncService
       condition: 'new',
       price: meta_price(variant.price),
       sale_price: variant.promotional_price && meta_price(variant.promotional_price),
+      sale_price_effective_date: promotion_period(variant),
       brand: product.brand&.name || inbox.account.name,
       image_link: url,
       link: product_link(variant, url),
@@ -62,6 +63,15 @@ class Catalog::MetaCatalogSyncService
   def available?(variant)
     quantity = variant.available_quantity
     quantity.nil? || quantity.positive?
+  end
+
+  # Meta switches the sale price on and off by itself inside this period; an open end holds for a decade.
+  def promotion_period(variant)
+    return unless variant.promotional_price && (variant.promotion_starts_at || variant.promotion_ends_at)
+
+    starts = variant.promotion_starts_at || variant.created_at
+    ends = variant.promotion_ends_at || 10.years.from_now
+    "#{starts.iso8601}/#{ends.iso8601}"
   end
 
   def meta_price(value)

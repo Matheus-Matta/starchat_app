@@ -67,6 +67,25 @@ class Catalog::OrderService
     end
   end
 
+  # A shipment marked in transit or delivered gets the time when none was given.
+  def add_shipment(attributes)
+    order.with_lock do
+      raise order_error(:cancelled) if order.status == 'cancelled'
+
+      shipment = order.shipments.new
+      shipment.update!(stamp_shipment(shipment, attributes))
+      order.update!(history: order.history + [event('shipment', detail: shipment_detail(shipment))])
+      shipment
+    end
+  end
+
+  def update_shipment(shipment, attributes)
+    order.with_lock do
+      shipment.update!(stamp_shipment(shipment, attributes))
+      order.update!(history: order.history + [event("shipment_#{shipment.status}", detail: shipment_detail(shipment))]) if shipment.saved_change_to_status?
+    end
+  end
+
   # Discount changes the total, so it only changes while the order is open; notes always can.
   def update_details(attributes)
     order.with_lock do
@@ -135,6 +154,18 @@ class Catalog::OrderService
   def payment_detail(payment)
     method = I18n.with_locale(order.account.locale) { I18n.t("catalog.payment_methods.#{payment.payment_method}") }
     "#{method} · #{Catalog.format_price(payment.amount)}"
+  end
+
+  def stamp_shipment(shipment, attributes)
+    attributes = attributes.to_h.symbolize_keys
+    status = attributes.fetch(:status, shipment.status)
+    attributes[:shipped_at] ||= Time.current if %w[in_transit delivered].include?(status) && shipment.shipped_at.nil?
+    attributes[:delivered_at] ||= Time.current if status == 'delivered' && shipment.delivered_at.nil?
+    attributes
+  end
+
+  def shipment_detail(shipment)
+    [shipment.carrier, shipment.tracking_code].compact_blank.join(' ').presence
   end
 
   def event(name, detail: nil)

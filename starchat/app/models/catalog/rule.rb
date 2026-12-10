@@ -8,6 +8,7 @@
 #
 #  id                   :bigint           not null, primary key
 #  active               :boolean          default(TRUE), not null
+#  automatic            :boolean          default(FALSE), not null
 #  kind                 :string           not null
 #  position             :integer          default(10), not null
 #  price                :decimal(14, 2)
@@ -41,6 +42,7 @@ class Catalog::Rule < ApplicationRecord
   validates :scope, inclusion: { in: SCOPES }
   validates :price, :price_min, :price_max, numericality: { greater_than_or_equal_to: 0 }, allow_nil: true
   validate :suggested_product_matches_kind
+  validate :automatic_only_for_services
   validate :validate_criteria
   validate :related_records_belong_to_account
 
@@ -66,6 +68,11 @@ class Catalog::Rule < ApplicationRecord
     return if suggested_product.nil?
 
     errors.add(:suggested_product, :invalid) if (kind == 'service') != suggested_product.service?
+  end
+
+  # Essentials and add-ons are the customer's choice; only a service can come with the product.
+  def automatic_only_for_services
+    errors.add(:automatic, :invalid) if automatic && kind != 'service'
   end
 
   # A rule without criteria would apply to the whole catalog.

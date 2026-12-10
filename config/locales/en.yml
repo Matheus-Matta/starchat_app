@@ -162,9 +162,13 @@ en:
       road_km: '%{km} km by road'
       estimated_km: '%{km} km estimated (straight line × 1.3; route unavailable)'
       zip_not_found: 'Could not locate CEP %{zip}'
+      reserve_value: 'Reserve value: the CEP could not be located'
     order:
       created_message: 'We received your order #%{number}! Total: %{total}. Thank you for your purchase.'
       paid_message: 'Payment for order #%{number} is complete: %{total} received. Thank you!'
+      tracking_message: 'Your order #%{number} is on its way with %{carrier}.'
+      tracking_code: 'Tracking code: %{code}'
+      no_carrier: 'our delivery'
       activity:
         created: 'Order #%{number} created, total %{total}'
     flow:
@@ -224,6 +228,8 @@ en:
       summary_freight_option:
         one: '◦ %{name}, 1 business day: %{total}'
         other: '◦ %{name}, %{count} business days: %{total}'
+      summary_discount: 'Coupon %{code}: -%{total}'
+      summary_payment_discount: 'Payment method discount: -%{total}'
       summary_total: 'Total: %{total}'
       summary_payment: 'Payment: %{method}'
       summary_payment_on_delivery: 'Payment on delivery: %{method}'
@@ -255,6 +261,19 @@ en:
         unavailable: '%{name} is not available for sale'
         not_enough_stock: 'Only %{available} units of %{name} are in stock'
         freight_unavailable: 'This delivery option is not available for the address'
+        coupon_not_found: 'No coupon with this code'
+        coupon_inactive: 'This coupon is paused'
+        coupon_not_started: 'This coupon starts on %{date}'
+        coupon_expired: 'This coupon has expired'
+        coupon_off_schedule: 'This coupon does not hold on this day or at this time'
+        coupon_usage_limit: 'This coupon has reached its usage limit'
+        coupon_customer_limit: 'This customer has already used this coupon as many times as it allows'
+        coupon_first_order_only: 'This coupon is only for the customer''s first order'
+        coupon_min_subtotal: 'This coupon needs a cart of at least %{value}'
+        coupon_max_subtotal: 'This coupon holds for carts of up to %{value}'
+        coupon_min_quantity: 'This coupon needs at least %{value} units in the cart'
+        coupon_max_quantity: 'This coupon holds for up to %{value} units in the cart'
+        coupon_no_eligible_items: 'No item in the cart is eligible for this coupon'
       order:
         empty_cart: 'Add items to the cart before creating the order'
         missing_document: 'Save the customer''s CPF or CNPJ before creating the order'

@@ -33,12 +33,13 @@ class Catalog::CartService
       raise cart_error(:items_limit, limit: MAX_ITEMS) if current_cart.items.size >= MAX_ITEMS
 
       validate_quantity!(variant, quantity)
+      replace_group_sibling(current_cart, variant, parent_item) if parent_item
       suggestion = suggestion_for(variant, parent_item)
       current_cart.items.create!(
         variant: variant, parent_item: parent_item, sku: variant.sku, name: variant.display_name, quantity: quantity,
         kind: suggestion&.dig(:kind) || (variant.product.service? ? 'service' : 'product'),
         unit_price: suggestion&.dig(:price) || variant.effective_price, added_by: added_by
-      )
+      ).tap { |item| add_automatic_services(current_cart, item) unless parent_item }
     end
   end
 
@@ -57,6 +58,22 @@ class Catalog::CartService
       current_cart.update!(payment_method: payment_method.presence, pay_on_delivery: ActiveModel::Type::Boolean.new.cast(pay_on_delivery) || false,
                            change_for: (change_for.presence if payment_method == 'cash'))
     end
+  end
+
+  # Codes are matched ignoring case; a coupon that doesn't hold for the cart now is refused with why.
+  def apply_coupon(code)
+    coupon = conversation.account.catalog_coupons.find_by(code: code.to_s.strip.upcase)
+    raise cart_error(:coupon_not_found) unless coupon
+
+    with_open_cart(cart) do |current_cart|
+      Catalog::CouponService.new(coupon: coupon, cart: current_cart).check!
+      current_cart.update!(coupon: coupon)
+    end
+  end
+
+  def remove_coupon
+    current_cart = Catalog::Cart.open_for(conversation)
+    with_open_cart(current_cart) { current_cart.update!(coupon: nil) } if current_cart
   end
 
   # The customer sent their WhatsApp cart: it replaces ours, at the prices they saw.
@@ -99,7 +116,7 @@ class Catalog::CartService
         I18n.t('catalog.cart.summary_line', quantity: item.quantity.to_s('F').delete_suffix('.0'), name: item.name,
                                             total: Catalog.format_price(item.total))
       end
-      [header || I18n.t('catalog.cart.summary_header'), *lines, *delivery_lines,
+      [header || I18n.t('catalog.cart.summary_header'), *lines, *delivery_lines, *discount_lines,
        I18n.t('catalog.cart.summary_total', total: Catalog.format_price(cart.total)), payment_line].compact.join("\n")
     end
   end
@@ -133,6 +150,29 @@ class Catalog::CartService
     # Items from a WhatsApp order may have a SKU the catalog no longer has.
     validate_quantity!(item.variant, quantity, replacing: item) if item.variant
     item.update!(quantity: quantity)
+    item.child_items.select(&:automatic).each { |child| child.update!(quantity: quantity) }
+  end
+
+  # One service of each group per item: picking "Complete assembly" drops "Simple assembly".
+  def replace_group_sibling(current_cart, variant, parent_item)
+    group_id = variant.product.service_group_id
+    return unless group_id
+
+    current_cart.items.select { |item| item.parent_item_id == parent_item.id && item.variant&.product&.service_group_id == group_id }
+                .each(&:destroy!)
+  end
+
+  # Services of automatic rules come with the product, at the rule price and the product's quantity;
+  # the first by rule order of each group.
+  def add_automatic_services(current_cart, item)
+    automatic = Catalog::SuggestionsService.new(product: item.variant.product).perform.select { |suggestion| suggestion[:rule].automatic }
+    automatic.uniq { |suggestion| suggestion[:product].service_group_id || [:product, suggestion[:product].id] }.each do |suggestion|
+      service = suggestion[:variant]
+      current_cart.items.create!(
+        variant: service, parent_item: item, sku: service.sku, name: service.display_name, quantity: item.quantity, kind: 'service',
+        unit_price: suggestion[:price], added_by: added_by, automatic: true
+      )
+    end
   end
 
   def replace_cart_items(current_cart, order_items)
@@ -161,6 +201,15 @@ class Catalog::CartService
     end
     lines << I18n.t('catalog.cart.summary_address', address: Catalog.format_address(cart.delivery_address)) if cart.delivery_address
     lines
+  end
+
+  def discount_lines
+    coupon_discount = cart.coupon_discount
+    payment_discount = cart.payment_discount
+    [
+      (I18n.t('catalog.cart.summary_discount', code: cart.coupon.code, total: Catalog.format_price(coupon_discount)) if coupon_discount.positive?),
+      (I18n.t('catalog.cart.summary_payment_discount', total: Catalog.format_price(payment_discount)) if payment_discount.positive?)
+    ].compact
   end
 
   def payment_line

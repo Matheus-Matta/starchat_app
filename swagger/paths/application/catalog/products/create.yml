@@ -46,6 +46,86 @@ requestBody:
                     active: *id003
                     is_default: *id003
                     _destroy: *id003
+                    compare_at_price: &id005
+                      type: string
+                      description: Reference "from" price shown struck through
+                      nullable: true
+                    cost: &id006
+                      type: string
+                      description: Purchase cost, for margins
+                      nullable: true
+                    promotion_starts_at: &id007
+                      type: string
+                      format: date-time
+                      nullable: true
+                      description: The promotional price only applies from this time
+                    promotion_ends_at: &id008
+                      type: string
+                      format: date-time
+                      nullable: true
+                      description: The promotional price only applies until this time
+                    barcode: &id009
+                      type: string
+                      nullable: true
+                      description: GTIN-8, UPC-A, EAN-13 or GTIN-14, digits only, with a valid check digit. Unique per account.
+                    weight: &id010
+                      type: string
+                      description: Weight in kg
+                      nullable: true
+                    length: &id011
+                      type: string
+                      description: Length in cm
+                      nullable: true
+                    width: &id012
+                      type: string
+                      description: Width in cm
+                      nullable: true
+                    height: &id013
+                      type: string
+                      description: Height in cm
+                      nullable: true
+                    backorder: &id014
+                      type: boolean
+                      description: Keeps selling when the stock runs out
+                    min_stock: &id015
+                      type: string
+                      description: Stock at or below this is flagged as low
+                      nullable: true
+              service_group_id:
+                type: integer
+                nullable: true
+                description: Services only
+              payment_discounts_attributes:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    id:
+                      type: integer
+                    kind:
+                      type: string
+                      enum:
+                      - price
+                      - percent
+                      description: '`price`: the item costs `value` with these methods; `percent`: `value`% off'
+                    value:
+                      type: string
+                      description: Decimal as a string, e.g. "2499.00"
+                    payment_methods:
+                      type: array
+                      items:
+                        type: string
+                        enum:
+                        - pix
+                        - cash
+                        - credit_card
+                        - debit_card
+                        - bank_slip
+                        - bank_transfer
+                        - voucher
+                        - other
+                    _destroy:
+                      type: boolean
 responses:
   '200':
     description: Success
@@ -111,6 +191,63 @@ responses:
                     nullable: true
                   active: *id003
                   is_default: *id003
+                  compare_at_price: *id005
+                  cost: *id006
+                  promotion_starts_at: *id007
+                  promotion_ends_at: *id008
+                  barcode: *id009
+                  weight: *id010
+                  length: *id011
+                  width: *id012
+                  height: *id013
+                  backorder: *id014
+                  min_stock: *id015
+                  on_sale:
+                    type: boolean
+                    description: The promotional price applies now
+                  effective_price:
+                    type: string
+                    description: 'The price charged now: promotional while on sale, regular otherwise'
+                  low_stock:
+                    type: boolean
+            service_group:
+              type: object
+              nullable: true
+              properties:
+                id:
+                  type: integer
+                name:
+                  type: string
+              description: 'Services only: one service per group goes in a cart'
+            payment_discounts:
+              type: array
+              items:
+                type: object
+                properties:
+                  id:
+                    type: integer
+                  kind:
+                    type: string
+                    enum:
+                    - price
+                    - percent
+                    description: '`price`: the item costs `value` with these methods; `percent`: `value`% off'
+                  value:
+                    type: string
+                    description: Decimal as a string, e.g. "2499.00"
+                  payment_methods:
+                    type: array
+                    items:
+                      type: string
+                      enum:
+                      - pix
+                      - cash
+                      - credit_card
+                      - debit_card
+                      - bank_slip
+                      - bank_transfer
+                      - voucher
+                      - other
   '401':
     description: Unauthorized
     content:

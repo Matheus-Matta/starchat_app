@@ -59,6 +59,14 @@ module Events::Types
   ARTICLE_UPDATED = 'article.updated'
   ARTICLE_DELETED = 'article.deleted'
 
+  # catalog events
+  CATALOG_PRODUCT_CREATED = 'catalog.product.created'
+  CATALOG_PRODUCT_UPDATED = 'catalog.product.updated'
+  CATALOG_PRODUCT_DELETED = 'catalog.product.deleted'
+  CATALOG_ORDER_CREATED = 'catalog.order.created'
+  CATALOG_ORDER_UPDATED = 'catalog.order.updated'
+  CATALOG_ORDER_STATUS_CHANGED = 'catalog.order.status_changed'
+
   # notification events
   NOTIFICATION_CREATED = 'notification.created'
   NOTIFICATION_DELETED = 'notification.deleted'

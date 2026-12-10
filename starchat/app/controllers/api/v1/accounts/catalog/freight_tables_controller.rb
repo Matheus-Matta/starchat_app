@@ -33,7 +33,7 @@ class Api::V1::Accounts::Catalog::FreightTablesController < Api::V1::Accounts::C
 
   def freight_table_params
     params.require(:freight_table).permit(
-      :name, :kind, :lead_days, :origin_zip, :price_per_km, :fixed_fee, :min_value, :max_distance_km, :position, :active,
+      :name, :kind, :lead_days, :origin_zip, :price_per_km, :fixed_fee, :min_value, :max_distance_km, :reserve_value, :position, :active,
       zip_ranges_attributes: [:id, :zip_start, :zip_end, :value, :lead_days, :label, :_destroy]
     )
   end

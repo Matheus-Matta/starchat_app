@@ -31,12 +31,16 @@
         "PRICE": "Preço",
         "STOCK": "Estoque",
         "STATUS": "Status"
-      }
+      },
+      "LOW_STOCK": "Estoque baixo"
     },
     "PRODUCT_FORM": {
       "NEW_TITLE": "Novo produto",
       "NEW_SERVICE_TITLE": "Novo serviço",
-      "BACK": "Voltar",
+      "KICKER_NEW": "Novo cadastro",
+      "KICKER_EDIT": "Editar cadastro",
+      "SUBTITLE_NEW": "Preencha os dados para criar o cadastro.",
+      "SUBTITLE_EDIT": "Atualize os dados e salve as alterações.",
       "SECTIONS": {
         "DETAILS": "Detalhes",
         "PRICING": "Preço e estoque",
@@ -44,9 +48,8 @@
         "KIT": "Itens do kit",
         "IMAGES": "Imagens",
         "SUGGESTIONS": "Oferecido junto",
-        "STATUS": "Status",
-        "ORGANIZATION": "Organização",
-        "INVENTORY": "Estoque e venda"
+        "GRID": "Grade de variações",
+        "PAYMENT_DISCOUNTS": "Desconto por forma de pagamento"
       },
       "FIELDS": {
         "NAME": "Nome",
@@ -65,7 +68,8 @@
         "PROMOTIONAL_PRICE": "Preço promocional",
         "STOCK": "Estoque",
         "DEFAULT": "Padrão",
-        "QUANTITY": "Quantidade"
+        "QUANTITY": "Quantidade",
+        "SERVICE_GROUP": "Grupo de serviço"
       },
       "TYPES": {
         "simple": "Simples",
@@ -87,7 +91,6 @@
       "COMPONENTS_EMPTY": "Adicione os produtos que compõem este kit.",
       "REMOVE_COMPONENT": "Remover item",
       "UPLOAD_IMAGES": "Enviar imagens",
-      "IMAGES_AFTER_SAVE": "Salve o produto para adicionar imagens.",
       "DELETE_IMAGE": "Excluir imagem",
       "SUGGESTIONS_DESCRIPTION": "Serviços, itens indispensáveis e adicionais que as regras oferecem com este produto.",
       "SUGGESTIONS_EMPTY": "Nenhuma regra oferece algo com este produto ainda.",
@@ -96,13 +99,40 @@
       "UPLOAD_VARIANT_IMAGE": "Enviar imagem da variação",
       "REMOVE_VARIANT_IMAGE": "Remover imagem da variação",
       "MAIN_IMAGE": "Principal",
-      "IMAGES_EMPTY": "Nenhuma imagem ainda. A primeira é a imagem principal do produto.",
-      "VARIANTS_DESCRIPTION": "Nomeie os atributos que diferenciam as variações, como Cor ou Tamanho, e preencha os valores de cada variação.",
-      "ATTRIBUTES": "Atributos de variação",
-      "ATTRIBUTE_NAME_PLACEHOLDER": "Cor, Tamanho...",
-      "ADD_ATTRIBUTE": "Adicionar atributo",
-      "REMOVE_ATTRIBUTE": "Remover atributo",
-      "VARIANT_NUMBER": "Variação {number}"
+      "IMAGES_EMPTY": "Clique para adicionar fotos. A primeira é a foto principal do produto.",
+      "VARIANTS_DESCRIPTION": "Uma linha por combinação da grade. SKU em branco é gerado pela referência.",
+      "IMAGES_HINT": "A primeira foto é a que o cliente vê primeiro.",
+      "NEW_VARIANT": "nova",
+      "GRID": {
+        "DESCRIPTION": "Defina os atributos e seus valores (ex.: Cor: Azul, Preto; Tamanho: P, M). As variações são criadas abaixo, uma por combinação.",
+        "AXIS": "Atributo",
+        "AXIS_PLACEHOLDER": "Atributo (ex.: Cor)",
+        "VALUES": "Valores",
+        "VALUES_PLACEHOLDER": "Azul, Preto… (Enter ou vírgula)",
+        "REMOVE_VALUE": "Remover valor",
+        "REMOVE_AXIS": "Remover atributo",
+        "ADD_AXIS": "Adicionar atributo",
+        "COMBINATIONS": "{count} combinação | {count} combinações",
+        "EMPTY": "Nenhuma variação ainda. Preencha a grade acima e cada combinação aparece aqui."
+      },
+      "DETAILS": {
+        "TOGGLE": "Mais detalhes",
+        "COMPARE_AT_PRICE": "Preço de comparação",
+        "COMPARE_AT_PRICE_HINT": "Aparece riscado: \"de R$ X\".",
+        "COST": "Custo",
+        "PROMOTION_STARTS_AT": "Início da promoção",
+        "PROMOTION_ENDS_AT": "Fim da promoção",
+        "PROMOTION_HINT": "Vazio: o preço promocional vale sem prazo.",
+        "BARCODE": "Código de barras (EAN/GTIN)",
+        "WEIGHT": "Peso (kg)",
+        "LENGTH": "Comprimento (cm)",
+        "WIDTH": "Largura (cm)",
+        "HEIGHT": "Altura (cm)",
+        "MIN_STOCK": "Estoque mínimo",
+        "MIN_STOCK_HINT": "Igual ou abaixo dele, a lista de produtos avisa estoque baixo.",
+        "BACKORDER": "Continuar vendendo sem estoque (sob encomenda)"
+      },
+      "NO_SERVICE_GROUP": "Sem grupo"
     },
     "RULE_KINDS": {
       "service": "Serviço",
@@ -190,8 +220,21 @@
         "PRICE_HINT": "Deixe vazio para usar o preço do próprio item.",
         "POSITION": "Ordem",
         "POSITION_HINT": "A menor roda primeiro quando duas regras oferecem o mesmo item.",
-        "ACTIVE": "Ativa"
-      }
+        "ACTIVE": "Ativa",
+        "AUTOMATIC": "Adicionar automaticamente com o produto",
+        "AUTOMATIC_HINT": "O serviço entra no carrinho com cada produto que a regra alcança, na mesma quantidade."
+      },
+      "AUTOMATIC": "Automático"
+    },
+    "SERVICE_GROUPS": {
+      "TITLE": "Grupos de serviço",
+      "DESCRIPTION": "O cliente escolhe um serviço de cada grupo por item: escolher outro substitui o anterior.",
+      "EMPTY": "Nenhum grupo ainda",
+      "NAME": "Nome",
+      "POSITION": "Ordem",
+      "NEW_PLACEHOLDER": "Nome do grupo, ex.: Montagem",
+      "ADD": "Adicionar",
+      "CLOSE": "Fechar"
     },
     "IMPORTS": {
       "TITLE": "Planilhas",
@@ -248,7 +291,9 @@
       "UNITS": "{count} unidade | {count} unidades",
       "CREATE_ORDER": "Criar pedido",
       "MISSING_DOCUMENT": "Salve o CPF ou CNPJ do cliente nos dados do contato antes de criar o pedido.",
-      "PICKUP_HINT": "Sem frete escolhido: o cliente retira o pedido na loja."
+      "PICKUP_HINT": "Sem frete escolhido: o cliente retira o pedido na loja.",
+      "COUPON": "Cupom {code}",
+      "PAYMENT_DISCOUNT": "Desconto na forma de pagamento"
     },
     "BUBBLE": {
       "PRODUCTS": "Produtos",
@@ -327,7 +372,8 @@
         "PER_KM": "{price}/km",
         "FIXED": "+ {price} fixo",
         "MIN": "mín. {price}",
-        "MAX": "até {km} km"
+        "MAX": "até {km} km",
+        "RESERVE": "reserva {price}"
       },
       "QUOTE": {
         "TITLE": "Cotar uma entrega",
@@ -362,8 +408,93 @@
         "LEAD_DAYS": "Prazo (dias úteis)",
         "LEAD_DAYS_RANGE_HINT": "Vale para as faixas sem prazo próprio.",
         "POSITION": "Posição",
-        "ACTIVE": "Ativa"
+        "ACTIVE": "Ativa",
+        "RESERVE_VALUE": "Valor de reserva",
+        "RESERVE_VALUE_HINT": "Cobrado quando o CEP não é localizado (serviços de consulta fora do ar ou CEP desconhecido). Vazio: a tabela não cota nesse caso."
       }
+    },
+    "COUPONS": {
+      "TITLE": "Cupons",
+      "DESCRIPTION": "Descontos que os atendentes aplicam no carrinho pelo código que o cliente traz.",
+      "NEW": "Novo cupom",
+      "EMPTY": "Nenhum cupom ainda",
+      "TABLE": {
+        "CODE": "Código",
+        "DISCOUNT": "Desconto",
+        "VALIDITY": "Validade",
+        "USES": "Usos",
+        "STATUS": "Status"
+      },
+      "DISCOUNT_TYPES": {
+        "percentage": "Percentual",
+        "fixed_amount": "Valor fixo",
+        "free_shipping": "Frete grátis"
+      },
+      "SCOPES": {
+        "all": "Todos os produtos",
+        "products": "Produtos escolhidos",
+        "categories": "Categorias escolhidas"
+      },
+      "VALIDITY": {
+        "ALWAYS": "Sem data de término",
+        "FROM": "A partir de {start}",
+        "UNTIL": "Até {end}",
+        "BETWEEN": "{start} a {end}"
+      },
+      "WEEKDAYS": {
+        "0": "Dom",
+        "1": "Seg",
+        "2": "Ter",
+        "3": "Qua",
+        "4": "Qui",
+        "5": "Sex",
+        "6": "Sáb"
+      },
+      "FORM": {
+        "CREATE_TITLE": "Novo cupom",
+        "EDIT_TITLE": "Editar cupom",
+        "CODE": "Código",
+        "CODE_HINT": "Letras, números, - e _. Maiúsculas e minúsculas não importam.",
+        "NAME": "Nome",
+        "DESCRIPTION": "Descrição",
+        "DISCOUNT_TYPE": "Desconto",
+        "PERCENTAGE": "Percentual (%)",
+        "AMOUNT": "Valor (R$)",
+        "ACTIVE": "Ativo",
+        "VALIDITY": "Quando vale",
+        "STARTS_AT": "Início",
+        "ENDS_AT": "Término",
+        "WEEKDAYS": "Dias da semana",
+        "WEEKDAYS_HINT": "Nenhum marcado: todos os dias.",
+        "START_TIME": "Das",
+        "END_TIME": "Até",
+        "TIME_HINT": "Uma faixa como 22:00 até 06:00 vira a meia-noite.",
+        "LIMITS": "Limites",
+        "USAGE_LIMIT": "Usos no total",
+        "USAGE_LIMIT_PER_CUSTOMER": "Usos por cliente",
+        "EMPTY_NO_LIMIT": "Vazio: sem limite. Pedido cancelado devolve o uso.",
+        "MIN_SUBTOTAL": "Carrinho mínimo (R$)",
+        "MAX_SUBTOTAL": "Carrinho máximo (R$)",
+        "MIN_QUANTITY": "Unidades mínimas",
+        "MAX_QUANTITY": "Unidades máximas",
+        "FIRST_ORDER_ONLY": "Só no primeiro pedido do cliente",
+        "PRODUCTS": "Produtos",
+        "SCOPE": "Vale para",
+        "INCLUDED_PRODUCTS": "Produtos",
+        "INCLUDED_CATEGORIES": "Categorias (com as subcategorias)",
+        "EXCLUDED_PRODUCTS": "Exceto estes produtos",
+        "EXCLUDED_CATEGORIES": "Exceto estas categorias",
+        "MIN_ITEM_PRICE": "Preço mínimo do item (R$)",
+        "MAX_ITEM_PRICE": "Preço máximo do item (R$)",
+        "EXCLUDE_PROMOTIONAL": "Não vale para itens em promoção"
+      }
+    },
+    "COUPON_CART": {
+      "TITLE": "Cupom",
+      "PLACEHOLDER": "Código do cupom",
+      "APPLY": "Aplicar",
+      "REMOVE": "Remover cupom",
+      "DISCOUNT": "{value} de desconto"
     },
     "CUSTOMER": {
       "PERSON_TYPE": "Pessoa",
@@ -492,7 +623,12 @@
         "payment_removed": "Pagamento estornado: {detail}",
         "attachment": "Documento anexado: {detail}",
         "attachment_removed": "Documento removido: {detail}",
-        "payment_link": "Link de pagamento enviado: {detail}"
+        "payment_link": "Link de pagamento enviado: {detail}",
+        "shipment": "Entrega adicionada: {detail}",
+        "shipment_pending": "Entrega pendente: {detail}",
+        "shipment_in_transit": "Entrega em trânsito: {detail}",
+        "shipment_delivered": "Entrega concluída: {detail}",
+        "shipment_returned": "Entrega devolvida: {detail}"
       },
       "BY": "por {name}",
       "BY_COSMOS": "pelo Cosmos",
@@ -544,6 +680,28 @@
         "SHIPPED": "Enviado",
         "DELIVERED": "Entregue",
         "PICKED_UP": "Retirado"
+      },
+      "COUPON_DISCOUNT": "Desconto (cupom {code})"
+    },
+    "SHIPMENTS": {
+      "TITLE": "Entregas",
+      "ADD": "Adicionar entrega",
+      "EMPTY": "Nenhuma entrega ainda",
+      "CARRIER": "Transportadora",
+      "CARRIER_PLACEHOLDER": "ex.: Correios",
+      "TRACKING_CODE": "Código de rastreio",
+      "TRACKING_URL": "Link de rastreio",
+      "STATUS": "Situação",
+      "NO_CARRIER": "Entrega própria",
+      "SHIPPED_AT": "Enviado em {date}",
+      "DELIVERED_AT": "Entregue em {date}",
+      "NOTIFY": "Enviar rastreio ao cliente",
+      "NOTIFIED": "Rastreio enviado ao cliente",
+      "STATUSES": {
+        "pending": "Pendente",
+        "in_transit": "Em trânsito",
+        "delivered": "Entregue",
+        "returned": "Devolvido"
       }
     },
     "PAYMENT_METHODS": {
@@ -555,6 +713,18 @@
       "bank_transfer": "Transf. bancária",
       "voucher": "Vale-refeição",
       "other": "Outro"
+    },
+    "PAYMENT_DISCOUNTS": {
+      "DESCRIPTION": "Um preço diferente quando o cliente paga com algumas formas. Vale no carrinho assim que a forma de pagamento é escolhida.",
+      "EMPTY": "Nenhum desconto por forma de pagamento",
+      "ADD": "Adicionar desconto",
+      "KIND": "Desconto",
+      "PRICE": "Preço final da unidade (R$)",
+      "PERCENT": "Percentual (%)",
+      "KINDS": {
+        "percent": "Percentual de desconto",
+        "price": "Preço final"
+      }
     },
     "PAYMENT": {
       "TITLE": "Pagamento",

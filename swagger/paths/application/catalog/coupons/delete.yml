@@ -1,0 +1,22 @@
+tags:
+- Catalog
+operationId: delete-catalog-coupon
+summary: Delete a coupon
+security:
+- userApiKey: []
+description: Administrators only. Orders keep the code they were closed with.
+responses:
+  '200':
+    description: Success
+  '401':
+    description: Unauthorized
+    content:
+      application/json:
+        schema:
+          $ref: '#/components/schemas/bad_request_error'
+  '404':
+    description: Not found
+    content:
+      application/json:
+        schema:
+          $ref: '#/components/schemas/bad_request_error'

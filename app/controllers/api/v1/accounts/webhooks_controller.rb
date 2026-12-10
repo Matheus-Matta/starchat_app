@@ -1,10 +1,12 @@
 class Api::V1::Accounts::WebhooksController < Api::V1::Accounts::BaseController
   before_action :check_authorization
-  before_action :fetch_webhook, only: [:update, :destroy]
+  before_action :fetch_webhook, only: [:show, :update, :destroy]
 
   def index
     @webhooks = Current.account.webhooks
   end
+
+  def show; end
 
   def create
     @webhook = Current.account.webhooks.new(webhook_params)

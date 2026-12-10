@@ -21,6 +21,7 @@ import {
   SEARCH_DEBOUNCE_MS,
 } from '../constants';
 import { formatPrice } from '../helpers';
+import ServiceGroupsDialog from '../components/ServiceGroupsDialog.vue';
 
 const props = defineProps({
   kind: { type: String, required: true },
@@ -29,6 +30,7 @@ const props = defineProps({
 const { t } = useI18n();
 const router = useRouter();
 const { isAdmin } = useAdmin();
+const serviceGroupsDialogRef = ref(null);
 
 const products = ref([]);
 const totalCount = ref(0);
@@ -122,6 +124,14 @@ watch(
   >
     <template #actions>
       <Button
+        v-if="isAdmin && isServices"
+        icon="i-lucide-layers"
+        :label="t('CATALOG.SERVICE_GROUPS.TITLE')"
+        variant="faded"
+        size="sm"
+        @click="serviceGroupsDialogRef.open()"
+      />
+      <Button
         v-if="isAdmin"
         icon="i-lucide-plus"
         :label="
@@ -174,14 +184,34 @@ watch(
           </BaseTableCell>
           <BaseTableCell>{{ product.category?.path }}</BaseTableCell>
           <BaseTableCell>
-            {{ formatPrice(defaultVariant(product)?.price) }}
+            <div class="flex flex-col">
+              <span>
+                {{ formatPrice(defaultVariant(product)?.effective_price) }}
+              </span>
+              <span
+                v-if="defaultVariant(product)?.on_sale"
+                class="line-through text-label-small text-n-slate-10"
+              >
+                {{ formatPrice(defaultVariant(product).price) }}
+              </span>
+            </div>
           </BaseTableCell>
           <BaseTableCell v-if="!isServices">
-            {{
-              product.stock_quantity === null
-                ? t('CATALOG.COMMON.NOT_TRACKED')
-                : Number(product.stock_quantity)
-            }}
+            <div class="flex items-center gap-2">
+              <span>
+                {{
+                  product.stock_quantity === null
+                    ? t('CATALOG.COMMON.NOT_TRACKED')
+                    : Number(product.stock_quantity)
+                }}
+              </span>
+              <span
+                v-if="product.variants.some(variant => variant.low_stock)"
+                class="px-1.5 rounded-full text-label-small bg-n-amber-3 text-n-amber-11"
+              >
+                {{ t('CATALOG.PRODUCTS.LOW_STOCK') }}
+              </span>
+            </div>
           </BaseTableCell>
           <BaseTableCell>
             <CatalogStatusBadge :active="product.active" />
@@ -189,5 +219,8 @@ watch(
         </BaseTableRow>
       </template>
     </BaseTable>
+    <template #dialogs>
+      <ServiceGroupsDialog v-if="isServices" ref="serviceGroupsDialogRef" />
+    </template>
   </CatalogPageLayout>
 </template>

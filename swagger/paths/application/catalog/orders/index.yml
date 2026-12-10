@@ -20,7 +20,7 @@ parameters:
 - name: contact_id
   in: query
   required: false
-  schema: &id007
+  schema: &id009
     type: integer
   description: Only the orders of this contact
 - $ref: '#/components/parameters/page'
@@ -210,6 +210,11 @@ responses:
                           - delivered
                           - picked_up
                           - cancelled
+                          - shipment
+                          - shipment_pending
+                          - shipment_in_transit
+                          - shipment_delivered
+                          - shipment_returned
                         user_name:
                           type: string
                           nullable: true
@@ -295,13 +300,48 @@ responses:
                       url: *id002
                       amount: *id005
                       created_at: *id002
+                  coupon_code:
+                    type: string
+                    nullable: true
+                    description: Coupon applied when the order was closed
+                  shipments:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        id:
+                          type: integer
+                        status:
+                          type: string
+                          enum:
+                          - pending
+                          - in_transit
+                          - delivered
+                          - returned
+                        carrier: &id007
+                          type: string
+                          nullable: true
+                        tracking_code: *id007
+                        tracking_url:
+                          type: string
+                          nullable: true
+                          description: http(s) link to track the package
+                        shipped_at: &id008
+                          type: string
+                          format: date-time
+                          nullable: true
+                        delivered_at: *id008
+                        notes: *id007
+                        created_at:
+                          type: string
+                          format: date-time
             meta:
               type: object
               properties:
-                total_count: *id007
+                total_count: *id009
                 status_counts:
                   type: object
-                  additionalProperties: *id007
+                  additionalProperties: *id009
                   description: Orders per overall status, before the status filter
   '401':
     description: Unauthorized

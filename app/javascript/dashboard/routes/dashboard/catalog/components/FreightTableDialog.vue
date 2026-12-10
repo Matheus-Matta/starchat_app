@@ -34,6 +34,7 @@ const emptyForm = () => ({
   fixed_fee: 0,
   min_value: 0,
   max_distance_km: '',
+  reserve_value: '',
   position: 0,
   active: true,
   zip_ranges: [emptyRange()],
@@ -95,6 +96,7 @@ const save = async () => {
       max_distance_km: distance
         ? blankToNull(form.value.max_distance_km)
         : null,
+      reserve_value: distance ? blankToNull(form.value.reserve_value) : null,
       // A distance table charges by km, so its ranges go.
       zip_ranges_attributes: distance
         ? form.value.zip_ranges
@@ -128,6 +130,7 @@ defineExpose({
           origin_zip: formatZip(table.origin_zip),
           price_per_km: table.price_per_km ?? '',
           max_distance_km: table.max_distance_km ?? '',
+          reserve_value: table.reserve_value ?? '',
           zip_ranges: table.zip_ranges.length
             ? table.zip_ranges.map(range => ({
                 ...range,
@@ -206,6 +209,14 @@ defineExpose({
             step="0.1"
             :label="t('CATALOG.FREIGHT.FORM.MAX_DISTANCE')"
             :message="t('CATALOG.FREIGHT.FORM.MAX_DISTANCE_HINT')"
+          />
+          <Input
+            v-model="form.reserve_value"
+            type="number"
+            min="0"
+            step="0.01"
+            :label="t('CATALOG.FREIGHT.FORM.RESERVE_VALUE')"
+            :message="t('CATALOG.FREIGHT.FORM.RESERVE_VALUE_HINT')"
           />
         </div>
       </template>

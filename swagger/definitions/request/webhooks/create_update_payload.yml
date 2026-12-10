@@ -12,21 +12,28 @@ properties:
     items:
       type: string
       enum:
-        [
-          'conversation_created',
-          'conversation_status_changed',
-          'conversation_updated',
-          'message_created',
-          'message_updated',
-          'contact_created',
-          'contact_updated',
-          'webwidget_triggered',
-          'conversation_typing_on',
-          'conversation_typing_off',
-          'article_created',
-          'article_updated',
-          'article_deleted',
-        ]
+        - conversation_created
+        - conversation_status_changed
+        - conversation_updated
+        - message_created
+        - message_updated
+        - contact_created
+        - contact_updated
+        - webwidget_triggered
+        - inbox_created
+        - inbox_updated
+        - conversation_typing_on
+        - conversation_typing_off
+        - conversation_sla_breached
+        - article_created
+        - article_updated
+        - article_deleted
+        - catalog_product_created
+        - catalog_product_updated
+        - catalog_product_deleted
+        - catalog_order_created
+        - catalog_order_updated
+        - catalog_order_status_changed
     description: The events you want to subscribe to.
     example:
       - conversation_created

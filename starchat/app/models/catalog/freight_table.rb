@@ -19,6 +19,7 @@
 #  origin_zip      :string
 #  position        :integer          default(0), not null
 #  price_per_km    :decimal(14, 2)
+#  reserve_value   :decimal(14, 2)
 #  created_at      :datetime         not null
 #  updated_at      :datetime         not null
 #  account_id      :bigint           not null
@@ -43,7 +44,7 @@ class Catalog::FreightTable < ApplicationRecord
   validates :fixed_fee, :min_value, numericality: { greater_than_or_equal_to: 0 }
   validates :origin_zip, format: { with: Catalog::ZIP_FORMAT }, allow_blank: true
   validates :origin_zip, :price_per_km, presence: true, if: :distance?
-  validates :price_per_km, :max_distance_km, numericality: { greater_than_or_equal_to: 0 }, allow_nil: true
+  validates :price_per_km, :max_distance_km, :reserve_value, numericality: { greater_than_or_equal_to: 0 }, allow_nil: true
 
   before_validation { self.origin_zip = Catalog.normalize_zip(origin_zip) }
 

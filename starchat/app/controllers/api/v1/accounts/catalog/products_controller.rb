@@ -11,7 +11,7 @@ class Api::V1::Accounts::Catalog::ProductsController < Api::V1::Accounts::Catalo
                else
                  filtered_products.ordered
                end
-    @products = products.includes(:category, :brand, { variants: { image_attachment: :blob } }, { kit_components: :variant },
+    @products = products.includes(:category, :brand, :service_group, :payment_discounts, { variants: { image_attachment: :blob } }, { kit_components: :variant },
                                   images_attachments: :blob)
                         .page(params[:page] || 1).per(RESULTS_PER_PAGE)
   end
@@ -95,11 +95,12 @@ class Api::V1::Accounts::Catalog::ProductsController < Api::V1::Accounts::Catalo
 
   def product_params
     params.require(:product).permit(
-      :name, :reference, :product_type, :sale_method, :unit, :description, :track_stock, :active, :category_id, :brand_id,
+      :name, :reference, :product_type, :sale_method, :unit, :description, :track_stock, :active, :category_id, :brand_id, :service_group_id,
       metafields: {},
       variants_attributes: [:id, :sku, :name, :price, :promotional_price, :stock_quantity, :active, :is_default, :position, :_destroy,
-                            { options: {} }],
-      kit_components_attributes: [:id, :variant_id, :quantity, :_destroy]
+                            *Catalog::Variant::COMMERCE_ATTRIBUTES, { options: {} }],
+      kit_components_attributes: [:id, :variant_id, :quantity, :_destroy],
+      payment_discounts_attributes: [:id, :kind, :value, :_destroy, { payment_methods: [] }]
     )
   end
 end

@@ -6,6 +6,10 @@ json.options variant.options
 json.price variant.price
 json.promotional_price variant.promotional_price
 json.stock_quantity variant.stock_quantity
+json.extract! variant, *Catalog::Variant::COMMERCE_ATTRIBUTES
+json.on_sale variant.on_sale?
+json.effective_price variant.effective_price
+json.low_stock variant.low_stock?
 json.available_quantity variant.available_quantity
 json.active variant.active
 json.is_default variant.is_default

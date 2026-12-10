@@ -11,6 +11,8 @@ json.metafields product.metafields
 json.stock_quantity product.stock_quantity
 json.category product.category ? { id: product.category.id, name: product.category.name, path: product.category.path } : nil
 json.brand product.brand&.slice(:id, :name)
+json.service_group product.service_group&.slice(:id, :name)
+json.payment_discounts(product.payment_discounts.map { |discount| discount.slice(:id, :kind, :value, :payment_methods) })
 json.images product.images do |image|
   json.id image.id
   json.url rails_blob_url(image)

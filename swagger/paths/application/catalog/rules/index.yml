@@ -67,6 +67,10 @@ responses:
                       properties:
                         id: *id001
                         name: *id002
+                  automatic:
+                    type: boolean
+                    description: 'Suggestions of a service only: the service goes into the cart by itself with the product, at the rule price and the product
+                      quantity, one per service group'
   '401':
     description: Unauthorized
     content:

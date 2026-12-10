@@ -13,6 +13,7 @@ import Button from 'dashboard/components-next/button/Button.vue';
 import Input from 'dashboard/components-next/input/Input.vue';
 import CatalogCartDelivery from './CatalogCartDelivery.vue';
 import CatalogCartPayment from './CatalogCartPayment.vue';
+import CatalogCartCoupon from './CatalogCartCoupon.vue';
 import { SEARCH_DEBOUNCE_MS } from 'dashboard/routes/dashboard/catalog/constants';
 import { formatPrice } from 'dashboard/routes/dashboard/catalog/helpers';
 
@@ -228,6 +229,9 @@ watch(conversationId, fetchCart, { immediate: true });
                 class="self-start px-1.5 rounded-md text-label-small bg-n-alpha-2 text-n-slate-11"
               >
                 {{ t(`CATALOG.RULE_KINDS.${line.kind}`) }}
+                <template v-if="line.automatic">
+                  · {{ t('CATALOG.RULES.AUTOMATIC') }}
+                </template>
               </span>
               <div class="flex items-center justify-between gap-2">
                 <div
@@ -337,6 +341,7 @@ watch(conversationId, fetchCart, { immediate: true });
 
       <CatalogCartDelivery :conversation-id="conversationId" />
       <CatalogCartPayment :conversation-id="conversationId" />
+      <CatalogCartCoupon :conversation-id="conversationId" />
 
       <div class="flex flex-col gap-2 p-3 rounded-xl bg-n-alpha-1">
         <div class="flex items-center justify-between text-n-slate-11">
@@ -356,6 +361,28 @@ watch(conversationId, fetchCart, { immediate: true });
           </span>
           <span class="text-label-small">
             {{ formatPrice(cart.freight.value) }}
+          </span>
+        </div>
+        <div
+          v-if="Number(cart.coupon_discount)"
+          class="flex items-center justify-between text-n-teal-11"
+        >
+          <span class="text-label-small">
+            {{ t('CATALOG.CART.COUPON', { code: cart.coupon_code }) }}
+          </span>
+          <span class="text-label-small">
+            -{{ formatPrice(cart.coupon_discount) }}
+          </span>
+        </div>
+        <div
+          v-if="Number(cart.payment_discount)"
+          class="flex items-center justify-between text-n-teal-11"
+        >
+          <span class="text-label-small">
+            {{ t('CATALOG.CART.PAYMENT_DISCOUNT') }}
+          </span>
+          <span class="text-label-small">
+            -{{ formatPrice(cart.payment_discount) }}
           </span>
         </div>
         <div class="flex items-baseline justify-between text-n-slate-12">

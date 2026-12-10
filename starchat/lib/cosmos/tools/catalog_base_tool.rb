@@ -70,7 +70,7 @@ class Cosmos::Tools::CatalogBaseTool < Cosmos::Tools::BasePublicTool
   def variant_payload(variant)
     {
       variant_id: variant.id, sku: variant.sku, name: variant.name.presence, options: variant.options.presence,
-      price: variant.effective_price.to_s, regular_price: (variant.price.to_s if variant.promotional_price),
+      price: variant.effective_price.to_s, regular_price: (variant.price.to_s if variant.on_sale?),
       in_stock: in_stock?(variant)
     }.compact
   end

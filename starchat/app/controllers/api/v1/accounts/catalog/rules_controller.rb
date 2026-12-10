@@ -26,7 +26,7 @@ class Api::V1::Accounts::Catalog::RulesController < Api::V1::Accounts::Catalog::
   end
 
   def rule_params
-    params.require(:rule).permit(:kind, :scope, :suggested_product_id, :position, :price_min, :price_max, :price, :active,
+    params.require(:rule).permit(:kind, :scope, :suggested_product_id, :position, :price_min, :price_max, :price, :active, :automatic,
                                  category_ids: [], product_ids: [])
   end
 end

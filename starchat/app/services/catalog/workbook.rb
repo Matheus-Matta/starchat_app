@@ -13,7 +13,9 @@ module Catalog::Workbook
     'freight_ranges' => ['Faixas de frete', 'Freight ranges']
   }.freeze
   PRODUCT_COLUMNS = %w[reference name type sale_method unit description category brand track_stock active kit_components image_urls
-                       sku variant_name options price promotional_price stock_quantity variant_active].freeze
+                       sku variant_name options price promotional_price stock_quantity variant_active
+                       compare_at_price cost promotion_starts_at promotion_ends_at barcode weight length width height backorder
+                       min_stock].freeze
   COLUMNS = {
     'categories' => %w[path description position active],
     'brands' => %w[name active],

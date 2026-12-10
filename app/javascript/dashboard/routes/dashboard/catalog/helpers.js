@@ -1,3 +1,4 @@
+import { format } from 'date-fns';
 import { CATALOG_CURRENCY } from './constants';
 
 const priceFormatter = new Intl.NumberFormat(undefined, {
@@ -28,6 +29,12 @@ export const formatDateTime = (value, locale) =>
     dateStyle: 'short',
     timeStyle: 'short',
   });
+
+// datetime-local inputs work in the agent's time; the server keeps UTC.
+export const toDateTimeInput = value =>
+  value ? format(new Date(value), "yyyy-MM-dd'T'HH:mm") : '';
+export const fromDateTimeInput = value =>
+  value ? new Date(value).toISOString() : null;
 
 export const formatAddress = address =>
   [

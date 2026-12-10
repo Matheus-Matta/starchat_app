@@ -32,6 +32,7 @@ const emptyForm = () => ({
   price: '',
   position: 10,
   active: true,
+  automatic: false,
 });
 
 const form = ref(emptyForm());
@@ -127,6 +128,7 @@ const save = async () => {
       price: blankToNull(form.value.price),
       position: form.value.position,
       active: form.value.active,
+      automatic: form.value.kind === 'service' && form.value.automatic,
     },
   };
   try {
@@ -291,6 +293,18 @@ defineExpose({
           :message="t('CATALOG.RULES.FORM.POSITION_HINT')"
         />
       </div>
+      <label
+        v-if="form.kind === 'service'"
+        class="flex flex-col gap-1 text-body-main text-n-slate-12"
+      >
+        <span class="flex items-center gap-2">
+          <Switch v-model="form.automatic" />
+          {{ t('CATALOG.RULES.FORM.AUTOMATIC') }}
+        </span>
+        <span class="text-label-small text-n-slate-11">
+          {{ t('CATALOG.RULES.FORM.AUTOMATIC_HINT') }}
+        </span>
+      </label>
       <label class="flex items-center gap-2 text-body-main text-n-slate-12">
         <Switch v-model="form.active" />
         {{ t('CATALOG.RULES.FORM.ACTIVE') }}

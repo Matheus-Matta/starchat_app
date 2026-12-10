@@ -21,6 +21,7 @@
 #  change_for          :decimal(14, 2)
 #  checkout            :jsonb
 #  confirmed_at        :datetime
+#  coupon_code         :string
 #  customer_document   :string
 #  customer_name       :string
 #  customer_ordered_at :datetime
@@ -50,6 +51,7 @@
 #  cart_id             :bigint
 #  contact_id          :bigint
 #  conversation_id     :bigint
+#  coupon_id           :bigint
 #  created_by_id       :bigint
 #  inbox_id            :bigint
 #  seller_id           :bigint
@@ -60,6 +62,7 @@
 #  index_catalog_orders_on_account_id_and_number           (account_id,number) UNIQUE
 #  index_catalog_orders_on_contact_id                      (contact_id)
 #  index_catalog_orders_on_conversation_id                 (conversation_id)
+#  index_catalog_orders_on_coupon_id                       (coupon_id)
 #
 class Catalog::Order < ApplicationRecord
   self.table_name = 'catalog_orders'
@@ -75,10 +78,12 @@ class Catalog::Order < ApplicationRecord
   belongs_to :contact, optional: true
   belongs_to :inbox, optional: true
   belongs_to :cart, class_name: 'Catalog::Cart', optional: true, inverse_of: :order
+  belongs_to :coupon, class_name: 'Catalog::Coupon', optional: true, inverse_of: :orders
   belongs_to :created_by, class_name: 'User', optional: true
   belongs_to :seller, class_name: 'User', optional: true
   has_many :items, -> { order(:position, :id) }, class_name: 'Catalog::OrderItem', dependent: :destroy, inverse_of: :order
   has_many :payments, -> { order(:paid_at, :id) }, class_name: 'Catalog::OrderPayment', dependent: :destroy, inverse_of: :order
+  has_many :shipments, -> { order(:id) }, class_name: 'Catalog::OrderShipment', dependent: :delete_all, inverse_of: :order
   # Documents of the sale: receipts, invoices, signed delivery notes.
   has_many_attached :attachments
 
@@ -93,6 +98,8 @@ class Catalog::Order < ApplicationRecord
   before_validation :derive_statuses
   # A link for an amount the order no longer owes could still be paid on top of the balance.
   after_update_commit :close_stale_checkout, if: -> { (saved_change_to_total? || saved_change_to_paid_amount? || saved_change_to_status?) }
+  after_create_commit { Rails.configuration.dispatcher.dispatch(Events::Types::CATALOG_ORDER_CREATED, Time.zone.now, order: self) }
+  after_update_commit :dispatch_update_events
 
   scope :newest_first, -> { order(number: :desc) }
 
@@ -123,7 +130,47 @@ class Catalog::Order < ApplicationRecord
                                   content: content, content_attributes: { catalog_generated: true })
   end
 
+  def message_tracking(shipment, sender:)
+    return unless conversation
+
+    content = I18n.with_locale(account.locale) do
+      [I18n.t('catalog.order.tracking_message', number: number, carrier: shipment.carrier.presence || I18n.t('catalog.order.no_carrier')),
+       (I18n.t('catalog.order.tracking_code', code: shipment.tracking_code) if shipment.tracking_code.present?),
+       shipment.tracking_url.presence].compact.join("\n")
+    end
+    conversation.messages.create!(message_type: :outgoing, account_id: account_id, inbox_id: conversation.inbox_id, sender: sender,
+                                  content: content, content_attributes: { catalog_generated: true })
+  end
+
+  def webhook_data
+    slice(:id, :account_id, :number, :source, :status, :payment_status, :fulfillment_status, :overall_status, :customer_name,
+          :customer_document, :delivery_address, :billing_address, :freight, :subtotal, :discount, :coupon_code, :freight_value,
+          :total, :paid_amount, :payment_method, :pay_on_delivery, :change_for, :notes, :cancel_reason, :customer_ordered_at,
+          :confirmed_at, :ready_at, :shipped_at, :delivered_at, :cancelled_at, :created_at, :updated_at).merge(
+            balance_due: balance_due,
+            conversation_id: conversation&.display_id,
+            inbox_id: inbox_id,
+            contact: contact&.slice(:id, :name, :email, :phone_number),
+            seller: seller&.slice(:id, :name, :email),
+            items: items.map { |item| item.slice(:id, :variant_id, :parent_item_id, :kind, :sku, :name, :unit, :quantity, :unit_price, :total) },
+            payments: payments.map { |payment| payment.slice(:id, :payment_method, :amount, :tendered_amount, :change_amount, :reference, :paid_at) },
+            shipments: shipments.map do |shipment|
+              shipment.slice(:id, :status, :carrier, :tracking_code, :tracking_url, :shipped_at, :delivered_at, :notes)
+            end
+          )
+  end
+
   private
+
+  # A shipment change touches the order, so it also sends an update, with no changed columns.
+  def dispatch_update_events
+    changed_attributes = previous_changes.except('updated_at', 'history')
+    Rails.configuration.dispatcher.dispatch(Events::Types::CATALOG_ORDER_UPDATED, Time.zone.now, order: self, changed_attributes: changed_attributes)
+    return unless saved_change_to_overall_status?
+
+    Rails.configuration.dispatcher.dispatch(Events::Types::CATALOG_ORDER_STATUS_CHANGED, Time.zone.now,
+                                            order: self, changed_attributes: changed_attributes.slice('overall_status'))
+  end
 
   def close_stale_checkout
     mp_order_id = checkout&.dig('mp_order_id')

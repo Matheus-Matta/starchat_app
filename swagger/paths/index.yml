@@ -609,6 +609,8 @@
   parameters:
     - $ref: '#/components/parameters/account_id'
     - $ref: '#/components/parameters/webhook_id'
+  get:
+    $ref: ./application/webhooks/show.yml
   patch:
     $ref: ./application/webhooks/update.yml
   delete:
@@ -940,6 +942,46 @@
     $ref: ./application/catalog/brands/update.yml
   delete:
     $ref: ./application/catalog/brands/delete.yml
+/api/v1/accounts/{account_id}/catalog/coupons:
+  parameters:
+    - $ref: '#/components/parameters/account_id'
+  get:
+    $ref: ./application/catalog/coupons/index.yml
+  post:
+    $ref: ./application/catalog/coupons/create.yml
+/api/v1/accounts/{account_id}/catalog/coupons/{id}:
+  parameters:
+    - $ref: '#/components/parameters/account_id'
+    - name: id
+      in: path
+      required: true
+      schema:
+        type: number
+      description: ID of the coupon
+  patch:
+    $ref: ./application/catalog/coupons/update.yml
+  delete:
+    $ref: ./application/catalog/coupons/delete.yml
+/api/v1/accounts/{account_id}/catalog/service_groups:
+  parameters:
+    - $ref: '#/components/parameters/account_id'
+  get:
+    $ref: ./application/catalog/service_groups/index.yml
+  post:
+    $ref: ./application/catalog/service_groups/create.yml
+/api/v1/accounts/{account_id}/catalog/service_groups/{id}:
+  parameters:
+    - $ref: '#/components/parameters/account_id'
+    - name: id
+      in: path
+      required: true
+      schema:
+        type: number
+      description: ID of the service group
+  patch:
+    $ref: ./application/catalog/service_groups/update.yml
+  delete:
+    $ref: ./application/catalog/service_groups/delete.yml
 /api/v1/accounts/{account_id}/catalog/rules:
   parameters:
     - $ref: '#/components/parameters/account_id'
@@ -1062,6 +1104,14 @@
     - $ref: '#/components/parameters/conversation_id'
   get:
     $ref: ./application/catalog/carts/conversation.yml
+/api/v1/accounts/{account_id}/conversations/{conversation_id}/catalog_cart/coupon:
+  parameters:
+    - $ref: '#/components/parameters/account_id'
+    - $ref: '#/components/parameters/conversation_id'
+  post:
+    $ref: ./application/catalog/carts/apply_coupon.yml
+  delete:
+    $ref: ./application/catalog/carts/remove_coupon.yml
 
 # Catalog orders
 /api/v1/accounts/{account_id}/catalog/payment_options:
@@ -1204,6 +1254,53 @@
       description: ID of the order
   post:
     $ref: ./application/catalog/orders/cancel.yml
+/api/v1/accounts/{account_id}/catalog/orders/{id}/shipments:
+  parameters:
+    - $ref: '#/components/parameters/account_id'
+    - name: id
+      in: path
+      required: true
+      schema:
+        type: number
+      description: ID of the order
+  post:
+    $ref: ./application/catalog/orders/add_shipment.yml
+/api/v1/accounts/{account_id}/catalog/orders/{id}/shipments/{shipment_id}:
+  parameters:
+    - $ref: '#/components/parameters/account_id'
+    - name: id
+      in: path
+      required: true
+      schema:
+        type: number
+      description: ID of the order
+    - name: shipment_id
+      in: path
+      required: true
+      schema:
+        type: number
+      description: ID of the shipment
+  patch:
+    $ref: ./application/catalog/orders/update_shipment.yml
+  delete:
+    $ref: ./application/catalog/orders/remove_shipment.yml
+/api/v1/accounts/{account_id}/catalog/orders/{id}/shipments/{shipment_id}/notify:
+  parameters:
+    - $ref: '#/components/parameters/account_id'
+    - name: id
+      in: path
+      required: true
+      schema:
+        type: number
+      description: ID of the order
+    - name: shipment_id
+      in: path
+      required: true
+      schema:
+        type: number
+      description: ID of the shipment
+  post:
+    $ref: ./application/catalog/orders/notify_shipment.yml
 /api/v1/accounts/{account_id}/conversations/{conversation_id}/catalog_cart/create_order:
   parameters:
     - $ref: '#/components/parameters/account_id'

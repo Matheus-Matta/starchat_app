@@ -89,8 +89,10 @@ Rails.application.routes.draw do
             end
             resources :categories, only: [:index, :create, :update, :destroy]
             resources :brands, only: [:index, :create, :update, :destroy]
+            resources :service_groups, only: [:index, :create, :update, :destroy]
             resources :rules, only: [:index, :create, :update, :destroy]
             resources :imports, only: [:index, :create]
+            resources :coupons, only: [:index, :create, :update, :destroy]
             resources :freight_tables, only: [:index, :create, :update, :destroy] do
               get :quote, on: :collection
             end
@@ -109,6 +111,10 @@ Rails.application.routes.draw do
                 delete 'payments/:payment_id', action: :remove_payment, as: :payment
                 post :attachments, action: :add_attachment
                 delete 'attachments/:attachment_id', action: :remove_attachment, as: :attachment
+                post :shipments, action: :add_shipment
+                patch 'shipments/:shipment_id', action: :update_shipment, as: :shipment
+                delete 'shipments/:shipment_id', action: :remove_shipment
+                post 'shipments/:shipment_id/notify', action: :notify_shipment, as: :notify_shipment
                 post :cancel
               end
             end
@@ -282,6 +288,8 @@ Rails.application.routes.draw do
                 post :send_products
                 post :choose_freight
                 post :choose_payment
+                post :coupon, action: :apply_coupon
+                delete :coupon, action: :remove_coupon
                 post :refresh_freight
                 post :create_order
                 post :close
@@ -525,7 +533,7 @@ Rails.application.routes.draw do
             post 'manual/:inbox_id/setup_webhook', to: 'manual_setup#setup_webhook'
           end
 
-          resources :webhooks, only: [:index, :create, :update, :destroy]
+          resources :webhooks, only: [:index, :show, :create, :update, :destroy]
           namespace :integrations do
             resources :apps, only: [:index, :show]
             resources :hooks, only: [:show, :create, :update, :destroy] do

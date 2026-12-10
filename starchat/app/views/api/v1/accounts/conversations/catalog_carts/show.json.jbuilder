@@ -14,6 +14,11 @@ if @cart
   json.payment_method @cart.payment_method
   json.pay_on_delivery @cart.pay_on_delivery
   json.change_for @cart.change_for
+  json.coupon_code @cart.coupon&.code
+  json.coupon_discount @cart.coupon_discount
+  json.coupon_error @cart.coupon_error
+  json.payment_discount @cart.payment_discount
+  json.discount @cart.discount
   json.items @cart.items.includes(variant: [{ image_attachment: :blob }, { product: { images_attachments: :blob } }]) do |item|
     image = item.variant&.display_image
     json.id item.id
@@ -27,6 +32,7 @@ if @cart
     json.unit_price item.unit_price
     json.total item.total
     json.added_by item.added_by
+    json.automatic item.automatic
   end
   json.suggestions @suggestions do |suggestion|
     image = suggestion[:variant].display_image

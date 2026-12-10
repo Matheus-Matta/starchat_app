@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2026_11_25_100456) do
+ActiveRecord::Schema[8.0].define(version: 2026_12_09_214840) do
   # These extensions should be enabled to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "pg_stat_statements"
@@ -457,6 +457,7 @@ ActiveRecord::Schema[8.0].define(version: 2026_11_25_100456) do
     t.string "added_by", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.boolean "automatic", default: false, null: false
     t.index ["cart_id"], name: "index_catalog_cart_items_on_cart_id"
     t.index ["parent_item_id"], name: "index_catalog_cart_items_on_parent_item_id"
     t.index ["variant_id"], name: "index_catalog_cart_items_on_variant_id"
@@ -483,9 +484,11 @@ ActiveRecord::Schema[8.0].define(version: 2026_11_25_100456) do
     t.boolean "pay_on_delivery", default: false, null: false
     t.decimal "change_for", precision: 14, scale: 2
     t.string "checkout_step"
+    t.bigint "coupon_id"
     t.index ["account_id"], name: "index_catalog_carts_on_account_id"
     t.index ["contact_id"], name: "index_catalog_carts_on_contact_id"
     t.index ["conversation_id"], name: "index_catalog_carts_one_open_per_conversation", unique: true, where: "((status)::text = 'open'::text)"
+    t.index ["coupon_id"], name: "index_catalog_carts_on_coupon_id"
     t.index ["inbox_id"], name: "index_catalog_carts_on_inbox_id"
   end
 
@@ -500,6 +503,55 @@ ActiveRecord::Schema[8.0].define(version: 2026_11_25_100456) do
     t.datetime "updated_at", null: false
     t.index "account_id, COALESCE(parent_id, (0)::bigint), lower((name)::text)", name: "index_catalog_categories_uniqueness", unique: true
     t.index ["parent_id"], name: "index_catalog_categories_on_parent_id"
+  end
+
+  create_table "catalog_coupon_categories", force: :cascade do |t|
+    t.bigint "coupon_id", null: false
+    t.bigint "category_id", null: false
+    t.boolean "excluded", default: false, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["category_id"], name: "index_catalog_coupon_categories_on_category_id"
+    t.index ["coupon_id", "category_id"], name: "index_catalog_coupon_categories_on_coupon_id_and_category_id", unique: true
+  end
+
+  create_table "catalog_coupon_products", force: :cascade do |t|
+    t.bigint "coupon_id", null: false
+    t.bigint "product_id", null: false
+    t.boolean "excluded", default: false, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["coupon_id", "product_id"], name: "index_catalog_coupon_products_on_coupon_id_and_product_id", unique: true
+    t.index ["product_id"], name: "index_catalog_coupon_products_on_product_id"
+  end
+
+  create_table "catalog_coupons", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.string "code", null: false
+    t.string "name", null: false
+    t.text "description"
+    t.string "discount_type", default: "percentage", null: false
+    t.decimal "value", precision: 14, scale: 2, default: "0.0", null: false
+    t.boolean "active", default: true, null: false
+    t.datetime "starts_at"
+    t.datetime "ends_at"
+    t.jsonb "weekdays", default: [], null: false
+    t.string "start_time"
+    t.string "end_time"
+    t.integer "usage_limit"
+    t.integer "usage_limit_per_customer"
+    t.decimal "min_subtotal", precision: 14, scale: 2
+    t.decimal "max_subtotal", precision: 14, scale: 2
+    t.decimal "min_quantity", precision: 14, scale: 3
+    t.decimal "max_quantity", precision: 14, scale: 3
+    t.decimal "min_item_price", precision: 14, scale: 2
+    t.decimal "max_item_price", precision: 14, scale: 2
+    t.string "product_scope", default: "all", null: false
+    t.boolean "first_order_only", default: false, null: false
+    t.boolean "exclude_promotional", default: false, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id", "code"], name: "index_catalog_coupons_on_account_id_and_code", unique: true
   end
 
   create_table "catalog_customer_addresses", force: :cascade do |t|
@@ -549,6 +601,7 @@ ActiveRecord::Schema[8.0].define(version: 2026_11_25_100456) do
     t.boolean "active", default: true, null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.decimal "reserve_value", precision: 14, scale: 2
     t.index "account_id, lower((name)::text)", name: "index_catalog_freight_tables_uniqueness", unique: true
   end
 
@@ -608,6 +661,20 @@ ActiveRecord::Schema[8.0].define(version: 2026_11_25_100456) do
     t.index ["order_id"], name: "index_catalog_order_payments_on_order_id"
   end
 
+  create_table "catalog_order_shipments", force: :cascade do |t|
+    t.bigint "order_id", null: false
+    t.string "status", default: "pending", null: false
+    t.string "carrier"
+    t.string "tracking_code"
+    t.string "tracking_url"
+    t.datetime "shipped_at"
+    t.datetime "delivered_at"
+    t.text "notes"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["order_id"], name: "index_catalog_order_shipments_on_order_id"
+  end
+
   create_table "catalog_orders", force: :cascade do |t|
     t.bigint "account_id", null: false
     t.integer "number", null: false
@@ -647,10 +714,24 @@ ActiveRecord::Schema[8.0].define(version: 2026_11_25_100456) do
     t.boolean "pay_on_delivery", default: false, null: false
     t.decimal "change_for", precision: 14, scale: 2
     t.jsonb "checkout"
+    t.bigint "coupon_id"
+    t.string "coupon_code"
     t.index ["account_id", "number"], name: "index_catalog_orders_on_account_id_and_number", unique: true
     t.index ["account_id", "overall_status", "created_at"], name: "idx_on_account_id_overall_status_created_at_598c500427"
     t.index ["contact_id"], name: "index_catalog_orders_on_contact_id"
     t.index ["conversation_id"], name: "index_catalog_orders_on_conversation_id"
+    t.index ["coupon_id"], name: "index_catalog_orders_on_coupon_id"
+  end
+
+  create_table "catalog_payment_discounts", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "product_id", null: false
+    t.jsonb "payment_methods", default: [], null: false
+    t.string "kind", default: "percent", null: false
+    t.decimal "value", precision: 14, scale: 2, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["product_id"], name: "index_catalog_payment_discounts_on_product_id"
   end
 
   create_table "catalog_products", force: :cascade do |t|
@@ -669,12 +750,14 @@ ActiveRecord::Schema[8.0].define(version: 2026_11_25_100456) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.vector "embedding", limit: 1536
+    t.bigint "service_group_id"
     t.index ["account_id", "active", "product_type"], name: "idx_on_account_id_active_product_type_317b764cfb"
     t.index ["account_id", "reference"], name: "index_catalog_products_on_account_id_and_reference", unique: true, where: "(reference IS NOT NULL)"
     t.index ["brand_id"], name: "index_catalog_products_on_brand_id"
     t.index ["category_id"], name: "index_catalog_products_on_category_id"
     t.index ["embedding"], name: "index_catalog_products_on_embedding", opclass: :vector_cosine_ops, using: :ivfflat
     t.index ["name"], name: "index_catalog_products_on_name", opclass: :gin_trgm_ops, using: :gin
+    t.index ["service_group_id"], name: "index_catalog_products_on_service_group_id"
   end
 
   create_table "catalog_rule_categories", force: :cascade do |t|
@@ -707,8 +790,18 @@ ActiveRecord::Schema[8.0].define(version: 2026_11_25_100456) do
     t.boolean "active", default: true, null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.boolean "automatic", default: false, null: false
     t.index ["account_id"], name: "index_catalog_rules_on_account_id"
     t.index ["suggested_product_id"], name: "index_catalog_rules_on_suggested_product_id"
+  end
+
+  create_table "catalog_service_groups", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.string "name", null: false
+    t.integer "position", default: 0, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index "account_id, lower((name)::text)", name: "index_catalog_service_groups_uniqueness", unique: true
   end
 
   create_table "catalog_variants", force: :cascade do |t|
@@ -725,6 +818,18 @@ ActiveRecord::Schema[8.0].define(version: 2026_11_25_100456) do
     t.boolean "active", default: true, null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.decimal "compare_at_price", precision: 14, scale: 2
+    t.decimal "cost", precision: 14, scale: 2
+    t.datetime "promotion_starts_at"
+    t.datetime "promotion_ends_at"
+    t.string "barcode"
+    t.decimal "weight", precision: 14, scale: 3
+    t.decimal "length", precision: 10, scale: 2
+    t.decimal "width", precision: 10, scale: 2
+    t.decimal "height", precision: 10, scale: 2
+    t.boolean "backorder", default: false, null: false
+    t.decimal "min_stock", precision: 14, scale: 3
+    t.index ["account_id", "barcode"], name: "index_catalog_variants_on_account_id_and_barcode", unique: true, where: "(barcode IS NOT NULL)"
     t.index ["account_id", "sku"], name: "index_catalog_variants_on_account_id_and_sku", unique: true
     t.index ["product_id"], name: "index_catalog_variants_on_product_id"
     t.index ["product_id"], name: "index_catalog_variants_one_default", unique: true, where: "is_default"
@@ -1361,7 +1466,7 @@ ActiveRecord::Schema[8.0].define(version: 2026_11_25_100456) do
     t.index ["copilot_tool_call_id"], name: "index_copilot_runs_on_copilot_tool_call_id", unique: true
     t.index ["source_run_id"], name: "index_copilot_runs_on_source_run_id"
     t.index ["status"], name: "index_copilot_runs_awaiting_approval", where: "((status)::text = 'awaiting_approval'::text)"
-    t.index ["status"], name: "index_copilot_runs_claimable", where: "((status)::text = ANY ((ARRAY['queued'::character varying, 'running'::character varying])::text[]))"
+    t.index ["status"], name: "index_copilot_runs_claimable", where: "((status)::text = ANY (ARRAY[('queued'::character varying)::text, ('running'::character varying)::text]))"
     t.index ["user_id"], name: "index_copilot_runs_on_user_id"
   end
 

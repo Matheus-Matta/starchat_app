@@ -39,6 +39,10 @@ class Webhook < ApplicationRecord
     inbox.present? && inbox.account_id == account_id
   end
 
+  def allowed_webhook_events
+    ALLOWED_WEBHOOK_EVENTS
+  end
+
   private
 
   def inbox_must_belong_to_account
@@ -51,9 +55,10 @@ class Webhook < ApplicationRecord
   def validate_webhook_subscriptions
     invalid_subscriptions = !subscriptions.instance_of?(Array) ||
                             subscriptions.blank? ||
-                            (subscriptions.uniq - ALLOWED_WEBHOOK_EVENTS).length.positive?
+                            (subscriptions.uniq - allowed_webhook_events).length.positive?
     errors.add(:subscriptions, I18n.t('errors.webhook.invalid')) if invalid_subscriptions
   end
 end
 
 Webhook.include_mod_with('Audit::Webhook')
+Webhook.prepend_mod_with('Webhook')

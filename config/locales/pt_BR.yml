@@ -136,9 +136,13 @@ pt_BR:
       road_km: '%{km} km por estrada'
       estimated_km: '%{km} km estimados (linha reta × 1,3; rota indisponível)'
       zip_not_found: 'Não foi possível localizar o CEP %{zip}'
+      reserve_value: 'Valor de reserva: o CEP não foi localizado'
     order:
       created_message: 'Recebemos seu pedido #%{number}! Total: %{total}. Obrigado pela compra.'
       paid_message: 'O pagamento do pedido #%{number} foi concluído: %{total} recebido. Obrigado!'
+      tracking_message: 'Seu pedido #%{number} está a caminho com %{carrier}.'
+      tracking_code: 'Código de rastreio: %{code}'
+      no_carrier: 'nossa entrega'
       activity:
         created: 'Pedido #%{number} criado, total %{total}'
     flow:
@@ -198,6 +202,8 @@ pt_BR:
       summary_freight_option:
         one: '◦ %{name}, 1 dia útil: %{total}'
         other: '◦ %{name}, %{count} dias úteis: %{total}'
+      summary_discount: 'Cupom %{code}: -%{total}'
+      summary_payment_discount: 'Desconto na forma de pagamento: -%{total}'
       summary_total: 'Total: %{total}'
       summary_payment: 'Pagamento: %{method}'
       summary_payment_on_delivery: 'Pagamento na entrega: %{method}'
@@ -228,6 +234,19 @@ pt_BR:
         unavailable: '%{name} não está disponível para venda'
         not_enough_stock: 'Há apenas %{available} unidades de %{name} em estoque'
         freight_unavailable: 'Esta opção de frete não está disponível para o endereço'
+        coupon_not_found: 'Nenhum cupom com este código'
+        coupon_inactive: 'Este cupom está pausado'
+        coupon_not_started: 'Este cupom começa em %{date}'
+        coupon_expired: 'Este cupom expirou'
+        coupon_off_schedule: 'Este cupom não vale neste dia ou horário'
+        coupon_usage_limit: 'Este cupom atingiu o limite de usos'
+        coupon_customer_limit: 'Este cliente já usou este cupom o máximo de vezes permitido'
+        coupon_first_order_only: 'Este cupom é só para o primeiro pedido do cliente'
+        coupon_min_subtotal: 'Este cupom precisa de um carrinho de pelo menos %{value}'
+        coupon_max_subtotal: 'Este cupom vale para carrinhos de até %{value}'
+        coupon_min_quantity: 'Este cupom precisa de pelo menos %{value} unidades no carrinho'
+        coupon_max_quantity: 'Este cupom vale para até %{value} unidades no carrinho'
+        coupon_no_eligible_items: 'Nenhum item do carrinho vale para este cupom'
         item_missing: 'O item não está mais no carrinho'
       order:
         empty_cart: 'Adicione itens ao carrinho antes de criar o pedido'

@@ -13,7 +13,7 @@ class Api::V1::Accounts::Catalog::OrdersController < Api::V1::Accounts::Catalog:
     orders = search(orders) if params[:q].present?
     @status_counts = orders.group(:overall_status).count
     orders = orders.where(overall_status: params[:status]) if params[:status].present?
-    @orders = orders.includes(:items, :seller, :conversation, { payments: [:created_by, { receipt_attachment: :blob }] },
+    @orders = orders.includes(:items, :seller, :conversation, :shipments, { payments: [:created_by, { receipt_attachment: :blob }] },
                               attachments_attachments: :blob).newest_first.page(params[:page] || 1).per(RESULTS_PER_PAGE)
   end
 
@@ -67,7 +67,32 @@ class Api::V1::Accounts::Catalog::OrdersController < Api::V1::Accounts::Catalog:
     render :show
   end
 
+  def add_shipment
+    order_service.add_shipment(shipment_params)
+    render :show
+  end
+
+  def update_shipment
+    order_service.update_shipment(@order.shipments.find(params[:shipment_id]), shipment_params)
+    render :show
+  end
+
+  def remove_shipment
+    @order.shipments.find(params[:shipment_id]).destroy!
+    render :show
+  end
+
+  # Sends the customer the carrier, code and link of the package in the order's conversation.
+  def notify_shipment
+    @order.message_tracking(@order.shipments.find(params[:shipment_id]), sender: Current.user)
+    render :show
+  end
+
   private
+
+  def shipment_params
+    params.require(:shipment).permit(:status, :carrier, :tracking_code, :tracking_url, :shipped_at, :delivered_at, :notes)
+  end
 
   def visible_orders
     orders = Current.account.catalog_orders

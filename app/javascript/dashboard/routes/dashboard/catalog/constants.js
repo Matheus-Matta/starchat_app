@@ -24,6 +24,35 @@ export const UNITS = [
 export const RULE_KINDS = ['service', 'essential', 'addon'];
 export const RULE_SCOPES = ['category', 'product'];
 export const FREIGHT_KINDS = ['zip_range', 'distance'];
+// Variant details beyond price and stock; empty inputs go to the server as null.
+export const VARIANT_DETAIL_NUMBERS = [
+  'compare_at_price',
+  'cost',
+  'weight',
+  'length',
+  'width',
+  'height',
+  'min_stock',
+];
+export const VARIANT_DETAIL_DATES = [
+  'promotion_starts_at',
+  'promotion_ends_at',
+];
+export const PAYMENT_DISCOUNT_KINDS = ['percent', 'price'];
+export const SHIPMENT_STATUSES = [
+  'pending',
+  'in_transit',
+  'delivered',
+  'returned',
+];
+export const COUPON_DISCOUNT_TYPES = [
+  'percentage',
+  'fixed_amount',
+  'free_shipping',
+];
+export const COUPON_PRODUCT_SCOPES = ['all', 'products', 'categories'];
+// Day numbers as the server keeps them: 0 is Sunday.
+export const WEEKDAYS = [0, 1, 2, 3, 4, 5, 6];
 
 // Replaced by each variant SKU in the Meta catalog product URL.
 export const SKU_PLACEHOLDER = '{sku}';

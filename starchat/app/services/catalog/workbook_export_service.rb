@@ -18,7 +18,9 @@ class Catalog::WorkbookExportService
 
   # Every cell is text, so Excel keeps a CEP's leading zero and a SKU as typed.
   def cell(value)
-    value.is_a?(BigDecimal) ? value.to_s('F') : value
+    return value.to_s('F') if value.is_a?(BigDecimal)
+
+    value.respond_to?(:iso8601) ? value.iso8601 : value
   end
 
   def header_style(package)
@@ -60,7 +62,8 @@ class Catalog::WorkbookExportService
     {
       'sku' => variant.sku, 'variant_name' => variant.name, 'price' => variant.price, 'promotional_price' => variant.promotional_price,
       'options' => variant.options.map { |key, value| "#{key}=#{value}" }.join(Catalog::Workbook::LIST_SEPARATOR).presence,
-      'stock_quantity' => variant.stock_quantity, 'variant_active' => variant.active
+      'stock_quantity' => variant.stock_quantity, 'variant_active' => variant.active,
+      **variant.slice(*Catalog::Variant::COMMERCE_ATTRIBUTES)
     }
   end
 

@@ -1,0 +1,22 @@
+tags:
+- Catalog
+operationId: delete-catalog-service-group
+summary: Delete a service group
+security:
+- userApiKey: []
+description: Administrators only. Its services stay, without a group.
+responses:
+  '200':
+    description: Success
+  '401':
+    description: Unauthorized
+    content:
+      application/json:
+        schema:
+          $ref: '#/components/schemas/bad_request_error'
+  '404':
+    description: Not found
+    content:
+      application/json:
+        schema:
+          $ref: '#/components/schemas/bad_request_error'

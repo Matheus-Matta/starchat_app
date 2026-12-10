@@ -42,6 +42,10 @@ requestBody:
                     lead_days: *id003
                     label: *id001
                     _destroy: *id004
+              reserve_value:
+                type: string
+                description: Charged when the distance cannot be calculated because the geolocation service is down
+                nullable: true
 responses:
   '200':
     description: Success
@@ -88,6 +92,10 @@ responses:
                   label:
                     type: string
                     nullable: true
+            reserve_value:
+              type: string
+              description: Charged when the distance cannot be calculated because the geolocation service is down
+              nullable: true
   '401':
     description: Unauthorized
     content:

@@ -53,6 +53,25 @@ class CatalogOrders extends ApiClient {
     return axios.post(`${this.url}/${id}/payment_link`, { option });
   }
 
+  addShipment(id, shipment) {
+    return axios.post(`${this.url}/${id}/shipments`, { shipment });
+  }
+
+  updateShipment(id, shipmentId, shipment) {
+    return axios.patch(`${this.url}/${id}/shipments/${shipmentId}`, {
+      shipment,
+    });
+  }
+
+  removeShipment(id, shipmentId) {
+    return axios.delete(`${this.url}/${id}/shipments/${shipmentId}`);
+  }
+
+  // Sends the customer the carrier, code and link in the order's conversation.
+  notifyShipment(id, shipmentId) {
+    return axios.post(`${this.url}/${id}/shipments/${shipmentId}/notify`);
+  }
+
   cancel(id, reason) {
     return axios.post(`${this.url}/${id}/cancel`, { reason });
   }

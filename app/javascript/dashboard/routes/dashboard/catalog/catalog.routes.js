@@ -10,6 +10,7 @@ import ImportsIndex from './pages/ImportsIndex.vue';
 import WhatsappIndex from './pages/WhatsappIndex.vue';
 import PaymentsIndex from './pages/PaymentsIndex.vue';
 import FreightTablesIndex from './pages/FreightTablesIndex.vue';
+import CouponsIndex from './pages/CouponsIndex.vue';
 import OrdersIndex from './pages/OrdersIndex.vue';
 import OrderShow from './pages/OrderShow.vue';
 
@@ -94,6 +95,12 @@ export const routes = [
     path: catalogURL('freight'),
     name: 'catalog_freight_index',
     component: FreightTablesIndex,
+    meta: manageMeta,
+  },
+  {
+    path: catalogURL('coupons'),
+    name: 'catalog_coupons_index',
+    component: CouponsIndex,
     meta: manageMeta,
   },
   {

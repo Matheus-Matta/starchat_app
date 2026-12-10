@@ -61,6 +61,10 @@ responses:
                         label:
                           type: string
                           nullable: true
+                  reserve_value:
+                    type: string
+                    description: Charged when the distance cannot be calculated because the geolocation service is down
+                    nullable: true
   '401':
     description: Unauthorized
     content:

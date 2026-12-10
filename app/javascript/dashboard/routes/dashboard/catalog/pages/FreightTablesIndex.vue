@@ -58,6 +58,11 @@ const charges = table => {
           price: formatPrice(table.min_value),
         })
       : null,
+    table.reserve_value
+      ? t('CATALOG.FREIGHT.CHARGES.RESERVE', {
+          price: formatPrice(table.reserve_value),
+        })
+      : null,
     table.max_distance_km
       ? t('CATALOG.FREIGHT.CHARGES.MAX', {
           km: Number(table.max_distance_km).toLocaleString(

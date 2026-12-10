@@ -25,6 +25,12 @@ const SUPPORTED_WEBHOOK_EVENTS = [
   'article_created',
   'article_updated',
   'article_deleted',
+  'catalog_product_created',
+  'catalog_product_updated',
+  'catalog_product_deleted',
+  'catalog_order_created',
+  'catalog_order_updated',
+  'catalog_order_status_changed',
 ];
 
 export default {

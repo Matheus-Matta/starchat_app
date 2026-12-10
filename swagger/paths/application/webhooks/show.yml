@@ -1,0 +1,21 @@
+tags:
+  - Webhooks
+operationId: get-a-webhook
+summary: Get a webhook
+security:
+  - userBearerAuth: []
+  - userApiKey: []
+description: Get a webhook of the account, with its secret. Administrators only.
+responses:
+  '200':
+    description: Success
+    content:
+      application/json:
+        schema:
+          $ref: '#/components/schemas/webhook'
+  '401':
+    description: Unauthorized
+    content:
+      application/json:
+        schema:
+          $ref: '#/components/schemas/bad_request_error'

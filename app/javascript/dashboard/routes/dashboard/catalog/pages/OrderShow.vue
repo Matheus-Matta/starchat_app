@@ -17,6 +17,7 @@ import TextArea from 'dashboard/components-next/textarea/TextArea.vue';
 import Dialog from 'dashboard/components-next/dialog/Dialog.vue';
 import Select from 'dashboard/components-next/select/Select.vue';
 import { formatAddress, formatCurrency, formatDateTime } from '../helpers';
+import OrderShipments from '../components/OrderShipments.vue';
 import {
   CHECKOUT_PAYMENT_OPTIONS,
   ORDER_ATTACHMENT_ACCEPT,
@@ -448,7 +449,15 @@ fetchCheckoutOptions();
               v-if="Number(order.discount) || isOpen"
               class="flex items-center justify-between gap-2 text-body-main text-n-slate-11"
             >
-              <span>{{ t('CATALOG.ORDERS.DISCOUNT') }}</span>
+              <span>
+                {{
+                  order.coupon_code
+                    ? t('CATALOG.ORDERS.COUPON_DISCOUNT', {
+                        code: order.coupon_code,
+                      })
+                    : t('CATALOG.ORDERS.DISCOUNT')
+                }}
+              </span>
               <form
                 v-if="isOpen"
                 class="flex items-center gap-1"
@@ -620,6 +629,8 @@ fetchCheckoutOptions();
             </li>
           </ul>
         </section>
+
+        <OrderShipments :order="order" @updated="setOrder" />
 
         <section
           class="flex flex-col gap-3 p-5 border rounded-xl border-n-weak bg-n-solid-1"
