@@ -13,8 +13,8 @@
 #  first_reply_created_at :datetime
 #  identifier             :string
 #  last_activity_at       :datetime         not null
-#  last_reengagement_at   :datetime
 #  last_message_at        :datetime
+#  last_reengagement_at   :datetime
 #  priority               :integer
 #  protocol_code          :string
 #  protocol_date          :date
@@ -44,9 +44,9 @@
 #  conv_acid_inbid_stat_asgnid_idx                      (account_id,inbox_id,status,assignee_id)
 #  index_conversations_on_account_id                    (account_id)
 #  index_conversations_on_account_id_and_display_id     (account_id,display_id) UNIQUE
-#  index_conversations_on_account_newest_message      (account_id,last_message_at DESC NULLS LAST,display_id DESC)
-#  index_conversations_on_account_oldest_message      (account_id,last_message_at,display_id)
 #  index_conversations_on_account_id_status_created_at  (account_id,status,created_at)
+#  index_conversations_on_account_newest_message        (account_id,last_message_at DESC NULLS LAST,display_id DESC)
+#  index_conversations_on_account_oldest_message        (account_id,last_message_at,display_id)
 #  index_conversations_on_assignee_id_and_account_id    (assignee_id,account_id)
 #  index_conversations_on_campaign_id                   (campaign_id)
 #  index_conversations_on_contact_id                    (contact_id)
@@ -61,6 +61,7 @@
 #  index_conversations_on_protocol_code                 (protocol_code) UNIQUE
 #  index_conversations_on_protocol_id                   (protocol_id)
 #  index_conversations_on_protocol_policy_id            (protocol_policy_id)
+#  index_conversations_on_sla_policy_id                 (sla_policy_id) WHERE (sla_policy_id IS NOT NULL)
 #  index_conversations_on_status_and_account_id         (status,account_id)
 #  index_conversations_on_status_and_priority           (status,priority)
 #  index_conversations_on_team_id                       (team_id)
