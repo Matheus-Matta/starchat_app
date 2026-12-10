@@ -99,7 +99,7 @@ RSpec.describe Cosmos::Copilot::ReplySuggestionService do
     expect(Cosmos::Assistant::AgentRunnerService).not_to have_received(:new)
     expect(runner).not_to have_received(:generate_response)
     expect(copilot_thread.copilot_messages.last.message['content']).to eq(
-      'The conversation changed while Copilot was drafting, so the suggestion was discarded.'
+      'The conversation changed while Cosmos was drafting, so the suggestion was discarded.'
     )
   end
 
@@ -182,7 +182,7 @@ RSpec.describe Cosmos::Copilot::ReplySuggestionService do
     message = copilot_thread.copilot_messages.last
     expect(message).to be_assistant
     expect(message.message).to eq(
-      'content' => 'The conversation changed while Copilot was drafting, so the suggestion was discarded.'
+      'content' => 'The conversation changed while Cosmos was drafting, so the suggestion was discarded.'
     )
   end
 
@@ -228,7 +228,7 @@ RSpec.describe Cosmos::Copilot::ReplySuggestionService do
     message = copilot_thread.copilot_messages.last
     expect(message).to be_assistant
     expect(message.message).to eq(
-      'content' => "Copilot couldn't generate a reply. Please try again.",
+      'content' => "Cosmos couldn't generate a reply. Please try again.",
       'status' => 'failed'
     )
   end
@@ -253,7 +253,7 @@ RSpec.describe Cosmos::Copilot::ReplySuggestionService do
 
     expect(runner).not_to have_received(:generate_response)
     expect(copilot_thread.copilot_messages.last.message).to eq(
-      'content' => "Copilot couldn't generate a reply. Please try again.",
+      'content' => "Cosmos couldn't generate a reply. Please try again.",
       'status' => 'failed'
     )
   end
@@ -269,7 +269,7 @@ RSpec.describe Cosmos::Copilot::ReplySuggestionService do
     end.not_to(change { account.reload.custom_attributes['cosmos_responses_usage'].to_i })
 
     expect(copilot_thread.copilot_messages.last.message).to eq(
-      'content' => "Copilot couldn't generate a reply. Please try again.",
+      'content' => "Cosmos couldn't generate a reply. Please try again.",
       'status' => 'failed'
     )
   end

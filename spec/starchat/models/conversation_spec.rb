@@ -296,7 +296,7 @@ RSpec.describe Conversation, type: :model do
 
       expect { Cosmos::Copilot::ActionJob.perform_now(run.id) }
         .to have_enqueued_job(Conversations::ActivityMessageJob)
-        .with(conversation, hash_including(content: "#{agent.name} added #{label.title} via Copilot"))
+        .with(conversation, hash_including(content: "#{agent.name} added #{label.title} via Cosmos"))
       expect(conversation.reload.label_list).to contain_exactly(label.title)
     end
 
@@ -314,7 +314,7 @@ RSpec.describe Conversation, type: :model do
 
       expect { conversation.resolved! }
         .to have_enqueued_job(Conversations::ActivityMessageJob)
-        .with(conversation, hash_including(content: "Conversation was marked resolved by #{agent.name} via Copilot"))
+        .with(conversation, hash_including(content: "Conversation was marked resolved by #{agent.name} via Cosmos"))
     end
   end
 end
