@@ -307,6 +307,23 @@ const actions = {
     });
   },
 
+  // Loads a conversation's latest messages before it is opened (the agent hovering it
+  // in the list), so opening it shows them at once. setActiveChat then skips the fetch,
+  // or joins the request still in flight.
+  async prefetchMessages({ commit, dispatch, getters }, conversationId) {
+    const chat = getters.getConversationById(conversationId);
+    if (!chat || chat.dataFetched !== undefined) return;
+    try {
+      await dispatch('fetchPreviousMessages', {
+        before: chat.messages[0]?.id,
+        conversationId,
+      });
+      commit(types.SET_CHAT_DATA_FETCHED, conversationId);
+    } catch (error) {
+      // Opening the conversation fetches again.
+    }
+  },
+
   async setActiveChat({ commit, dispatch }, { data, after }) {
     commit(types.SET_CURRENT_CHAT_WINDOW, data);
     if (data.dataFetched === undefined) {

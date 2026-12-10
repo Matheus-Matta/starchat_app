@@ -1,5 +1,5 @@
 <script setup>
-import { computed, ref, watch, inject } from 'vue';
+import { computed, ref, watch, inject, onBeforeUnmount } from 'vue';
 import { useRouter } from 'vue-router';
 import { useStore, useMapGetter } from 'dashboard/composables/store';
 import { frontendURL, conversationUrl } from 'dashboard/helper/URLHelper';
@@ -111,6 +111,20 @@ const onCardClick = e => {
   router.push({ path });
 };
 
+// A short pause on a card is a hint the agent is about to open it: its messages load
+// then, so the click shows them without the spinner. Passing over the list loads nothing.
+const PREFETCH_HOVER_DELAY_MS = 150;
+let prefetchTimer = null;
+const schedulePrefetch = () => {
+  if (isActiveChat.value) return;
+  prefetchTimer = setTimeout(
+    () => store.dispatch('prefetchMessages', props.source.id),
+    PREFETCH_HOVER_DELAY_MS
+  );
+};
+const cancelPrefetch = () => clearTimeout(prefetchTimer);
+onBeforeUnmount(cancelPrefetch);
+
 const onExpandedSelect = checked => {
   if (checked) {
     selectConversation(props.source.id, inbox.value.id);
@@ -195,6 +209,8 @@ const onDeleteConversation = () => {
     @de-select-conversation="onExpandedSelect"
     @click="onCardClick"
     @contextmenu="openContextMenu"
+    @mouseenter="schedulePrefetch"
+    @mouseleave="cancelPrefetch"
   />
 
   <!-- Default (condensed) layout -->
@@ -210,6 +226,8 @@ const onDeleteConversation = () => {
     :show-inbox-name="showInboxName"
     @click="onCardClick"
     @contextmenu="openContextMenu"
+    @mouseenter="schedulePrefetch"
+    @mouseleave="cancelPrefetch"
     @select-conversation="selectConversation"
     @de-select-conversation="deSelectConversation"
   />

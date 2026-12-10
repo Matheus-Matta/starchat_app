@@ -13,7 +13,10 @@ class MessageFinder
   private
 
   def conversation_messages
-    @conversation.messages.includes(:attachments, :sender, sender: { avatar_attachment: [:blob] })
+    # Each attachment renders its file URL and image thumbnail, so the file, its blob and the blob's
+    # variant records come in the same few queries instead of several per attachment.
+    @conversation.messages.includes(:sender, attachments: { file_attachment: { blob: { variant_records: { image_attachment: :blob } } } },
+                                             sender: { avatar_attachment: [:blob] })
   end
 
   def messages

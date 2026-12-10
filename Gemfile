@@ -239,6 +239,8 @@ group :development do
   gem 'annotaterb'
   gem 'bullet'
   gem 'letter_opener'
+  # inotify-based file watching: the app no longer rescans its tree on every request
+  gem 'listen'
   gem 'scss_lint', require: false
   gem 'web-console', '>= 4.2.1'
 

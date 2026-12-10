@@ -9,6 +9,10 @@ Rails.application.configure do
   # Do not eager load code on boot.
   config.eager_load = false
 
+  # Watch app files through inotify instead of rescanning every directory on each request:
+  # the scans ran once per request and stalled concurrent requests (a conversation opens with ~18).
+  config.file_watcher = ActiveSupport::EventedFileUpdateChecker
+
   # Show full error reports.
   config.consider_all_requests_local = true
 

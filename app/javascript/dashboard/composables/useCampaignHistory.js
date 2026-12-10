@@ -172,7 +172,7 @@ export function useCampaignHistory() {
   return {
     visibleCampaignHistory,
     isCampaignHistoryLoading: isPending,
-    // The timeline waits for the first page so campaigns never pop in between rendered messages.
+    // The top spinner stays until the first page arrives; messages show without waiting for it.
     isCampaignHistoryReady: computed(
       () => !enabled.value || hasLoaded.value || hasError.value
     ),

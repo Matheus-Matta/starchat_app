@@ -291,8 +291,9 @@ export default {
         !this.isCampaignHistoryReady
       );
     },
-    timelineMessages() {
-      return this.isCampaignHistoryReady ? this.getMessages : [];
+    // Set once the open conversation's messages are in.
+    loadedChatId() {
+      return this.currentChat.dataFetched ? this.currentChat.id : null;
     },
     // Check there is a instagram inbox exists with the same instagram_id
     hasDuplicateInstagramInbox() {
@@ -415,8 +416,7 @@ export default {
       if (newChat.id === oldChat.id) {
         return;
       }
-      this.fetchAllAttachmentsFromCurrentChat();
-      this.fetchSuggestions();
+      this.labelSuggestions = [];
       this.messageSentSinceOpened = false;
       this.resetReplyEditorHeight();
     },
@@ -446,8 +446,17 @@ export default {
 
   mounted() {
     this.addScrollListener();
-    this.fetchAllAttachmentsFromCurrentChat();
-    this.fetchSuggestions();
+    // The gallery attachments and the AI label suggestions wait for the messages, so
+    // opening a conversation doesn't share the server with them.
+    this.$watch(
+      'loadedChatId',
+      chatId => {
+        if (!chatId) return;
+        this.fetchAllAttachmentsFromCurrentChat();
+        this.fetchSuggestions();
+      },
+      { immediate: true }
+    );
   },
 
   unmounted() {
@@ -665,7 +674,7 @@ export default {
       :first-unread-id="unReadMessages[0]?.id"
       :is-an-email-channel="isAnEmailChannel"
       :inbox-supports-reply-to="inboxSupportsReplyTo"
-      :messages="timelineMessages"
+      :messages="getMessages"
       :campaign-history="visibleCampaignHistory"
       @retry="handleMessageRetry"
     >
