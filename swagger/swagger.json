@@ -19200,6 +19200,11 @@
                                   "type": "integer",
                                   "nullable": true
                                 },
+                                "image_url": {
+                                  "type": "string",
+                                  "nullable": true,
+                                  "description": "Thumbnail of the variant, or of the product when the variant has no image."
+                                },
                                 "parent_item_id": {
                                   "type": "integer",
                                   "nullable": true
@@ -19793,6 +19798,11 @@
                             "type": "integer",
                             "nullable": true
                           },
+                          "image_url": {
+                            "type": "string",
+                            "nullable": true,
+                            "description": "Thumbnail of the variant, or of the product when the variant has no image."
+                          },
                           "parent_item_id": {
                             "type": "integer",
                             "nullable": true
@@ -20370,6 +20380,11 @@
                           "variant_id": {
                             "type": "integer",
                             "nullable": true
+                          },
+                          "image_url": {
+                            "type": "string",
+                            "nullable": true,
+                            "description": "Thumbnail of the variant, or of the product when the variant has no image."
                           },
                           "parent_item_id": {
                             "type": "integer",
@@ -20960,6 +20975,11 @@
                           "variant_id": {
                             "type": "integer",
                             "nullable": true
+                          },
+                          "image_url": {
+                            "type": "string",
+                            "nullable": true,
+                            "description": "Thumbnail of the variant, or of the product when the variant has no image."
                           },
                           "parent_item_id": {
                             "type": "integer",
@@ -21572,6 +21592,11 @@
                             "type": "integer",
                             "nullable": true
                           },
+                          "image_url": {
+                            "type": "string",
+                            "nullable": true,
+                            "description": "Thumbnail of the variant, or of the product when the variant has no image."
+                          },
                           "parent_item_id": {
                             "type": "integer",
                             "nullable": true
@@ -22180,6 +22205,11 @@
                           "variant_id": {
                             "type": "integer",
                             "nullable": true
+                          },
+                          "image_url": {
+                            "type": "string",
+                            "nullable": true,
+                            "description": "Thumbnail of the variant, or of the product when the variant has no image."
                           },
                           "parent_item_id": {
                             "type": "integer",
@@ -22815,6 +22845,11 @@
                             "type": "integer",
                             "nullable": true
                           },
+                          "image_url": {
+                            "type": "string",
+                            "nullable": true,
+                            "description": "Thumbnail of the variant, or of the product when the variant has no image."
+                          },
                           "parent_item_id": {
                             "type": "integer",
                             "nullable": true
@@ -23413,6 +23448,11 @@
                           "variant_id": {
                             "type": "integer",
                             "nullable": true
+                          },
+                          "image_url": {
+                            "type": "string",
+                            "nullable": true,
+                            "description": "Thumbnail of the variant, or of the product when the variant has no image."
                           },
                           "parent_item_id": {
                             "type": "integer",
@@ -24023,6 +24063,11 @@
                             "type": "integer",
                             "nullable": true
                           },
+                          "image_url": {
+                            "type": "string",
+                            "nullable": true,
+                            "description": "Thumbnail of the variant, or of the product when the variant has no image."
+                          },
                           "parent_item_id": {
                             "type": "integer",
                             "nullable": true
@@ -24621,6 +24666,11 @@
                           "variant_id": {
                             "type": "integer",
                             "nullable": true
+                          },
+                          "image_url": {
+                            "type": "string",
+                            "nullable": true,
+                            "description": "Thumbnail of the variant, or of the product when the variant has no image."
                           },
                           "parent_item_id": {
                             "type": "integer",
@@ -25226,6 +25276,11 @@
                           "variant_id": {
                             "type": "integer",
                             "nullable": true
+                          },
+                          "image_url": {
+                            "type": "string",
+                            "nullable": true,
+                            "description": "Thumbnail of the variant, or of the product when the variant has no image."
                           },
                           "parent_item_id": {
                             "type": "integer",
@@ -25870,6 +25925,11 @@
                           "variant_id": {
                             "type": "integer",
                             "nullable": true
+                          },
+                          "image_url": {
+                            "type": "string",
+                            "nullable": true,
+                            "description": "Thumbnail of the variant, or of the product when the variant has no image."
                           },
                           "parent_item_id": {
                             "type": "integer",
@@ -26534,6 +26594,11 @@
                             "type": "integer",
                             "nullable": true
                           },
+                          "image_url": {
+                            "type": "string",
+                            "nullable": true,
+                            "description": "Thumbnail of the variant, or of the product when the variant has no image."
+                          },
                           "parent_item_id": {
                             "type": "integer",
                             "nullable": true
@@ -27117,6 +27182,11 @@
                           "variant_id": {
                             "type": "integer",
                             "nullable": true
+                          },
+                          "image_url": {
+                            "type": "string",
+                            "nullable": true,
+                            "description": "Thumbnail of the variant, or of the product when the variant has no image."
                           },
                           "parent_item_id": {
                             "type": "integer",
@@ -27712,6 +27782,11 @@
                             "type": "integer",
                             "nullable": true
                           },
+                          "image_url": {
+                            "type": "string",
+                            "nullable": true,
+                            "description": "Thumbnail of the variant, or of the product when the variant has no image."
+                          },
                           "parent_item_id": {
                             "type": "integer",
                             "nullable": true
@@ -28290,6 +28365,11 @@
                           "variant_id": {
                             "type": "integer",
                             "nullable": true
+                          },
+                          "image_url": {
+                            "type": "string",
+                            "nullable": true,
+                            "description": "Thumbnail of the variant, or of the product when the variant has no image."
                           },
                           "parent_item_id": {
                             "type": "integer",

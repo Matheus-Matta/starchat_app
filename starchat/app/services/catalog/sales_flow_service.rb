@@ -65,8 +65,9 @@ class Catalog::SalesFlowService
     Step.new(reply: buttons(summary, [[GO_TO_PAYMENT, t('go_to_payment_button')]]))
   end
 
-  # Without Mercado Pago the seller takes the payment: the sale is ready for them in a note,
-  # written once when the sale leaves the summary.
+  # When the sale offers no payment (no Mercado Pago and the account doesn't place orders without
+  # it), the seller takes the payment: the sale is ready for them in a note, written once when the
+  # sale leaves the summary.
   def go_to_payment
     # Locked so two taps at once can't both leave the summary and write the note twice.
     leaving_summary = Catalog::Cart.transaction do
@@ -76,19 +77,24 @@ class Catalog::SalesFlowService
       cart.update!(checkout_step: 'payment')
       leaving
     end
-    unless payment_options.checkout_active? && payment_options.available.any?
+    options = payment_options.offered
+    if options.empty?
       hand_to_seller if leaving_summary
       return Step.new(note: :hand_to_seller)
     end
+    # Only arranging with a seller is left: no button to tap.
+    return placed_without_payment if options.one? && options.first[:key] == Catalog::PaymentOptions::ARRANGE_KEY
 
-    Step.new(reply: buttons(t('choose_payment'), payment_options.available.map { |option| [option[:key], option[:label]] }))
+    Step.new(reply: buttons(t('choose_payment'), options.map { |option| [option[:key], option[:label]] }))
   end
 
   # By the key or the label of the button.
   def choose_payment(choice)
     require_step!('payment', 'delivery_method')
-    option = pick(payment_options.available, choice) { |item| [item[:key], item[:label]] }
-    raise flow_error(:unknown_option, option: choice, options: payment_options.available.pluck(:label).join(', ')) unless option
+    options = payment_options.offered
+    option = pick(options, choice) { |item| [item[:key], item[:label]] }
+    raise flow_error(:unknown_option, option: choice, options: options.pluck(:label).join(', ')) unless option
+    return placed_without_payment if option[:key] == Catalog::PaymentOptions::ARRANGE_KEY
     return pay_online(option) if option[:requires_checkout]
     return placed_on_delivery(nil) if payment_options.delivery_methods.empty?
 
@@ -112,6 +118,12 @@ class Catalog::SalesFlowService
     content = t(method ? 'placed_on_delivery' : 'placed_on_delivery_any', number: order.number, total: Catalog.format_price(order.total),
                                                                           method: method&.dig(:label), delivery: delivery_text(order))
     Step.new(order: order, reply: text(content))
+  end
+
+  def placed_without_payment
+    order = place_order(payment_method: nil, pay_on_delivery: false)
+    content = t('placed_without_payment', number: order.number, total: Catalog.format_price(order.total), delivery: delivery_text(order))
+    Step.new(order: order, note: :placed_without_payment, reply: text(content))
   end
 
   def pay_online(option)

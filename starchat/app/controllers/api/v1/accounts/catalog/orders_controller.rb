@@ -13,8 +13,10 @@ class Api::V1::Accounts::Catalog::OrdersController < Api::V1::Accounts::Catalog:
     orders = search(orders) if params[:q].present?
     @status_counts = orders.group(:overall_status).count
     orders = orders.where(overall_status: params[:status]) if params[:status].present?
-    @orders = orders.includes(:items, :seller, :conversation, :shipments, { payments: [:created_by, { receipt_attachment: :blob }] },
-                              attachments_attachments: :blob).newest_first.page(params[:page] || 1).per(RESULTS_PER_PAGE)
+    @orders = orders.includes(:seller, :conversation, :shipments,
+                              { items: { variant: [{ image_attachment: :blob }, { product: { images_attachments: :blob } }] } },
+                              { payments: [:created_by, { receipt_attachment: :blob }] }, attachments_attachments: :blob)
+                    .newest_first.page(params[:page] || 1).per(RESULTS_PER_PAGE)
   end
 
   def show; end

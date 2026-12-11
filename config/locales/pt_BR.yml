@@ -161,6 +161,7 @@ pt_BR:
       delivery_method_button: 'Formas de pagamento'
       pay_button: 'Pagar agora'
       placed_online: "Pedido #%{number} confirmado! Total: %{total}.\nPara pagar com %{option}, toque no botão abaixo:"
+      placed_without_payment: "Pedido #%{number} confirmado!\nTotal: %{total}.\n%{delivery}\nUm vendedor vai falar com você aqui em instantes para combinar o pagamento."
       placed_without_link: 'Pedido #%{number} confirmado! Nossa equipe vai te enviar o link de pagamento em instantes.'
       placed_on_delivery: "Pedido #%{number} confirmado!\nTotal: %{total}, pago na entrega com %{method}.\n%{delivery}\nObrigado pela compra!"
       placed_on_delivery_any: "Pedido #%{number} confirmado!\nTotal: %{total}, pago na entrega.\n%{delivery}\nObrigado pela compra!"
@@ -173,6 +174,7 @@ pt_BR:
       pix: 'Pix'
       credit_card: 'Cartão de crédito'
       on_delivery: 'Pagar na entrega'
+      arrange: 'Combinar pagamento'
     checkout:
       item_title: 'Pedido #%{number}'
       message: 'Para pagar o pedido #%{number} (%{total}) com %{option}, toque no botão abaixo ou abra o link:'

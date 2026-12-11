@@ -10,9 +10,12 @@ class Cosmos::Tools::CatalogBaseTool < Cosmos::Tools::BasePublicTool
              'ask the number and complement, then save it with cosmos--tools--save_customer_address.',
     no_freight: 'No freight table delivers to this address. Tell the customer in one sentence and hand off with cosmos--tools--handoff ' \
                 '(reason_category unsupported_request) so a seller arranges the delivery.',
-    hand_to_seller: 'Online payment is not set up, so a seller finishes the payment; the sale summary is already in a note for them. ' \
+    hand_to_seller: 'The store offers no payment here, so a seller finishes the payment; the sale summary is already in a note for them. ' \
                     'Call cosmos--tools--handoff now with reason_category unsupported_request and reason "Sale ready, only the payment ' \
                     'is missing", and tell the customer in one sentence that a seller will finish the payment with them.',
+    placed_without_payment: 'The order was placed without online payment; the message already told the customer a seller will ' \
+                            'contact them to arrange the payment. Call cosmos--tools--handoff now with reason_category ' \
+                            'unsupported_request and reason "Order placed, the payment is to be arranged", and write nothing else.',
     payment_link_failed: 'The order was placed but Mercado Pago did not create the link; the message already told the customer the ' \
                          'team sends it. Call cosmos--tools--handoff now with reason_category tool_failure and reason "Order placed, ' \
                          'the payment link failed", and write nothing else.'
@@ -118,7 +121,7 @@ class Cosmos::Tools::CatalogBaseTool < Cosmos::Tools::BasePublicTool
       delivery: delivery_payload(cart),
       total: cart.total.to_s,
       checkout_step: cart.checkout_step || 'shopping',
-      payment_options: Catalog::PaymentOptions.new(cart.account).available.map { |option| option.slice(:key, :label) },
+      payment_options: Catalog::PaymentOptions.new(cart.account).offered.map { |option| option.slice(:key, :label) },
       offer_next: service.suggestions.map do |suggestion|
         { kind: suggestion[:kind], variant_id: suggestion[:variant].id, name: suggestion[:variant].display_name,
           price: suggestion[:price].to_s, for_variant_id: suggestion[:parent_item].variant_id }

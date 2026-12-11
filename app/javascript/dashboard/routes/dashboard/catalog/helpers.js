@@ -46,3 +46,34 @@ export const formatAddress = address =>
   ]
     .filter(Boolean)
     .join(' - ');
+
+// What a suggestion rule reaches, in words: its products, or its categories and price range.
+export const ruleAppliesTo = (rule, t) => {
+  if (rule.scope === 'product') {
+    return t('CATALOG.RULES.APPLIES.PRODUCTS', {
+      names: rule.products.map(product => product.name).join(', '),
+    });
+  }
+  const parts = [
+    rule.categories.length
+      ? t('CATALOG.RULES.APPLIES.CATEGORIES', {
+          names: rule.categories.map(category => category.name).join(', '),
+        })
+      : t('CATALOG.RULES.APPLIES.ANY_CATEGORY'),
+  ];
+  if (rule.price_min !== null) {
+    parts.push(
+      t('CATALOG.RULES.APPLIES.PRICE_FROM', {
+        value: formatPrice(rule.price_min),
+      })
+    );
+  }
+  if (rule.price_max !== null) {
+    parts.push(
+      t('CATALOG.RULES.APPLIES.PRICE_UP_TO', {
+        value: formatPrice(rule.price_max),
+      })
+    );
+  }
+  return parts.join(' · ');
+};

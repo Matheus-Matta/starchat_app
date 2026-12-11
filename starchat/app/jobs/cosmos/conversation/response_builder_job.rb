@@ -5,6 +5,9 @@ class Cosmos::Conversation::ResponseBuilderJob < ApplicationJob
   include Cosmos::Conversation::MessageBuilder
   include Cosmos::Conversation::ResponseLifecycleLogging
 
+  # A customer is waiting for this reply, so it runs ahead of webhooks and bulk actions, like the agent bot replies.
+  queue_as :high
+
   MAX_MESSAGE_LENGTH = 10_000
   # An attachment can still be uploading when the job runs; hand off only once the retries run out.
   retry_on ActiveStorage::FileNotFoundError, attempts: 3, wait: 2.seconds do |job, error|

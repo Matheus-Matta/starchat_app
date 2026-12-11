@@ -14,7 +14,7 @@ import {
   BaseTableCell,
 } from 'dashboard/components-next/table';
 import RuleDialog from '../components/RuleDialog.vue';
-import { formatPrice } from '../helpers';
+import { formatPrice, ruleAppliesTo } from '../helpers';
 
 const { t } = useI18n();
 
@@ -35,35 +35,7 @@ const headers = computed(() => [
   '',
 ]);
 
-const appliesTo = rule => {
-  if (rule.scope === 'product') {
-    return t('CATALOG.RULES.APPLIES.PRODUCTS', {
-      names: rule.products.map(product => product.name).join(', '),
-    });
-  }
-  const parts = [
-    rule.categories.length
-      ? t('CATALOG.RULES.APPLIES.CATEGORIES', {
-          names: rule.categories.map(category => category.name).join(', '),
-        })
-      : t('CATALOG.RULES.APPLIES.ANY_CATEGORY'),
-  ];
-  if (rule.price_min !== null) {
-    parts.push(
-      t('CATALOG.RULES.APPLIES.PRICE_FROM', {
-        value: formatPrice(rule.price_min),
-      })
-    );
-  }
-  if (rule.price_max !== null) {
-    parts.push(
-      t('CATALOG.RULES.APPLIES.PRICE_UP_TO', {
-        value: formatPrice(rule.price_max),
-      })
-    );
-  }
-  return parts.join(' · ');
-};
+const appliesTo = rule => ruleAppliesTo(rule, t);
 
 const fetchRules = async () => {
   try {
@@ -111,7 +83,7 @@ onMounted(async () => {
         icon="i-lucide-plus"
         :label="t('CATALOG.RULES.NEW')"
         size="sm"
-        @click="ruleDialogRef.open(null)"
+        @click="ruleDialogRef.open()"
       />
     </template>
     <BaseTable

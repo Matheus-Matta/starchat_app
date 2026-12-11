@@ -696,10 +696,8 @@
       "REMOVE_SUCCESS": "Chave de API removida. O Cosmos vai usar a chave padrão da instalação."
     },
     "SALES": {
-      "TITLE": "Vendas",
-      "DESCRIPTION": "Como os produtos são enviados aos clientes quando a conta vende pelo catálogo.",
       "SEND_PRODUCT_PHOTOS": "Enviar fotos do produto",
-      "SEND_PRODUCT_PHOTOS_HINT": "Quando um agente envia um produto, as fotos dele vão junto, no máximo 2."
+      "SEND_PRODUCT_PHOTOS_HINT": "Quando um agente ou o Cosmos envia um produto, as fotos dele vão junto. O Cosmos também envia uma foto de todo produto de que falar."
     }
   },
   "BILLING_SETTINGS": {

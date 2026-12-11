@@ -47,10 +47,20 @@ RSpec.describe 'Cosmos catalog delivery tools' do
 
   it 'tells the store overview: categories, services and delivery areas' do
     account.catalog_products.create!(name: 'Assembly', product_type: 'service', variants_attributes: [{ sku: 'MONT', price: 150 }])
+    sofa.default_variant.update!(promotional_price: 1800)
+    account.catalog_products.create!(name: 'Bed', variants_attributes: [{ sku: 'BED', price: 900, promotional_price: 800,
+                                                                          promotion_ends_at: 1.day.ago, promotion_starts_at: 2.days.ago }])
 
     result = JSON.parse(Cosmos::Tools::CatalogOverviewTool.new(assistant).perform(tool_context))
 
     expect(result['services']).to contain_exactly(include('name' => 'Assembly', 'price' => '150.0'))
+    expect(result['on_promotion']).to contain_exactly(include('product' => 'Sofa', 'price' => '1800.0', 'regular_price' => '2000.0'))
+    # Without Mercado Pago the sale offers no payment, unless the account places orders without it.
+    expect(result['payment_options']).to eq([])
+    account.update!(catalog_place_order_without_payment: true)
+    expect(JSON.parse(Cosmos::Tools::CatalogOverviewTool.new(assistant).perform(tool_context))['payment_options'])
+      .to eq([{ 'name' => 'Pay on delivery', 'methods' => ['Cash', 'Pix', 'Credit card', 'Debit card'] },
+              { 'name' => 'Arrange payment', 'arranged_with_seller' => true }])
     expect(result['freight_tables']).to eq([{ 'name' => 'Carrier', 'kind' => 'zip_range', 'business_days' => 3,
                                               'zip_ranges' => ['Greater SP 01000000-09999999 39.9'] }])
   end
@@ -158,11 +168,55 @@ RSpec.describe 'Cosmos catalog delivery tools' do
 
       result = JSON.parse(Cosmos::Tools::GoToPaymentTool.new(assistant).perform(tool_context))
 
-      expect(result['next']).to start_with('Online payment is not set up')
+      expect(result['next']).to start_with('The store offers no payment here')
       expect(result).not_to have_key('sent_to_customer')
       expect(tool_context.state[:catalog_message_id]).to be_nil
       expect(conversation.messages.where(private: true).last.content).to start_with('Sale ready, only the payment is missing')
       expect(account.catalog_orders).to be_empty
+    end
+
+    context 'when the account places orders without online payment' do
+      before do
+        account.update!(catalog_place_order_without_payment: true)
+        Cosmos::Tools::SaveCustomerDocumentTool.new(assistant).perform(tool_context, document: '529.982.247-25')
+        Cosmos::Tools::SaveCustomerAddressTool.new(assistant).perform(tool_context, zip_code: '04538133', number: '1')
+        Cosmos::Tools::StartCheckoutTool.new(assistant).perform(tool_context)
+        Cosmos::Tools::ConfirmAddressTool.new(assistant).perform(tool_context)
+        Cosmos::Tools::ChooseFreightTool.new(assistant).perform(tool_context, option: 'Carrier')
+      end
+
+      it 'offers paying on delivery and places the order with the way the customer picked' do
+        Cosmos::Tools::GoToPaymentTool.new(assistant).perform(tool_context)
+        payment = conversation.messages.find(tool_context.state[:catalog_message_id])
+        expect(payment.content_attributes['items'].pluck('title')).to eq(['Pay on delivery', 'Arrange payment'])
+
+        Cosmos::Tools::ChoosePaymentTool.new(assistant).perform(tool_context, option: 'Pay on delivery')
+        Cosmos::Tools::ChooseDeliveryMethodTool.new(assistant).perform(tool_context, option: 'Pix')
+
+        expect(account.catalog_orders.sole).to have_attributes(payment_method: 'pix', pay_on_delivery: true)
+        expect(conversation.messages.find(tool_context.state[:catalog_message_id]).content).to include('paid on delivery with Pix')
+      end
+
+      it 'places the order for a seller to arrange the payment' do
+        Cosmos::Tools::GoToPaymentTool.new(assistant).perform(tool_context)
+
+        result = JSON.parse(Cosmos::Tools::ChoosePaymentTool.new(assistant).perform(tool_context, option: 'Arrange payment'))
+
+        expect(account.catalog_orders.sole).to have_attributes(number: 1, payment_method: nil, pay_on_delivery: false, source: 'ai')
+        expect(result).to include('order_number' => 1, 'next' => start_with('The order was placed without online payment'))
+        expect(conversation.messages.find(tool_context.state[:catalog_message_id]).content)
+          .to start_with('Order #1 confirmed!').and include('A seller will contact you here shortly to arrange the payment.')
+        expect(conversation.messages.where(private: true)).to be_empty
+      end
+
+      it 'places the order at once when paying on delivery is off' do
+        Catalog::PaymentOptions.new(account).update('on_delivery' => { 'enabled' => false })
+
+        result = JSON.parse(Cosmos::Tools::GoToPaymentTool.new(assistant).perform(tool_context))
+
+        expect(result).to include('order_number' => 1, 'next' => start_with('The order was placed without online payment'))
+        expect(account.catalog_orders.sole).to have_attributes(payment_method: nil, pay_on_delivery: false)
+      end
     end
 
     it 'quotes the address on file without moving the sale back, and lets the model explain a refused step' do

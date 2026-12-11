@@ -24,6 +24,8 @@ class Api::V1::Accounts::Catalog::PaymentOptionsController < Api::V1::Accounts::
 
   def render_options
     render json: { checkout_active: payment_options.checkout_active?, options: payment_options.all,
+                   place_order_without_payment: Current.account.catalog_place_order_without_payment.present?,
+                   arrange_label: payment_options.label_for(Catalog::PaymentOptions::ARRANGE_KEY),
                    webhook_url: "#{ENV.fetch('FRONTEND_URL', '')}/webhooks/mercado_pago/#{Current.account.id}" }
   end
 end

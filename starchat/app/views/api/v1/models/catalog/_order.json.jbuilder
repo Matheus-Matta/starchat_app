@@ -59,8 +59,10 @@ json.shipments order.shipments do |shipment|
   json.extract! shipment, :id, :status, :carrier, :tracking_code, :tracking_url, :shipped_at, :delivered_at, :notes, :created_at
 end
 json.items order.items do |item|
+  image = item.variant&.display_image
   json.id item.id
   json.variant_id item.variant_id
+  json.image_url(image && rails_representation_url(image.representation(resize_to_limit: [300, 300])))
   json.parent_item_id item.parent_item_id
   json.kind item.kind
   json.sku item.sku

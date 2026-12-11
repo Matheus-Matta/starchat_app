@@ -139,6 +139,13 @@ RSpec.describe Cosmos::Assistant, type: :model do
       expect(assistant.available_now?(scheduled_conversation)).to be(true)
     end
 
+    it 'is never available when the window is never, with or without business hours' do
+      assistant.config['response_window'] = 'never'
+      expect(assistant.available_now?(scheduled_conversation)).to be(false)
+      inbox.update!(working_hours_enabled: true)
+      expect(assistant.available_now?(scheduled_conversation)).to be(false)
+    end
+
     context 'when the inbox has business hours enabled' do
       before { inbox.update!(working_hours_enabled: true) }
 

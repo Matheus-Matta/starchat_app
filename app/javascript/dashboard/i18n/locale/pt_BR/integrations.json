@@ -950,8 +950,7 @@
           "ALLOW_CONVERSATION_FAQS": "Gerar perguntas frequentes a partir de conversas resolvidas",
           "ALLOW_MEMORIES": "Capture os principais detalhes como memórias de interações do cliente.",
           "ALLOW_CITATIONS": "Incluir fonte de citações nas respostas",
-          "ALLOW_CONTACT_ATTRIBUTES": "Permitir acesso às informações do contato",
-          "ALLOW_CATALOG_SALES": "Vender pelo catálogo: recomendar produtos, montar o carrinho e oferecer serviços e itens indispensáveis"
+          "ALLOW_CONTACT_ATTRIBUTES": "Permitir acesso às informações do contato"
         },
         "AUDIENCE": {
           "EVERYONE": {
@@ -992,6 +991,10 @@
           "OUTSIDE_BUSINESS_HOURS": {
             "LABEL": "Fora do horário comercial",
             "DESC": "O Cosmos responde apenas quando cada caixa de entrada está fechada."
+          },
+          "NEVER": {
+            "LABEL": "Nunca responder (somente supervisão)",
+            "DESC": "O Cosmos não responde nenhuma conversa: todas vão para os atendentes. A supervisão e as sugestões de resposta continuam funcionando."
           },
           "HINT": "Caixas de entrada sem horário comercial configurado são sempre cobertas."
         },
@@ -1236,6 +1239,40 @@
         },
         "BREADCRUMB": {
           "TITLE": "Cenários"
+        }
+      },
+      "SALES": {
+        "TITLE": "Vendas",
+        "DESCRIPTION": "Como o Cosmos vende pelo catálogo no WhatsApp: recomenda produtos, monta o carrinho e fecha o pedido.",
+        "SAVED": "Configurações de vendas salvas",
+        "ERROR": "Não foi possível salvar as configurações de vendas. Tente novamente.",
+        "ENABLE": {
+          "TITLE": "Vender pelo catálogo",
+          "DESCRIPTION": "O Cosmos recomenda produtos, monta o carrinho, oferece serviços e itens indispensáveis e fecha o pedido até o pagamento."
+        },
+        "PLACE_ORDER_WITHOUT_PAYMENT": {
+          "TITLE": "Criar pedido sem pagamento online",
+          "DESCRIPTION": "Quando o Mercado Pago não está conectado, o Cosmos oferece pagar na entrega (se estiver ligado em Pagamentos) ou combinar o pagamento com um vendedor, e cria o pedido. Desligado, a venda vai para um vendedor sem pedido."
+        },
+        "CATALOG": {
+          "TITLE": "No catálogo",
+          "DESCRIPTION": "O Cosmos segue o que está configurado no catálogo.",
+          "PAYMENTS": {
+            "TITLE": "Pagamentos",
+            "DESCRIPTION": "As formas de pagamento que o Cosmos oferece e informa."
+          },
+          "FREIGHT": {
+            "TITLE": "Frete",
+            "DESCRIPTION": "Onde e por quanto entrega. Sem tabela para o CEP, o Cosmos transfere."
+          },
+          "RULES": {
+            "TITLE": "Regras de sugestão",
+            "DESCRIPTION": "Serviços e itens que o Cosmos oferece com cada produto."
+          },
+          "COUPONS": {
+            "TITLE": "Cupons",
+            "DESCRIPTION": "Descontos que o cliente pode aplicar no pedido."
+          }
         }
       },
       "SUPERVISION_RULES": {

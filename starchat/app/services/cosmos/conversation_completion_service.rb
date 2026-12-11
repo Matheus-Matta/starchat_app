@@ -15,7 +15,7 @@ class Cosmos::ConversationCompletionService < Cosmos::BaseTaskService
     response = make_api_call(
       feature: 'conversation_completion',
       messages: [
-        { role: 'system', content: Cosmos::PromptRenderer.render('conversation_completion') },
+        { role: 'system', content: Cosmos::PromptRenderer.render('conversation_completion', account_language: account.locale_english_name) },
         { role: 'user', content: content }
       ],
       schema: RESPONSE_SCHEMA

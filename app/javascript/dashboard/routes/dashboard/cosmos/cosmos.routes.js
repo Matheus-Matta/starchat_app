@@ -19,6 +19,7 @@ import AssistantInboxesIndex from './assistants/inboxes/Index.vue';
 import AssistantPlaygroundIndex from './assistants/playground/Index.vue';
 import AssistantGuardrailsIndex from './assistants/guardrails/Index.vue';
 import AssistantSupervisionIndex from './assistants/supervision/Index.vue';
+import AssistantSalesIndex from './assistants/sales/Index.vue';
 import AssistantGuidelinesIndex from './assistants/guidelines/Index.vue';
 import AssistantScenariosIndex from './assistants/scenarios/Index.vue';
 import DocumentsIndex from './documents/Index.vue';
@@ -48,6 +49,9 @@ const metaV2 = {
   featureFlag: FEATURE_FLAGS.COSMOS_V2,
   installationTypes: [INSTALLATION_TYPES.CLOUD, INSTALLATION_TYPES.STARCHAT],
 };
+
+// Selling runs on the v2 agent, with the catalog.
+const metaSales = { ...metaV2, featureFlag: FEATURE_FLAGS.CATALOG };
 
 const assistantRoutes = [
   {
@@ -146,6 +150,12 @@ const assistantRoutes = [
     component: AssistantSupervisionIndex,
     name: 'cosmos_assistants_supervision_index',
     meta,
+  },
+  {
+    path: frontendURL('accounts/:accountId/cosmos/:assistantId/settings/sales'),
+    component: AssistantSalesIndex,
+    name: 'cosmos_assistants_sales_index',
+    meta: metaSales,
   },
   {
     path: frontendURL(

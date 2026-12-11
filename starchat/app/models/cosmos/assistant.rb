@@ -25,7 +25,7 @@ class Cosmos::Assistant < ApplicationRecord
   MINIMUM_INACTIVITY_THRESHOLD_MINUTES = 5
   MAXIMUM_INACTIVITY_THRESHOLD_MINUTES = 1.day.in_minutes.to_i
   INACTIVITY_THRESHOLD_STEP_MINUTES = 5
-  RESPONSE_WINDOWS = %w[always business_hours outside_business_hours].freeze
+  RESPONSE_WINDOWS = %w[always business_hours outside_business_hours never].freeze
 
   include Avatarable
   include Concerns::CosmosToolsHelpers
@@ -102,6 +102,8 @@ class Cosmos::Assistant < ApplicationRecord
   def available_now?(conversation)
     response_window = config['response_window']
     return true if response_window.blank? || response_window == 'always'
+    # Supervision only: Cosmos takes no conversation, while supervision and reply suggestions keep working.
+    return false if response_window == 'never'
 
     inbox = conversation.inbox
     return true unless inbox.working_hours_enabled?
@@ -273,7 +275,11 @@ class Cosmos::Assistant < ApplicationRecord
       end,
       response_guidelines: response_guidelines || [],
       guardrails: guardrails || [],
+      # The team reads the handoff reason in the conversation, in the account language.
+      account_language: account.locale_english_name,
       catalog_sales_enabled: catalog_sales_enabled?,
+      # The Cosmos setting "Send product photos": every product Cosmos talks about goes with a photo.
+      catalog_send_product_photos: account.catalog_send_product_photos == true,
       # What a tap on a product card's Add button sends, in the account language, so the model knows it is already in the cart.
       catalog_add_tap: I18n.with_locale(account.locale) { I18n.t('catalog.whatsapp.added_from_button', name: '<product>') }
     }

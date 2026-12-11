@@ -66,6 +66,12 @@ class Catalog::Variant < ApplicationRecord
   validate :options_are_flat_strings
   validate :image_is_supported
 
+  # The variants whose promotional price holds now, as `on_sale?` checks one.
+  scope :on_sale, lambda {
+    now = Time.current
+    where.not(promotional_price: nil).where(promotion_starts_at: [nil, ..now]).where(promotion_ends_at: [nil, now..])
+  }
+
   before_validation :inherit_account_from_product
   after_update_commit :sync_meta_catalog
   after_destroy_commit { Catalog::MetaCatalogDeleteJob.perform_later(account, [sku]) }

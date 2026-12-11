@@ -39,8 +39,10 @@ module Starchat::Concerns::Account
   included do
     store_accessor :settings, :conversation_required_attributes
     store_accessor :settings, :catalog_payment_options
-    # Sales option from Settings > Cosmos: an agent sending a product also sends its photos.
+    # Sales options from the Cosmos Sales tab: an agent sending a product also sends its photos;
     store_accessor :settings, :catalog_send_product_photos
+    # without online payment, Cosmos still places orders (Catalog::PaymentOptions#offered).
+    store_accessor :settings, :catalog_place_order_without_payment
     encrypts :cosmos_api_key if Starchats.encryption_configured?
 
     before_validation :compact_cosmos_models

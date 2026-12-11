@@ -22,6 +22,8 @@ const { t } = useI18n();
 
 const options = ref([]);
 const checkoutActive = ref(false);
+const placeOrderWithoutPayment = ref(false);
+const arrangeLabel = ref('');
 const webhookUrl = ref('');
 const isLoading = ref(true);
 const isSaving = ref(false);
@@ -35,18 +37,34 @@ const installmentOptions = Array.from(
 );
 
 const isOff = option => option.requires_checkout && !checkoutActive.value;
-// What the customer gets on WhatsApp once saved.
-// Without Mercado Pago a seller takes the payment, so no buttons go out.
-const previewLabels = computed(() =>
-  checkoutActive.value
-    ? options.value
-        .filter(option => option.enabled && !isOff(option))
-        .map(option => option.label)
-    : []
+const enabledLabels = computed(() =>
+  options.value
+    .filter(option => option.enabled && !isOff(option))
+    .map(option => option.label)
+);
+// What the customer gets on WhatsApp once saved, as Catalog::PaymentOptions#offered.
+// Without Mercado Pago the buttons go out only when the account places orders
+// without online payment, with arranging the payment with a seller as the last one.
+const previewLabels = computed(() => {
+  if (checkoutActive.value && enabledLabels.value.length) {
+    return enabledLabels.value;
+  }
+  if (!placeOrderWithoutPayment.value || !enabledLabels.value.length) {
+    return [];
+  }
+  return [...enabledLabels.value, arrangeLabel.value];
+});
+// No buttons: Cosmos places the order at once, or hands the sale to a seller.
+const previewEmpty = computed(() =>
+  placeOrderWithoutPayment.value
+    ? t('CATALOG.PAYMENTS.PREVIEW_ARRANGE')
+    : t('CATALOG.PAYMENTS.PREVIEW_EMPTY')
 );
 
 const setOptions = data => {
   checkoutActive.value = data.checkout_active;
+  placeOrderWithoutPayment.value = data.place_order_without_payment;
+  arrangeLabel.value = data.arrange_label;
   webhookUrl.value = data.webhook_url;
   options.value = data.options.map(option => ({ ...option }));
 };
@@ -136,7 +154,9 @@ onMounted(fetchOptions);
             {{
               checkoutActive
                 ? t('CATALOG.PAYMENTS.CHECKOUT_CONNECTED')
-                : t('CATALOG.PAYMENTS.CHECKOUT_DISCONNECTED')
+                : placeOrderWithoutPayment
+                  ? t('CATALOG.PAYMENTS.CHECKOUT_DISCONNECTED_ORDERS')
+                  : t('CATALOG.PAYMENTS.CHECKOUT_DISCONNECTED')
             }}
           </span>
           <router-link
@@ -280,7 +300,7 @@ onMounted(fetchOptions);
             v-if="!previewLabels.length"
             class="px-1 py-2 text-label-small text-n-slate-11"
           >
-            {{ t('CATALOG.PAYMENTS.PREVIEW_EMPTY') }}
+            {{ previewEmpty }}
           </span>
         </div>
       </aside>

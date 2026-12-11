@@ -579,6 +579,7 @@ const menuItems = computed(() => {
             'cosmos_assistants_guidelines_index',
             'cosmos_assistants_guardrails_index',
             'cosmos_assistants_supervision_index',
+            'cosmos_assistants_sales_index',
           ],
           to: accountScopedRoute('cosmos_assistants_index', {
             navigationPath: 'cosmos_assistants_settings_index',

@@ -49,7 +49,8 @@
         "IMAGES": "Imagens",
         "SUGGESTIONS": "Oferecido junto",
         "GRID": "Grade de variações",
-        "PAYMENT_DISCOUNTS": "Desconto por forma de pagamento"
+        "PAYMENT_DISCOUNTS": "Desconto por forma de pagamento",
+        "SERVICE_RULES": "Oferecido com"
       },
       "FIELDS": {
         "NAME": "Nome",
@@ -132,7 +133,11 @@
         "MIN_STOCK_HINT": "Igual ou abaixo dele, a lista de produtos avisa estoque baixo.",
         "BACKORDER": "Continuar vendendo sem estoque (sob encomenda)"
       },
-      "NO_SERVICE_GROUP": "Sem grupo"
+      "NO_SERVICE_GROUP": "Sem grupo",
+      "ADD_OFFER": "Adicionar oferta",
+      "LINK_PRODUCTS": "Vincular produtos",
+      "SERVICE_RULES_DESCRIPTION": "Produtos e categorias com que este serviço é oferecido. O Cosmos oferece quando o cliente escolhe um deles, e o carrinho sugere.",
+      "SERVICE_RULES_EMPTY": "Este serviço ainda não está vinculado a nenhum produto ou categoria, então o Cosmos não vai oferecê-lo."
     },
     "RULE_KINDS": {
       "service": "Serviço",
@@ -559,7 +564,11 @@
         "DATE": "Data",
         "TOTAL": "Total",
         "PAYMENT": "Pagamento",
-        "STATUS": "Status"
+        "STATUS": "Status",
+        "ITEMS": "Itens",
+        "ACTIONS": "Ações",
+        "SOURCE": "Origem",
+        "CONVERSATION": "Conversa"
       },
       "OVERALL_STATUSES": {
         "open": "Em aberto",
@@ -681,7 +690,21 @@
         "DELIVERED": "Entregue",
         "PICKED_UP": "Retirado"
       },
-      "COUPON_DISCOUNT": "Desconto (cupom {code})"
+      "COUPON_DISCOUNT": "Desconto (cupom {code})",
+      "KICKER": "Pedido",
+      "DETAILS": "Dados do pedido",
+      "TOTALS": "Pagamento e totais",
+      "ADDRESSES": "Entrega e cobrança",
+      "ITEMS_COUNT": "{count} item | {count} itens",
+      "SHOW_ITEMS": "Ver itens",
+      "HIDE_ITEMS": "Ocultar itens",
+      "NO_ITEMS": "Pedido sem itens.",
+      "ITEM_TABLE": {
+        "PRODUCT": "Produto",
+        "PRICE": "Preço",
+        "QUANTITY": "Qtd",
+        "TOTAL": "Total"
+      }
     },
     "SHIPMENTS": {
       "TITLE": "Entregas",
@@ -738,7 +761,8 @@
       "TITLE": "Pagamentos",
       "DESCRIPTION": "Como os clientes pagam nas conversas. O Cosmos oferece estas opções em botões, e Pix e cartão de crédito recebem um link de pagamento do Mercado Pago.",
       "CHECKOUT_CONNECTED": "Mercado Pago conectado: Pix e cartão de crédito são pagos pelo checkout dele.",
-      "CHECKOUT_DISCONNECTED": "Sem o Mercado Pago, o Cosmos passa a venda pronta para um vendedor receber o pagamento. Conecte para receber por Pix e cartão de crédito.",
+      "CHECKOUT_DISCONNECTED": "Sem o Mercado Pago, o Cosmos passa a venda pronta para um vendedor receber o pagamento, a não ser que a aba Vendas do Cosmos crie pedidos sem pagamento online. Conecte para receber Pix e cartão de crédito.",
+      "CHECKOUT_DISCONNECTED_ORDERS": "Sem o Mercado Pago, o Cosmos oferece pagar na entrega ou combinar o pagamento com um vendedor, e cria o pedido. Conecte para receber Pix e cartão de crédito.",
       "CONNECT": "Conectar Mercado Pago",
       "MANAGE": "Configurações do Mercado Pago",
       "WEBHOOK_TITLE": "Webhook do Mercado Pago",
@@ -767,6 +791,7 @@
       "PREVIEW": "Como o cliente vê",
       "PREVIEW_QUESTION": "Como você prefere pagar?",
       "PREVIEW_EMPTY": "Um vendedor recebe o pagamento: o Cosmos passa a venda pronta.",
+      "PREVIEW_ARRANGE": "O Cosmos cria o pedido e um vendedor combina o pagamento.",
       "DELIVERY_METHODS": "Formas de pagamento na entrega",
       "DELIVERY_METHODS_HINT": "O cliente escolhe uma numa lista depois de optar por pagar na entrega."
     },

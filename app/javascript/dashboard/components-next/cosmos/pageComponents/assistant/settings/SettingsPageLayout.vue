@@ -3,6 +3,8 @@ import { computed } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { useI18n } from 'vue-i18n';
 import { useMapGetter } from 'dashboard/composables/store';
+import { useAccount } from 'dashboard/composables/useAccount';
+import { FEATURE_FLAGS } from 'dashboard/featureFlags';
 import PageLayout from 'dashboard/components-next/cosmos/PageLayout.vue';
 import SettingsHeader from 'dashboard/components-next/cosmos/pageComponents/settings/SettingsHeader.vue';
 import VerticalTabs from 'dashboard/components-next/vertical-tabs/VerticalTabs.vue';
@@ -21,6 +23,14 @@ defineProps({
 const { t } = useI18n();
 const route = useRoute();
 const router = useRouter();
+
+const { isCloudFeatureEnabled } = useAccount();
+// Only the Cosmos v2 agent sells from the catalog.
+const isSalesAvailable = computed(
+  () =>
+    isCloudFeatureEnabled(FEATURE_FLAGS.CATALOG) &&
+    isCloudFeatureEnabled(FEATURE_FLAGS.COSMOS_V2)
+);
 
 const uiFlags = useMapGetter('cosmosAssistants/getUIFlags');
 const isFetching = computed(() => uiFlags.value.fetchingItem);
@@ -53,6 +63,14 @@ const tabs = computed(() => {
       label: t('COSMOS.ASSISTANTS.SUPERVISION_RULES.TITLE'),
     },
   ];
+
+  if (isSalesAvailable.value) {
+    items.push({
+      id: 'cosmos_assistants_sales_index',
+      icon: 'i-lucide-shopping-bag',
+      label: t('COSMOS.ASSISTANTS.SALES.TITLE'),
+    });
+  }
 
   items.push(
     {

@@ -49,7 +49,8 @@
         "IMAGES": "Images",
         "SUGGESTIONS": "Offered alongside",
         "GRID": "Variation grid",
-        "PAYMENT_DISCOUNTS": "Payment method discounts"
+        "PAYMENT_DISCOUNTS": "Payment method discounts",
+        "SERVICE_RULES": "Offered with"
       },
       "FIELDS": {
         "NAME": "Name",
@@ -132,7 +133,11 @@
         "MIN_STOCK_HINT": "At or below it, the product list flags low stock.",
         "BACKORDER": "Keep selling without stock (made to order)"
       },
-      "NO_SERVICE_GROUP": "No group"
+      "NO_SERVICE_GROUP": "No group",
+      "ADD_OFFER": "Add offer",
+      "LINK_PRODUCTS": "Link products",
+      "SERVICE_RULES_DESCRIPTION": "Products and categories this service is offered with. Cosmos offers it when the customer picks one of them, and the cart suggests it.",
+      "SERVICE_RULES_EMPTY": "This service is not linked to any product or category yet, so Cosmos will not offer it."
     },
     "RULE_KINDS": {
       "service": "Service",
@@ -559,7 +564,11 @@
         "DATE": "Date",
         "TOTAL": "Total",
         "PAYMENT": "Payment",
-        "STATUS": "Status"
+        "STATUS": "Status",
+        "ITEMS": "Items",
+        "ACTIONS": "Actions",
+        "SOURCE": "Origin",
+        "CONVERSATION": "Conversation"
       },
       "OVERALL_STATUSES": {
         "open": "Open",
@@ -681,7 +690,21 @@
         "DELIVERED": "Delivered",
         "PICKED_UP": "Picked up"
       },
-      "COUPON_DISCOUNT": "Discount (coupon {code})"
+      "COUPON_DISCOUNT": "Discount (coupon {code})",
+      "KICKER": "Order",
+      "DETAILS": "Order details",
+      "TOTALS": "Payment and totals",
+      "ADDRESSES": "Delivery and billing",
+      "ITEMS_COUNT": "{count} item | {count} items",
+      "SHOW_ITEMS": "Show items",
+      "HIDE_ITEMS": "Hide items",
+      "NO_ITEMS": "Order without items.",
+      "ITEM_TABLE": {
+        "PRODUCT": "Product",
+        "PRICE": "Price",
+        "QUANTITY": "Qty",
+        "TOTAL": "Total"
+      }
     },
     "SHIPMENTS": {
       "TITLE": "Shipments",
@@ -738,7 +761,8 @@
       "TITLE": "Payments",
       "DESCRIPTION": "How customers pay in conversations. Cosmos offers these options as buttons, and Pix and credit card get a Mercado Pago payment link.",
       "CHECKOUT_CONNECTED": "Mercado Pago is connected: Pix and credit card payments go through its checkout.",
-      "CHECKOUT_DISCONNECTED": "Without Mercado Pago, Cosmos hands the ready sale to a seller to take the payment. Connect it to receive Pix and credit card.",
+      "CHECKOUT_DISCONNECTED": "Without Mercado Pago, Cosmos hands the ready sale to a seller to take the payment, unless the Cosmos Sales tab places orders without online payment. Connect it to receive Pix and credit card.",
+      "CHECKOUT_DISCONNECTED_ORDERS": "Without Mercado Pago, Cosmos offers paying on delivery or arranging the payment with a seller, and places the order. Connect it to receive Pix and credit card.",
       "CONNECT": "Connect Mercado Pago",
       "MANAGE": "Mercado Pago settings",
       "WEBHOOK_TITLE": "Mercado Pago webhook",
@@ -767,6 +791,7 @@
       "PREVIEW": "What the customer sees",
       "PREVIEW_QUESTION": "How would you like to pay?",
       "PREVIEW_EMPTY": "A seller takes the payment: Cosmos hands over the ready sale.",
+      "PREVIEW_ARRANGE": "Cosmos places the order and a seller arranges the payment.",
       "DELIVERY_METHODS": "Ways to pay on delivery",
       "DELIVERY_METHODS_HINT": "The customer picks one from a list after choosing to pay on delivery."
     },

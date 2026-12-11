@@ -187,6 +187,7 @@ en:
       delivery_method_button: 'Ways to pay'
       pay_button: 'Pay now'
       placed_online: "Order #%{number} confirmed! Total: %{total}.\nTo pay with %{option}, tap the button below:"
+      placed_without_payment: "Order #%{number} confirmed!\nTotal: %{total}.\n%{delivery}\nA seller will contact you here shortly to arrange the payment."
       placed_without_link: 'Order #%{number} confirmed! Our team will send you the payment link shortly.'
       placed_on_delivery: "Order #%{number} confirmed!\nTotal: %{total}, paid on delivery with %{method}.\n%{delivery}\nThank you for your purchase!"
       placed_on_delivery_any: "Order #%{number} confirmed!\nTotal: %{total}, paid on delivery.\n%{delivery}\nThank you for your purchase!"
@@ -199,6 +200,7 @@ en:
       pix: 'Pix'
       credit_card: 'Credit card'
       on_delivery: 'Pay on delivery'
+      arrange: 'Arrange payment'
     checkout:
       item_title: 'Order #%{number}'
       message: 'To pay order #%{number} (%{total}) with %{option}, tap the button below or open the link:'

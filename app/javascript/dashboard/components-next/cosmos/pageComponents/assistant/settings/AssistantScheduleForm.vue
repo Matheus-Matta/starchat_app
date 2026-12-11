@@ -19,6 +19,7 @@ const RESPONSE_WINDOW = {
   ALWAYS: 'always',
   BUSINESS_HOURS: 'business_hours',
   OUTSIDE_BUSINESS_HOURS: 'outside_business_hours',
+  NEVER: 'never',
 };
 
 const OPTIONS = Object.values(RESPONSE_WINDOW);

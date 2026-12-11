@@ -70,6 +70,12 @@ export const ORDER_OVERALL_STATUSES = [
   'completed',
   'cancelled',
 ];
+// Who placed the order: someone of the team or Cosmos.
+export const ORDER_SOURCE_ICONS = {
+  agent: 'i-lucide-user',
+  ai: 'i-lucide-sparkles',
+};
+
 export const ORDER_STATUS_COLORS = {
   open: 'bg-n-blue-3 text-n-blue-11',
   awaiting_payment: 'bg-n-amber-3 text-n-amber-11',

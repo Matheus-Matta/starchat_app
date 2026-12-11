@@ -111,6 +111,19 @@ RSpec.describe 'Cosmos prompt templates' do
 
       expect(prompt).to include('When their message is "Adicionar: <product>"')
     end
+
+    it 'asks for a photo of every product mentioned only when the store sends product photos' do
+      account = create(:account)
+      assistant = create(:cosmos_assistant, account: account)
+      rule = 'This store wants the customer to see every product you talk about'
+
+      without_photos = Cosmos::PromptRenderer.render('assistant', assistant.send(:prompt_context).merge(catalog_sales_enabled: true))
+      account.update!(catalog_send_product_photos: true)
+      with_photos = Cosmos::PromptRenderer.render('assistant', assistant.reload.send(:prompt_context).merge(catalog_sales_enabled: true))
+
+      expect(without_photos).not_to include(rule)
+      expect(with_photos).to include(rule)
+    end
   end
 
   describe 'scenario handoff back to the assistant' do

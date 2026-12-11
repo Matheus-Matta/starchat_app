@@ -21,6 +21,8 @@ import VariantGridEditor from '../components/VariantGridEditor.vue';
 import VariantDetailsFields from '../components/VariantDetailsFields.vue';
 import PaymentDiscountsEditor from '../components/PaymentDiscountsEditor.vue';
 import ProductFormSection from '../components/ProductFormSection.vue';
+import RuleDialog from '../components/RuleDialog.vue';
+import ServiceRulesSection from '../components/ServiceRulesSection.vue';
 import {
   PRODUCT_KINDS,
   PRODUCT_TYPES,
@@ -98,6 +100,7 @@ const isLoading = ref(!!props.productId);
 const isSaving = ref(false);
 const isDeleting = ref(false);
 const deleteDialogRef = ref(null);
+const offerDialogRef = ref(null);
 const fileInputRef = ref(null);
 
 const isPersisted = computed(() => !!props.productId);
@@ -363,6 +366,14 @@ const applyProduct = product => {
   grid.value.forEach(axis => axisNames.set(axis.id, axis.name));
   images.value = product.images;
 };
+
+// A new rule that offers something with this product, the product already chosen.
+const addOffer = () =>
+  offerDialogRef.value.open({
+    kind: 'service',
+    scope: 'product',
+    products: [{ id: Number(props.productId), name: form.value.name }],
+  });
 
 const fetchSuggestions = async () => {
   if (isService.value) return;
@@ -1135,6 +1146,14 @@ onBeforeUnmount(releasePendingImages);
             size="xs"
             @click="router.push({ name: 'catalog_rules_index' })"
           />
+          <Button
+            :label="t('CATALOG.PRODUCT_FORM.ADD_OFFER')"
+            icon="i-lucide-plus"
+            variant="faded"
+            color="slate"
+            size="xs"
+            @click="addOffer"
+          />
         </template>
         <p
           v-if="!suggestions.length"
@@ -1164,6 +1183,12 @@ onBeforeUnmount(releasePendingImages);
           </li>
         </ul>
       </ProductFormSection>
+
+      <ServiceRulesSection
+        v-if="isPersisted && isService"
+        :service="{ id: Number(productId), name: form.name }"
+        :categories="categories"
+      />
 
       <ProductFormSection
         :title="t('CATALOG.PRODUCT_FORM.FIELDS.DESCRIPTION')"
@@ -1205,6 +1230,11 @@ onBeforeUnmount(releasePendingImages);
       </footer>
     </div>
 
+    <RuleDialog
+      ref="offerDialogRef"
+      :categories="categories"
+      @saved="fetchSuggestions"
+    />
     <CatalogDeleteDialog
       ref="deleteDialogRef"
       :name="form.name"

@@ -146,7 +146,11 @@ export default {
     </template>
     <router-view v-slot="{ Component, route }">
       <transition name="fade" mode="out-in">
-        <component :is="Component" :key="route.name || route.path" />
+        <!-- A new account remounts the app; moving inside one (opening a conversation) keeps the list and its tab. -->
+        <component
+          :is="Component"
+          :key="route.params.accountId || route.name || route.path"
+        />
       </transition>
     </router-view>
     <WootSnackbarBox />

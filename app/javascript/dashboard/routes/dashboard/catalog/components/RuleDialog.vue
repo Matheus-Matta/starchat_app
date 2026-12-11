@@ -148,17 +148,17 @@ const save = async () => {
 };
 
 defineExpose({
-  open: rule => {
-    form.value = rule
-      ? {
-          ...rule,
-          category_ids: rule.categories.map(category => category.id),
-          products: [...rule.products],
-          price_min: rule.price_min ?? '',
-          price_max: rule.price_max ?? '',
-          price: rule.price ?? '',
-        }
-      : emptyForm();
+  // A saved rule to edit, or some fields to start a new one with (the offered service, the product).
+  open: (rule = {}) => {
+    form.value = {
+      ...emptyForm(),
+      ...rule,
+      category_ids: (rule.categories || []).map(category => category.id),
+      products: [...(rule.products || [])],
+      price_min: rule.price_min ?? '',
+      price_max: rule.price_max ?? '',
+      price: rule.price ?? '',
+    };
     offeredOptions.value = form.value.suggested_product
       ? [toOption(form.value.suggested_product)]
       : [];

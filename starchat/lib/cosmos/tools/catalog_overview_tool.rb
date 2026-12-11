@@ -1,5 +1,5 @@
 # What the store sells and how it delivers, for questions about the catalog as a whole:
-# categories, brands, services, what is offered with what and the delivery areas.
+# categories, brands, services, what is on promotion, what is offered with what, the ways to pay and the delivery areas.
 class Cosmos::Tools::CatalogOverviewTool < Cosmos::Tools::CatalogBaseTool
   read_only!
 
@@ -8,7 +8,8 @@ class Cosmos::Tools::CatalogOverviewTool < Cosmos::Tools::CatalogBaseTool
   MAX_ZIP_RANGES = 20
 
   description 'Get an overview of the store: product categories with how many products each has, brands, services with ' \
-              'prices, what is offered with what, and the freight tables with the areas and distances they deliver to. ' \
+              'prices, the products on promotion now (`on_promotion`, empty when there is none), what is offered with what, ' \
+              'the ways to pay, and the freight tables with the areas and distances they deliver to. ' \
               'Long lists are cut, with how many were left out in `more`; search the products for the rest.'
 
   def perform(_tool_context)
@@ -19,7 +20,8 @@ class Cosmos::Tools::CatalogOverviewTool < Cosmos::Tools::CatalogBaseTool
       services: capped(catalog_products.services.includes(:default_variant).ordered.map do |service|
         { product_id: service.id, name: service.name, price: service.default_variant&.effective_price&.to_s }
       end),
-      offered_together: capped(offered_together(account)), freight_tables: freight_tables(account)
+      on_promotion: capped(on_promotion), offered_together: capped(offered_together(account)),
+      payment_options: payment_options(account), freight_tables: freight_tables(account)
     }.to_json
   end
 
@@ -43,6 +45,26 @@ class Cosmos::Tools::CatalogOverviewTool < Cosmos::Tools::CatalogBaseTool
     counts = catalog_products.group(:category_id).count
     account.catalog_categories.where(active: true).map { |category| { name: @category_paths[category.id], products: counts[category.id].to_i } }
            .sort_by { |category| category[:name] }
+  end
+
+  def on_promotion
+    catalog_variants.on_sale.includes(:product).order('catalog_products.name').map do |variant|
+      variant_payload(variant).merge(product_id: variant.product_id, product: variant.product.name)
+    end
+  end
+
+  # How the customer can pay: the buttons the payment step sends, with the card installments and the ways to pay on delivery.
+  def payment_options(account)
+    options = Catalog::PaymentOptions.new(account)
+    options.offered.map do |option|
+      details = case option[:key]
+                when 'credit_card' then { max_installments: option[:max_installments] }
+                when 'on_delivery' then { methods: options.delivery_methods.pluck(:label) }
+                when Catalog::PaymentOptions::ARRANGE_KEY then { arranged_with_seller: true }
+                else {}
+                end
+      { name: option[:label], **details }
+    end
   end
 
   def offered_together(account)

@@ -182,7 +182,7 @@ RSpec.describe 'Cosmos supervision under deliberate faults' do
       written = agent_message('Here are our sofas')
       created(written)
       created(Catalog::ProductMessageService.new(conversation: conversation, variants: [sofa.default_variant], sender: agent).perform)
-      created(Catalog::ProductPhotosService.new(conversation: conversation, variant: sofa.default_variant, sender: agent).perform)
+      Catalog::ProductPhotosService.new(conversation: conversation, variant: sofa.default_variant, sender: agent).perform.each { created(it) }
 
       run_review_jobs
 

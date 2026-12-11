@@ -9,6 +9,7 @@ import Input from 'dashboard/components-next/input/Input.vue';
 import Select from 'dashboard/components-next/select/Select.vue';
 import { SHIPMENT_STATUSES } from '../constants';
 import { formatDateTime } from '../helpers';
+import ProductFormSection from './ProductFormSection.vue';
 
 // The packages of the order with their tracking; the customer gets the tracking on request.
 const props = defineProps({
@@ -78,13 +79,8 @@ const notify = shipment =>
 </script>
 
 <template>
-  <section
-    class="flex flex-col gap-3 p-5 border rounded-xl border-n-weak bg-n-solid-1"
-  >
-    <div class="flex items-center justify-between gap-2">
-      <span class="text-heading-3 text-n-slate-12">
-        {{ t('CATALOG.SHIPMENTS.TITLE') }}
-      </span>
+  <ProductFormSection :title="t('CATALOG.SHIPMENTS.TITLE')">
+    <template #actions>
       <Button
         v-if="!isCancelled && !isAdding"
         :label="t('CATALOG.SHIPMENTS.ADD')"
@@ -94,7 +90,7 @@ const notify = shipment =>
         size="sm"
         @click="isAdding = true"
       />
-    </div>
+    </template>
 
     <form
       v-if="isAdding"
@@ -215,5 +211,5 @@ const notify = shipment =>
         </div>
       </li>
     </ul>
-  </section>
+  </ProductFormSection>
 </template>

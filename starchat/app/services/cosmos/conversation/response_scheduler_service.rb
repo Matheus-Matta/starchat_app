@@ -1,8 +1,9 @@
 class Cosmos::Conversation::ResponseSchedulerService
   MAX_ATTACHMENT_WAIT_SECONDS = 4
   # A customer often writes a few messages in a row: the wait lets only the last one be answered,
-  # as the job skips a message that a newer one followed.
-  BURST_WAIT = 3.seconds
+  # as the job skips a message that a newer one followed. A message that arrives later still
+  # discards the reply before it goes out, so the wait stays short.
+  BURST_WAIT = 2.seconds
 
   def initialize(message:)
     @message = message

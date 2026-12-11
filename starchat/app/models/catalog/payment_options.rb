@@ -1,9 +1,12 @@
-# How a customer can pay for what they order in a conversation, as Suri offers it: Pix and
+# How a customer can pay for what they order in a conversation, as Cosmos offers it: Pix and
 # credit card through the Mercado Pago checkout, or paying on delivery. The account turns
-# each one on and names its button; Pix and card also need Mercado Pago connected.
+# each one on and names its button; Pix and card also need Mercado Pago connected, and without
+# it Cosmos offers payment only when the account places orders without online payment.
 class Catalog::PaymentOptions
   KEYS = %w[pix credit_card on_delivery].freeze
   CHECKOUT_KEYS = %w[pix credit_card].freeze
+  # Without online payment, the account may let the customer place the order and arrange the payment with a seller.
+  ARRANGE_KEY = 'arrange'.freeze
   # What the cart records for each option.
   CART_ATTRIBUTES = {
     'pix' => { payment_method: 'pix', pay_on_delivery: false },
@@ -23,7 +26,7 @@ class Catalog::PaymentOptions
     KEYS.map do |key|
       saved = settings.fetch(key, {})
       enabled = saved.fetch('enabled', true)
-      option = { key: key, label: saved['label'].presence || default_label(key), enabled: enabled,
+      option = { key: key, label: saved['label'].presence || label_for(key), enabled: enabled,
                  requires_checkout: CHECKOUT_KEYS.include?(key), available: enabled && (CHECKOUT_KEYS.exclude?(key) || checkout_active?) }
       case key
       when 'credit_card' then option.merge(max_installments: saved.fetch('max_installments', INSTALLMENTS_RANGE.max))
@@ -40,6 +43,22 @@ class Catalog::PaymentOptions
 
   def available
     all.select { |option| option[:available] }
+  end
+
+  # The buttons the sale's payment step sends. With online payment, every available option; without it, the
+  # account either places orders anyway (paying on delivery, when on, or arranging with a seller) or offers
+  # none, and a seller takes the sale.
+  def offered
+    return available if checkout_active? && available.any?
+    return [] unless account.catalog_place_order_without_payment
+
+    available.reject { |option| option[:requires_checkout] } +
+      [{ key: ARRANGE_KEY, label: label_for(ARRANGE_KEY), enabled: true, requires_checkout: false, available: true }]
+  end
+
+  # The customer sees the button, so it follows the account language, not the agent's.
+  def label_for(key)
+    I18n.with_locale(account.locale) { I18n.t("catalog.payment_options.#{key}") }
   end
 
   def find_available(key)
@@ -80,11 +99,6 @@ class Catalog::PaymentOptions
       value = methods.to_h[method]
       value.nil? ? DELIVERY_METHODS_OFF_BY_DEFAULT.exclude?(method) : ActiveModel::Type::Boolean.new.cast(value)
     end
-  end
-
-  # The customer sees the button, so it follows the account language, not the agent's.
-  def default_label(key)
-    I18n.with_locale(account.locale) { I18n.t("catalog.payment_options.#{key}") }
   end
 
   def settings

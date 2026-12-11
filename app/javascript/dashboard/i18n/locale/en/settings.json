@@ -684,10 +684,8 @@
       "REMOVE_SUCCESS": "API key removed. Cosmos will use the installation's default key."
     },
     "SALES": {
-      "TITLE": "Sales",
-      "DESCRIPTION": "How products are sent to customers when the account sells from the catalog.",
       "SEND_PRODUCT_PHOTOS": "Send product photos",
-      "SEND_PRODUCT_PHOTOS_HINT": "When an agent sends a product, its photos go too, at most 2."
+      "SEND_PRODUCT_PHOTOS_HINT": "When an agent or Cosmos sends a product, its photos go too. Cosmos also sends a photo of every product it talks about."
     }
   },
   "BILLING_SETTINGS": {

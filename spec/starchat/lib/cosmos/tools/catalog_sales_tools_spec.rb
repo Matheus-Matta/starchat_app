@@ -17,7 +17,7 @@ RSpec.describe 'Cosmos catalog sales tools' do
 
   before { account.catalog_rules.create!(kind: 'service', suggested_product: assembly, categories: [category], price: 120) }
 
-  it 'sends at most two photos of a product, the variant photo first, as copies of the catalog files' do
+  it 'sends each photo of a product in its own message, the variant photo first, as copies of the catalog files' do
     gray.image.attach(io: Rails.root.join('spec/assets/avatar.png').open, filename: 'gray.png', content_type: 'image/png')
     2.times do |index|
       sofa.images.attach(io: Rails.root.join('spec/assets/sample.png').open, filename: "sofa-#{index}.png", content_type: 'image/png')
@@ -25,12 +25,30 @@ RSpec.describe 'Cosmos catalog sales tools' do
 
     result = Cosmos::Tools::SendProductPhotosTool.new(assistant).perform(tool_context, variant_id: gray.id)
 
-    message = conversation.messages.last
-    expect(result).to start_with('Sent 2 photos')
-    expect(message.attachments.map { |attachment| attachment.file.filename.to_s }).to eq(%w[gray.png sofa-0.png])
-    expect(message.attachments.map { |attachment| attachment.file.blob_id }).not_to include(gray.image.blob_id)
+    messages = conversation.messages.order(:id).last(3)
+    attachments = messages.map { |message| message.attachments.sole }
+    expect(result).to start_with('Sent 3 photos')
+    expect(attachments.map { |attachment| attachment.file.filename.to_s }).to eq(%w[gray.png sofa-0.png sofa-1.png])
+    expect(attachments.map { |attachment| attachment.file.blob_id }).not_to include(gray.image.blob_id)
     expect(Cosmos::Tools::SendProductPhotosTool.new(assistant).perform(tool_context, variant_id: assembly.default_variant.id))
       .to start_with('This product has no photos')
+  end
+
+  it 'closes the photos with the product card and its Add button on WhatsApp Cloud' do
+    whatsapp_inbox = create(:channel_whatsapp, account: account, provider: 'whatsapp_cloud', sync_templates: false, validate_provider_config: false).inbox
+    conversation.update!(inbox: whatsapp_inbox)
+    gray.image.attach(io: Rails.root.join('spec/assets/avatar.png').open, filename: 'gray.png', content_type: 'image/png')
+    2.times do |index|
+      sofa.images.attach(io: Rails.root.join('spec/assets/sample.png').open, filename: "sofa-#{index}.png", content_type: 'image/png')
+    end
+
+    result = Cosmos::Tools::SendProductPhotosTool.new(assistant).perform(tool_context, variant_id: gray.id)
+
+    photos, card = conversation.messages.order(:id).last(3).partition { |message| message.attachments.any? }
+    expect(result).to start_with('Sent 3 photos')
+    expect(photos.map { |message| message.attachments.sole.file.filename.to_s }).to eq(%w[sofa-0.png sofa-1.png])
+    expect(card.sole.content_attributes['catalog_add']).to include('variant_id' => gray.id)
+    expect(tool_context.state[:sent_variant_ids]).to eq([gray.id])
   end
 
   it 'searches products and reports variant stock' do

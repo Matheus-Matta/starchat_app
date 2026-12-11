@@ -541,8 +541,9 @@ export default {
     scrollToBottom() {
       this.isProgrammaticScroll = true;
 
-      // if there are unread messages, scroll to the first unread message
-      if (this.unreadMessageCount > 0) {
+      // if there are unread messages, scroll to the first unread message, until the
+      // agent replies: then the end of the conversation is what they need to see
+      if (this.unreadMessageCount > 0 && !this.messageSentSinceOpened) {
         const scrollTop = getUnreadScrollTop(
           this.conversationPanel,
           this.unReadMessages[0]?.id
