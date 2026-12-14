@@ -34,9 +34,23 @@ class Cosmos::Conversation::MessageHistoryBuilderService
     return if content.blank?
 
     {
-      content: content,
+      content: with_choices(content, message),
       role: determine_role(message)
     }
+  end
+
+  # The buttons or list rows a message carried (a row with its price and lead time), after its text in brackets,
+  # so the model can match a choice the customer types instead of tapping.
+  def with_choices(content, message)
+    return content unless message.outgoing?
+
+    attributes = message.content_attributes.to_h
+    rows = attributes.dig('catalog_list', 'rows')&.map { |row| [row['title'], (" (#{row['description']})" if row['description'])].join }
+    titles = attributes['items']&.pluck('title') || rows
+    return content if titles.blank?
+
+    choices = "[#{titles.join(' | ')}]"
+    content.is_a?(String) ? "#{content}\n#{choices}" : content + [{ type: 'text', text: choices }]
   end
 
   def activity_message_hash(message)

@@ -731,14 +731,16 @@ fetchCheckoutOptions();
                 class="text-label-small text-n-slate-11"
               >
                 {{
-                  t(
-                    'CATALOG.ORDERS.LEAD_DAYS',
-                    {
-                      name: order.freight.name,
-                      count: order.freight.lead_days,
-                    },
-                    order.freight.lead_days
-                  )
+                  order.freight.to_arrange
+                    ? order.freight.name
+                    : t(
+                        'CATALOG.ORDERS.LEAD_DAYS',
+                        {
+                          name: order.freight.name,
+                          count: order.freight.lead_days,
+                        },
+                        order.freight.lead_days
+                      )
                 }}
               </span>
             </template>

@@ -158,9 +158,12 @@ class Cosmos::Conversation::ResponseBuilderJob < ApplicationJob
   def process_v2_handoff
     # HandoffTool already ran bot_handoff! + OOO inside the agent loop. Preserve
     # waiting_since so this message doesn't clear the timestamp it left in place.
+    # The photos or cards shown before the handoff still reach the customer, ahead of the handoff message.
+    media = staged_media
     I18n.with_locale(@assistant.account.locale) do
-      create_handoff_message(preserve_waiting_since: true)
+      create_handoff_message(preserve_waiting_since: true, skip_external_send: media.any?)
     end
+    send_in_order(media + [@handoff_message]) if media.any?
   end
 
   def send_out_of_office_message_if_applicable
@@ -171,10 +174,10 @@ class Cosmos::Conversation::ResponseBuilderJob < ApplicationJob
     ::MessageTemplates::Template::OutOfOffice.perform_if_applicable(@conversation)
   end
 
-  def create_handoff_message(preserve_waiting_since: false)
+  def create_handoff_message(preserve_waiting_since: false, skip_external_send: false)
     @handoff_message = create_outgoing_message(
       @assistant.config['handoff_message'].presence || I18n.t('conversations.cosmos.handoff'),
-      preserve_waiting_since: preserve_waiting_since
+      preserve_waiting_since: preserve_waiting_since, skip_external_send: skip_external_send
     )
   end
 

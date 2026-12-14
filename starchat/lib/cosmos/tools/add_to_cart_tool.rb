@@ -1,5 +1,5 @@
 class Cosmos::Tools::AddToCartTool < Cosmos::Tools::CatalogBaseTool
-  description 'Put a variant in the customer cart once they confirm they want it, or change how many they want: the quantity ' \
+  description 'Put a variant in the customer cart as soon as their words show they want it (no Add tap needed), or change how many they want: the quantity ' \
               'is the total for that item, so calling again with the same variant sets it instead of adding more. For a ' \
               'service, essential item or add-on, pass the variant it goes with so it gets its rule price. Returns the cart ' \
               'and what to offer next.'

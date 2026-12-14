@@ -2,8 +2,9 @@ class Cosmos::Tools::SendProductsTool < Cosmos::Tools::CatalogBaseTool
   # Fewer than a WhatsApp list allows: more options at once don't help the customer choose.
   MAX_PRODUCTS = 10
 
-  description 'Show products to the customer as WhatsApp product cards they can add to their WhatsApp cart (a text list on other ' \
-              'channels). Use it to present options; do not repeat the product list in your reply afterwards.'
+  description 'Show products to the customer as WhatsApp product cards they can add to their cart (a text list on other channels); ' \
+              'a product with several options goes as one photo. They go before your text. Use it to present options; ' \
+              'do not repeat the product list in your reply afterwards.'
   parameter :variant_ids, type: 'string', description: "Comma-separated variant_ids to show, at most #{MAX_PRODUCTS}"
   parameter :message, type: 'string', description: 'A short message shown with the products', required: false
 
@@ -23,12 +24,38 @@ class Cosmos::Tools::SendProductsTool < Cosmos::Tools::CatalogBaseTool
     variants = variants.select { |variant| in_stock?(variant) }
     return 'None of these variants are for sale and in stock' if variants.empty?
 
-    Catalog::ProductMessageService.new(conversation: conversation, variants: variants, sender: @assistant, text: message).perform
+    options = stage_products(tool_context, conversation, variants, message)
     sent.concat(ids)
     log_tool_usage('sent_products', conversation_id: conversation.id, count: variants.size)
 
     skipped = ids - variants.map(&:id)
-    result = "Sent #{variants.size} products to the customer"
-    skipped.empty? ? result : "#{result}. Not sent because they are not for sale or out of stock: #{skipped.join(', ')}"
+    result = "Sent #{variants.size} products to the customer, right before your text"
+    result = "#{result}. Not sent because they are not for sale or out of stock: #{skipped.join(', ')}" if skipped.any?
+    options.each do |product, names|
+      result = "#{result}. #{product} has several options, so it went as one photo without the Add button: " \
+               "ask which one they want, with quick_replies naming them (#{names.join(', ')})"
+    end
+    result
+  end
+
+  private
+
+  # A product with several options goes as its main photo, as their cards would look alike;
+  # returns the options of each such product, for the model to ask which one.
+  def stage_products(tool_context, conversation, variants, message)
+    service = Catalog::ProductMessageService.new(conversation: conversation, variants: variants, sender: @assistant)
+    unless service.add_cards?
+      stage_media(tool_context, 'products', variants, text: message)
+      return {}
+    end
+
+    variants.group_by(&:product).each_with_object({}) do |(product, product_variants), options|
+      if product_variants.one? || product_variants.first.display_image.nil?
+        stage_media(tool_context, 'products', product_variants)
+      else
+        stage_media(tool_context, 'main_photo', product_variants.first(1))
+        options[product.name] = product_variants.map { |variant| variant.options.values.join(' ').presence || variant.name }
+      end
+    end
   end
 end

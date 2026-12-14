@@ -169,6 +169,8 @@ pt_BR:
         one: 'Entrega: %{name}, em até 1 dia útil.'
         other: 'Entrega: %{name}, em até %{count} dias úteis.'
       pickup: 'Retirada na loja.'
+      delivery_to_arrange: 'Entrega a combinar com um vendedor, que vai falar com você.'
+      freight_to_arrange: 'Frete a combinar'
       seller_note_header: 'Venda pronta, falta só o pagamento. Resumo:'
     payment_options:
       pix: 'Pix'
@@ -199,6 +201,7 @@ pt_BR:
       summary_freight:
         one: 'Frete (%{name}, 1 dia útil): %{total}'
         other: 'Frete (%{name}, %{count} dias úteis): %{total}'
+      summary_freight_to_arrange: 'Frete: a combinar com o vendedor'
       summary_address: 'Entrega em: %{address}'
       summary_freight_options: 'Opções de frete (ainda fora do total):'
       summary_freight_option:
@@ -266,6 +269,7 @@ pt_BR:
         wrong_step: 'Agora não: a venda está na etapa %{step} e isto precisa de %{expected}'
         no_address: 'Salve o CPF ou CNPJ e o endereço de entrega antes'
         unknown_option: '"%{option}" não é uma das opções: %{options}'
+        freight_retry: 'Não foi possível calcular o frete agora: diga ao cliente que leva um instante e chame cosmos--tools--confirm_address de novo quando ele responder'
       payment:
         label_too_long: 'O nome do botão tem no máximo %{limit} caracteres'
         unavailable_option: 'Esta forma de pagamento está desligada, ou o Mercado Pago não está conectado'

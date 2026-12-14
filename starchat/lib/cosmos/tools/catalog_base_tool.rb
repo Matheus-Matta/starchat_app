@@ -4,12 +4,11 @@ class Cosmos::Tools::CatalogBaseTool < Cosmos::Tools::BasePublicTool
   MAX_LISTED_VARIANTS = 20
   # What the model does after each sales step (Catalog::SalesFlowService).
   STEP_NOTES = {
-    wait: 'This message, with its buttons or list, was sent and is your whole reply: your own text is not sent. Wait for the customer.',
+    wait: 'This message, with its buttons or list, was sent and is your whole reply: your own text is not sent. Wait for the customer, ' \
+          'who may tap a choice or answer in their own words.',
     ask_document: 'Ask the customer for their CPF or CNPJ for the order, then save it with cosmos--tools--save_customer_document.',
     ask_zip: 'Ask the customer for their CEP. Look it up with cosmos--tools--lookup_zip, tell them the street, district and city found, ' \
              'ask the number and complement, then save it with cosmos--tools--save_customer_address.',
-    no_freight: 'No freight table delivers to this address. Tell the customer in one sentence and hand off with cosmos--tools--handoff ' \
-                '(reason_category unsupported_request) so a seller arranges the delivery.',
     hand_to_seller: 'The store offers no payment here, so a seller finishes the payment; the sale summary is already in a note for them. ' \
                     'Call cosmos--tools--handoff now with reason_category unsupported_request and reason "Sale ready, only the payment ' \
                     'is missing", and tell the customer in one sentence that a seller will finish the payment with them.',
@@ -45,6 +44,12 @@ class Cosmos::Tools::CatalogBaseTool < Cosmos::Tools::BasePublicTool
 
   def catalog_variants
     @assistant.account.catalog_variants.where(active: true).joins(:product).where(catalog_products: { active: true })
+  end
+
+  # Photos and product cards go out with the reply's text, after it is written (Catalog::ReplyMediaService),
+  # so the customer gets them before the text and its buttons.
+  def stage_media(tool_context, kind, variants, **details)
+    (tool_context.state[:catalog_media] ||= []) << { 'kind' => kind, 'variant_ids' => variants.map(&:id), **details.stringify_keys }
   end
 
   def in_stock?(variant)

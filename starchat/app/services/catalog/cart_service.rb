@@ -189,7 +189,9 @@ class Catalog::CartService
   def delivery_lines
     lines = []
     freight = cart.freight
-    if freight
+    if freight&.dig('to_arrange')
+      lines << I18n.t('catalog.cart.summary_freight_to_arrange')
+    elsif freight
       lines << I18n.t('catalog.cart.summary_freight', name: freight['name'], total: Catalog.format_price(freight['value']),
                                                       count: freight['lead_days'].to_i)
     elsif (options = cart.freight_options.select { |option| option['value'] }).any?

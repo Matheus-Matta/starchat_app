@@ -41,15 +41,64 @@ module Cosmos::Conversation::MessageBuilder
   def create_messages
     return create_v1_message unless cosmos_v2_enabled?
 
-    # A sales step already sent its message (Cosmos::Tools::CatalogBaseTool#run_step); it stands for the reply.
-    return @conversation.messages.find(@response['catalog_message_id']) if catalog_step_sent?
+    media = staged_media
+    # A sales step already sent its message (Cosmos::Tools::CatalogBaseTool#run_step); it stands for the reply,
+    # and the photos or cards shown in the same run follow it.
+    if catalog_step_sent?
+      send_in_order(media)
+      return @conversation.messages.find(@response['catalog_message_id'])
+    end
 
     response_parts = Cosmos::Assistant::ResponseParts.from_response(@response)
     citation_urls = @assistant.trusted_citation_urls(@run_result)
     message_content = response_parts.customer_message_content(citation_urls: citation_urls)
+    # The photos or cards stand for the reply when the model wrote nothing with them.
+    return send_in_order(media).last if message_content.blank? && media.any?
+
     validate_message_content!(message_content)
-    create_outgoing_message(message_content, agent_name: @response['agent_name'], response_parts: response_parts.to_a,
-                                             quick_replies: @response['quick_replies'])
+    reply = { agent_name: @response['agent_name'], response_parts: response_parts.to_a, quick_replies: @response['quick_replies'] }
+    return create_outgoing_message(message_content, **reply) if media.empty?
+
+    create_messages_with_media(media, message_content, reply)
+  end
+
+  # The photos and product cards the catalog tools showed go first, then the text and its buttons, one after
+  # another: a single photo or card carries them itself, while with more the text goes alone after them.
+  def create_messages_with_media(media, message_content, reply)
+    message = (media.one? && reply_on_media(media.first, message_content, reply)) ||
+              create_outgoing_message(message_content, **reply, skip_external_send: true)
+    send_in_order((media + [message]).uniq)
+    message
+  end
+
+  def staged_media
+    return [] if @response['catalog_media'].blank?
+
+    Catalog::ReplyMediaService.new(conversation: @conversation, sender: @assistant, media: @response['catalog_media']).perform
+  end
+
+  # Saved without being sent, the messages go out one after another once the reply is committed.
+  def send_in_order(messages)
+    ids = messages.map(&:id)
+    ActiveRecord.after_all_transactions_commit { Catalog::SendRepliesInOrderJob.perform_later(ids) } if ids.any?
+    messages
+  end
+
+  # On WhatsApp Cloud the text goes as the caption of a photo, or under the product line of a card, with the
+  # buttons below; a card keeps its Add button first. A native product message or a text list can't carry them.
+  def reply_on_media(message, message_content, reply)
+    card = message.content_attributes['catalog_add']
+    return unless Catalog.sales_channel?(inbox) && (card || message.attachments.any?)
+
+    content = card ? "#{message.content}\n\n#{message_content}" : message_content
+    return if content.length > WHATSAPP_BUTTON_BODY_LIMIT
+
+    titles = quick_reply_titles(reply[:quick_replies])
+    titles = titles.reject { |title| title.casecmp?(card['button']) }.first(MAX_QUICK_REPLIES - 1) if card
+    message.content_type = 'input_select' if titles.any? && !card
+    message.content_attributes['items'] = quick_reply_items(titles) if titles.any?
+    message.update!(content: content, additional_attributes: reply_attributes(reply[:agent_name], reply[:response_parts]))
+    message
   end
 
   def create_v1_message
@@ -61,30 +110,43 @@ module Cosmos::Conversation::MessageBuilder
     raise ArgumentError, 'Message content cannot be blank' if content.blank?
   end
 
-  def create_outgoing_message(message_content, agent_name: nil, response_parts: nil, preserve_waiting_since: false, quick_replies: nil)
-    additional_attrs = {}
-    additional_attrs[:agent_name] = agent_name if agent_name.present?
-    additional_attrs[Cosmos::Assistant::ResponseParts::MESSAGE_ATTRIBUTE_KEY] = response_parts unless response_parts.nil?
-
+  def create_outgoing_message(message_content, agent_name: nil, response_parts: nil, preserve_waiting_since: false, quick_replies: nil,
+                              skip_external_send: false)
     @conversation.messages.create!(
       message_type: :outgoing,
       account_id: account.id,
       inbox_id: inbox.id,
       sender: @assistant,
       content: message_content,
-      additional_attributes: additional_attrs,
+      additional_attributes: reply_attributes(agent_name, response_parts),
       preserve_waiting_since: preserve_waiting_since,
+      skip_external_send: skip_external_send,
       **quick_reply_attributes(quick_replies, message_content)
     )
+  end
+
+  def reply_attributes(agent_name, response_parts)
+    additional_attrs = {}
+    additional_attrs[:agent_name] = agent_name if agent_name.present?
+    additional_attrs[Cosmos::Assistant::ResponseParts::MESSAGE_ATTRIBUTE_KEY] = response_parts unless response_parts.nil?
+    additional_attrs
   end
 
   # The choices of a question go as buttons where the channel has them: reply buttons on
   # WhatsApp, options in the website chat.
   def quick_reply_attributes(quick_replies, message_content)
-    titles = Array(quick_replies).map { |title| title.to_s.strip.first(QUICK_REPLY_LIMIT) }.compact_blank.uniq.first(MAX_QUICK_REPLIES)
+    titles = quick_reply_titles(quick_replies)
     return {} if titles.empty? || QUICK_REPLY_CHANNELS.exclude?(inbox.channel_type)
     return {} if inbox.channel_type == 'Channel::Whatsapp' && message_content.length > WHATSAPP_BUTTON_BODY_LIMIT
 
-    { content_type: 'input_select', content_attributes: { items: titles.map { |title| { title: title, value: title } } } }
+    { content_type: 'input_select', content_attributes: { items: quick_reply_items(titles) } }
+  end
+
+  def quick_reply_titles(quick_replies)
+    Array(quick_replies).map { |title| title.to_s.strip.first(QUICK_REPLY_LIMIT) }.compact_blank.uniq.first(MAX_QUICK_REPLIES)
+  end
+
+  def quick_reply_items(titles)
+    titles.map { |title| { title: title, value: title } }
   end
 end

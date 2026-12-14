@@ -195,6 +195,8 @@ en:
         one: 'Delivery: %{name}, within 1 business day.'
         other: 'Delivery: %{name}, within %{count} business days.'
       pickup: 'Pickup at the store.'
+      delivery_to_arrange: 'Delivery to be arranged with a seller, who will contact you.'
+      freight_to_arrange: 'Freight to be arranged'
       seller_note_header: 'Sale ready, only the payment is missing. Summary:'
     payment_options:
       pix: 'Pix'
@@ -225,6 +227,7 @@ en:
       summary_freight:
         one: 'Delivery (%{name}, 1 business day): %{total}'
         other: 'Delivery (%{name}, %{count} business days): %{total}'
+      summary_freight_to_arrange: 'Freight: to be arranged with a seller'
       summary_address: 'Delivery to: %{address}'
       summary_freight_options: 'Delivery options (the total does not include them yet):'
       summary_freight_option:
@@ -292,6 +295,7 @@ en:
         wrong_step: 'Not now: the sale is at the %{step} step and this needs %{expected}'
         no_address: 'Save the CPF or CNPJ and the delivery address first'
         unknown_option: '"%{option}" is not one of the options: %{options}'
+        freight_retry: 'The freight could not be quoted right now: tell the customer it takes a moment and call cosmos--tools--confirm_address again when they reply'
       payment:
         label_too_long: 'Button names hold at most %{limit} characters'
         unavailable_option: 'This payment option is off, or Mercado Pago is not connected'

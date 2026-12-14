@@ -3,6 +3,10 @@
 #   shopping → address (confirm button) → freight (list) → review (summary + payment button)
 #   → payment (Pix, card, on delivery) → delivery_method (list, when paying on delivery)
 #
+# When no freight table delivers to the address, the sale skips the freight list and goes on
+# with the freight to be arranged by a seller after the order. When the distance service
+# fails to quote a table, the address is confirmed again later instead.
+#
 # A step only follows the one before it. Each returns a Step: the message the customer
 # gets, so buttons and texts are the same every time, and a note telling the model what
 # to do when the step needs the customer to type something instead.
@@ -44,8 +48,15 @@ class Catalog::SalesFlowService
     require_step!('address')
     raise flow_error(:no_address) unless cart.delivery_address && cart.customer_document
 
-    options = Catalog::CartDeliveryService.new(cart: cart).refresh.freight_options.select { |option| option['value'] }
-    return Step.new(note: :no_freight) if options.empty?
+    quoted = Catalog::CartDeliveryService.new(cart: cart).refresh.freight_options
+    options = quoted.select { |option| option['value'] }
+    # A table the distance service failed to quote may still deliver: the freight is quoted again, not left to a seller.
+    raise flow_error(:freight_retry) if options.empty? && quoted.any? { |option| option['retryable'] }
+
+    if options.empty?
+      cart.update!(freight: { 'name' => t('freight_to_arrange'), 'value' => '0', 'to_arrange' => true }, checkout_step: 'review')
+      return review_step
+    end
 
     cart.update!(checkout_step: 'freight')
     Step.new(reply: list(t('choose_freight'), t('freight_button'), options.first(MAX_LIST_ROWS).map do |option|
@@ -61,8 +72,7 @@ class Catalog::SalesFlowService
 
     Catalog::CartDeliveryService.new(cart: cart).choose(option['table_id'])
     cart.update!(checkout_step: 'review')
-    summary = Catalog::CartService.new(conversation: conversation, added_by: 'ai').summary_text(header: t('summary_header'))
-    Step.new(reply: buttons(summary, [[GO_TO_PAYMENT, t('go_to_payment_button')]]))
+    review_step
   end
 
   # When the sale offers no payment (no Mercado Pago and the account doesn't place orders without
@@ -113,6 +123,11 @@ class Catalog::SalesFlowService
 
   private
 
+  def review_step
+    summary = Catalog::CartService.new(conversation: conversation, added_by: 'ai').summary_text(header: t('summary_header'))
+    Step.new(reply: buttons(summary, [[GO_TO_PAYMENT, t('go_to_payment_button')]]))
+  end
+
   def placed_on_delivery(method)
     order = place_order(payment_method: method&.dig(:key), pay_on_delivery: true)
     content = t(method ? 'placed_on_delivery' : 'placed_on_delivery_any', number: order.number, total: Catalog.format_price(order.total),
@@ -153,6 +168,7 @@ class Catalog::SalesFlowService
 
   def delivery_text(order)
     return t('pickup') unless order.freight
+    return t('delivery_to_arrange') if order.freight['to_arrange']
 
     t('delivery', name: order.freight['name'], count: order.freight['lead_days'].to_i)
   end

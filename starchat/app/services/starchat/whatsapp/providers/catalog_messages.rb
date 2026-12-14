@@ -2,7 +2,8 @@
 # product message, several as a multi-product message grouped by category, and the
 # whole catalog as a catalog message. A payment link goes as a link button, a product
 # outside the Meta catalog as a card with an Add button, and a sales step list (freight,
-# ways to pay) as a list message.
+# ways to pay) as a list message. A photo with reply buttons goes as a button message with
+# the photo on top, which a media message can't carry.
 module Starchat::Whatsapp::Providers::CatalogMessages
   INTERACTIVE_KEYS = %w[catalog_items catalog_message cta_url catalog_list catalog_add].freeze
   LIST_TITLE_LIMIT = 24
@@ -19,7 +20,7 @@ module Starchat::Whatsapp::Providers::CatalogMessages
 
   def send_message(phone_number, message)
     attributes = message.content_attributes
-    return super if INTERACTIVE_KEYS.none? { |key| attributes[key].present? }
+    return super if INTERACTIVE_KEYS.none? { |key| attributes[key].present? } && !photo_with_buttons?(message)
 
     response = HTTParty.post(
       "#{phone_id_path(CATALOG_API_VERSION)}/messages",
@@ -32,7 +33,12 @@ module Starchat::Whatsapp::Providers::CatalogMessages
 
   private
 
+  def photo_with_buttons?(message)
+    message.content_type == 'input_select' && message.attachments.first&.file_type == 'image'
+  end
+
   def catalog_interactive(message)
+    return photo_buttons_interactive(message) if photo_with_buttons?(message)
     return cta_url_interactive(message) if message.content_attributes['cta_url']
     return list_interactive(message) if message.content_attributes['catalog_list']
     return add_button_interactive(message) if message.content_attributes['catalog_add']
@@ -71,13 +77,24 @@ module Starchat::Whatsapp::Providers::CatalogMessages
     }
   end
 
+  # The reply buttons of a Cosmos answer carried by the card follow its Add button.
   def add_button_interactive(message)
     product = message.content_attributes['catalog_add']
+    add = { type: 'reply', reply: { id: "#{ADD_BUTTON_PREFIX}#{product['variant_id']}", title: product['button'] } }
     {
       type: 'button', body: { text: message.content.to_s.truncate(BODY_LIMIT) },
       header: ({ type: 'image', image: { link: product['image_url'] } } if product['image_url']),
-      action: { buttons: [{ type: 'reply', reply: { id: "#{ADD_BUTTON_PREFIX}#{product['variant_id']}", title: product['button'] } }] }
+      action: { buttons: [add, *create_buttons(message.content_attributes['items'].to_a)] }
     }.compact
+  end
+
+  def photo_buttons_interactive(message)
+    attachment = message.attachments.first
+    {
+      type: 'button', body: { text: message.content.to_s.truncate(BODY_LIMIT) },
+      header: { type: 'image', image: Whatsapp::MediaUploadService.new(whatsapp_channel, attachment).perform || { link: attachment.download_url } },
+      action: { buttons: create_buttons(message.content_attributes['items']) }
+    }
   end
 
   def whole_catalog_interactive(message)

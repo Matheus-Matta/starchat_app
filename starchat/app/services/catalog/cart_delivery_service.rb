@@ -18,7 +18,7 @@ class Catalog::CartDeliveryService
       next unless cart.status == 'open'
 
       cart.assign_attributes(customer_document: profile&.document, delivery_address: delivery&.to_snapshot,
-                             billing_address: same_billing ? nil : billing.to_snapshot, freight_options: options.map { |option| option.except('retryable') },
+                             billing_address: same_billing ? nil : billing.to_snapshot, freight_options: options,
                              freight: kept_choice(options, delivery), freight_quoted_at: delivery && Time.current)
       cart.checkout_step = 'address' if cart.checkout_step && (cart.delivery_address_changed? || cart.freight_changed?)
       cart.save!

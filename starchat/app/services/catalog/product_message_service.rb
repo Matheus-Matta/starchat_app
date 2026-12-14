@@ -2,32 +2,52 @@
 # as native product messages the customer can add to their WhatsApp cart; anywhere else,
 # or when a product isn't in the Meta catalog, they go as cards with an Add button on
 # WhatsApp Cloud and as a text list elsewhere. Sending the whole catalog opens the WhatsApp
-# catalog there, and lists the given products elsewhere.
+# catalog there, and lists the given products elsewhere. With skip_external_send the
+# messages are saved for the caller to send.
 class Catalog::ProductMessageService
   # WhatsApp multi-product messages carry at most 30 products.
   MAX_PRODUCTS = 30
 
-  pattr_initialize [:conversation!, :variants!, :sender!, { text: nil, whole_catalog: false }]
+  pattr_initialize [:conversation!, :variants!, :sender!, { text: nil, whole_catalog: false, skip_external_send: false }]
+
+  # Every message sent, as one call can send several cards; perform returns the last.
+  attr_reader :messages
 
   def perform
     raise ArgumentError, "Send between 1 and #{MAX_PRODUCTS} products" unless variants.size.between?(1, MAX_PRODUCTS)
 
     # Meta only holds variants with an image (see MetaCatalogSyncService); with any missing, the cards would fail.
-    return send_whole_catalog if whole_catalog && Catalog.whatsapp_catalog_id(conversation.inbox)
+    @messages = if whole_catalog && Catalog.whatsapp_catalog_id(conversation.inbox)
+                  [send_whole_catalog]
+                elsif add_cards?
+                  send_add_cards
+                else
+                  [send_list]
+                end
+    @messages.last
+  end
 
-    native = Catalog.whatsapp_catalog_id(conversation.inbox).present? &&
-             variants.all?(&:display_image)
-    return send_add_cards if !native && Catalog.sales_channel?(conversation.inbox)
-
-    # Cosmos sends products from a background job, so the customer's text follows the account language.
-    content = I18n.with_locale(conversation.account.locale) { native ? intro : [intro, *variants.map { |variant| text_line(variant) }].join("\n") }
-    conversation.messages.create!(
-      message_type: :outgoing, account_id: conversation.account_id, inbox_id: conversation.inbox_id, sender: sender, content: content,
-      content_attributes: { catalog_generated: true, catalog_items: (variants.map { |variant| item_attributes(variant) } if native) }.compact
-    )
+  # The products go as cards with an Add button: on WhatsApp Cloud, when they are not all in its Meta catalog.
+  def add_cards?
+    !native? && Catalog.sales_channel?(conversation.inbox)
   end
 
   private
+
+  def native?
+    Catalog.whatsapp_catalog_id(conversation.inbox).present? && variants.all?(&:display_image)
+  end
+
+  # Cosmos sends products from a background job, so the customer's text follows the account language.
+  def send_list
+    native = native?
+    content = I18n.with_locale(conversation.account.locale) { native ? intro : [intro, *variants.map { |variant| text_line(variant) }].join("\n") }
+    conversation.messages.create!(
+      message_type: :outgoing, account_id: conversation.account_id, inbox_id: conversation.inbox_id, sender: sender, content: content,
+      skip_external_send: skip_external_send,
+      content_attributes: { catalog_generated: true, catalog_items: (variants.map { |variant| item_attributes(variant) } if native) }.compact
+    )
+  end
 
   # The catalog message shows the first product with an image as its thumbnail.
   def send_whole_catalog
@@ -39,18 +59,18 @@ class Catalog::ProductMessageService
     )
   end
 
-  # One card per product, the image on top and the Add button below; the last card is returned.
+  # One card per product, the image on top and the Add button below.
   def send_add_cards
     I18n.with_locale(conversation.account.locale) do
       variants.map do |variant|
         image = variant.display_image
         conversation.messages.create!(
           message_type: :outgoing, account_id: conversation.account_id, inbox_id: conversation.inbox_id, sender: sender,
-          content: text_line(variant).delete_prefix('• '),
+          content: text_line(variant).delete_prefix('• '), skip_external_send: skip_external_send,
           content_attributes: { catalog_generated: true, catalog_add: { variant_id: variant.id, button: I18n.t('catalog.whatsapp.add_button'),
                                                                         image_url: image && Rails.application.routes.url_helpers.rails_blob_url(image) }.compact }
         )
-      end.last
+      end
     end
   end
 

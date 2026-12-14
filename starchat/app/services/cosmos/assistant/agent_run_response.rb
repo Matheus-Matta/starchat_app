@@ -16,6 +16,7 @@ module Cosmos::Assistant::AgentRunResponse
     structured_response['agent_name'] = run_result.context&.dig(:current_agent)
     structured_response['handoff_tool_called'] = run_result.context&.dig(:cosmos_v2_handoff_tool_called) || false
     structured_response['catalog_message_id'] = run_result.context&.dig(:state, :catalog_message_id)
+    structured_response['catalog_media'] = run_result.context&.dig(:state, :catalog_media)
     structured_response
   end
 

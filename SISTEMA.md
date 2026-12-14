@@ -301,6 +301,19 @@ O que é: Ações que o assistant pode executar durante uma conversa.
 - **Feature**: `cosmos_custom_tools`
 - **UI**: `app/javascript/dashboard/routes/dashboard/cosmos/tools/`
 
+### Vendas pelo Catálogo
+O que é: o assistant vende os produtos e serviços do catálogo na conversa, até fechar o pedido. Fica ativo quando a conta tem as features `catalog` e `cosmos_integration_v2` e o assistant tem a opção de venda ligada (`feature_catalog_sales`).
+
+- **Prompt**: `starchat/lib/cosmos/prompts/snippets/catalog_sales.liquid` — jeito de vendedora (próximo, sem narrar o que faz, chama as opções pelo nome, sempre propõe o próximo passo) e as regras da venda.
+- **Ferramentas**: `starchat/lib/cosmos/tools/` — busca e consulta (`search_products`, `get_product`, `catalog_overview`, `quote_freight`, `lookup_zip`), vitrine (`send_products`, `send_product_photos`), carrinho (`add_to_cart`, `remove_from_cart`, `view_cart`) e etapas da venda (`start_checkout`, `save_customer_document`, `save_customer_address`, `confirm_address`, `choose_freight`, `go_to_payment`, `choose_payment`, `choose_delivery_method`).
+- **Fluxo da venda**: `starchat/app/services/catalog/sales_flow_service.rb` — sempre na mesma ordem: produtos → carrinho → documento e endereço → confirmar endereço → frete → resumo (confirmação final) → pagamento → forma de pagar na entrega. Cada etapa só aceita a anterior; o pedido é criado na escolha do pagamento.
+
+**Como funciona na conversa**
+- **Sem precisar tocar em botão**: o cliente pode tocar nos botões ou responder por escrito em qualquer etapa ("quero esse", "sim", "a mais barata", "vou no pix"). O histórico que vai para a IA mostra, entre colchetes, as opções de cada mensagem enviada (`[Pix | Cartão]`, frete com preço e prazo), para ela reconhecer a escolha (`starchat/app/services/cosmos/conversation/message_history_builder_service.rb`).
+- **Carrinho**: o produto entra assim que o cliente mostra que quer, sem tocar em "Adicionar". O resumo do pedido (itens, frete, endereço, total) é a confirmação final antes do pagamento.
+- **Frete a combinar**: quando nenhuma tabela de frete entrega no endereço, a etapa de frete é pulada e o pedido segue com o frete a combinar com um vendedor. Quando o serviço de distância falha, o frete é cotado de novo em vez disso.
+- **Fotos e cards**: as ferramentas de vitrine só preparam as fotos e os cards (`CatalogBaseTool#stage_media`); depois que a resposta é escrita, `Catalog::ReplyMediaService` cria as mensagens e `Catalog::SendRepliesInOrderJob` envia uma após a outra, sempre antes do texto. No WhatsApp Cloud, uma foto ou card sozinho leva o texto como legenda e os botões embaixo; com mais de um, o texto e os botões vão depois. Produto com variações vai só com a foto principal, e a IA pergunta qual opção o cliente quer.
+
 ### Responses (Respostas Sugeridas)
 O que é: Sugestões de resposta geradas pela IA para o agente humano.
 - **Model**: `starchat/app/models/cosmos/assistant_response.rb`
@@ -625,6 +638,7 @@ Processamento assíncrono via **Sidekiq**. Monitorar em `/monitoring/sidekiq`.
 | `cosmos/documents/crawl_job.rb` | Crawl de URL |
 | `cosmos/inbox_pending_conversations_resolution_job.rb` | Resolver conversas via Cosmos |
 | `starchat/messages/audio_transcription_job.rb` | Transcrição de áudio |
+| `catalog/send_replies_in_order_job.rb` | Enviar em ordem as fotos, os cards e o texto de uma resposta do Cosmos |
 
 ### SLA
 | Job | O que faz |
