@@ -7,6 +7,8 @@
 # with the freight to be arranged by a seller after the order. When the distance service
 # fails to quote a table, the address is confirmed again later instead.
 #
+# A placed order ends the sale: the conversation is resolved after its message.
+#
 # A step only follows the one before it. Each returns a Step: the message the customer
 # gets, so buttons and texts are the same every time, and a note telling the model what
 # to do when the step needs the customer to type something instead.
@@ -89,11 +91,12 @@ class Catalog::SalesFlowService
     end
     options = payment_options.offered
     if options.empty?
+      # No button to tap: the order is placed for a seller to arrange the payment, or a seller takes the sale.
+      return placed_without_payment if conversation.account.catalog_place_order_without_payment
+
       hand_to_seller if leaving_summary
       return Step.new(note: :hand_to_seller)
     end
-    # Only arranging with a seller is left: no button to tap.
-    return placed_without_payment if options.one? && options.first[:key] == Catalog::PaymentOptions::ARRANGE_KEY
 
     Step.new(reply: buttons(t('choose_payment'), options.map { |option| [option[:key], option[:label]] }))
   end
@@ -104,7 +107,6 @@ class Catalog::SalesFlowService
     options = payment_options.offered
     option = pick(options, choice) { |item| [item[:key], item[:label]] }
     raise flow_error(:unknown_option, option: choice, options: options.pluck(:label).join(', ')) unless option
-    return placed_without_payment if option[:key] == Catalog::PaymentOptions::ARRANGE_KEY
     return pay_online(option) if option[:requires_checkout]
     return placed_on_delivery(nil) if payment_options.delivery_methods.empty?
 
@@ -132,7 +134,7 @@ class Catalog::SalesFlowService
     order = place_order(payment_method: method&.dig(:key), pay_on_delivery: true)
     content = t(method ? 'placed_on_delivery' : 'placed_on_delivery_any', number: order.number, total: Catalog.format_price(order.total),
                                                                           method: method&.dig(:label), delivery: delivery_text(order))
-    Step.new(order: order, reply: text(content))
+    Step.new(order: order, note: :order_placed, reply: text([content, t('after_order')].join("\n")))
   end
 
   def placed_without_payment
@@ -144,8 +146,9 @@ class Catalog::SalesFlowService
   def pay_online(option)
     order = place_order(payment_method: option[:key], pay_on_delivery: false)
     url = Catalog::CheckoutService.new(order: order, option_key: option[:key], sender: sender).perform(send_message: false)
-    content = [t('placed_online', number: order.number, total: Catalog.format_price(order.total), option: option[:label]), url].join("\n")
-    Step.new(order: order, reply: { 'content' => content, 'content_attributes' => { 'cta_url' => { 'url' => url, 'display_text' => t('pay_button') } } })
+    content = [t('placed_online', number: order.number, total: Catalog.format_price(order.total), option: option[:label]), url,
+               t('after_order')].join("\n")
+    Step.new(order: order, note: :order_placed, reply: { 'content' => content, 'content_attributes' => { 'cta_url' => { 'url' => url, 'display_text' => t('pay_button') } } })
   rescue CustomExceptions::Catalog::PaymentError => e
     Rails.logger.warn("[Catalog] Payment link for order #{order.id} failed: #{e.message}")
     Step.new(order: order, note: :payment_link_failed, reply: text(t('placed_without_link', number: order.number)))

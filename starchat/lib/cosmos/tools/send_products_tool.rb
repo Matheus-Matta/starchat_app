@@ -50,11 +50,13 @@ class Cosmos::Tools::SendProductsTool < Cosmos::Tools::CatalogBaseTool
     end
 
     variants.group_by(&:product).each_with_object({}) do |(product, product_variants), options|
-      if product_variants.one? || product_variants.first.display_image.nil?
+      names = product_variants.map { |variant| variant.display_name.delete_prefix(product.name).delete_prefix(' - ') }
+      # Options without names that tell them apart go as their cards, each with its own photo, for the customer to see.
+      if product_variants.one? || product_variants.first.display_image.nil? || names.compact_blank.uniq.size < names.size
         stage_media(tool_context, 'products', product_variants)
       else
         stage_media(tool_context, 'main_photo', product_variants.first(1))
-        options[product.name] = product_variants.map { |variant| variant.options.values.join(' ').presence || variant.name }
+        options[product.name] = names
       end
     end
   end

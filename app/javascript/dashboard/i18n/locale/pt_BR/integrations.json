@@ -1252,7 +1252,7 @@
         },
         "PLACE_ORDER_WITHOUT_PAYMENT": {
           "TITLE": "Criar pedido sem pagamento online",
-          "DESCRIPTION": "Quando o Mercado Pago não está conectado, o Cosmos oferece pagar na entrega (se estiver ligado em Pagamentos) ou combinar o pagamento com um vendedor, e cria o pedido. Desligado, a venda vai para um vendedor sem pedido."
+          "DESCRIPTION": "Quando o Mercado Pago não está conectado, o Cosmos oferece pagar na entrega (se estiver ligado em Pagamentos) e cria o pedido; com ele desligado, o pedido é criado para um vendedor combinar o pagamento. Desligado, a venda vai para um vendedor sem pedido."
         },
         "CATALOG": {
           "TITLE": "No catálogo",
@@ -1263,7 +1263,7 @@
           },
           "FREIGHT": {
             "TITLE": "Frete",
-            "DESCRIPTION": "Onde e por quanto entrega. Sem tabela para o CEP, o Cosmos transfere."
+            "DESCRIPTION": "Onde e por quanto entrega. Sem tabela para o CEP, o pedido segue com o frete a combinar com um vendedor."
           },
           "RULES": {
             "TITLE": "Regras de sugestão",

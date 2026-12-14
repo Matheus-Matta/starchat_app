@@ -109,6 +109,15 @@ class Cosmos::Conversation::ResponseBuilderJob < ApplicationJob
 
     capture_assistant_session(result_message: message, credits_consumed: 1.0)
     record_v2_response_completed(message) if cosmos_v2_enabled?
+    resolve_after_order if @response['resolve_conversation']
+  end
+
+  # A placed order ends the sale: the conversation is resolved, and the customer's next message reopens it.
+  def resolve_after_order
+    reason = I18n.with_locale(account.locale) { I18n.t('catalog.flow.order_placed_reason') }
+    @conversation.with_cosmos_activity_context(reason: reason, reason_type: :inference) { @conversation.resolved! }
+    Cosmos::ConversationEvents.resolved(conversation: @conversation, assistant: @assistant, source: Cosmos::ConversationEvents::Sources::TOOL,
+                                        at: Time.current)
   end
 
   def process_v2_handoff_response

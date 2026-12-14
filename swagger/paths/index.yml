@@ -902,6 +902,53 @@
     $ref: ./application/catalog/products/update.yml
   delete:
     $ref: ./application/catalog/products/delete.yml
+/api/v1/accounts/{account_id}/catalog/products/{id}/images:
+  parameters:
+    - $ref: '#/components/parameters/account_id'
+    - name: id
+      in: path
+      required: true
+      schema:
+        type: number
+      description: ID of the product
+  post:
+    $ref: ./application/catalog/products/attach_images.yml
+/api/v1/accounts/{account_id}/catalog/products/{id}/images/{image_id}:
+  parameters:
+    - $ref: '#/components/parameters/account_id'
+    - name: id
+      in: path
+      required: true
+      schema:
+        type: number
+      description: ID of the product
+    - name: image_id
+      in: path
+      required: true
+      schema:
+        type: number
+      description: ID of the photo, from the product's `images`
+  delete:
+    $ref: ./application/catalog/products/delete_image.yml
+/api/v1/accounts/{account_id}/catalog/products/{id}/variants/{variant_id}/image:
+  parameters:
+    - $ref: '#/components/parameters/account_id'
+    - name: id
+      in: path
+      required: true
+      schema:
+        type: number
+      description: ID of the product
+    - name: variant_id
+      in: path
+      required: true
+      schema:
+        type: number
+      description: ID of the variant
+  post:
+    $ref: ./application/catalog/products/attach_variant_image.yml
+  delete:
+    $ref: ./application/catalog/products/delete_variant_image.yml
 /api/v1/accounts/{account_id}/catalog/categories:
   parameters:
     - $ref: '#/components/parameters/account_id'

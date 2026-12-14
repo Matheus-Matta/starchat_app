@@ -762,7 +762,7 @@
       "DESCRIPTION": "Como os clientes pagam nas conversas. O Cosmos oferece estas opções em botões, e Pix e cartão de crédito recebem um link de pagamento do Mercado Pago.",
       "CHECKOUT_CONNECTED": "Mercado Pago conectado: Pix e cartão de crédito são pagos pelo checkout dele.",
       "CHECKOUT_DISCONNECTED": "Sem o Mercado Pago, o Cosmos passa a venda pronta para um vendedor receber o pagamento, a não ser que a aba Vendas do Cosmos crie pedidos sem pagamento online. Conecte para receber Pix e cartão de crédito.",
-      "CHECKOUT_DISCONNECTED_ORDERS": "Sem o Mercado Pago, o Cosmos oferece pagar na entrega ou combinar o pagamento com um vendedor, e cria o pedido. Conecte para receber Pix e cartão de crédito.",
+      "CHECKOUT_DISCONNECTED_ORDERS": "Sem o Mercado Pago, o Cosmos oferece pagar na entrega e cria o pedido; com ele desligado, um vendedor combina o pagamento depois do pedido. Conecte para receber Pix e cartão de crédito.",
       "CONNECT": "Conectar Mercado Pago",
       "MANAGE": "Configurações do Mercado Pago",
       "WEBHOOK_TITLE": "Webhook do Mercado Pago",

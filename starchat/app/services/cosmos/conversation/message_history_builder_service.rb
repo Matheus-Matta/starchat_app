@@ -2,6 +2,8 @@ class Cosmos::Conversation::MessageHistoryBuilderService
   RESOLUTION_MARKER = '<conversation_boundary status="resolved" />'.freeze
   # Only the latest messages go to the model, so long threads don't grow the prompt on every turn.
   MAX_MESSAGES = 100
+  # A catalog photo Cosmos sent goes to the model as this mark: it needs no copy of the image.
+  CATALOG_PHOTO_MARKER = '[Product photo]'.freeze
 
   pattr_initialize [:conversation!, { limit: MAX_MESSAGES }]
 
@@ -73,6 +75,7 @@ class Cosmos::Conversation::MessageHistoryBuilderService
       response_parts_attribute = Cosmos::Assistant::ResponseParts::MESSAGE_ATTRIBUTE_KEY
       return Cosmos::Assistant::ResponseParts.new(message_attributes[response_parts_attribute]).plain_text.presence if message_attributes.key?(response_parts_attribute)
     end
+    return message.content.presence || CATALOG_PHOTO_MARKER if message.content_attributes.to_h['catalog_generated']
 
     Cosmos::OpenAiMessageBuilderService.new(message: message).generate_content
   end

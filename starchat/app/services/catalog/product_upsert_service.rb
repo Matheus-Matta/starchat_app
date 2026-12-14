@@ -22,6 +22,7 @@ class Catalog::ProductUpsertService
     end
 
     Catalog::ImageImportJob.perform_later(product, payload['image_urls']) if payload['image_urls'].present?
+    import_variant_images(product, payload['variants'])
     product
   end
 
@@ -50,6 +51,15 @@ class Catalog::ProductUpsertService
       variant = product.variants.find { |existing| existing.sku == sku } || product.variants.build(account: account)
       variant.assign_attributes(variant_payload.slice(*VARIANT_ATTRIBUTES))
       product.variants.each { |other| other.is_default = false if other != variant } if variant.is_default
+    end
+  end
+
+  def import_variant_images(product, variants)
+    Array(variants).each do |variant_payload|
+      next if variant_payload['image_source_url'].blank?
+
+      variant = product.variants.find { |existing| existing.sku == variant_payload['sku'].to_s.strip }
+      Catalog::ImageImportJob.perform_later(variant, [variant_payload['image_source_url']])
     end
   end
 

@@ -1,0 +1,18 @@
+tags:
+- Catalog
+operationId: delete-catalog-product-image
+summary: Delete a product photo
+security:
+- userApiKey: []
+description: Administrators only. Removes a photo of the product, by the `id` in its `images`.
+responses:
+  '200':
+    description: Success
+  '401':
+    description: Unauthorized
+    content:
+      application/json:
+        schema:
+          $ref: '#/components/schemas/bad_request_error'
+  '404':
+    description: The product has no photo with this id

@@ -1,12 +1,10 @@
 # How a customer can pay for what they order in a conversation, as Cosmos offers it: Pix and
 # credit card through the Mercado Pago checkout, or paying on delivery. The account turns
 # each one on and names its button; Pix and card also need Mercado Pago connected, and without
-# it Cosmos offers payment only when the account places orders without online payment.
+# it Cosmos offers paying on delivery only when the account places orders without online payment.
 class Catalog::PaymentOptions
   KEYS = %w[pix credit_card on_delivery].freeze
   CHECKOUT_KEYS = %w[pix credit_card].freeze
-  # Without online payment, the account may let the customer place the order and arrange the payment with a seller.
-  ARRANGE_KEY = 'arrange'.freeze
   # What the cart records for each option.
   CART_ATTRIBUTES = {
     'pix' => { payment_method: 'pix', pay_on_delivery: false },
@@ -45,15 +43,14 @@ class Catalog::PaymentOptions
     all.select { |option| option[:available] }
   end
 
-  # The buttons the sale's payment step sends. With online payment, every available option; without it, the
-  # account either places orders anyway (paying on delivery, when on, or arranging with a seller) or offers
-  # none, and a seller takes the sale.
+  # The buttons the sale's payment step sends. With online payment, every available option; without it, paying
+  # on delivery when the account places orders without online payment. With none, the order is placed for a
+  # seller to arrange the payment when the account allows it, or a seller takes the sale.
   def offered
     return available if checkout_active? && available.any?
     return [] unless account.catalog_place_order_without_payment
 
-    available.reject { |option| option[:requires_checkout] } +
-      [{ key: ARRANGE_KEY, label: label_for(ARRANGE_KEY), enabled: true, requires_checkout: false, available: true }]
+    available.reject { |option| option[:requires_checkout] }
   end
 
   # The customer sees the button, so it follows the account language, not the agent's.

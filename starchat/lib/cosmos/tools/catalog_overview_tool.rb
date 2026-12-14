@@ -60,7 +60,6 @@ class Cosmos::Tools::CatalogOverviewTool < Cosmos::Tools::CatalogBaseTool
       details = case option[:key]
                 when 'credit_card' then { max_installments: option[:max_installments] }
                 when 'on_delivery' then { methods: options.delivery_methods.pluck(:label) }
-                when Catalog::PaymentOptions::ARRANGE_KEY then { arranged_with_seller: true }
                 else {}
                 end
       { name: option[:label], **details }

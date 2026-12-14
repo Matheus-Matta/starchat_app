@@ -121,11 +121,18 @@ class Whatsapp::IncomingMessageBaseService
     @conversation = if @inbox.lock_to_single_conversation
                       conversations.last
                     else
-                      conversations.where.not(status: :resolved).last
+                      conversations.where.not(status: :resolved).last || conversation_awaiting_template_reply(conversations)
                     end
     return if @conversation
 
     @conversation = ::Conversation.create!(conversation_params)
+  end
+
+  # A conversation the business opened with a template takes the customer's reply even when it was resolved
+  # while waiting for it (by inactivity or by Cosmos): the reply reopens it instead of starting another.
+  def conversation_awaiting_template_reply(conversations)
+    latest = conversations.last
+    latest if latest&.awaiting_template_reply?
   end
 
   def attach_files

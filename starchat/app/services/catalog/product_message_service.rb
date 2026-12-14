@@ -59,17 +59,24 @@ class Catalog::ProductMessageService
     )
   end
 
-  # One card per product, the image on top and the Add button below.
+  # One card per product, the image on top and the Add button below. The image goes as a copy attached to the card,
+  # uploaded to WhatsApp before the card is sent: by link, WhatsApp fetches it first and the reply's text overtakes the card.
   def send_add_cards
     I18n.with_locale(conversation.account.locale) do
       variants.map do |variant|
         image = variant.display_image
-        conversation.messages.create!(
+        message = conversation.messages.new(
           message_type: :outgoing, account_id: conversation.account_id, inbox_id: conversation.inbox_id, sender: sender,
           content: text_line(variant).delete_prefix('• '), skip_external_send: skip_external_send,
           content_attributes: { catalog_generated: true, catalog_add: { variant_id: variant.id, button: I18n.t('catalog.whatsapp.add_button'),
                                                                         image_url: image && Rails.application.routes.url_helpers.rails_blob_url(image) }.compact }
         )
+        if image
+          message.attachments.new(account_id: conversation.account_id, file_type: :image,
+                                  file: { io: StringIO.new(image.download), filename: image.filename.to_s, content_type: image.content_type })
+        end
+        message.save!
+        message
       end
     end
   end

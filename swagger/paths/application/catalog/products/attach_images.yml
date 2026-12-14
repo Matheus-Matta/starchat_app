@@ -1,0 +1,35 @@
+tags:
+- Catalog
+operationId: attach-catalog-product-images
+summary: Upload product photos
+security:
+- userApiKey: []
+description: |
+  Administrators only. Adds photos to the product from files, after the ones it has; the first photo of the
+  product is its main photo. JPEG, PNG or WebP. To send photos by link instead, use `image_urls` when creating
+  or updating the product.
+requestBody:
+  required: true
+  content:
+    multipart/form-data:
+      schema:
+        type: object
+        required:
+        - images[]
+        properties:
+          images[]:
+            type: array
+            items:
+              type: string
+              format: binary
+responses:
+  '200':
+    description: The product, as returned by Get a product
+  '401':
+    description: Unauthorized
+    content:
+      application/json:
+        schema:
+          $ref: '#/components/schemas/bad_request_error'
+  '422':
+    description: A file is not a JPEG, PNG or WebP image

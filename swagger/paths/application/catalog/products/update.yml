@@ -28,6 +28,11 @@ requestBody:
               track_stock: &id003
                 type: boolean
               active: *id003
+              image_urls:
+                type: array
+                items:
+                  type: string
+                description: Links (http or https) of the product photos, in order, the first one being the main photo. They are downloaded in the background (JPEG, PNG or WebP, up to 10 MB each). A link already downloaded for this product is skipped, so sending the same list again changes nothing; photos are never removed here, use the delete photo endpoint.
               variants_attributes:
                 type: array
                 items:
@@ -46,6 +51,9 @@ requestBody:
                     active: *id003
                     is_default: *id003
                     _destroy: *id003
+                    image_source_url:
+                      type: string
+                      description: Link (http or https) of the variant's own photo, downloaded in the background. A new link replaces the photo; the same link again changes nothing. The variant is found by `id` or `sku`.
                     compare_at_price: &id005
                       type: string
                       description: Reference "from" price shown struck through
@@ -166,6 +174,23 @@ responses:
                 id: *id002
                 name: *id001
               nullable: true
+            images:
+              type: array
+              description: Product photos, the first one is the main photo. Photos sent by link appear once downloaded.
+              items:
+                type: object
+                properties:
+                  id:
+                    type: integer
+                    description: Use it to delete the photo
+                  url:
+                    type: string
+                  thumb_url:
+                    type: string
+                  source_url:
+                    type: string
+                    nullable: true
+                    description: The link the photo was downloaded from, when it came from image_urls
             variants:
               type: array
               items:
@@ -210,6 +235,14 @@ responses:
                     description: 'The price charged now: promotional while on sale, regular otherwise'
                   low_stock:
                     type: boolean
+                  image_url:
+                    type: string
+                    nullable: true
+                    description: Thumbnail of the variant's own photo
+                  image_source_url:
+                    type: string
+                    nullable: true
+                    description: The link the variant's photo was downloaded from, when it came from image_source_url
             service_group:
               type: object
               nullable: true

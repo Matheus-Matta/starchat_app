@@ -197,12 +197,13 @@ en:
       pickup: 'Pickup at the store.'
       delivery_to_arrange: 'Delivery to be arranged with a seller, who will contact you.'
       freight_to_arrange: 'Freight to be arranged'
+      after_order: 'Anything else, just message us here and ask to talk to a seller.'
+      order_placed_reason: 'order placed'
       seller_note_header: 'Sale ready, only the payment is missing. Summary:'
     payment_options:
       pix: 'Pix'
       credit_card: 'Credit card'
       on_delivery: 'Pay on delivery'
-      arrange: 'Arrange payment'
     checkout:
       item_title: 'Order #%{number}'
       message: 'To pay order #%{number} (%{total}) with %{option}, tap the button below or open the link:'
@@ -246,6 +247,8 @@ en:
       other_section: 'Other'
       add_button: 'Add'
       added_from_button: 'Add: %{name}'
+      finish_order_button: 'Finish order'
+      keep_shopping_button: 'Keep shopping'
       order_unusable: 'Order received with invalid item details. Ask the customer to send it again.'
       order_received:
         one: 'Order sent with 1 item'
@@ -257,6 +260,7 @@ en:
     catalog:
       disabled: 'The catalog is not enabled for this account'
       bulk_limit: 'Send at most %{limit} products per request'
+      image_url_invalid: 'Photo links must be http or https URLs'
       cart:
         invalid_quantity: 'The quantity must be greater than zero'
         item_missing: 'The item is no longer in the cart'

@@ -99,6 +99,7 @@
     "SUCCESS_DELETE_MESSAGE": "Mensagem excluída com sucesso",
     "FAIL_DELETE_MESSSAGE": "Não foi possível excluir a mensagem! Tente novamente",
     "NO_RESPONSE": "Sem resposta",
+    "MESSAGE_BUTTONS_HINT": "Botões que o cliente recebeu com esta mensagem",
     "REQUEST_CONTACT_INFO": {
       "ACTION": "Pedir ao cliente que compartilhe o número de WhatsApp",
       "PENDING_ACTION": "Pedido de informações de contato pendente",

@@ -1,0 +1,16 @@
+tags:
+- Catalog
+operationId: delete-catalog-variant-image
+summary: Delete a variant photo
+security:
+- userApiKey: []
+description: Administrators only. Removes the variant's own photo; it then shows the product's main photo.
+responses:
+  '200':
+    description: Success
+  '401':
+    description: Unauthorized
+    content:
+      application/json:
+        schema:
+          $ref: '#/components/schemas/bad_request_error'

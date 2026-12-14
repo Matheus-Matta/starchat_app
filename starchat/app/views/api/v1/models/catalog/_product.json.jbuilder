@@ -16,6 +16,7 @@ json.payment_discounts(product.payment_discounts.map { |discount| discount.slice
 json.images product.images do |image|
   json.id image.id
   json.url rails_blob_url(image)
+  json.source_url image.blob.metadata['source_url']
   json.thumb_url image.representable? ? rails_representation_url(image.representation(resize_to_limit: [300, 300])) : rails_blob_url(image)
 end
 json.variants product.variants do |variant|

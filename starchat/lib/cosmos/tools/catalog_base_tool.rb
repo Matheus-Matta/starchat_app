@@ -15,6 +15,8 @@ class Cosmos::Tools::CatalogBaseTool < Cosmos::Tools::BasePublicTool
     placed_without_payment: 'The order was placed without online payment; the message already told the customer a seller will ' \
                             'contact them to arrange the payment. Call cosmos--tools--handoff now with reason_category ' \
                             'unsupported_request and reason "Order placed, the payment is to be arranged", and write nothing else.',
+    order_placed: 'The order was placed and its message, which tells the customer to ask for a seller for anything else, was sent. ' \
+                  'The conversation is resolved after this reply: write nothing else.',
     payment_link_failed: 'The order was placed but Mercado Pago did not create the link; the message already told the customer the ' \
                          'team sends it. Call cosmos--tools--handoff now with reason_category tool_failure and reason "Order placed, ' \
                          'the payment link failed", and write nothing else.'
@@ -97,6 +99,7 @@ class Cosmos::Tools::CatalogBaseTool < Cosmos::Tools::BasePublicTool
   def run_step(tool_context, conversation)
     step = yield Catalog::SalesFlowService.new(conversation: conversation, sender: @assistant)
     tool_context.state[:catalog_message_id] = send_step_reply(tool_context, conversation, step.reply).id if step.reply
+    tool_context.state[:resolve_conversation] = true if step.note == :order_placed
     log_tool_usage('sales_step', conversation_id: conversation.id, note: step.note, order_id: step.order&.id)
     { sent_to_customer: step.reply&.dig('content'), order_number: step.order&.number,
       next: STEP_NOTES.fetch(step.note || :wait) }.compact.to_json

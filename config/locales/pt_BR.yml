@@ -171,12 +171,13 @@ pt_BR:
       pickup: 'Retirada na loja.'
       delivery_to_arrange: 'Entrega a combinar com um vendedor, que vai falar com você.'
       freight_to_arrange: 'Frete a combinar'
+      after_order: 'Qualquer coisa, é só mandar uma mensagem aqui e pedir para falar com um vendedor.'
+      order_placed_reason: 'pedido criado'
       seller_note_header: 'Venda pronta, falta só o pagamento. Resumo:'
     payment_options:
       pix: 'Pix'
       credit_card: 'Cartão de crédito'
       on_delivery: 'Pagar na entrega'
-      arrange: 'Combinar pagamento'
     checkout:
       item_title: 'Pedido #%{number}'
       message: 'Para pagar o pedido #%{number} (%{total}) com %{option}, toque no botão abaixo ou abra o link:'
@@ -220,6 +221,8 @@ pt_BR:
       other_section: 'Outros'
       add_button: 'Adicionar'
       added_from_button: 'Adicionar: %{name}'
+      finish_order_button: 'Finalizar pedido'
+      keep_shopping_button: 'Continuar comprando'
       order_received:
         one: 'Pedido enviado com 1 item'
         other: 'Pedido enviado com %{count} itens'
@@ -231,6 +234,7 @@ pt_BR:
     catalog:
       disabled: 'O catálogo não está ativo nesta conta'
       bulk_limit: 'Envie no máximo %{limit} produtos por requisição'
+      image_url_invalid: 'Os links das fotos precisam ser URLs http ou https'
       cart:
         invalid_quantity: 'A quantidade precisa ser maior que zero'
         whole_quantity: '%{name} é vendido por unidade, então a quantidade precisa ser um número inteiro'

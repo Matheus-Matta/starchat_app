@@ -80,8 +80,11 @@ class Catalog::Variant < ApplicationRecord
     self.barcode = barcode&.gsub(/\D/, '').presence
   end
 
+  # The product's name with the variant's own, plus the option values that name leaves out, so two
+  # colors named alike ("Cor") still read apart: "Sofa - Cor Cinza".
   def display_name
-    name.present? ? "#{product.name} - #{name}" : product.name
+    label = [name.presence, *options.values.compact_blank.reject { |value| name.to_s.include?(value) }].compact.join(' ')
+    label.present? ? "#{product.name} - #{label}" : product.name
   end
 
   def effective_price

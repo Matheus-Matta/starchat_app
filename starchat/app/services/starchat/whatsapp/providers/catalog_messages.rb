@@ -83,9 +83,14 @@ module Starchat::Whatsapp::Providers::CatalogMessages
     add = { type: 'reply', reply: { id: "#{ADD_BUTTON_PREFIX}#{product['variant_id']}", title: product['button'] } }
     {
       type: 'button', body: { text: message.content.to_s.truncate(BODY_LIMIT) },
-      header: ({ type: 'image', image: { link: product['image_url'] } } if product['image_url']),
+      header: ({ type: 'image', image: card_image(message, product['image_url']) } if product['image_url']),
       action: { buttons: [add, *create_buttons(message.content_attributes['items'].to_a)] }
     }.compact
+  end
+
+  def card_image(message, link)
+    attachment = message.attachments.first
+    (Whatsapp::MediaUploadService.new(whatsapp_channel, attachment).perform if attachment) || { link: link }
   end
 
   def photo_buttons_interactive(message)

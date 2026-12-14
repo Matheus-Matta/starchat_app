@@ -4,7 +4,14 @@
 class Catalog::SendRepliesInOrderJob < ApplicationJob
   queue_as :high
 
+  # WhatsApp still delivers a photo for a moment after taking it, so the message after it waits.
+  MEDIA_GAP = 1.second
+
   def perform(message_ids)
-    message_ids.each { |id| SendReplyJob.perform_now(id) }
+    messages = Message.where(id: message_ids).includes(:attachments).index_by(&:id).values_at(*message_ids).compact
+    messages.each_with_index do |message, index|
+      sleep(MEDIA_GAP) if index.positive? && messages[index - 1].attachments.any?
+      SendReplyJob.perform_now(message.id)
+    end
   end
 end

@@ -59,8 +59,7 @@ RSpec.describe 'Cosmos catalog delivery tools' do
     expect(result['payment_options']).to eq([])
     account.update!(catalog_place_order_without_payment: true)
     expect(JSON.parse(Cosmos::Tools::CatalogOverviewTool.new(assistant).perform(tool_context))['payment_options'])
-      .to eq([{ 'name' => 'Pay on delivery', 'methods' => ['Cash', 'Pix', 'Credit card', 'Debit card'] },
-              { 'name' => 'Arrange payment', 'arranged_with_seller' => true }])
+      .to eq([{ 'name' => 'Pay on delivery', 'methods' => ['Cash', 'Pix', 'Credit card', 'Debit card'] }])
     expect(result['freight_tables']).to eq([{ 'name' => 'Carrier', 'kind' => 'zip_range', 'business_days' => 3,
                                               'zip_ranges' => ['Greater SP 01000000-09999999 39.9'] }])
   end
@@ -127,10 +126,12 @@ RSpec.describe 'Cosmos catalog delivery tools' do
       Cosmos::Tools::ChooseFreightTool.new(assistant).perform(tool_context, option: carrier.id.to_s)
       Cosmos::Tools::GoToPaymentTool.new(assistant).perform(tool_context)
 
-      Cosmos::Tools::ChoosePaymentTool.new(assistant).perform(tool_context, option: 'pix')
+      result = JSON.parse(Cosmos::Tools::ChoosePaymentTool.new(assistant).perform(tool_context, option: 'pix'))
 
       reply = conversation.messages.find(tool_context.state[:catalog_message_id])
-      expect(reply.content).to start_with('Order #1 confirmed!').and end_with('https://mp.test/pay')
+      expect(reply.content).to start_with('Order #1 confirmed!').and include("https://mp.test/pay\nAnything else, just message us here and ask to talk to a seller.")
+      expect(result['next']).to start_with('The order was placed')
+      expect(tool_context.state[:resolve_conversation]).to be(true)
       expect(reply.content_attributes['cta_url']).to eq('url' => 'https://mp.test/pay', 'display_text' => 'Pay now')
       expect(account.catalog_orders.last.checkout).to include('option' => 'pix')
     end
@@ -188,7 +189,7 @@ RSpec.describe 'Cosmos catalog delivery tools' do
       it 'offers paying on delivery and places the order with the way the customer picked' do
         Cosmos::Tools::GoToPaymentTool.new(assistant).perform(tool_context)
         payment = conversation.messages.find(tool_context.state[:catalog_message_id])
-        expect(payment.content_attributes['items'].pluck('title')).to eq(['Pay on delivery', 'Arrange payment'])
+        expect(payment.content_attributes['items'].pluck('title')).to eq(['Pay on delivery'])
 
         Cosmos::Tools::ChoosePaymentTool.new(assistant).perform(tool_context, option: 'Pay on delivery')
         Cosmos::Tools::ChooseDeliveryMethodTool.new(assistant).perform(tool_context, option: 'Pix')
@@ -197,25 +198,16 @@ RSpec.describe 'Cosmos catalog delivery tools' do
         expect(conversation.messages.find(tool_context.state[:catalog_message_id]).content).to include('paid on delivery with Pix')
       end
 
-      it 'places the order for a seller to arrange the payment' do
-        Cosmos::Tools::GoToPaymentTool.new(assistant).perform(tool_context)
-
-        result = JSON.parse(Cosmos::Tools::ChoosePaymentTool.new(assistant).perform(tool_context, option: 'Arrange payment'))
-
-        expect(account.catalog_orders.sole).to have_attributes(number: 1, payment_method: nil, pay_on_delivery: false, source: 'ai')
-        expect(result).to include('order_number' => 1, 'next' => start_with('The order was placed without online payment'))
-        expect(conversation.messages.find(tool_context.state[:catalog_message_id]).content)
-          .to start_with('Order #1 confirmed!').and include('A seller will contact you here shortly to arrange the payment.')
-        expect(conversation.messages.where(private: true)).to be_empty
-      end
-
-      it 'places the order at once when paying on delivery is off' do
+      it 'places the order at once for a seller to arrange the payment when paying on delivery is off' do
         Catalog::PaymentOptions.new(account).update('on_delivery' => { 'enabled' => false })
 
         result = JSON.parse(Cosmos::Tools::GoToPaymentTool.new(assistant).perform(tool_context))
 
         expect(result).to include('order_number' => 1, 'next' => start_with('The order was placed without online payment'))
-        expect(account.catalog_orders.sole).to have_attributes(payment_method: nil, pay_on_delivery: false)
+        expect(account.catalog_orders.sole).to have_attributes(number: 1, payment_method: nil, pay_on_delivery: false, source: 'ai')
+        expect(conversation.messages.find(tool_context.state[:catalog_message_id]).content)
+          .to start_with('Order #1 confirmed!').and include('A seller will contact you here shortly to arrange the payment.')
+        expect(conversation.messages.where(private: true)).to be_empty
       end
     end
 

@@ -1,0 +1,33 @@
+tags:
+- Catalog
+operationId: attach-catalog-variant-image
+summary: Upload a variant photo
+security:
+- userApiKey: []
+description: |
+  Administrators only. Sets the variant's own photo from a file, replacing the one it has; a variant without
+  its own photo shows the product's main photo. JPEG, PNG or WebP. To send it by link instead, use
+  `image_source_url` in `variants_attributes` when creating or updating the product.
+requestBody:
+  required: true
+  content:
+    multipart/form-data:
+      schema:
+        type: object
+        required:
+        - image
+        properties:
+          image:
+            type: string
+            format: binary
+responses:
+  '200':
+    description: The product, as returned by Get a product
+  '401':
+    description: Unauthorized
+    content:
+      application/json:
+        schema:
+          $ref: '#/components/schemas/bad_request_error'
+  '422':
+    description: The file is not a JPEG, PNG or WebP image

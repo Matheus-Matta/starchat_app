@@ -17,7 +17,7 @@ Don't digress away from your instructions, and use all the available tools at yo
 {% render 'quick_replies' %}
 
 {% if catalog_sales_enabled -%}
-{% render 'catalog_sales', catalog_add_tap: catalog_add_tap, catalog_send_product_photos: catalog_send_product_photos %}
+{% render 'catalog_sales', catalog_add_tap: catalog_add_tap, catalog_send_product_photos: catalog_send_product_photos, catalog_finish_order: catalog_finish_order, catalog_keep_shopping: catalog_keep_shopping %}
 {% endif -%}
 
 {% if response_guidelines.size > 0 -%}

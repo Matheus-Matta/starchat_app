@@ -213,6 +213,15 @@ class Conversation < ApplicationRecord
     messages.where(account_id: account_id)&.incoming&.last
   end
 
+  # The business wrote with a WhatsApp template (sent by an agent or a campaign) and the customer hasn't
+  # answered yet: their reply belongs here.
+  def awaiting_template_reply?
+    last_message = messages.where(message_type: [:incoming, :outgoing, :template], private: false).reorder(created_at: :desc, id: :desc).first
+    return false if last_message.blank? || last_message.incoming?
+
+    last_message.template? || last_message.additional_attributes&.dig('template_params').present?
+  end
+
   def toggle_status
     # FIXME: implement state machine with aasm
     self.status = open? ? :resolved : :open

@@ -1134,7 +1134,7 @@
         },
         "PLACE_ORDER_WITHOUT_PAYMENT": {
           "TITLE": "Place orders without online payment",
-          "DESCRIPTION": "When Mercado Pago is not connected, Cosmos offers paying on delivery (when on in Payments) or arranging the payment with a seller, and places the order. Turned off, the sale goes to a seller without an order."
+          "DESCRIPTION": "When Mercado Pago is not connected, Cosmos offers paying on delivery (when on in Payments) and places the order; with it off, the order is placed for a seller to arrange the payment. Turned off, the sale goes to a seller without an order."
         },
         "CATALOG": {
           "TITLE": "In the catalog",
@@ -1145,7 +1145,7 @@
           },
           "FREIGHT": {
             "TITLE": "Freight",
-            "DESCRIPTION": "Where and how much it delivers. Without a table for the CEP, Cosmos hands off."
+            "DESCRIPTION": "Where and how much it delivers. Without a table for the CEP, the order goes on with the freight to be arranged with a seller."
           },
           "RULES": {
             "TITLE": "Suggestion rules",

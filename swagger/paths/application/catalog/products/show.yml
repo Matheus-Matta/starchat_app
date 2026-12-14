@@ -48,6 +48,23 @@ responses:
                 id: *id003
                 name: *id001
               nullable: true
+            images:
+              type: array
+              description: Product photos, the first one is the main photo. Photos sent by link appear once downloaded.
+              items:
+                type: object
+                properties:
+                  id:
+                    type: integer
+                    description: Use it to delete the photo
+                  url:
+                    type: string
+                  thumb_url:
+                    type: string
+                  source_url:
+                    type: string
+                    nullable: true
+                    description: The link the photo was downloaded from, when it came from image_urls
             variants:
               type: array
               items:
@@ -128,6 +145,14 @@ responses:
                     description: 'The price charged now: promotional while on sale, regular otherwise'
                   low_stock:
                     type: boolean
+                  image_url:
+                    type: string
+                    nullable: true
+                    description: Thumbnail of the variant's own photo
+                  image_source_url:
+                    type: string
+                    nullable: true
+                    description: The link the variant's photo was downloaded from, when it came from image_source_url
             service_group:
               type: object
               nullable: true

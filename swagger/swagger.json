@@ -10775,6 +10775,30 @@
                             },
                             "nullable": true
                           },
+                          "images": {
+                            "type": "array",
+                            "description": "Product photos, the first one is the main photo. Photos sent by link appear once downloaded.",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "type": "integer",
+                                  "description": "Use it to delete the photo"
+                                },
+                                "url": {
+                                  "type": "string"
+                                },
+                                "thumb_url": {
+                                  "type": "string"
+                                },
+                                "source_url": {
+                                  "type": "string",
+                                  "nullable": true,
+                                  "description": "The link the photo was downloaded from, when it came from image_urls"
+                                }
+                              }
+                            }
+                          },
                           "variants": {
                             "type": "array",
                             "items": {
@@ -10886,6 +10910,16 @@
                                 },
                                 "low_stock": {
                                   "type": "boolean"
+                                },
+                                "image_url": {
+                                  "type": "string",
+                                  "nullable": true,
+                                  "description": "Thumbnail of the variant's own photo"
+                                },
+                                "image_source_url": {
+                                  "type": "string",
+                                  "nullable": true,
+                                  "description": "The link the variant's photo was downloaded from, when it came from image_source_url"
                                 }
                               }
                             }
@@ -11062,6 +11096,13 @@
                       "active": {
                         "type": "boolean"
                       },
+                      "image_urls": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "description": "Links (http or https) of the product photos, in order, the first one being the main photo. They are downloaded in the background (JPEG, PNG or WebP, up to 10 MB each). A link already downloaded for this product is skipped, so sending the same list again changes nothing; photos are never removed here, use the delete photo endpoint."
+                      },
                       "variants_attributes": {
                         "type": "array",
                         "items": {
@@ -11099,6 +11140,10 @@
                             },
                             "_destroy": {
                               "type": "boolean"
+                            },
+                            "image_source_url": {
+                              "type": "string",
+                              "description": "Link (http or https) of the variant's own photo, downloaded in the background. A new link replaces the photo; the same link again changes nothing. The variant is found by `id` or `sku`."
                             },
                             "compare_at_price": {
                               "type": "string",
@@ -11283,6 +11328,30 @@
                       },
                       "nullable": true
                     },
+                    "images": {
+                      "type": "array",
+                      "description": "Product photos, the first one is the main photo. Photos sent by link appear once downloaded.",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "integer",
+                            "description": "Use it to delete the photo"
+                          },
+                          "url": {
+                            "type": "string"
+                          },
+                          "thumb_url": {
+                            "type": "string"
+                          },
+                          "source_url": {
+                            "type": "string",
+                            "nullable": true,
+                            "description": "The link the photo was downloaded from, when it came from image_urls"
+                          }
+                        }
+                      }
+                    },
                     "variants": {
                       "type": "array",
                       "items": {
@@ -11394,6 +11463,16 @@
                           },
                           "low_stock": {
                             "type": "boolean"
+                          },
+                          "image_url": {
+                            "type": "string",
+                            "nullable": true,
+                            "description": "Thumbnail of the variant's own photo"
+                          },
+                          "image_source_url": {
+                            "type": "string",
+                            "nullable": true,
+                            "description": "The link the variant's photo was downloaded from, when it came from image_source_url"
                           }
                         }
                       }
@@ -11583,6 +11662,30 @@
                       },
                       "nullable": true
                     },
+                    "images": {
+                      "type": "array",
+                      "description": "Product photos, the first one is the main photo. Photos sent by link appear once downloaded.",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "integer",
+                            "description": "Use it to delete the photo"
+                          },
+                          "url": {
+                            "type": "string"
+                          },
+                          "thumb_url": {
+                            "type": "string"
+                          },
+                          "source_url": {
+                            "type": "string",
+                            "nullable": true,
+                            "description": "The link the photo was downloaded from, when it came from image_urls"
+                          }
+                        }
+                      }
+                    },
                     "variants": {
                       "type": "array",
                       "items": {
@@ -11694,6 +11797,16 @@
                           },
                           "low_stock": {
                             "type": "boolean"
+                          },
+                          "image_url": {
+                            "type": "string",
+                            "nullable": true,
+                            "description": "Thumbnail of the variant's own photo"
+                          },
+                          "image_source_url": {
+                            "type": "string",
+                            "nullable": true,
+                            "description": "The link the variant's photo was downloaded from, when it came from image_source_url"
                           }
                         }
                       }
@@ -11822,6 +11935,13 @@
                       "active": {
                         "type": "boolean"
                       },
+                      "image_urls": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "description": "Links (http or https) of the product photos, in order, the first one being the main photo. They are downloaded in the background (JPEG, PNG or WebP, up to 10 MB each). A link already downloaded for this product is skipped, so sending the same list again changes nothing; photos are never removed here, use the delete photo endpoint."
+                      },
                       "variants_attributes": {
                         "type": "array",
                         "items": {
@@ -11859,6 +11979,10 @@
                             },
                             "_destroy": {
                               "type": "boolean"
+                            },
+                            "image_source_url": {
+                              "type": "string",
+                              "description": "Link (http or https) of the variant's own photo, downloaded in the background. A new link replaces the photo; the same link again changes nothing. The variant is found by `id` or `sku`."
                             },
                             "compare_at_price": {
                               "type": "string",
@@ -12043,6 +12167,30 @@
                       },
                       "nullable": true
                     },
+                    "images": {
+                      "type": "array",
+                      "description": "Product photos, the first one is the main photo. Photos sent by link appear once downloaded.",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "integer",
+                            "description": "Use it to delete the photo"
+                          },
+                          "url": {
+                            "type": "string"
+                          },
+                          "thumb_url": {
+                            "type": "string"
+                          },
+                          "source_url": {
+                            "type": "string",
+                            "nullable": true,
+                            "description": "The link the photo was downloaded from, when it came from image_urls"
+                          }
+                        }
+                      }
+                    },
                     "variants": {
                       "type": "array",
                       "items": {
@@ -12154,6 +12302,16 @@
                           },
                           "low_stock": {
                             "type": "boolean"
+                          },
+                          "image_url": {
+                            "type": "string",
+                            "nullable": true,
+                            "description": "Thumbnail of the variant's own photo"
+                          },
+                          "image_source_url": {
+                            "type": "string",
+                            "nullable": true,
+                            "description": "The link the variant's photo was downloaded from, when it came from image_source_url"
                           }
                         }
                       }
@@ -12257,6 +12415,246 @@
           }
         ],
         "description": "Administrators only.",
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/bad_request_error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/accounts/{account_id}/catalog/products/{id}/images": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/account_id"
+        },
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "number"
+          },
+          "description": "ID of the product"
+        }
+      ],
+      "post": {
+        "tags": [
+          "Catalog"
+        ],
+        "operationId": "attach-catalog-product-images",
+        "summary": "Upload product photos",
+        "security": [
+          {
+            "userBearerAuth": []
+          },
+          {
+            "userApiKey": []
+          }
+        ],
+        "description": "Administrators only. Adds photos to the product from files, after the ones it has; the first photo of the\nproduct is its main photo. JPEG, PNG or WebP. To send photos by link instead, use `image_urls` when creating\nor updating the product.\n",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "images[]"
+                ],
+                "properties": {
+                  "images[]": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "format": "binary"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The product, as returned by Get a product"
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/bad_request_error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "A file is not a JPEG, PNG or WebP image"
+          }
+        }
+      }
+    },
+    "/api/v1/accounts/{account_id}/catalog/products/{id}/images/{image_id}": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/account_id"
+        },
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "number"
+          },
+          "description": "ID of the product"
+        },
+        {
+          "name": "image_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "number"
+          },
+          "description": "ID of the photo, from the product's `images`"
+        }
+      ],
+      "delete": {
+        "tags": [
+          "Catalog"
+        ],
+        "operationId": "delete-catalog-product-image",
+        "summary": "Delete a product photo",
+        "security": [
+          {
+            "userBearerAuth": []
+          },
+          {
+            "userApiKey": []
+          }
+        ],
+        "description": "Administrators only. Removes a photo of the product, by the `id` in its `images`.",
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/bad_request_error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The product has no photo with this id"
+          }
+        }
+      }
+    },
+    "/api/v1/accounts/{account_id}/catalog/products/{id}/variants/{variant_id}/image": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/account_id"
+        },
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "number"
+          },
+          "description": "ID of the product"
+        },
+        {
+          "name": "variant_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "number"
+          },
+          "description": "ID of the variant"
+        }
+      ],
+      "post": {
+        "tags": [
+          "Catalog"
+        ],
+        "operationId": "attach-catalog-variant-image",
+        "summary": "Upload a variant photo",
+        "security": [
+          {
+            "userBearerAuth": []
+          },
+          {
+            "userApiKey": []
+          }
+        ],
+        "description": "Administrators only. Sets the variant's own photo from a file, replacing the one it has; a variant without\nits own photo shows the product's main photo. JPEG, PNG or WebP. To send it by link instead, use\n`image_source_url` in `variants_attributes` when creating or updating the product.\n",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "image"
+                ],
+                "properties": {
+                  "image": {
+                    "type": "string",
+                    "format": "binary"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The product, as returned by Get a product"
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/bad_request_error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "The file is not a JPEG, PNG or WebP image"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Catalog"
+        ],
+        "operationId": "delete-catalog-variant-image",
+        "summary": "Delete a variant photo",
+        "security": [
+          {
+            "userBearerAuth": []
+          },
+          {
+            "userApiKey": []
+          }
+        ],
+        "description": "Administrators only. Removes the variant's own photo; it then shows the product's main photo.",
         "responses": {
           "200": {
             "description": "Success"

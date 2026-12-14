@@ -4,6 +4,7 @@ import { computed } from 'vue';
 import MessageMeta from '../MessageMeta.vue';
 import CosmosGenerationDetails from '../CosmosGenerationDetails.vue';
 import TranslationToggle from '../TranslationToggle.vue';
+import MessageButtons from '../MessageButtons.vue';
 
 import { emitter } from 'shared/helpers/mitt';
 import { useMessageContext } from '../provider.js';
@@ -133,6 +134,7 @@ const replyToPreview = computed(() => {
       />
     </div>
     <slot />
+    <MessageButtons />
     <template v-if="shouldShowMeta">
       <CosmosGenerationDetails
         v-if="isCosmosMessage"

@@ -15,3 +15,4 @@ json.active variant.active
 json.is_default variant.is_default
 json.position variant.position
 json.image_url(variant.image.attached? ? rails_representation_url(variant.image.representation(resize_to_limit: [300, 300])) : nil)
+json.image_source_url variant.image.attached? ? variant.image.blob.metadata['source_url'] : nil

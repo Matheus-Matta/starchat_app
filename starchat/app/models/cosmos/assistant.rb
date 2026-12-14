@@ -286,7 +286,10 @@ class Cosmos::Assistant < ApplicationRecord
       # The Cosmos setting "Send product photos": every product Cosmos talks about goes with a photo.
       catalog_send_product_photos: account.catalog_send_product_photos == true,
       # What a tap on a product card's Add button sends, in the account language, so the model knows it is already in the cart.
-      catalog_add_tap: I18n.with_locale(account.locale) { I18n.t('catalog.whatsapp.added_from_button', name: '<product>') }
+      catalog_add_tap: I18n.with_locale(account.locale) { I18n.t('catalog.whatsapp.added_from_button', name: '<product>') },
+      # The buttons after an addition, in the account language like the step buttons, so they never go out in English.
+      catalog_finish_order: I18n.with_locale(account.locale) { I18n.t('catalog.whatsapp.finish_order_button') },
+      catalog_keep_shopping: I18n.with_locale(account.locale) { I18n.t('catalog.whatsapp.keep_shopping_button') }
     }
   end
 

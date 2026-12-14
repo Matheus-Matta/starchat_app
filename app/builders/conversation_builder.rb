@@ -8,9 +8,11 @@ class ConversationBuilder
   private
 
   def look_up_exising_conversation
-    return unless @contact_inbox.inbox.lock_to_single_conversation?
+    return @contact_inbox.conversations.last if @contact_inbox.inbox.lock_to_single_conversation?
 
-    @contact_inbox.conversations.last
+    # On WhatsApp the customer's messages go to their unresolved conversation, so a message sent to them
+    # (a template, for one) joins it too instead of opening another.
+    @contact_inbox.conversations.where.not(status: :resolved).last if @contact_inbox.inbox.whatsapp?
   end
 
   def create_new_conversation

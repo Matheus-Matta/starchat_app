@@ -4,6 +4,7 @@ class Api::V1::Accounts::Catalog::ProductsController < Api::V1::Accounts::Catalo
 
   before_action :fetch_product, only: [:show, :update, :destroy, :suggestions, :attach_images, :destroy_image, :attach_variant_image,
                                        :destroy_variant_image]
+  before_action :validate_image_links, only: [:create, :update]
 
   def index
     products = if params[:q].present?
@@ -20,11 +21,13 @@ class Api::V1::Accounts::Catalog::ProductsController < Api::V1::Accounts::Catalo
 
   def create
     @product = Current.account.catalog_products.create!(product_params)
+    import_images
     render :show
   end
 
   def update
     @product.update!(product_params)
+    import_images
     render :show
   end
 
@@ -91,6 +94,29 @@ class Api::V1::Accounts::Catalog::ProductsController < Api::V1::Accounts::Catalo
     products = products.where(category_id: Catalog::Category.with_descendant_ids([params[:category_id].to_i])) if params[:category_id].present?
     products = products.where(active: ActiveModel::Type::Boolean.new.cast(params[:active])) if params.key?(:active)
     products
+  end
+
+  # Photos given by link: image_urls for the product, image_source_url for a variant (by id or SKU).
+  def image_params
+    @image_params ||= params.require(:product).permit(image_urls: [], variants_attributes: [:id, :sku, :image_source_url])
+  end
+
+  def validate_image_links
+    links = [*image_params[:image_urls], *image_params[:variants_attributes].to_a.pluck(:image_source_url)].compact_blank
+    return if links.all? { |link| link.match?(%r{\Ahttps?://\S+\z}i) }
+
+    render json: { message: I18n.t('errors.catalog.image_url_invalid') }, status: :unprocessable_entity
+  end
+
+  # The photos are downloaded in the background; the product shows them once they arrive.
+  def import_images
+    Catalog::ImageImportJob.perform_later(@product, image_params[:image_urls]) if image_params[:image_urls].present?
+    image_params[:variants_attributes].to_a.each do |attributes|
+      next if attributes[:image_source_url].blank?
+
+      variant = @product.variants.find_by!(attributes[:id].present? ? { id: attributes[:id] } : { sku: attributes[:sku].to_s.strip })
+      Catalog::ImageImportJob.perform_later(variant, [attributes[:image_source_url]])
+    end
   end
 
   def product_params
