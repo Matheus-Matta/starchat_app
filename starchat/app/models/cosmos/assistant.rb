@@ -102,13 +102,18 @@ class Cosmos::Assistant < ApplicationRecord
   def available_now?(conversation)
     response_window = config['response_window']
     return true if response_window.blank? || response_window == 'always'
-    # Supervision only: Cosmos takes no conversation, while supervision and reply suggestions keep working.
-    return false if response_window == 'never'
+    return false if supervision_only?
 
     inbox = conversation.inbox
     return true unless inbox.working_hours_enabled?
 
     response_window == 'business_hours' ? !inbox.out_of_office? : inbox.out_of_office?
+  end
+
+  # Supervision only: Cosmos takes no conversation, which open for the agents as usual, while
+  # supervision and reply suggestions keep working.
+  def supervision_only?
+    config['response_window'] == 'never'
   end
 
   def auto_resolve_mode

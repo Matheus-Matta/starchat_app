@@ -314,6 +314,13 @@ O que é: o assistant vende os produtos e serviços do catálogo na conversa, at
 - **Frete a combinar**: quando nenhuma tabela de frete entrega no endereço, a etapa de frete é pulada e o pedido segue com o frete a combinar com um vendedor. Quando o serviço de distância falha, o frete é cotado de novo em vez disso.
 - **Fotos e cards**: as ferramentas de vitrine só preparam as fotos e os cards (`CatalogBaseTool#stage_media`); depois que a resposta é escrita, `Catalog::ReplyMediaService` cria as mensagens e `Catalog::SendRepliesInOrderJob` envia uma após a outra, sempre antes do texto. No WhatsApp Cloud, uma foto ou card sozinho leva o texto como legenda e os botões embaixo; com mais de um, o texto e os botões vão depois. Produto com variações vai só com a foto principal, e a IA pergunta qual opção o cliente quer.
 
+### Modo Supervisão
+O que é: o Cosmos não atende nenhuma conversa e só acompanha os atendentes. Ativado no assistant, na configuração de horário de resposta, com a opção "Nunca responder (somente supervisão)" (`config.response_window = 'never'`, `Cosmos::Assistant#supervision_only?`).
+
+- **Conversas**: novas e reabertas abrem direto para os atendentes, como sem o Cosmos (`Starchat::Inbox#active_bot?`). Uma conversa que o Cosmos já atendia passa para os atendentes na próxima mensagem do cliente (`Starchat::MessageTemplates::HookExecutionService`).
+- **Sugestão de resposta**: com a sugestão automática ligada no assistant, quando o cliente escreve, o Cosmos rascunha uma resposta no editor do atendente atribuído, se ele estiver online (`Cosmos::Supervision::AutoReplySuggestionJob`).
+- **Verificação das conversas**: com a supervisão ligada e regras cadastradas, o Cosmos revisa as mensagens dos atendentes e avisa os administradores (`Cosmos::Supervision::MessageReviewJob`, `Cosmos::SupervisionListener`).
+
 ### Responses (Respostas Sugeridas)
 O que é: Sugestões de resposta geradas pela IA para o agente humano.
 - **Model**: `starchat/app/models/cosmos/assistant_response.rb`

@@ -7,6 +7,8 @@ module Starchat::MessageTemplates::HookExecutionService
     ::MessageTemplates::Template::EmailCollect.new(conversation: conversation).perform if inbox.enable_email_collect && should_send_email_collect?
 
     return unless should_process_cosmos_response?
+    # A conversation Cosmos took before it switched to supervision only goes to the agents.
+    return conversation.bot_handoff! if inbox.cosmos_assistant.supervision_only?
 
     unless inbox.cosmos_active?
       Rails.logger.info "[Cosmos] Inbox #{inbox.id} not active. Handoff."

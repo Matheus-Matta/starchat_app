@@ -8,8 +8,9 @@ module Starchat::Inbox
     super - overloaded_agent_ids
   end
 
+  # Cosmos takes the new and reopened conversations, unless it only supervises.
   def active_bot?
-    super || cosmos_active?
+    super || (cosmos_active? && !cosmos_assistant.supervision_only?)
   end
 
   def cosmos_active?
