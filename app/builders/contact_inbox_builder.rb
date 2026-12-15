@@ -6,10 +6,19 @@ class ContactInboxBuilder
 
   def perform
     @source_id ||= generate_source_id
+    @source_id = existing_whatsapp_source_id || @source_id if @inbox.channel_type == 'Channel::Whatsapp' && @source_id.present?
     create_contact_inbox if source_id.present?
   end
 
   private
+
+  # WhatsApp sends Brazilian numbers with or without the mobile 9 (and other countries have their own variants), so the
+  # contact inbox the customer writes from may hold the other form. Reusing it keeps a conversation started from here,
+  # a template for one, on the thread the customer's reply lands on instead of opening another.
+  def existing_whatsapp_source_id
+    candidates = Whatsapp::PhoneNumberNormalizationService.new(@inbox).phone_number_candidates(@source_id)
+    @inbox.contact_inboxes.where(contact: @contact, source_id: candidates).pluck(:source_id).min_by { |source_id| candidates.index(source_id) }
+  end
 
   def generate_source_id
     case @inbox.channel_type

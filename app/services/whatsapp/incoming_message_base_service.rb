@@ -121,11 +121,26 @@ class Whatsapp::IncomingMessageBaseService
     @conversation = if @inbox.lock_to_single_conversation
                       conversations.last
                     else
-                      conversations.where.not(status: :resolved).last || conversation_awaiting_template_reply(conversations)
+                      replied_conversation || conversations.where.not(status: :resolved).last ||
+                        conversation_awaiting_template_reply(conversations)
                     end
     return if @conversation
 
     @conversation = ::Conversation.create!(conversation_params)
+  end
+
+  # A reply to a message, such as a template's quick reply button, belongs to the conversation that message is in, even
+  # when the business wrote it under another of the contact's identifiers (the phone with or without the Brazilian 9, or
+  # the user id), or when it was resolved while waiting for the answer. An older quoted message whose conversation moved
+  # on leaves the reply to the usual lookup.
+  def replied_conversation
+    context_id = messages_data.first.dig(:context, :id)
+    return if outgoing_echo || context_id.blank?
+
+    conversation = @inbox.messages.find_by(source_id: context_id)&.conversation
+    return unless conversation&.contact_id == @contact.id
+
+    conversation if !conversation.resolved? || conversation.awaiting_template_reply?
   end
 
   # A conversation the business opened with a template takes the customer's reply even when it was resolved

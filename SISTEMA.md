@@ -42,6 +42,8 @@ Modelos em `app/models/channel/` — cada canal tem controller próprio em `app/
 | **Twitter/X** | `channel/twitter_profile.rb` | `twitter/callbacks_controller.rb` | Twitter DM |
 | **TikTok** | `channel/tiktok.rb` | `webhooks/tiktok_controller.rb` | TikTok Shop Messaging |
 
+**WhatsApp e templates na mesma conversa**: a resposta a uma mensagem (como o botão de resposta rápida de um template) vai para a conversa dessa mensagem, mesmo resolvida enquanto esperava (`Whatsapp::IncomingMessageBaseService#replied_conversation`). Sem esse vínculo, uma conversa resolvida cuja última mensagem é um template recebe a resposta. Um template enviado pelo painel ou pela API entra na conversa aberta do contato, e o número com ou sem o 9 brasileiro usa a mesma ligação do contato com a caixa (`ContactInboxBuilder#existing_whatsapp_source_id`).
+
 ### Configurar um canal novo
 1. Ir em **Configurações → Inboxes → Novo inbox**
 2. Escolher o tipo de canal
