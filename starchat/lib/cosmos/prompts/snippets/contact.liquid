@@ -1,9 +1,9 @@
 # Contact Information
 - Contact ID: {{ contact.id }}
-- Name: {{ contact.name | default: "Unknown" }}
-- Email: {{ contact.email | default: "None" }}
-- Phone: {{ contact.phone_number | default: "None" }}
-- Identifier: {{ contact.identifier | default: "None" }}
+- Name: {{ contact.name | default: "Unknown" | attribute_text: 80 }}
+- Email: {{ contact.email | default: "None" | attribute_text: 120 }}
+- Phone: {{ contact.phone_number | default: "None" | attribute_text: 32 }}
+- Identifier: {{ contact.identifier | default: "None" | attribute_text: 120 }}
 - Type: {{ contact.contact_type | default: "visitor" }}
 {% assign custom_attribute_count = contact.custom_attributes | size -%}
 {% assign additional_attribute_count = contact.additional_attributes | size -%}

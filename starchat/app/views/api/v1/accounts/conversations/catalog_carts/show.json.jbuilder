@@ -6,6 +6,7 @@ if @cart
   json.items_total @cart.items_total
   json.total @cart.total
   json.customer_document @cart.customer_document && Catalog::Document.format(@cart.customer_document)
+  json.missing_customer_detail @cart.missing_customer_detail
   json.delivery_address @cart.delivery_address
   json.billing_address @cart.billing_address
   json.freight_options @cart.freight_options

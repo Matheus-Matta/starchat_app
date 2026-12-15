@@ -1,5 +1,6 @@
 class Webhooks::WhatsappEventsJob < MutexApplicationJob
-  queue_as :low
+  # Incoming messages have their own queue and worker (sidekiq_inbound): long background jobs never hold them back.
+  queue_as :inbound
   # Retry budget (19 × 2s = 38s) must exceed the 30s lock TTL set in `perform`, otherwise
   # a webhook that arrives just after the lock is acquired can exhaust retries before the
   # holder finishes and silently drop its message.

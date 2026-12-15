@@ -1273,6 +1273,18 @@
             "TITLE": "Cupons",
             "DESCRIPTION": "Descontos que o cliente pode aplicar no pedido."
           }
+        },
+        "REQUIRED_DETAILS": {
+          "TITLE": "Dados do cliente para fechar o pedido",
+          "DESCRIPTION": "O que o Cosmos pede ao cliente antes do pedido. O pedido criado pelo painel numa conversa também exige esses dados.",
+          "DOCUMENT": {
+            "TITLE": "CPF ou CNPJ",
+            "DESCRIPTION": "Pede o CPF ou CNPJ do cliente e confere os dígitos."
+          },
+          "EMAIL": {
+            "TITLE": "E-mail",
+            "DESCRIPTION": "Pede o e-mail do cliente quando o contato não tem e salva no contato."
+          }
         }
       },
       "SUPERVISION_RULES": {

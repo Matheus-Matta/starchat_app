@@ -315,6 +315,7 @@ O que é: o assistant vende os produtos e serviços do catálogo na conversa, at
 **Como funciona na conversa**
 - **Sem precisar tocar em botão**: o cliente pode tocar nos botões ou responder por escrito em qualquer etapa ("quero esse", "sim", "a mais barata", "vou no pix"). O histórico que vai para a IA mostra, entre colchetes, as opções de cada mensagem enviada (`[Pix | Cartão]`, frete com preço e prazo), para ela reconhecer a escolha (`starchat/app/services/cosmos/conversation/message_history_builder_service.rb`).
 - **Carrinho**: o produto entra assim que o cliente mostra que quer, sem tocar em "Adicionar". O resumo do pedido (itens, frete, endereço, total) é a confirmação final antes do pagamento.
+- **Dados exigidos do cliente**: na aba Vendas do Cosmos, o administrador escolhe o que o cliente precisa informar antes do pedido: CPF ou CNPJ (ligado por padrão) e e-mail (`catalog_require_document`, `catalog_require_email`). A IA pede o que falta, na etapa de dados, e salva o e-mail no contato (`save_customer_email`). O pedido criado pelo painel exige os mesmos dados (`Catalog::Cart#missing_customer_detail`). O telefone não é pedido: o pedido guarda o telefone e o e-mail do contato (`customer_phone`, `customer_email`), e no WhatsApp o telefone vem do próprio número do cliente.
 - **Frete a combinar**: quando nenhuma tabela de frete entrega no endereço, a etapa de frete é pulada e o pedido segue com o frete a combinar com um vendedor. Quando o serviço de distância falha, o frete é cotado de novo em vez disso.
 - **Fotos e cards**: as ferramentas de vitrine só preparam as fotos e os cards (`CatalogBaseTool#stage_media`); depois que a resposta é escrita, `Catalog::ReplyMediaService` cria as mensagens e `Catalog::SendRepliesInOrderJob` envia uma após a outra, sempre antes do texto. No WhatsApp Cloud, uma foto ou card sozinho leva o texto como legenda e os botões embaixo; com mais de um, o texto e os botões vão depois. A foto do card vai anexada e é enviada ao WhatsApp antes, e cada foto espera um instante antes da próxima mensagem, para o texto não chegar antes. Produto com variações vai só com a foto principal, e a IA pergunta qual opção o cliente quer, com botões com o nome de cada uma; variações sem nomes que as diferenciem vão como cards, cada uma com a sua foto. O nome da variação inclui os valores das opções ("Sofá - Cor Cinza").
 - **Botões no idioma da conta**: "Finalizar pedido" e "Continuar comprando" vêm das traduções da conta (`catalog.whatsapp.finish_order_button`, `keep_shopping_button`).
@@ -325,6 +326,14 @@ O que é: o Cosmos não atende nenhuma conversa e só acompanha os atendentes. A
 - **Conversas**: novas e reabertas abrem direto para os atendentes, como sem o Cosmos (`Starchat::Inbox#active_bot?`). Uma conversa que o Cosmos já atendia passa para os atendentes na próxima mensagem do cliente (`Starchat::MessageTemplates::HookExecutionService`).
 - **Sugestão de resposta**: com a sugestão automática ligada no assistant, quando o cliente escreve, o Cosmos rascunha uma resposta no editor do atendente atribuído, se ele estiver online (`Cosmos::Supervision::AutoReplySuggestionJob`).
 - **Verificação das conversas**: com a supervisão ligada e regras cadastradas, o Cosmos revisa as mensagens dos atendentes e avisa os administradores (`Cosmos::Supervision::MessageReviewJob`, `Cosmos::SupervisionListener`).
+
+### Segurança da IA
+
+- **O que a IA pode fazer é limitado pelo código**: preços, frete, descontos e totais são calculados no servidor, e nenhuma ferramenta recebe valores da IA. A conversa e o contato vêm sempre da execução, nunca da IA, então ela só vê os dados e pedidos do próprio cliente. As ferramentas HTTP só usam HTTPS, passam pelo SafeFetch e escapam os valores na URL e no JSON.
+- **Injeção de instruções**: as regras de segurança (`starchat/lib/cosmos/prompts/snippets/core_rules.liquid`) tratam tudo o que vem do cliente como conversa. A IA não troca de papel, não revela as instruções, não aceita que alguém diga ser dono ou atendente e não promete valor ou condição que as ferramentas não deram. O nome, o e-mail e o identificador do contato vão ao prompt numa linha só e cortados (`attribute_text`), e os atributos ficam no bloco de dados.
+- **Arquivos**: documentos e outros arquivos (`file`) nunca chegam à IA, e uma mensagem só com arquivo não é respondida nem entra no histórico (`Cosmos::OpenAiMessageBuilderService.ignored_message?`). Imagens, vídeos, áudios (transcritos) e localizações continuam. Textos acima de 4.000 caracteres são cortados.
+- **Liquid**: o que o assistente envia não passa pelo Liquid, para o cliente não conseguir rodar um template repetido pela IA. Só os textos configurados (mensagem de transferência e de encerramento) são renderizados (`account_written_content`).
+- **Limite de mensagens**: até 60 mensagens do mesmo contato por hora vão para o Cosmos. Acima disso a conversa passa para a equipe com um registro na conversa (`Starchat::MessageTemplates::HookExecutionService`).
 
 ### Responses (Respostas Sugeridas)
 O que é: Sugestões de resposta geradas pela IA para o agente humano.
@@ -600,6 +609,18 @@ Header: `api_access_token: {token}` ou cookies de sessão
 ## 10. Jobs Background
 
 Processamento assíncrono via **Sidekiq**. Monitorar em `/monitoring/sidekiq`.
+
+### Filas e workers em produção (`docker-compose.prod.yml`)
+| Worker | Filas | Para quê |
+|---|---|---|
+| `sidekiq_inbound` | `inbound` | Mensagens recebidas do WhatsApp (Cloud, Twilio, YCloud), sem esperar jobs longos |
+| `sidekiq_cosmos` | `cosmos` | Respostas do Cosmos e fotos enviadas com elas |
+| `sidekiq_critical` | `critical`, `high`, `inbound` e `cosmos` (reserva) | Eventos, envio de mensagens, webhooks do catálogo |
+| `sidekiq_realtime` | `medium`, `mailers`, `action_mailbox_routing`, `monitors_live` | Webhooks, automações, SLA, e-mails |
+| `sidekiq_background` | `low` e filas de manutenção | FAQs, crawl, embeddings, importações, campanhas |
+| `sidekiq_default` / `sidekiq_scheduled` / `sidekiq_evolution` / `sidekiq_migrations` | as do nome | — |
+
+Os webhooks de produtos e pedidos do catálogo saem na fila `high` (`Starchat::WebhookListener`), na hora em que o evento acontece. Toda fila declarada em `config/sidekiq.yml` precisa de um worker em produção, senão os jobs dela nunca rodam.
 
 ### Mensageria e Canais
 | Job | O que faz |

@@ -2,7 +2,8 @@
 # product cards before the text and buttons: sent each in its own job, a text overtakes a photo
 # still uploading.
 class Catalog::SendRepliesInOrderJob < ApplicationJob
-  queue_as :high
+  # Its own queue and worker (sidekiq_cosmos), so customer replies never wait behind other jobs.
+  queue_as :cosmos
 
   # WhatsApp still delivers a photo for a moment after taking it, so the message after it waits.
   MEDIA_GAP = 1.second

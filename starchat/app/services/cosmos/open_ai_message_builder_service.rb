@@ -1,5 +1,19 @@
 class Cosmos::OpenAiMessageBuilderService
+  # A customer message longer than this is cut: a pasted wall of text only costs tokens and hides instructions.
+  MAX_TEXT_LENGTH = 4_000
+
   pattr_initialize [:message!]
+
+  # Documents and other files are never read or mentioned to the model: their contents can carry instructions,
+  # and Cosmos has nothing to do with them. Images, audio, video and locations still reach it.
+  def self.ignored_attachment?(attachment)
+    attachment.file_type == 'file'
+  end
+
+  # A message with nothing but such files: Cosmos neither answers it nor keeps it in the history.
+  def self.ignored_message?(message)
+    message.content.blank? && message.attachments.any? && message.attachments.all? { |attachment| ignored_attachment?(attachment) }
+  end
 
   # Splits message content into text and attachment parts for RubyLLM consumption.
   # Content can be a plain String or an Array of typed parts from generate_content.
@@ -16,7 +30,8 @@ class Cosmos::OpenAiMessageBuilderService
   def generate_content
     parts = []
     parts << text_part(@message.content) if @message.content.present?
-    parts.concat(attachment_parts(@message.attachments)) if @message.attachments.any?
+    attachments = @message.attachments.reject { |attachment| self.class.ignored_attachment?(attachment) }
+    parts.concat(attachment_parts(attachments)) if attachments.any?
 
     return 'Message without content' if parts.blank?
     return parts.first[:text] if parts.one? && parts.first[:type] == 'text'
@@ -27,7 +42,7 @@ class Cosmos::OpenAiMessageBuilderService
   private
 
   def text_part(text)
-    { type: 'text', text: text }
+    { type: 'text', text: text.truncate(MAX_TEXT_LENGTH) }
   end
 
   def image_part(image_url)

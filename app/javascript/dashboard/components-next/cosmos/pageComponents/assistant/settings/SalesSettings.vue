@@ -53,6 +53,16 @@ const ACCOUNT_OPTIONS = [
   },
 ];
 
+// What the customer gives before the order; the CPF or CNPJ is on unless turned off.
+const REQUIRED_DETAILS = [
+  { key: 'catalog_require_document', label: 'DOCUMENT' },
+  { key: 'catalog_require_email', label: 'EMAIL' },
+];
+const SAVED_KEYS = [
+  ...ACCOUNT_OPTIONS.map(({ key }) => key),
+  ...REQUIRED_DETAILS.map(({ key }) => key),
+];
+
 const isSaving = ref(false);
 const accountOptions = ref({});
 const isSalesOn = computed(
@@ -76,7 +86,7 @@ const toggleSales = async value => {
 };
 
 const pickAccountOptions = data =>
-  Object.fromEntries(ACCOUNT_OPTIONS.map(({ key }) => [key, data[key]]));
+  Object.fromEntries(SAVED_KEYS.map(key => [key, data[key]]));
 
 const toggleAccountOption = async (key, value) => {
   isSaving.value = true;
@@ -146,6 +156,53 @@ onMounted(async () => {
               value => toggleAccountOption(option.key, value)
             "
           />
+        </div>
+        <div
+          class="flex flex-col gap-3 pt-4 border-t border-n-weak"
+          :class="{ 'opacity-50': !isSalesOn }"
+        >
+          <div class="flex flex-col gap-0.5">
+            <span class="text-sm font-medium text-n-slate-12">
+              {{ t('COSMOS.ASSISTANTS.SALES.REQUIRED_DETAILS.TITLE') }}
+            </span>
+            <span class="text-sm text-n-slate-11">
+              {{ t('COSMOS.ASSISTANTS.SALES.REQUIRED_DETAILS.DESCRIPTION') }}
+            </span>
+          </div>
+          <div
+            v-for="detail in REQUIRED_DETAILS"
+            :key="detail.key"
+            class="flex items-start justify-between gap-4 ps-3"
+          >
+            <div class="flex flex-col gap-0.5">
+              <span class="text-sm text-n-slate-12">
+                {{
+                  t(
+                    `COSMOS.ASSISTANTS.SALES.REQUIRED_DETAILS.${detail.label}.TITLE`
+                  )
+                }}
+              </span>
+              <span class="text-xs text-n-slate-11">
+                {{
+                  t(
+                    `COSMOS.ASSISTANTS.SALES.REQUIRED_DETAILS.${detail.label}.DESCRIPTION`
+                  )
+                }}
+              </span>
+            </div>
+            <Switch
+              :model-value="!!accountOptions[detail.key]"
+              :aria-label="
+                t(
+                  `COSMOS.ASSISTANTS.SALES.REQUIRED_DETAILS.${detail.label}.TITLE`
+                )
+              "
+              :class="{ 'pointer-events-none': isSaving }"
+              @update:model-value="
+                value => toggleAccountOption(detail.key, value)
+              "
+            />
+          </div>
         </div>
       </template>
     </div>

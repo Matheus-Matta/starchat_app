@@ -1,6 +1,12 @@
 class Webhooks::Trigger
   SUPPORTED_ERROR_HANDLE_EVENTS = %w[message_created message_updated].freeze
-  RETRYABLE_AGENT_BOT_STATUSES = [429, 500].freeze
+  RETRYABLE_AGENT_BOT_STATUSES = [429, 500, 502, 503, 504].freeze
+  # The request never reached the bot, so sending it again cannot run the bot's flow twice.
+  # A read timeout is left out: the bot may already have received and handled the message.
+  RETRYABLE_AGENT_BOT_CONNECTION_ERRORS = [
+    Net::OpenTimeout, SocketError, SsrfFilter::UnresolvedHostname, Errno::ECONNREFUSED,
+    Errno::EHOSTUNREACH, Errno::ENETUNREACH, Errno::ETIMEDOUT
+  ].freeze
 
   class RetryableError < StandardError
     attr_reader :status
@@ -123,7 +129,10 @@ class Webhooks::Trigger
   end
 
   def retryable_agent_bot_error?(error)
-    @webhook_type == :agent_bot_webhook && RETRYABLE_AGENT_BOT_STATUSES.include?(http_status(error))
+    return false unless @webhook_type == :agent_bot_webhook
+
+    RETRYABLE_AGENT_BOT_STATUSES.include?(http_status(error)) ||
+      RETRYABLE_AGENT_BOT_CONNECTION_ERRORS.any? { |error_class| error.cause.is_a?(error_class) }
   end
 
   def http_status(error)

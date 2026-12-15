@@ -418,6 +418,22 @@ fetchCheckoutOptions();
               {{ order.customer_document || t('CATALOG.ORDERS.NO_DOCUMENT') }}
             </dd>
           </div>
+          <div v-if="order.customer_phone" class="flex flex-col gap-1">
+            <dt class="text-label-small text-n-slate-11">
+              {{ t('CATALOG.ORDERS.PHONE') }}
+            </dt>
+            <dd class="!m-0 text-body-main text-n-slate-12">
+              {{ order.customer_phone }}
+            </dd>
+          </div>
+          <div v-if="order.customer_email" class="flex flex-col gap-1">
+            <dt class="text-label-small text-n-slate-11">
+              {{ t('CATALOG.ORDERS.EMAIL') }}
+            </dt>
+            <dd class="!m-0 text-body-main text-n-slate-12 break-all">
+              {{ order.customer_email }}
+            </dd>
+          </div>
           <div class="flex flex-col gap-1">
             <dt class="text-label-small text-n-slate-11">
               {{ t('CATALOG.ORDERS.TABLE.SOURCE') }}

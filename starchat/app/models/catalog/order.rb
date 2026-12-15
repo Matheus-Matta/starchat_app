@@ -23,8 +23,10 @@
 #  confirmed_at        :datetime
 #  coupon_code         :string
 #  customer_document   :string
+#  customer_email      :string
 #  customer_name       :string
 #  customer_ordered_at :datetime
+#  customer_phone      :string
 #  delivered_at        :datetime
 #  delivery_address    :jsonb
 #  discount            :decimal(14, 2)   default(0.0), not null

@@ -1,6 +1,6 @@
 # The sale Cosmos runs on WhatsApp, always in the same steps (Cart::CHECKOUT_STEPS):
 #
-#   shopping → address (confirm button) → freight (list) → review (summary + payment button)
+#   shopping → details the account requires (CPF/CNPJ, email) and address (confirm button) → freight (list) → review (summary + payment button)
 #   → payment (Pix, card, on delivery) → delivery_method (list, when paying on delivery)
 #
 # When no freight table delivers to the address, the sale skips the freight list and goes on
@@ -36,10 +36,12 @@ class Catalog::SalesFlowService
     address_step
   end
 
-  # What the address step asks now; after saving a document or an address it moves on from here.
+  # What the address step asks now: the customer details the account requires, then the address.
+  # After saving one of them it moves on from here.
   def address_step
     require_step!('address')
-    return Step.new(note: :ask_document) if cart.customer_document.blank?
+    detail = cart.missing_customer_detail
+    return Step.new(note: :"ask_#{detail}") if detail
     return Step.new(note: :ask_zip) unless cart.delivery_address
 
     Step.new(reply: buttons(t('confirm_address', address: Catalog.format_address(cart.delivery_address)),
@@ -48,7 +50,7 @@ class Catalog::SalesFlowService
 
   def confirm_address
     require_step!('address')
-    raise flow_error(:no_address) unless cart.delivery_address && cart.customer_document
+    raise flow_error(:no_address) unless cart.delivery_address && cart.missing_customer_detail.nil?
 
     quoted = Catalog::CartDeliveryService.new(cart: cart).refresh.freight_options
     options = quoted.select { |option| option['value'] }

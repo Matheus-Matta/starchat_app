@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2026_12_09_214840) do
+ActiveRecord::Schema[8.0].define(version: 2026_12_15_102942) do
   # These extensions should be enabled to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "pg_stat_statements"
@@ -716,6 +716,8 @@ ActiveRecord::Schema[8.0].define(version: 2026_12_09_214840) do
     t.jsonb "checkout"
     t.bigint "coupon_id"
     t.string "coupon_code"
+    t.string "customer_phone"
+    t.string "customer_email"
     t.index ["account_id", "number"], name: "index_catalog_orders_on_account_id_and_number", unique: true
     t.index ["account_id", "overall_status", "created_at"], name: "idx_on_account_id_overall_status_created_at_598c500427"
     t.index ["contact_id"], name: "index_catalog_orders_on_contact_id"

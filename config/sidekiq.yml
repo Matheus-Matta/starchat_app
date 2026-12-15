@@ -16,6 +16,8 @@
 # if there are no jobs in higher ranking queues.
 :queues:
   - critical
+  - inbound
+  - cosmos
   - high
   - medium
   - evolution

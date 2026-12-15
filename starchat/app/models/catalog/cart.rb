@@ -67,6 +67,13 @@ class Catalog::Cart < ApplicationRecord
     items.sum(&:total)
   end
 
+  # The first customer detail the account requires for an order (Cosmos Sales tab) that the customer has not given yet.
+  def missing_customer_detail
+    account.catalog_required_details.find do |detail|
+      { document: customer_document, email: contact&.email }[detail].blank?
+    end
+  end
+
   def freight_value
     freight&.dig('value').to_d
   end

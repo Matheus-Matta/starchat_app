@@ -260,6 +260,7 @@ pt_BR:
       order:
         empty_cart: 'Adicione itens ao carrinho antes de criar o pedido'
         missing_document: 'Salve o CPF ou CNPJ do cliente antes de criar o pedido'
+        missing_email: 'Salve o e-mail do cliente antes de criar o pedido'
         not_open: 'Só pedidos abertos podem ser confirmados'
         invalid_step: 'Esta etapa não se aplica ao pedido agora'
         cancelled: 'O pedido está cancelado'
@@ -271,7 +272,7 @@ pt_BR:
       flow:
         empty_cart: 'O carrinho está vazio: adicione produtos antes'
         wrong_step: 'Agora não: a venda está na etapa %{step} e isto precisa de %{expected}'
-        no_address: 'Salve o CPF ou CNPJ e o endereço de entrega antes'
+        no_address: 'Salve os dados do cliente que a loja exige e o endereço de entrega antes'
         unknown_option: '"%{option}" não é uma das opções: %{options}'
         freight_retry: 'Não foi possível calcular o frete agora: diga ao cliente que leva um instante e chame cosmos--tools--confirm_address de novo quando ele responder'
       payment:
@@ -645,6 +646,7 @@ pt_BR:
         resolved_by_tool: 'A conversa foi marcada como resolvida por %{user_name}: %{reason}'
         open: 'A conversa foi aberta por %{user_name}'
         open_with_reason: 'A conversa foi marcada como aberta por %{user_name} (%{reason})'
+        message_limit_handoff: 'O Cosmos passou a conversa para a equipe: o cliente enviou mais de %{limit} mensagens em uma hora.'
         auto_opened_after_agent_reply: 'A conversa foi marcada como aberta automaticamente após a resposta de um agente'
       agent_bot:
         error_moved_to_open: 'A conversa foi marcada como aberta pelo sistema devido a um erro com o robô de atendimento.'

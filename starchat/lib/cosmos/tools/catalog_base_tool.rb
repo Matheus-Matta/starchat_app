@@ -7,6 +7,7 @@ class Cosmos::Tools::CatalogBaseTool < Cosmos::Tools::BasePublicTool
     wait: 'This message, with its buttons or list, was sent and is your whole reply: your own text is not sent. Wait for the customer, ' \
           'who may tap a choice or answer in their own words.',
     ask_document: 'Ask the customer for their CPF or CNPJ for the order, then save it with cosmos--tools--save_customer_document.',
+    ask_email: 'Ask the customer for their email for the order, then save it with cosmos--tools--save_customer_email.',
     ask_zip: 'Ask the customer for their CEP. Look it up with cosmos--tools--lookup_zip, tell them the street, district and city found, ' \
              'ask the number and complement, then save it with cosmos--tools--save_customer_address.',
     hand_to_seller: 'The store offers no payment here, so a seller finishes the payment; the sale summary is already in a note for them. ' \

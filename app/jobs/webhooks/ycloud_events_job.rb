@@ -1,5 +1,6 @@
 class Webhooks::YcloudEventsJob < ApplicationJob
-  queue_as :low
+  # Incoming messages have their own queue and worker (sidekiq_inbound): long background jobs never hold them back.
+  queue_as :inbound
   retry_on CustomExceptions::YcloudWebhookDependencyNotReady, wait: 5.seconds, attempts: 12
 
   def perform(channel_id, payload)

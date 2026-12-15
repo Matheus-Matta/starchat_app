@@ -10,6 +10,8 @@ json.conversation_id order.conversation&.display_id
 json.contact_id order.contact_id
 json.seller_name order.seller&.name
 json.customer_name order.customer_name
+json.customer_phone order.customer_phone
+json.customer_email order.customer_email
 json.customer_document order.customer_document && Catalog::Document.format(order.customer_document)
 json.delivery_address order.delivery_address
 json.billing_address order.billing_address

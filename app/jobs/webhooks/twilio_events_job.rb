@@ -1,5 +1,6 @@
 class Webhooks::TwilioEventsJob < ApplicationJob
-  queue_as :low
+  # Incoming messages have their own queue and worker (sidekiq_inbound): long background jobs never hold them back.
+  queue_as :inbound
 
   def perform(params = {})
     # Skip processing if Body parameter, MediaUrl0, or location data is not present

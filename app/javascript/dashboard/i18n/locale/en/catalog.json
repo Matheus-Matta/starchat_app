@@ -296,6 +296,7 @@
       "UNITS": "{count} unit | {count} units",
       "CREATE_ORDER": "Create order",
       "MISSING_DOCUMENT": "Save the customer's CPF or CNPJ in the contact details before creating the order.",
+      "MISSING_EMAIL": "Save the customer's email in the contact details before creating the order.",
       "PICKUP_HINT": "No freight chosen: the customer picks the order up at the store.",
       "COUPON": "Coupon {code}",
       "PAYMENT_DISCOUNT": "Payment method discount"
@@ -607,6 +608,8 @@
       "BALANCE_DUE": "Balance due",
       "CUSTOMER": "Customer",
       "DOCUMENT": "CPF/CNPJ",
+      "PHONE": "Phone",
+      "EMAIL": "Email",
       "NO_DOCUMENT": "No CPF or CNPJ",
       "CONVERSATION": "Conversation #{id}",
       "SELLER": "Seller",

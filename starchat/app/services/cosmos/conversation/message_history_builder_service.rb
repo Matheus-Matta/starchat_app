@@ -31,6 +31,7 @@ class Cosmos::Conversation::MessageHistoryBuilderService
 
   def message_hash_for_context(message)
     return activity_message_hash(message) if message.message_type == 'activity'
+    return if Cosmos::OpenAiMessageBuilderService.ignored_message?(message)
 
     content = prepare_multimodal_message_content(message)
     return if content.blank?

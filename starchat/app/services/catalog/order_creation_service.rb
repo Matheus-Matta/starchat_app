@@ -31,6 +31,7 @@ class Catalog::OrderCreationService
     {
       number: next_number, conversation: conversation, contact: cart.contact, inbox: cart.inbox, cart: cart, source: source,
       created_by: user, seller: user || conversation.assignee, customer_name: cart.contact&.name,
+      customer_phone: cart.contact&.phone_number, customer_email: cart.contact&.email,
       customer_document: cart.customer_document, customer_ordered_at: cart.customer_ordered_at,
       delivery_address: (cart.delivery_address if cart.freight), billing_address: cart.billing_address || cart.delivery_address,
       freight: cart.freight, freight_value: cart.freight_value, subtotal: cart.items_total,

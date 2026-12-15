@@ -81,9 +81,11 @@ class Api::V1::Accounts::Conversations::CatalogCartsController < Api::V1::Accoun
   def create_order
     cart = Catalog::Cart.open_for(@conversation)
     raise CustomExceptions::Catalog::OrderError.new(reason: :empty_cart) unless cart
-    # The order is invoiced to the customer's CPF or CNPJ; a delivery already has its address with the freight.
-    # Cosmos asks for both in its own flow (Catalog::SalesFlowService).
-    raise CustomExceptions::Catalog::OrderError.new(reason: :missing_document) if cart.customer_document.blank?
+
+    # The customer details the account requires; a delivery already has its address with the freight.
+    # Cosmos asks for them in its own flow (Catalog::SalesFlowService).
+    missing = cart.missing_customer_detail
+    raise CustomExceptions::Catalog::OrderError.new(reason: :"missing_#{missing}") if missing
 
     @order = Catalog::OrderCreationService.new(cart: cart, source: 'agent', user: Current.user).perform
     @order.message_customer(:created_message, sender: Current.user)

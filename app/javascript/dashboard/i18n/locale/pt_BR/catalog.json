@@ -296,6 +296,7 @@
       "UNITS": "{count} unidade | {count} unidades",
       "CREATE_ORDER": "Criar pedido",
       "MISSING_DOCUMENT": "Salve o CPF ou CNPJ do cliente nos dados do contato antes de criar o pedido.",
+      "MISSING_EMAIL": "Salve o e-mail do cliente nos dados do contato antes de criar o pedido.",
       "PICKUP_HINT": "Sem frete escolhido: o cliente retira o pedido na loja.",
       "COUPON": "Cupom {code}",
       "PAYMENT_DISCOUNT": "Desconto na forma de pagamento"
@@ -607,6 +608,8 @@
       "BALANCE_DUE": "Falta pagar",
       "CUSTOMER": "Cliente",
       "DOCUMENT": "CPF/CNPJ",
+      "PHONE": "Telefone",
+      "EMAIL": "E-mail",
       "NO_DOCUMENT": "Sem CPF ou CNPJ",
       "CONVERSATION": "Conversa #{id}",
       "SELLER": "Vendedor",

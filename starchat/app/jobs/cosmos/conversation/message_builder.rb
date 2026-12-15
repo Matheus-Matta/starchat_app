@@ -111,7 +111,7 @@ module Cosmos::Conversation::MessageBuilder
   end
 
   def create_outgoing_message(message_content, agent_name: nil, response_parts: nil, preserve_waiting_since: false, quick_replies: nil,
-                              skip_external_send: false)
+                              skip_external_send: false, account_written_content: false)
     @conversation.messages.create!(
       message_type: :outgoing,
       account_id: account.id,
@@ -121,6 +121,7 @@ module Cosmos::Conversation::MessageBuilder
       additional_attributes: reply_attributes(agent_name, response_parts),
       preserve_waiting_since: preserve_waiting_since,
       skip_external_send: skip_external_send,
+      account_written_content: account_written_content,
       **quick_reply_attributes(quick_replies, message_content)
     )
   end

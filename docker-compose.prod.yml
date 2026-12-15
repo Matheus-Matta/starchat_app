@@ -1,34 +1,35 @@
 version: "3.8"
 
-services:
-  base: &base
-    image: ${APP_IMAGE}
-    env_file: .env
-    volumes:
-      - ./.env:/app/.env
-      - ./rails.sh:/app/docker/entrypoints/rails.sh
-    restart: unless-stopped
-    init: true
-    logging:
-      driver: "json-file"
-      options:
-        max-size: "10m"
-        max-file: "3"
-    networks:
-      - apps_net
-    ulimits:
-      nofile:
-        soft: 65535
-        hard: 65535
-    environment:
-      DB_HOST: ${DB_HOST}
-      DB_PORT: ${DB_PORT:-5432}
-      DB_NAME: ${DB_NAME:-starchats}
-      DB_USER: ${DB_USER}
-      DB_PASSWORD: ${DB_PASSWORD}
-      REDIS_URL: ${REDIS_URL}
-      DATABASE_URL: "postgresql://${DB_USER}:${DB_PASSWORD}@${DB_HOST}:${DB_PORT}/${DB_NAME}"
+# Shared settings of every service; not a container of its own.
+x-base: &base
+  image: ${APP_IMAGE}
+  env_file: .env
+  volumes:
+    - ./.env:/app/.env
+    - ./rails.sh:/app/docker/entrypoints/rails.sh
+  restart: unless-stopped
+  init: true
+  logging:
+    driver: "json-file"
+    options:
+      max-size: "10m"
+      max-file: "3"
+  networks:
+    - apps_net
+  ulimits:
+    nofile:
+      soft: 65535
+      hard: 65535
+  environment:
+    DB_HOST: ${DB_HOST}
+    DB_PORT: ${DB_PORT:-5432}
+    DB_NAME: ${DB_NAME:-starchats}
+    DB_USER: ${DB_USER}
+    DB_PASSWORD: ${DB_PASSWORD}
+    REDIS_URL: ${REDIS_URL}
+    DATABASE_URL: "postgresql://${DB_USER}:${DB_PASSWORD}@${DB_HOST}:${DB_PORT}/${DB_NAME}"
 
+services:
   rails:
     <<: *base
     entrypoint: ["/app/docker/entrypoints/rails.sh"]
@@ -41,7 +42,9 @@ services:
     <<: *base
     command: ["bundle","exec","sidekiq","-c","5",
               "-q","critical,8",
-              "-q","high,10"]
+              "-q","high,10",
+              "-q","inbound,4",
+              "-q","cosmos,2"]
     stop_grace_period: 90s
     deploy:
       resources:
@@ -51,11 +54,41 @@ services:
         reservations:
           memory: 768m
 
+  # Incoming messages from WhatsApp (Cloud, Twilio, YCloud); the sidekiq_critical process takes this queue too, as a backup.
+  sidekiq_inbound:
+    <<: *base
+    command: ["bundle","exec","sidekiq","-c","5",
+              "-q","inbound,10"]
+    stop_grace_period: 90s
+    deploy:
+      resources:
+        limits:
+          memory: 1024m
+          cpus: "1.0"
+        reservations:
+          memory: 384m
+
+  # Cosmos replies and the product photos sent with them (the sidekiq_critical process takes this queue too, as a backup).
+  sidekiq_cosmos:
+    <<: *base
+    command: ["bundle","exec","sidekiq","-c","5",
+              "-q","cosmos,10"]
+    stop_grace_period: 90s
+    deploy:
+      resources:
+        limits:
+          memory: 1280m
+          cpus: "1.0"
+        reservations:
+          memory: 512m
+
   sidekiq_realtime:
     <<: *base
     command: ["bundle","exec","sidekiq","-c","4",
               "-q","medium,8",
-              "-q","mailers,3"]
+              "-q","mailers,3",
+              "-q","action_mailbox_routing,3",
+              "-q","monitors_live,2"]
     stop_grace_period: 90s
     deploy:
       resources:
@@ -70,7 +103,12 @@ services:
     command: ["bundle","exec","sidekiq","-c","3",
               "-q","low,8",
               "-q","deferred,2",
-              "-q","purgable,2"]
+              "-q","purgable,2",
+              "-q","active_storage_analysis,2",
+              "-q","active_storage_purge,1",
+              "-q","bulk_reindex_low,1",
+              "-q","monitors_backfill,1",
+              "-q","action_mailbox_incineration,1"]
     stop_grace_period: 90s
     deploy:
       resources:

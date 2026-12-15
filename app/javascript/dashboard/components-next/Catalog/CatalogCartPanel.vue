@@ -48,7 +48,12 @@ const topLevelItems = computed(() =>
 const childrenOf = item =>
   items.value.filter(child => child.parent_item_id === item.id);
 // The order is invoiced to the customer's CPF or CNPJ; without a freight it is picked up at the store.
-const missingDocument = computed(() => !cart.value?.customer_document);
+// The first customer detail the account requires for an order that is still missing.
+const MISSING_DETAIL_MESSAGES = {
+  document: 'CATALOG.CART.MISSING_DOCUMENT',
+  email: 'CATALOG.CART.MISSING_EMAIL',
+};
+const missingDetail = computed(() => cart.value?.missing_customer_detail);
 const unitsCount = computed(() =>
   items.value.reduce((sum, item) => sum + Number(item.quantity), 0)
 );
@@ -389,8 +394,8 @@ watch(conversationId, fetchCart, { immediate: true });
           <span class="text-body-main">{{ t('CATALOG.CART.TOTAL') }}</span>
           <span class="text-heading-2">{{ formatPrice(cart.total) }}</span>
         </div>
-        <p v-if="missingDocument" class="!m-0 text-label-small text-n-amber-11">
-          {{ t('CATALOG.CART.MISSING_DOCUMENT') }}
+        <p v-if="missingDetail" class="!m-0 text-label-small text-n-amber-11">
+          {{ t(MISSING_DETAIL_MESSAGES[missingDetail]) }}
         </p>
         <p
           v-else-if="!cart.freight"
@@ -403,7 +408,7 @@ watch(conversationId, fetchCart, { immediate: true });
           icon="i-lucide-receipt"
           size="sm"
           class="justify-center"
-          :disabled="missingDocument"
+          :disabled="!!missingDetail"
           :is-loading="isCreatingOrder"
           @click="placeOrder"
         />

@@ -1155,6 +1155,18 @@
             "TITLE": "Coupons",
             "DESCRIPTION": "Discounts customers can apply to the order."
           }
+        },
+        "REQUIRED_DETAILS": {
+          "TITLE": "Customer details to place the order",
+          "DESCRIPTION": "What Cosmos asks the customer before the order. The order created from a conversation in the dashboard needs them too.",
+          "DOCUMENT": {
+            "TITLE": "CPF or CNPJ",
+            "DESCRIPTION": "Asks for the customer's CPF or CNPJ and checks its digits."
+          },
+          "EMAIL": {
+            "TITLE": "Email",
+            "DESCRIPTION": "Asks for the customer's email when the contact has none and saves it on the contact."
+          }
         }
       },
       "SUPERVISION_RULES": {

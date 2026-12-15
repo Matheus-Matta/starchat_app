@@ -112,6 +112,10 @@ module Redis::RedisKeys
   # Rolling per-user challenge issuance budget
   DEVICE_VERIFICATION_ISSUANCE = 'DEVICE_VERIFICATION::ISSUANCE::%<user_id>d'.freeze
 
+  ## Cosmos customer message budget
+  # Hourly count of customer messages Cosmos took from one contact, counted from the first one
+  COSMOS_CONTACT_MESSAGES = 'COSMOS::CONTACT_MESSAGES::%<contact_id>d'.freeze
+
   ## Cosmos email verification (one-time code typed by the customer in a conversation)
   # Email address the active code was sent to, with the HMAC digest of the code, consumed atomically on verification
   COSMOS_EMAIL_VERIFICATION_CODE = 'COSMOS::EMAIL_VERIFICATION::CODE::%<conversation_id>d'.freeze

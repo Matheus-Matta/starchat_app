@@ -286,6 +286,7 @@ en:
       order:
         empty_cart: 'Add items to the cart before creating the order'
         missing_document: 'Save the customer''s CPF or CNPJ before creating the order'
+        missing_email: 'Save the customer''s email before creating the order'
         cart_closed: 'This cart already became an order'
         not_open: 'Only open orders can be confirmed'
         invalid_step: 'This step does not apply to the order now'
@@ -297,7 +298,7 @@ en:
       flow:
         empty_cart: 'The cart is empty: add products first'
         wrong_step: 'Not now: the sale is at the %{step} step and this needs %{expected}'
-        no_address: 'Save the CPF or CNPJ and the delivery address first'
+        no_address: 'Save the customer details the store requires and the delivery address first'
         unknown_option: '"%{option}" is not one of the options: %{options}'
         freight_retry: 'The freight could not be quoted right now: tell the customer it takes a moment and call cosmos--tools--confirm_address again when they reply'
       payment:
@@ -661,6 +662,7 @@ en:
         resolved_by_tool: 'Conversation was marked resolved by %{user_name}: %{reason}'
         open: 'Conversation was marked open by %{user_name}'
         open_with_reason: 'Conversation was marked open by %{user_name} (%{reason})'
+        message_limit_handoff: 'Cosmos handed the conversation to the team: the customer sent more than %{limit} messages in an hour.'
         auto_opened_after_agent_reply: 'Conversation was marked open automatically after an agent reply'
       agent_bot:
         error_moved_to_open: 'Conversation was marked open by system due to an error with the agent bot.'

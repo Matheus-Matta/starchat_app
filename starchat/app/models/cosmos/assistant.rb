@@ -252,7 +252,8 @@ class Cosmos::Assistant < ApplicationRecord
   def catalog_sales_tool_classes
     [Cosmos::Tools::SearchProductsTool, Cosmos::Tools::GetProductTool, Cosmos::Tools::CatalogOverviewTool, Cosmos::Tools::AddToCartTool,
      Cosmos::Tools::RemoveFromCartTool, Cosmos::Tools::ViewCartTool, Cosmos::Tools::SendProductsTool, Cosmos::Tools::SendProductPhotosTool,
-     Cosmos::Tools::QuoteFreightTool, Cosmos::Tools::StartCheckoutTool, Cosmos::Tools::SaveCustomerDocumentTool, Cosmos::Tools::LookupZipTool,
+     Cosmos::Tools::QuoteFreightTool, Cosmos::Tools::StartCheckoutTool, Cosmos::Tools::SaveCustomerDocumentTool,
+     Cosmos::Tools::SaveCustomerEmailTool, Cosmos::Tools::LookupZipTool,
      Cosmos::Tools::SaveCustomerAddressTool, Cosmos::Tools::ConfirmAddressTool, Cosmos::Tools::ChooseFreightTool,
      Cosmos::Tools::GoToPaymentTool, Cosmos::Tools::ChoosePaymentTool, Cosmos::Tools::ChooseDeliveryMethodTool,
      Cosmos::Tools::ViewOrdersTool]

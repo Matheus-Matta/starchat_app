@@ -36,6 +36,11 @@ module Starchat::Concerns::Account
     { models: models, features: features }
   end
 
+  # The customer details a sale needs before the order, in the order they are asked.
+  def catalog_required_details
+    { document: catalog_require_document != false, email: catalog_require_email == true }.select { |_detail, required| required }.keys
+  end
+
   included do
     store_accessor :settings, :conversation_required_attributes
     store_accessor :settings, :catalog_payment_options
@@ -43,6 +48,9 @@ module Starchat::Concerns::Account
     store_accessor :settings, :catalog_send_product_photos
     # without online payment, Cosmos still places orders (Catalog::PaymentOptions#offered).
     store_accessor :settings, :catalog_place_order_without_payment
+    # What a sale asks the customer before the order: the CPF or CNPJ unless turned off, the email when turned on.
+    # The phone needs no asking: the order keeps the contact's, which WhatsApp gives.
+    store_accessor :settings, :catalog_require_document, :catalog_require_email
     encrypts :cosmos_api_key if Starchats.encryption_configured?
 
     before_validation :compact_cosmos_models

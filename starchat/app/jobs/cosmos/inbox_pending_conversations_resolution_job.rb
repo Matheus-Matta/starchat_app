@@ -170,7 +170,8 @@ class Cosmos::InboxPendingConversationsResolutionJob < MutexApplicationJob
         account_id: conversation.account_id,
         inbox_id: conversation.inbox_id,
         content: cosmos_assistant.config['resolution_message'].presence || I18n.t('conversations.activity.auto_resolution_message'),
-        sender: cosmos_assistant
+        sender: cosmos_assistant,
+        account_written_content: true
       )
     end
   end
@@ -185,7 +186,8 @@ class Cosmos::InboxPendingConversationsResolutionJob < MutexApplicationJob
       account_id: conversation.account_id,
       inbox_id: conversation.inbox_id,
       content: handoff_message,
-      preserve_waiting_since: true
+      preserve_waiting_since: true,
+      account_written_content: true
     )
   end
 end

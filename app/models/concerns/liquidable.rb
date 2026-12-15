@@ -2,6 +2,10 @@ module Liquidable
   extend ActiveSupport::Concern
 
   included do
+    # Set on a message an AI assistant sends with text the account wrote (a configured handoff message, for one),
+    # so its placeholders render like an agent's.
+    attr_accessor :account_written_content
+
     before_validation :process_liquid_in_content, on: :create, if: :raw_whatsapp_template_content?
     before_create :process_liquid_in_content, unless: :liquid_content_processed?
     before_create :process_liquid_in_template_params
@@ -19,7 +23,11 @@ module Liquidable
     }
   end
 
+  # The rest of what an AI assistant sends is never a template: it repeats what the customer wrote, so rendering it
+  # would let the customer run Liquid (loops that hang the worker, or values from the drops).
   def liquid_processable_message?
+    return false if sender_type == 'Cosmos::Assistant' && !account_written_content
+
     content.present? && (message_type == 'outgoing' || message_type == 'template')
   end
 

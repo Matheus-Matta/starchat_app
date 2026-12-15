@@ -6,7 +6,8 @@ class Cosmos::Conversation::ResponseBuilderJob < ApplicationJob
   include Cosmos::Conversation::ResponseLifecycleLogging
 
   # A customer is waiting for this reply, so it runs ahead of webhooks and bulk actions, like the agent bot replies.
-  queue_as :high
+  # Its own queue and worker (sidekiq_cosmos), so customer replies never wait behind other jobs.
+  queue_as :cosmos
 
   MAX_MESSAGE_LENGTH = 10_000
   # An attachment can still be uploading when the job runs; hand off only once the retries run out.
@@ -186,7 +187,7 @@ class Cosmos::Conversation::ResponseBuilderJob < ApplicationJob
   def create_handoff_message(preserve_waiting_since: false, skip_external_send: false)
     @handoff_message = create_outgoing_message(
       @assistant.config['handoff_message'].presence || I18n.t('conversations.cosmos.handoff'),
-      preserve_waiting_since: preserve_waiting_since, skip_external_send: skip_external_send
+      preserve_waiting_since: preserve_waiting_since, skip_external_send: skip_external_send, account_written_content: true
     )
   end
 
@@ -248,10 +249,13 @@ class Cosmos::Conversation::ResponseBuilderJob < ApplicationJob
   def newer_customer_message_arrived?
     return false if @responding_to_message_id.blank?
 
+    # A message with only a document is not answered, so it doesn't drop the reply to the message before it.
     Conversation.uncached do
       @conversation.messages
                    .cosmos_response_triggering
-                   .exists?(['messages.id > ?', @responding_to_message_id])
+                   .where('messages.id > ?', @responding_to_message_id)
+                   .includes(:attachments)
+                   .any? { |message| !Cosmos::OpenAiMessageBuilderService.ignored_message?(message) }
     end
   end
 end
