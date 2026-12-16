@@ -25,6 +25,11 @@
   description: 'Add a label to a conversation'
   icon: 'tag'
 
+- id: assign_team
+  title: 'Assign Team'
+  description: 'Route the conversation to a team'
+  icon: 'people-team'
+
 - id: faq_lookup
   title: 'FAQ Lookup'
   description: 'Search FAQ responses using semantic similarity'

@@ -352,6 +352,7 @@ O que é: Cenários de atendimento específicos que o assistant reconhece e trat
 - **Model**: `starchat/app/models/cosmos/scenario.rb`
 - **Controller**: `starchat/app/controllers/api/v1/accounts/cosmos/scenarios_controller.rb`
 - **UI**: `app/javascript/dashboard/routes/dashboard/cosmos/assistants/scenarios/`
+- **Ferramentas**: o cenário só recebe as ferramentas citadas nas instruções (digite `@` no editor, ex.: `[Assign Team](tool://assign_team)`). Ferramentas como Assign Team (encaminhar a um time), Add Label to Conversation e Handoff to Human só existem no cenário que as cita. A lista fica em `config/agents/tools.yml`.
 
 ### Guidelines e Guardrails
 O que é: Instruções de comportamento e limites para o assistant.
