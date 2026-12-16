@@ -820,6 +820,14 @@
           "DURATION_HOURS_SHORT": "{count} h",
           "DURATION_MINUTES_SHORT": "{count} min"
         },
+        "FOLLOW_UP": {
+          "TITLE": "Follow up when the customer goes quiet",
+          "DESCRIPTION": "Cosmos asks the customer whether they are still interested when they stop answering its last message.",
+          "AFTER": "Send after",
+          "LIMIT": "Follow-ups per conversation",
+          "LIMIT_OPTION": "{count} at most",
+          "HINT": "Cosmos writes each follow-up from the conversation. Each one restarts the waiting time before the conversation is resolved, and none goes out after the 24-hour WhatsApp window."
+        },
         "INSTRUCTIONS": {
           "LABEL": "Instructions",
           "PLACEHOLDER": "Enter instructions for the assistant"

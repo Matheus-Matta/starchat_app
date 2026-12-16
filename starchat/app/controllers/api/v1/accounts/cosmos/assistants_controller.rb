@@ -140,7 +140,7 @@ class Api::V1::Accounts::Cosmos::AssistantsController < Api::V1::Accounts::BaseC
       *Cosmos::Assistant::SUPERVISION_OPTIONS.map(&:to_sym)
     ]
     if Current.account.feature_enabled?('cosmos_integration_v2')
-      config_attributes += [:auto_resolve_after, :send_inactivity_resolution_message]
+      config_attributes += [:auto_resolve_after, :send_inactivity_resolution_message, :follow_up_enabled, :follow_up_after, :follow_up_limit]
       config_attributes << :feature_catalog_sales if Current.account.feature_enabled?('catalog')
     end
 

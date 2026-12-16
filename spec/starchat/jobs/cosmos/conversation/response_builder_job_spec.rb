@@ -412,7 +412,7 @@ RSpec.describe Cosmos::Conversation::ResponseBuilderJob, type: :job do
           )
         end
 
-        it 'renders a citation after a closing code fence' do
+        it 'renders a citation after a closing code fence, each part in its own message' do
           v2_response_parts.replace(
             [
               { 'text' => "```ruby\nputs 'hello'\n```", 'citation_indexes' => [1] },
@@ -422,18 +422,15 @@ RSpec.describe Cosmos::Conversation::ResponseBuilderJob, type: :job do
 
           described_class.perform_now(conversation, assistant)
 
-          content = conversation.messages.outgoing.last.content
-          expect(content).to eq(
-            "```ruby\nputs 'hello'\n```\n[[1](https://help.example.com/password)]\n\n" \
-            'Continue with the next step. [[2](https://help.example.com/email)]'
-          )
+          code, text = conversation.messages.outgoing.order(:id).pluck(:content)
+          expect(code).to eq("```ruby\nputs 'hello'\n```\n[[1](https://help.example.com/password)]")
+          expect(text).to eq('Continue with the next step. [[1](https://help.example.com/email)]')
 
-          rendered_content = StarchatsMarkdownRenderer.new(content).render_message.to_s
+          rendered_content = StarchatsMarkdownRenderer.new(code).render_message.to_s
           expect(rendered_content).to include("</code></pre>\n<p>[<a href=\"https://help.example.com/password\">1</a>]</p>")
-          expect(rendered_content).to include('<p>Continue with the next step.')
         end
 
-        it 'preserves response part order and numbers trusted sources by first appearance' do
+        it 'sends the response parts in order, each with its own trusted sources' do
           v2_response_parts.replace(
             [
               { 'text' => 'Email changes are in settings.', 'citation_indexes' => [2] },
@@ -443,9 +440,9 @@ RSpec.describe Cosmos::Conversation::ResponseBuilderJob, type: :job do
 
           described_class.perform_now(conversation, assistant)
 
-          expect(conversation.messages.outgoing.last.content).to eq(
-            "Email changes are in settings. [[1](https://help.example.com/email)]\n\n" \
-            'Password resets use the reset link. [[2](https://help.example.com/password)]'
+          expect(conversation.messages.outgoing.order(:id).pluck(:content)).to eq(
+            ['Email changes are in settings. [[1](https://help.example.com/email)]',
+             'Password resets use the reset link. [[1](https://help.example.com/password)]']
           )
         end
 
@@ -459,9 +456,9 @@ RSpec.describe Cosmos::Conversation::ResponseBuilderJob, type: :job do
 
           described_class.perform_now(conversation, assistant)
 
-          expect(conversation.messages.outgoing.last.content).to eq(
-            "Use the reset link. [[1](https://help.example.com/password)]\n\n" \
-            'The same page has the next steps. [[1](https://help.example.com/password)]'
+          expect(conversation.messages.outgoing.order(:id).pluck(:content)).to eq(
+            ['Use the reset link. [[1](https://help.example.com/password)]',
+             'The same page has the next steps. [[1](https://help.example.com/password)]']
           )
         end
 
@@ -499,7 +496,7 @@ RSpec.describe Cosmos::Conversation::ResponseBuilderJob, type: :job do
           expect(conversation.messages.outgoing.last.content).to eq('Hey, welcome to Cosmos V2')
         end
 
-        it 'joins valid markdown parts and drops blank or invalid parts' do
+        it 'sends each valid markdown part as its own message and drops blank or invalid parts' do
           v2_response_parts.replace(
             [
               { 'text' => "  **Steps**\n\n- Open settings  ", 'citation_indexes' => [] },
@@ -511,13 +508,13 @@ RSpec.describe Cosmos::Conversation::ResponseBuilderJob, type: :job do
 
           described_class.perform_now(conversation, assistant)
 
-          message = conversation.messages.outgoing.last
-          expect(message.content).to eq("**Steps**\n\n- Open settings\n\nSave the change.")
-          expect(message.additional_attributes[Cosmos::Assistant::ResponseParts::MESSAGE_ATTRIBUTE_KEY]).to eq(
-            [
-              { 'text' => "**Steps**\n\n- Open settings", 'citation_indexes' => [] },
-              { 'text' => 'Save the change.', 'citation_indexes' => [] }
-            ]
+          steps, save = conversation.messages.outgoing.order(:id).to_a
+          expect([steps.content, save.content]).to eq(["**Steps**\n\n- Open settings", 'Save the change.'])
+          expect(steps.additional_attributes[Cosmos::Assistant::ResponseParts::MESSAGE_ATTRIBUTE_KEY]).to eq(
+            [{ 'text' => "**Steps**\n\n- Open settings", 'citation_indexes' => [] }]
+          )
+          expect(save.additional_attributes[Cosmos::Assistant::ResponseParts::MESSAGE_ATTRIBUTE_KEY]).to eq(
+            [{ 'text' => 'Save the change.', 'citation_indexes' => [] }]
           )
         end
       end

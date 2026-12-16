@@ -5,6 +5,9 @@ module Cosmos::Conversation::MessageBuilder
   QUICK_REPLY_LIMIT = 20
   # WhatsApp rejects a button message whose text is longer than this; such a reply goes as plain text.
   WHATSAPP_BUTTON_BODY_LIMIT = 1024
+  # A citation ([[1](url)]), a markdown link ([label](url)) or a bare URL in a reply.
+  LINK_PATTERN = %r{\[\[\d+\]\((?<cited>https?://[^\s)]+)\)\]|\[(?<label>[^\]\n]+)\]\((?<linked>https?://[^\s)]+)\)|(?<bare>https?://[^\s<>()\[\]]+)}
+  URL_TRAILING_PUNCTUATION = /[.,;:!?]+\z/
 
   private
 
@@ -51,6 +54,8 @@ module Cosmos::Conversation::MessageBuilder
 
     response_parts = Cosmos::Assistant::ResponseParts.from_response(@response)
     citation_urls = @assistant.trusted_citation_urls(@run_result)
+    return create_part_messages(media, response_parts, citation_urls) if response_parts.to_a.many?
+
     message_content = response_parts.customer_message_content(citation_urls: citation_urls)
     # The photos or cards stand for the reply when the model wrote nothing with them.
     return send_in_order(media).last if message_content.blank? && media.any?
@@ -69,6 +74,19 @@ module Cosmos::Conversation::MessageBuilder
               create_outgoing_message(message_content, **reply, skip_external_send: true)
     send_in_order((media + [message]).uniq)
     message
+  end
+
+  # One message per subject: each part of the reply goes on its own after the photos and cards, and the
+  # buttons go with the last. Each message keeps its own part, so the history reads them as they were sent.
+  def create_part_messages(media, response_parts, citation_urls)
+    parts = response_parts.to_a
+    messages = parts.each_with_index.map do |part, index|
+      part_response = Cosmos::Assistant::ResponseParts.new([part])
+      create_outgoing_message(part_response.customer_message_content(citation_urls: citation_urls),
+                              agent_name: @response['agent_name'], response_parts: part_response.to_a,
+                              quick_replies: (@response['quick_replies'] if index == parts.size - 1), skip_external_send: true)
+    end
+    send_in_order(media + messages).last
   end
 
   def staged_media
@@ -91,7 +109,7 @@ module Cosmos::Conversation::MessageBuilder
     return unless Catalog.sales_channel?(inbox) && (card || message.attachments.any?)
 
     content = card ? "#{message.content}\n\n#{message_content}" : message_content
-    return if content.length > WHATSAPP_BUTTON_BODY_LIMIT
+    return if content.length > WHATSAPP_BUTTON_BODY_LIMIT || link_button(message_content)
 
     titles = quick_reply_titles(reply[:quick_replies])
     titles = titles.reject { |title| title.casecmp?(card['button']) }.first(MAX_QUICK_REPLIES - 1) if card
@@ -112,6 +130,8 @@ module Cosmos::Conversation::MessageBuilder
 
   def create_outgoing_message(message_content, agent_name: nil, response_parts: nil, preserve_waiting_since: false, quick_replies: nil,
                               skip_external_send: false, account_written_content: false)
+    attributes = quick_reply_attributes(quick_replies, message_content)
+    message_content, attributes = link_button(message_content) || [message_content, attributes] if attributes.empty?
     @conversation.messages.create!(
       message_type: :outgoing,
       account_id: account.id,
@@ -122,7 +142,7 @@ module Cosmos::Conversation::MessageBuilder
       preserve_waiting_since: preserve_waiting_since,
       skip_external_send: skip_external_send,
       account_written_content: account_written_content,
-      **quick_reply_attributes(quick_replies, message_content)
+      **attributes
     )
   end
 
@@ -141,6 +161,22 @@ module Cosmos::Conversation::MessageBuilder
     return {} if inbox.channel_type == 'Channel::Whatsapp' && message_content.length > WHATSAPP_BUTTON_BODY_LIMIT
 
     { content_type: 'input_select', content_attributes: { items: quick_reply_items(titles) } }
+  end
+
+  # On WhatsApp Cloud a reply with one link sends it as a link button below the text. A reply with buttons
+  # to answer, or with several links, keeps them in the text: a WhatsApp message carries one kind of button.
+  def link_button(message_content)
+    return unless Catalog.sales_channel?(inbox)
+
+    matches = message_content.to_enum(:scan, LINK_PATTERN).map { Regexp.last_match }
+    urls = matches.map { |match| (match[:cited] || match[:linked] || match[:bare]).sub(URL_TRAILING_PUNCTUATION, '') }.uniq
+    return unless urls.one?
+
+    text = matches.reduce(message_content) { |remaining, match| remaining.sub(match[0], match[:label].to_s) }.gsub(/[ \t]+$/, '').strip
+    return if text.blank? || text.length > WHATSAPP_BUTTON_BODY_LIMIT
+
+    display_text = I18n.with_locale(account.locale) { I18n.t('cosmos.reply.link_button') }
+    [text, { content_attributes: { cta_url: { url: urls.first, display_text: display_text } } }]
   end
 
   def quick_reply_titles(quick_replies)

@@ -23,6 +23,9 @@ const assistant = {
     auto_resolve_mode: 'evaluated',
     auto_resolve_after: 75,
     send_inactivity_resolution_message: true,
+    follow_up_enabled: false,
+    follow_up_after: 30,
+    follow_up_limit: 3,
   },
 };
 
@@ -48,7 +51,8 @@ describe('AssistantSystemSettingsForm', () => {
     ).toBe(true);
     expect(modeCards[0].props('isActive')).toBe(true);
     expect(wrapper.findAllComponents(DurationSelect)).toHaveLength(1);
-    expect(wrapper.findAllComponents(Switch)).toHaveLength(1);
+    // The resolution message switch and the follow-up toggle.
+    expect(wrapper.findAllComponents(Switch)).toHaveLength(2);
     expect(wrapper.text()).toContain(
       'COSMOS.ASSISTANTS.FORM.INACTIVITY_RESOLUTION.REVIEW_AFTER'
     );
@@ -61,7 +65,7 @@ describe('AssistantSystemSettingsForm', () => {
     await nextTick();
 
     expect(wrapper.findAllComponents(DurationSelect)).toHaveLength(0);
-    expect(wrapper.findAllComponents(Switch)).toHaveLength(0);
+    expect(wrapper.findAllComponents(Switch)).toHaveLength(1);
     expect(wrapper.text()).toContain(
       'COSMOS.ASSISTANTS.FORM.INACTIVITY_RESOLUTION.PENDING_INFO'
     );
@@ -94,6 +98,27 @@ describe('AssistantSystemSettingsForm', () => {
     });
   });
 
+  it('saves the follow-up settings when turned on', async () => {
+    const wrapper = mountComponent();
+
+    wrapper.findAllComponents(Switch)[1].vm.$emit('update:modelValue', true);
+    await nextTick();
+
+    const durationSelects = wrapper.findAllComponents(DurationSelect);
+    expect(durationSelects).toHaveLength(2);
+    durationSelects[1].vm.$emit('update:modelValue', 45);
+    await nextTick();
+    await submitForm(wrapper);
+
+    expect(wrapper.emitted('submit')[0][0]).toEqual({
+      config: {
+        ...assistant.config,
+        follow_up_enabled: true,
+        follow_up_after: 45,
+      },
+    });
+  });
+
   it('shows the warning in always resolve mode', async () => {
     const wrapper = mountComponent();
 
@@ -101,7 +126,7 @@ describe('AssistantSystemSettingsForm', () => {
     await nextTick();
 
     expect(wrapper.findAllComponents(DurationSelect)).toHaveLength(1);
-    expect(wrapper.findAllComponents(Switch)).toHaveLength(1);
+    expect(wrapper.findAllComponents(Switch)).toHaveLength(2);
     expect(wrapper.text()).toContain(
       'COSMOS.ASSISTANTS.FORM.INACTIVITY_RESOLUTION.ALWAYS_WARNING'
     );

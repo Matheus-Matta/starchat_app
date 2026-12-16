@@ -10,6 +10,7 @@ import Banner from 'dashboard/components-next/banner/Banner.vue';
 import Button from 'dashboard/components-next/button/Button.vue';
 import Editor from 'dashboard/components-next/Editor/Editor.vue';
 import RadioCard from 'dashboard/components-next/radioCard/RadioCard.vue';
+import Select from 'dashboard/components-next/select/Select.vue';
 import SettingsToggleSection from 'dashboard/components-next/Settings/SettingsToggleSection.vue';
 import Switch from 'dashboard/components-next/switch/Switch.vue';
 import DurationSelect from './DurationSelect.vue';
@@ -32,6 +33,10 @@ const isCosmosV2Enabled = computed(() =>
 
 const MIN_INACTIVITY_MINUTES = 5;
 const MAX_INACTIVITY_MINUTES = 24 * 60;
+// Follow-ups stay inside the 24-hour window in which WhatsApp lets the store write.
+const MAX_FOLLOW_UP_MINUTES = 23 * 60;
+const DEFAULT_FOLLOW_UP_MINUTES = 30;
+const MAX_FOLLOW_UPS = 3;
 
 const initialState = {
   handoffMessage: '',
@@ -42,6 +47,9 @@ const initialState = {
   autoResolveMode: null,
   inactivityThresholdMinutes: 60,
   sendInactivityResolutionMessage: true,
+  followUpEnabled: false,
+  followUpAfterMinutes: DEFAULT_FOLLOW_UP_MINUTES,
+  followUpLimit: MAX_FOLLOW_UPS,
 };
 
 const state = reactive({ ...initialState });
@@ -74,6 +82,22 @@ const autoResolveOptions = computed(() => [
   },
 ]);
 
+const followUpLimitOptions = computed(() =>
+  Array.from({ length: MAX_FOLLOW_UPS }, (_, index) => ({
+    value: index + 1,
+    label: t('COSMOS.ASSISTANTS.FORM.FOLLOW_UP.LIMIT_OPTION', {
+      count: index + 1,
+    }),
+  }))
+);
+
+const followUpLimit = computed({
+  get: () => state.followUpLimit,
+  set: value => {
+    state.followUpLimit = Number(value);
+  },
+});
+
 const shouldShowInactivityDuration = computed(
   () => state.autoResolveMode !== 'disabled'
 );
@@ -92,6 +116,11 @@ const validationRules = {
     minValue: minValue(MIN_INACTIVITY_MINUTES),
     maxValue: maxValue(MAX_INACTIVITY_MINUTES),
   },
+  followUpAfterMinutes: {
+    required,
+    minValue: minValue(MIN_INACTIVITY_MINUTES),
+    maxValue: maxValue(MAX_FOLLOW_UP_MINUTES),
+  },
 };
 
 const v$ = useVuelidate(validationRules, state);
@@ -105,6 +134,7 @@ const formErrors = computed(() => ({
   resolutionMessage: getErrorMessage('resolutionMessage'),
   instructions: getErrorMessage('instructions'),
   inactivityThresholdMinutes: getErrorMessage('inactivityThresholdMinutes'),
+  followUpAfterMinutes: getErrorMessage('followUpAfterMinutes'),
 }));
 
 const updateStateFromAssistant = assistant => {
@@ -116,6 +146,10 @@ const updateStateFromAssistant = assistant => {
   state.inactivityThresholdMinutes = config.auto_resolve_after ?? 60;
   state.sendInactivityResolutionMessage =
     config.send_inactivity_resolution_message ?? true;
+  state.followUpEnabled = config.follow_up_enabled ?? false;
+  state.followUpAfterMinutes =
+    config.follow_up_after ?? DEFAULT_FOLLOW_UP_MINUTES;
+  state.followUpLimit = config.follow_up_limit ?? MAX_FOLLOW_UPS;
 };
 
 const fieldsToValidate = () => {
@@ -124,6 +158,7 @@ const fieldsToValidate = () => {
   }
 
   const fields = ['handoffMessage'];
+  if (state.followUpEnabled) fields.push('followUpAfterMinutes');
   if (shouldShowInactivityDuration.value) {
     fields.push('inactivityThresholdMinutes');
     if (state.sendInactivityResolutionMessage) fields.push('resolutionMessage');
@@ -150,6 +185,9 @@ const handleSystemMessagesUpdate = async () => {
       auto_resolve_after: state.inactivityThresholdMinutes,
       send_inactivity_resolution_message: state.sendInactivityResolutionMessage,
       resolution_message: state.resolutionMessage,
+      follow_up_enabled: state.followUpEnabled,
+      follow_up_after: state.followUpAfterMinutes,
+      follow_up_limit: state.followUpLimit,
     });
   } else {
     payload.config.resolution_message = state.resolutionMessage;
@@ -304,6 +342,54 @@ watch(
           class="z-0 [&_.editor-wrapper]:!min-h-32 [&_.editor-wrapper]:!border-0 [&_.editor-wrapper]:!bg-transparent [&_.editor-wrapper]:!p-0"
         />
       </template>
+    </SettingsToggleSection>
+
+    <SettingsToggleSection
+      v-if="isCosmosV2Enabled"
+      v-model="state.followUpEnabled"
+      :header="t('COSMOS.ASSISTANTS.FORM.FOLLOW_UP.TITLE')"
+      :description="t('COSMOS.ASSISTANTS.FORM.FOLLOW_UP.DESCRIPTION')"
+    >
+      <div
+        v-if="state.followUpEnabled"
+        class="flex w-full flex-col gap-4 border-t border-n-weak mt-3 pt-4 px-4"
+      >
+        <div
+          class="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between"
+        >
+          <span class="text-body-main font-medium text-n-slate-12">
+            {{ t('COSMOS.ASSISTANTS.FORM.FOLLOW_UP.AFTER') }}
+          </span>
+          <DurationSelect
+            v-model="state.followUpAfterMinutes"
+            :error="formErrors.followUpAfterMinutes"
+            :hours-aria-label="t('COSMOS.ASSISTANTS.FORM.FOLLOW_UP.AFTER')"
+            :minutes-aria-label="t('COSMOS.ASSISTANTS.FORM.FOLLOW_UP.AFTER')"
+          />
+        </div>
+        <p
+          v-if="formErrors.followUpAfterMinutes"
+          class="mb-0 text-xs text-n-ruby-9"
+        >
+          {{ formErrors.followUpAfterMinutes }}
+        </p>
+        <div
+          class="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between"
+        >
+          <span class="text-body-main font-medium text-n-slate-12">
+            {{ t('COSMOS.ASSISTANTS.FORM.FOLLOW_UP.LIMIT') }}
+          </span>
+          <Select
+            v-model="followUpLimit"
+            :options="followUpLimitOptions"
+            :aria-label="t('COSMOS.ASSISTANTS.FORM.FOLLOW_UP.LIMIT')"
+            class="[&>select]:min-w-28"
+          />
+        </div>
+        <span class="text-body-main text-n-slate-11">
+          {{ t('COSMOS.ASSISTANTS.FORM.FOLLOW_UP.HINT') }}
+        </span>
+      </div>
     </SettingsToggleSection>
 
     <SettingsToggleSection

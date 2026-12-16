@@ -25,6 +25,12 @@ class Cosmos::Assistant < ApplicationRecord
   MINIMUM_INACTIVITY_THRESHOLD_MINUTES = 5
   MAXIMUM_INACTIVITY_THRESHOLD_MINUTES = 1.day.in_minutes.to_i
   INACTIVITY_THRESHOLD_STEP_MINUTES = 5
+  # Follow-ups when the customer stops answering: at most three a conversation, and never past the
+  # 24-hour window in which WhatsApp lets the store write.
+  DEFAULT_FOLLOW_UP_AFTER_MINUTES = 30
+  MINIMUM_FOLLOW_UP_AFTER_MINUTES = 5
+  MAXIMUM_FOLLOW_UP_AFTER_MINUTES = 23 * 60
+  MAXIMUM_FOLLOW_UPS = 3
   RESPONSE_WINDOWS = %w[always business_hours outside_business_hours never].freeze
 
   include Avatarable
@@ -54,7 +60,8 @@ class Cosmos::Assistant < ApplicationRecord
   store_accessor :config, :temperature, :feature_faq, :feature_memory, :feature_contact_attributes, :product_name,
                  :auto_resolve_mode, :auto_resolve_after, :send_inactivity_resolution_message, :response_window,
                  :feature_catalog_sales, :feature_supervision, :feature_auto_reply_suggestion,
-                 :supervision_popup, :supervision_bell, :supervision_better_reply
+                 :supervision_popup, :supervision_bell, :supervision_better_reply,
+                 :follow_up_enabled, :follow_up_after, :follow_up_limit
 
   before_validation :set_default_auto_resolve_mode, on: :create
   before_validation :normalize_auto_resolve_after
@@ -68,6 +75,11 @@ class Cosmos::Assistant < ApplicationRecord
   validate :validate_response_window
   validates :auto_resolve_mode, inclusion: { in: AUTO_RESOLVE_MODES }
   validates :send_inactivity_resolution_message, inclusion: { in: [true, false] }
+  validates :follow_up_enabled, inclusion: { in: [true, false] }, allow_nil: true
+  validates :follow_up_after, numericality: { only_integer: true, greater_than_or_equal_to: MINIMUM_FOLLOW_UP_AFTER_MINUTES,
+                                              less_than_or_equal_to: MAXIMUM_FOLLOW_UP_AFTER_MINUTES }, allow_nil: true
+  validates :follow_up_limit, numericality: { only_integer: true, greater_than_or_equal_to: 1, less_than_or_equal_to: MAXIMUM_FOLLOW_UPS },
+                              allow_nil: true
   validates :auto_resolve_after,
             numericality: {
               only_integer: true,
@@ -139,6 +151,12 @@ class Cosmos::Assistant < ApplicationRecord
 
     config.fetch('send_inactivity_resolution_message', true)
   end
+
+  def follow_up_enabled? = follow_up_enabled == true
+
+  def follow_up_after_minutes = (follow_up_after || DEFAULT_FOLLOW_UP_AFTER_MINUTES).to_i
+
+  def follow_up_limit_count = (follow_up_limit || MAXIMUM_FOLLOW_UPS).to_i
 
   def send_inactivity_resolution_message?
     send_inactivity_resolution_message

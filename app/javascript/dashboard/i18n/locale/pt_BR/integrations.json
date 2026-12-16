@@ -941,6 +941,14 @@
           "DURATION_HOURS_SHORT": "{count} h",
           "DURATION_MINUTES_SHORT": "{count} min"
         },
+        "FOLLOW_UP": {
+          "TITLE": "Retomar quando o cliente para de responder",
+          "DESCRIPTION": "O Cosmos pergunta se o cliente ainda tem interesse quando ele não responde a última mensagem.",
+          "AFTER": "Enviar após",
+          "LIMIT": "Retomadas por conversa",
+          "LIMIT_OPTION": "No máximo {count}",
+          "HINT": "O Cosmos escreve cada retomada a partir da conversa. Cada uma reinicia o tempo antes de a conversa ser resolvida, e nenhuma é enviada depois da janela de 24 horas do WhatsApp."
+        },
         "INSTRUCTIONS": {
           "LABEL": "Instruções",
           "PLACEHOLDER": "Digite as instruções para o assistente"

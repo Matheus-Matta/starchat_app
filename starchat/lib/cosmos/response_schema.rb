@@ -3,7 +3,8 @@
 class Cosmos::ResponseSchema < Schematist::Schema
   string :reasoning, description: 'Brief basis for the answer'
   array :response_parts,
-        description: 'Ordered parts of the message to send to the user. Keep all customer-visible text within each part text field.',
+        description: 'Ordered parts of the reply; each part is sent to the customer as its own message. Use one part per subject. ' \
+                     'Keep all customer-visible text within each part text field.',
         min_items: 1 do
     object do
       string :text, description: 'Customer-visible response text without citation markers or source URLs.', min_length: 1

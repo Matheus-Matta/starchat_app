@@ -87,6 +87,8 @@ class Conversation < ApplicationRecord
   include ConversationMuteHelpers
 
   UNREAD_INCOMING_MESSAGES_LIMIT = 10
+  # The automatic messages checked past the latest one when looking for a WhatsApp template waiting for a reply.
+  AWAITING_TEMPLATE_LOOKBACK = 10
   CONVERSATION_UPDATED_ADDITIONAL_ATTRIBUTE_KEYS = %w[conversation_language auto_translate_disabled].freeze
   FILTERED_UNREAD_COUNT_ADDITIONAL_ATTRIBUTE_KEYS = %w[browser_language conversation_language mail_subject referer].freeze
   FILTERED_UNREAD_COUNT_UPDATE_KEYS = %w[
@@ -214,12 +216,14 @@ class Conversation < ApplicationRecord
   end
 
   # The business wrote with a WhatsApp template (sent by an agent or a campaign) and the customer hasn't
-  # answered yet: their reply belongs here.
+  # answered yet: their reply belongs here. The automatic messages (greeting, out of office, resolution, CSAT)
+  # share the template message type but are no WhatsApp template, so they are skipped: a conversation that
+  # only ended with one of them does not take the customer's next message.
   def awaiting_template_reply?
-    last_message = messages.where(message_type: [:incoming, :outgoing, :template], private: false).reorder(created_at: :desc, id: :desc).first
-    return false if last_message.blank? || last_message.incoming?
-
-    last_message.template? || last_message.additional_attributes&.dig('template_params').present?
+    last_message = messages.where(message_type: [:incoming, :outgoing, :template], private: false)
+                           .reorder(created_at: :desc, id: :desc).limit(AWAITING_TEMPLATE_LOOKBACK)
+                           .detect { |message| !message.template? || whatsapp_template?(message) }
+    last_message.present? && !last_message.incoming? && whatsapp_template?(last_message)
   end
 
   def toggle_status
@@ -345,6 +349,10 @@ class Conversation < ApplicationRecord
   end
 
   private
+
+  def whatsapp_template?(message)
+    message.additional_attributes&.dig('template_params').present?
+  end
 
   def execute_after_update_commit_callbacks
     handle_resolved_status_change

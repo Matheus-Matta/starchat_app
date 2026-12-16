@@ -12,8 +12,10 @@ module Starchat::Account::ConversationsResolutionSchedulerJob
       inbox = cosmos_inbox.inbox
       assistant = cosmos_inbox.cosmos_assistant
 
-      next if inbox.email? || inbox.external_bot_active?
-      next if assistant.blank? || assistant.inactive_conversation_resolution_disabled?
+      next if inbox.email? || inbox.external_bot_active? || assistant.blank?
+
+      Cosmos::InboxFollowUpJob.perform_later(inbox) if assistant.follow_up_enabled?
+      next if assistant.inactive_conversation_resolution_disabled?
 
       Cosmos::InboxPendingConversationsResolutionJob.perform_later(
         inbox

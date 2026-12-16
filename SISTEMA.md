@@ -42,7 +42,7 @@ Modelos em `app/models/channel/` — cada canal tem controller próprio em `app/
 | **Twitter/X** | `channel/twitter_profile.rb` | `twitter/callbacks_controller.rb` | Twitter DM |
 | **TikTok** | `channel/tiktok.rb` | `webhooks/tiktok_controller.rb` | TikTok Shop Messaging |
 
-**WhatsApp e templates na mesma conversa**: a resposta a uma mensagem (como o botão de resposta rápida de um template) vai para a conversa dessa mensagem, mesmo resolvida enquanto esperava (`Whatsapp::IncomingMessageBaseService#replied_conversation`). Sem esse vínculo, uma conversa resolvida cuja última mensagem é um template recebe a resposta. Um template enviado pelo painel ou pela API entra na conversa aberta do contato, e o número com ou sem o 9 brasileiro usa a mesma ligação do contato com a caixa (`ContactInboxBuilder#existing_whatsapp_source_id`).
+**WhatsApp e templates na mesma conversa**: a resposta a uma mensagem (como o botão de resposta rápida de um template) vai para a conversa dessa mensagem, mesmo resolvida enquanto esperava (`Whatsapp::IncomingMessageBaseService#replied_conversation`). Sem esse vínculo, uma conversa resolvida cuja última mensagem é um template do WhatsApp (com `template_params`) ainda sem resposta recebe a resposta. As mensagens automáticas (finalização, CSAT, saudação, fora do horário) também têm o tipo `template`, mas não contam: uma conversa que só terminou com uma delas não é reaberta, e o cliente abre uma conversa nova (`Conversation#awaiting_template_reply?`). Um template enviado pelo painel ou pela API entra na conversa aberta do contato, e o número com ou sem o 9 brasileiro usa a mesma ligação do contato com a caixa (`ContactInboxBuilder#existing_whatsapp_source_id`).
 
 ### Configurar um canal novo
 1. Ir em **Configurações → Inboxes → Novo inbox**
@@ -334,6 +334,12 @@ O que é: o Cosmos não atende nenhuma conversa e só acompanha os atendentes. A
 - **Arquivos**: documentos e outros arquivos (`file`) nunca chegam à IA, e uma mensagem só com arquivo não é respondida nem entra no histórico (`Cosmos::OpenAiMessageBuilderService.ignored_message?`). Imagens, vídeos, áudios (transcritos) e localizações continuam. Textos acima de 4.000 caracteres são cortados.
 - **Liquid**: o que o assistente envia não passa pelo Liquid, para o cliente não conseguir rodar um template repetido pela IA. Só os textos configurados (mensagem de transferência e de encerramento) são renderizados (`account_written_content`).
 - **Limite de mensagens**: até 60 mensagens do mesmo contato por hora vão para o Cosmos. Acima disso a conversa passa para a equipe com um registro na conversa (`Starchat::MessageTemplates::HookExecutionService`).
+
+### Formato das respostas
+
+- **Uma mensagem por assunto**: cada parte da resposta (`response_parts`) sai como uma mensagem separada, na ordem, depois das fotos e cards. Os botões de resposta vão na última (`Cosmos::Conversation::MessageBuilder#create_part_messages`). O prompt pede uma parte por assunto.
+- **Links como botão**: no WhatsApp Cloud, uma resposta com um único link (citação, link markdown ou URL solta) sai com o link num botão "Abrir link", e o texto fica sem a URL. Se a resposta tem botões de resposta ou mais de um link, os links ficam no texto, porque uma mensagem do WhatsApp só leva um tipo de botão (`MessageBuilder#link_button`).
+- **Retomada quando o cliente para de responder**: ligada na aba do assistente ("Retomar quando o cliente para de responder"). Quando o Cosmos falou por último e o cliente ficou quieto pelo tempo configurado (5 min a 23 h, padrão 30 min), o Cosmos escreve uma mensagem curta a partir da conversa, perguntando se ainda há interesse. São no máximo 3 retomadas por conversa (configurável de 1 a 3), contadas em `additional_attributes['cosmos_follow_ups']`. Nenhuma sai fora da janela de 24 h do WhatsApp. Cada retomada reinicia o tempo antes da resolução automática. O agendador de resolução enfileira o job a cada 5 minutos (`Cosmos::InboxFollowUpJob`, `Cosmos::FollowUpMessageService`, prompt `follow_up_message.liquid`).
 
 ### Responses (Respostas Sugeridas)
 O que é: Sugestões de resposta geradas pela IA para o agente humano.

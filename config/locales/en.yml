@@ -812,6 +812,8 @@ en:
       unknown: Unknown
       condition: Condition
   cosmos:
+    reply:
+      link_button: 'Open link'
     copilot_message_required: Message is required
     copilot_error: 'Please connect an assistant to this inbox to use Cosmos'
     copilot_limit: 'You are out of Cosmos credits. You can buy more credits from the billing section.'
