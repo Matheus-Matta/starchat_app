@@ -6,12 +6,13 @@ module InboxBotStatus
   end
 
   def external_bot_active?
-    agent_bot_active? || dialogflow_active?
+    agent_bot_active? || dialogflow_active? || typebot_active?
   end
 
   def conflicting_bot_provider(provider)
     return 'Agent Bot' if provider != :agent_bot && agent_bot_active?
     return 'Dialogflow' if provider != :dialogflow && dialogflow_active?
+    return 'Typebot' if provider != :typebot && typebot_active?
 
     nil
   end
@@ -25,5 +26,9 @@ module InboxBotStatus
 
   def dialogflow_active?
     hooks.exists?(account_id: account_id, app_id: %w[dialogflow], status: 'enabled')
+  end
+
+  def typebot_active?
+    hooks.exists?(account_id: account_id, app_id: 'typebot', status: 'enabled')
   end
 end

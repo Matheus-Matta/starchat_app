@@ -126,8 +126,11 @@ class Whatsapp::Providers::BaseService
     end
   end
 
+  # Reply buttons take at most 3 options of up to 20 characters, with different titles; anything else goes as a list.
   def use_list_payload?(items)
-    items.length > 3 || items.any? { |item| item_description(item).present? }
+    titles = items.map { |item| (item['title'] || item[:title]).to_s }
+    items.length > 3 || titles.uniq.size < titles.size || titles.any? { |title| title.length > 20 } ||
+      items.any? { |item| item_description(item).present? }
   end
 
   def item_description(item)
@@ -144,7 +147,9 @@ class Whatsapp::Providers::BaseService
     rows = create_rows(message.content_attributes['items'])
     section1 = { 'rows' => rows }
     sections = [section1]
-    json_hash = { :button => I18n.t('conversations.messages.whatsapp.list_button_label'), 'sections' => sections }
+    # The job sending it runs in the default locale; the customer reads the account's.
+    label = I18n.with_locale(message.account.locale) { I18n.t('conversations.messages.whatsapp.list_button_label') }
+    json_hash = { :button => label, 'sections' => sections }
     create_payload('list', message.outgoing_content, JSON.generate(json_hash))
   end
 end

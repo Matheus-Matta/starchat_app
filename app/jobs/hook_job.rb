@@ -8,7 +8,8 @@ class HookJob < MutexApplicationJob
     'dialogflow' => :process_dialogflow_integration,
     'google_translate' => :google_translate_integration,
     'leadsquared' => :process_leadsquared_integration_with_lock,
-    'linear' => :process_linear_integration
+    'linear' => :process_linear_integration,
+    'typebot' => :process_typebot_integration
   }.freeze
 
   def perform(hook, event_name, event_data = {})
@@ -48,6 +49,13 @@ class HookJob < MutexApplicationJob
     return unless ['message.created', 'message.updated'].include?(event_name)
 
     Integrations::Dialogflow::ProcessorService.new(event_name: event_name, hook: hook, event_data: event_data).perform
+  end
+
+  # Only customer messages move the flow; the bot's own replies would only queue behind its lock.
+  def process_typebot_integration(hook, event_name, event_data)
+    return if event_name == 'message.created' && !event_data[:message].incoming?
+
+    Integrations::TypebotJob.perform_later(hook, event_name, event_data.slice(:message, :conversation))
   end
 
   def google_translate_integration(hook, event_name, event_data)

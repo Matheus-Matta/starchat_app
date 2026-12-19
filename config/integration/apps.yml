@@ -173,6 +173,54 @@ dialogflow:
       },
     ]
   visible_properties: ['project_id', 'region']
+typebot:
+  id: typebot
+  logo: typebot.png
+  i18n_key: typebot
+  action: /typebot
+  hook_type: inbox
+  allow_multiple_hooks: true
+  settings_json_schema:
+    {
+      'type': 'object',
+      'properties':
+        {
+          'api_host': { 'type': 'string', 'pattern': '^https?://' },
+          'public_id': { 'type': 'string', 'pattern': '^[A-Za-z0-9_-]+$' },
+          'end_action': { 'type': 'string', 'enum': ['handoff', 'resolve'] },
+        },
+      'required': ['api_host', 'public_id', 'end_action'],
+      'additionalProperties': false,
+    }
+  settings_form_schema:
+    [
+      {
+        'label': 'Typebot URL',
+        'type': 'url',
+        'name': 'api_host',
+        'placeholder': 'https://typebot.io',
+        'validation': 'required|url',
+        'help': 'The address where the bot is published (viewer), e.g. https://typebot.io or your self-hosted viewer URL',
+      },
+      {
+        'label': 'Public ID',
+        'type': 'text',
+        'name': 'public_id',
+        'validation': 'required|matches:/^[A-Za-z0-9_-]+$/',
+        'help': 'Typebot > Share > the public ID of the published bot',
+      },
+      {
+        'label': 'When the flow ends',
+        'type': 'select',
+        'name': 'end_action',
+        'value': 'handoff',
+        'options': [
+          { 'label': 'Hand off to an agent', 'value': 'handoff' },
+          { 'label': 'Resolve the conversation', 'value': 'resolve' },
+        ],
+      },
+    ]
+  visible_properties: ['api_host', 'public_id', 'end_action']
 google_translate:
   id: google_translate
   logo: google-translate.png

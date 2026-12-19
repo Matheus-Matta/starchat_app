@@ -462,6 +462,8 @@ en:
         sdp_offer_required: 'sdp_offer is required'
         contact_phone_required: 'Contact phone number is required'
         permission_request_failed: 'Failed to send call permission request'
+    typebot:
+      whatsapp_cloud_only: 'Typebot can only be connected to a WhatsApp Cloud inbox.'
     dialogflow:
       invalid_credentials: 'Enter a JSON key from a Google Cloud service account for Dialogflow.'
       invalid_region: 'Select a supported Dialogflow region.'
@@ -743,7 +745,19 @@ en:
   contacts:
     online:
       delete: '%{contact_name} is Online, please try again later'
+  integrations:
+    typebot:
+      option: 'Option %{number}'
+      rating_range: 'Reply with a number from %{from} to %{to}.'
+      choose_option: 'Choose an option'
+      select: 'Select'
+      pick_one: 'Reply with the number of the option.'
+      pick_many: 'Reply with the numbers of the options, separated by commas.'
   integration_apps:
+    typebot:
+      name: 'Typebot'
+      short_description: 'Run Typebot flows as interactive WhatsApp menus before transferring to agents.'
+      description: 'Connect a published Typebot to a WhatsApp Cloud inbox. The flow receives the conversation data in the variables with these names, when it has them: account_id, inbox_id, inbox_name, conversation_id, contact_id, contact_name, contact_email, phone_number, message. Its buttons, lists and inputs are sent as WhatsApp interactive messages. When the flow ends, the conversation goes to the agents or is resolved.'
     stripe:
       name: 'Stripe'
       short_description: 'View customer billing details in conversations.'

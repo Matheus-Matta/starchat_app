@@ -32,9 +32,18 @@ class HookListener < BaseListener
     return unless conversation.status == 'resolved'
 
     execute_account_hooks(event, conversation.account, conversation: conversation)
+    execute_inbox_hooks(event, conversation)
   end
 
   private
+
+  def execute_inbox_hooks(event, conversation)
+    conversation.inbox.hooks.inbox_hooks.find_each do |hook|
+      next unless supported_hook_event?(hook, event.name)
+
+      HookJob.perform_later(hook, event.name, conversation: conversation)
+    end
+  end
 
   def execute_hooks(event, message)
     message.account.hooks.find_each do |hook|
@@ -63,7 +72,8 @@ class HookListener < BaseListener
       'dialogflow' => ['message.created', 'message.updated'],
       'google_translate' => ['message.created'],
       'leadsquared' => ['contact.updated', 'conversation.created', 'conversation.resolved'],
-      'linear' => ['message.created']
+      'linear' => ['message.created'],
+      'typebot' => ['message.created', 'conversation.resolved']
     }
 
     return false unless supported_events_map.key?(hook.app_id)

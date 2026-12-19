@@ -488,6 +488,8 @@ pt_BR:
       date_range_too_long: O intervalo de datas não pode exceder 6 meses
     notification_subscription:
       voip_attributes_required: 'Uma assinatura push VoIP precisa de um device_id e um push_token'
+    typebot:
+      whatsapp_cloud_only: 'O Typebot só pode ser conectado a uma caixa de entrada do WhatsApp Cloud.'
     dialogflow:
       invalid_credentials: 'Informe uma chave JSON de uma conta de serviço do Google Cloud para o Dialogflow.'
       invalid_region: 'Selecione uma região do Dialogflow compatível.'
@@ -727,7 +729,19 @@ pt_BR:
   contacts:
     online:
       delete: '%{contact_name} está Online, por favor, tente novamente mais tarde'
+  integrations:
+    typebot:
+      option: 'Opção %{number}'
+      rating_range: 'Responda com um número de %{from} a %{to}.'
+      choose_option: 'Escolha uma opção'
+      select: 'Escolher'
+      pick_one: 'Responda com o número da opção.'
+      pick_many: 'Responda com os números das opções, separados por vírgula.'
   integration_apps:
+    typebot:
+      name: 'Typebot'
+      short_description: 'Execute fluxos do Typebot como menus interativos do WhatsApp antes de transferir para agentes.'
+      description: 'Conecte um Typebot publicado a uma caixa de entrada do WhatsApp Cloud. O fluxo recebe os dados da conversa nas variáveis com estes nomes, quando as tiver: account_id, inbox_id, inbox_name, conversation_id, contact_id, contact_name, contact_email, phone_number, message. Seus botões, listas e campos são enviados como mensagens interativas do WhatsApp. Quando o fluxo termina, a conversa vai para os agentes ou é resolvida.'
     stripe:
       name: 'Stripe'
       short_description: 'Veja os detalhes de cobrança do cliente nas conversas.'

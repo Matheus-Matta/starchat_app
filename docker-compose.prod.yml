@@ -68,7 +68,7 @@ services:
         reservations:
           memory: 384m
 
-  # Cosmos replies and the product photos sent with them (the sidekiq_critical process takes this queue too, as a backup).
+  # Bot replies (Cosmos, with the product photos sent with them, and Typebot flows); the sidekiq_critical process takes this queue too, as a backup.
   sidekiq_cosmos:
     <<: *base
     command: ["bundle","exec","sidekiq","-c","5",
