@@ -203,6 +203,9 @@ class Whatsapp::IncomingMessageBaseService
     content_attrs[:in_reply_to_external_id] = @in_reply_to_external_id if @in_reply_to_external_id.present?
     referral_content_attrs = referral_attributes(message)
     content_attrs[:referral] = referral_content_attrs if referral_content_attrs.present?
+    # The id of a tapped reply button or list row, for bots that sent the options with their own ids.
+    reply_id = message.dig(:interactive, :button_reply, :id) || message.dig(:interactive, :list_reply, :id)
+    content_attrs[:interactive_reply_id] = reply_id if reply_id.present?
 
     flow_response = message.dig(:interactive, :nfm_reply)
     if flow_response.present?

@@ -88,6 +88,7 @@ module Redis::RedisKeys
   EMAIL_MESSAGE_MUTEX = 'EMAIL_CHANNEL_LOCK::%<inbox_id>s'.freeze
   WHATSAPP_MESSAGE_MUTEX = 'WHATSAPP_MESSAGE_CREATE_LOCK::%<inbox_id>s::%<sender_id>s'.freeze
   CRM_PROCESS_MUTEX = 'CRM_PROCESS_MUTEX::%<hook_id>s'.freeze
+  TYPEBOT_CONVERSATION_MUTEX = 'TYPEBOT_CONVERSATION_LOCK::%<conversation_id>s'.freeze
   COSMOS_DOCUMENT_SYNC_MUTEX = 'COSMOS_DOCUMENT_SYNC_LOCK::%<document_id>s'.freeze
   COSMOS_CONVERSATION_FAQ_MUTEX = 'COSMOS_CONVERSATION_FAQ_LOCK::%<assistant_id>s::%<language>s'.freeze
 

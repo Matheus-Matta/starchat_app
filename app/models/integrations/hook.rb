@@ -30,7 +30,9 @@ class Integrations::Hook < ApplicationRecord
   validates :inbox_id, presence: true, if: -> { hook_type == 'inbox' }
   validate :validate_settings_json_schema
   validate :ensure_feature_enabled
-  validate :ensure_exclusive_bot_provider, if: -> { dialogflow? && enabled? }
+  validate :ensure_exclusive_bot_provider, if: -> { (dialogflow? || typebot?) && enabled? }
+  validate :ensure_whatsapp_cloud_inbox, if: :typebot?, on: :create
+  validates :inbox_id, uniqueness: { scope: :app_id }, if: :typebot?
   validate :validate_openai_api_key, if: :validate_openai_api_key?
   validate :validate_cloudflare_realtimekit_credentials, if: :validate_cloudflare_realtimekit_credentials?
   validate :validate_google_translate_credentials, if: -> { google_translate? && settings_changed_or_enabling? }
@@ -75,6 +77,10 @@ class Integrations::Hook < ApplicationRecord
 
   def openai?
     app_id == 'openai'
+  end
+
+  def typebot?
+    app_id == 'typebot'
   end
 
   def google_translate?
@@ -125,8 +131,14 @@ class Integrations::Hook < ApplicationRecord
   def ensure_exclusive_bot_provider
     return unless inbox_belongs_to_account?
 
-    provider = inbox.conflicting_bot_provider(:dialogflow)
-    errors.add(:base, I18n.t('errors.inboxes.bot_provider_conflict', current_provider: provider, requested_provider: 'Dialogflow')) if provider
+    provider = inbox.conflicting_bot_provider(app_id.to_sym)
+    errors.add(:base, I18n.t('errors.inboxes.bot_provider_conflict', current_provider: provider, requested_provider: app.name)) if provider
+  end
+
+  def ensure_whatsapp_cloud_inbox
+    return if inbox&.whatsapp? && inbox.channel.provider == 'whatsapp_cloud'
+
+    errors.add(:inbox_id, I18n.t('errors.typebot.whatsapp_cloud_only'))
   end
 
   def ensure_feature_enabled

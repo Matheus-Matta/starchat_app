@@ -96,7 +96,7 @@ module Starchat::Whatsapp::Providers::CatalogMessages
   def photo_buttons_interactive(message)
     attachment = message.attachments.first
     {
-      type: 'button', body: { text: message.content.to_s.truncate(BODY_LIMIT) },
+      type: 'button', body: { text: message.outgoing_content.to_s.truncate(BODY_LIMIT) },
       header: { type: 'image', image: Whatsapp::MediaUploadService.new(whatsapp_channel, attachment).perform || { link: attachment.download_url } },
       action: { buttons: create_buttons(message.content_attributes['items']) }
     }

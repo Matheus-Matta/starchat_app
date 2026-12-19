@@ -57,7 +57,8 @@
       "BUTTON_TEXT": "Disconnect"
     },
     "SIDEBAR_DESCRIPTION": {
-      "DIALOGFLOW": "Dialogflow is a natural language processing platform for building conversational interfaces. Integrating it with {installationName} lets bots handle queries first and transfer them to agents when needed. It helps qualify leads and reduce agent workload by answering FAQs. To add Dialogflow, create a Service Account in Google Console and share the credentials. Refer to the docs for details"
+      "DIALOGFLOW": "Dialogflow is a natural language processing platform for building conversational interfaces. Integrating it with {installationName} lets bots handle queries first and transfer them to agents when needed. It helps qualify leads and reduce agent workload by answering FAQs. To add Dialogflow, create a Service Account in Google Console and share the credentials. Refer to the docs for details",
+      "TYPEBOT": "Typebot runs your published flows on a WhatsApp Cloud inbox: its buttons, lists and inputs become WhatsApp interactive messages, and the flow receives the conversation data in the variables with these names, when it has them: account_id, inbox_id, inbox_name, conversation_id, contact_id, contact_name, contact_email, phone_number, message. When the flow ends, {installationName} hands the conversation to your agents or resolves it. To add it, enter the Typebot address and the public ID of the published bot."
     },
     "COUNT": "{n} integration | {n} integrations",
     "SEARCH_PLACEHOLDER": "Search...",

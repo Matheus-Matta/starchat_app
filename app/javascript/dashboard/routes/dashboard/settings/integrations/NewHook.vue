@@ -5,6 +5,7 @@ import { useAlert } from 'dashboard/composables';
 import { useIntegrationHook } from 'dashboard/composables/useIntegrationHook';
 import { FormKit } from '@formkit/vue';
 import { useBranding } from 'shared/composables/useBranding';
+import { INBOX_TYPES } from 'dashboard/helper/inbox';
 
 import NextButton from 'dashboard/components-next/button/Button.vue';
 
@@ -43,16 +44,16 @@ export default {
     inboxes() {
       return this.dialogFlowEnabledInboxes
         .filter(inbox => {
-          if (!this.isIntegrationDialogflow) {
-            return true;
+          if (this.isIntegrationTypebot && !this.isWhatsappCloudInbox(inbox)) {
+            return false;
           }
-          return !this.connectedDialogflowInboxIds.includes(inbox.id);
+          return !this.connectedBotInboxIds.includes(inbox.id);
         })
         .map(inbox => ({ label: inbox.name, value: inbox.id }));
     },
-
-    connectedDialogflowInboxIds() {
-      if (!this.isIntegrationDialogflow) {
+    // A Dialogflow or Typebot bot takes the whole inbox, so a connected inbox can't take another one.
+    connectedBotInboxIds() {
+      if (!this.isIntegrationDialogflow && !this.isIntegrationTypebot) {
         return [];
       }
       return this.integration.hooks.map(hook => hook.inbox?.id);
@@ -63,6 +64,9 @@ export default {
     isIntegrationDialogflow() {
       return this.integration.id === 'dialogflow';
     },
+    isIntegrationTypebot() {
+      return this.integration.id === 'typebot';
+    },
     submitButtonLabel() {
       if (this.integration.id === 'openai' && this.uiFlags.isCreatingHook) {
         return this.$t('INTEGRATION_APPS.ADD.FORM.VALIDATING_OPENAI');
@@ -72,6 +76,12 @@ export default {
     },
   },
   methods: {
+    isWhatsappCloudInbox(inbox) {
+      return (
+        inbox.channel_type === INBOX_TYPES.WHATSAPP &&
+        inbox.provider === 'whatsapp_cloud'
+      );
+    },
     onClose() {
       this.$emit('close');
     },
