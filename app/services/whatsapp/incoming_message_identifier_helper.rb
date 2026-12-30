@@ -11,6 +11,8 @@ module Whatsapp::IncomingMessageIdentifierHelper
     source_ids = outgoing_message_source_ids(message)
     return if source_ids.blank?
 
+    @identity_source_ids = source_ids
+
     # The name falls back to the phone number rather than to the first source id: that one is now
     # the identifier, and a contact created by an echo alone would be displayed as `IN.2081978...`.
     contact_attributes = contact_attributes_for_identifier(message[:to].presence || source_ids.first, message[:to])
@@ -28,6 +30,8 @@ module Whatsapp::IncomingMessageIdentifierHelper
 
     source_ids = incoming_message_source_ids(contact_params)
     return if source_ids.blank?
+
+    @identity_source_ids = source_ids
 
     attrs = contact_attributes_from_contact_params(contact_params, source_ids.first)
     @contact_inbox = find_or_create_contact_inbox(

@@ -106,27 +106,39 @@ class Whatsapp::IncomingMessageBaseService
   end
 
   def set_conversation
-    # Reuse is scoped to the contact inbox that resolved this message, never to the contact. A contact
-    # can hold unrelated WhatsApp identities in the same inbox, either from coexistence or from a
-    # dashboard merge, and a contact wide lookup cannot tell them apart: it would answer one identity
-    # through another one's source id. The conversation opened under a previous identity stays where it
-    # is and remains reachable under previous conversations.
+    # Reuse is scoped to this person's WhatsApp identity, never to the whole contact. A contact can hold
+    # unrelated WhatsApp identities in the same inbox, either from coexistence or from a dashboard merge,
+    # and a contact wide lookup cannot tell them apart: it would answer one identity through another one's
+    # source id.
     #
     # Only where an identifier can be replied to, though. 360Dialog always sends the destination in
     # `to` and has no way to address one, so anchoring a thread there would produce a conversation
     # nobody can answer. That provider keeps the contact wide reuse it had, which lands every message
     # on the phone backed thread it can actually reply through.
-    conversations = addressable_identifiers? ? @contact_inbox.conversations : @contact.conversations.where(inbox_id: @inbox.id)
+    conversations = addressable_identifiers? ? identity_conversations : @contact.conversations.where(inbox_id: @inbox.id)
+    most_recent = conversations.reorder(:last_activity_at, :id)
     # if lock to single conversation is disabled, we will create a new conversation if previous conversation is resolved
     @conversation = if @inbox.lock_to_single_conversation
-                      conversations.last
+                      most_recent.last
                     else
-                      replied_conversation || conversations.where.not(status: :resolved).last ||
+                      replied_conversation || most_recent.where.not(status: :resolved).last ||
                         conversation_awaiting_template_reply(conversations)
                     end
     return if @conversation
 
     @conversation = ::Conversation.create!(conversation_params)
+  end
+
+  # The same person can reach this inbox through more than one contact inbox: the phone with or without the Brazilian
+  # mobile 9 (a template sent from the dashboard stores the contact's number as typed, WhatsApp answers with its own
+  # form) and the user ids in the payload. Their conversations are one thread, so a reply joins the most recent one
+  # instead of opening another under the contact inbox that happened to resolve it.
+  def identity_conversations
+    source_ids = [@contact_inbox.source_id, *@identity_source_ids].flat_map do |source_id|
+      whatsapp_phone_number(source_id) ? phone_number_candidates(source_id) : source_id
+    end
+
+    @inbox.conversations.where(contact_id: @contact.id, contact_inbox: @inbox.contact_inboxes.where(source_id: source_ids.uniq))
   end
 
   # A reply to a message, such as a template's quick reply button, belongs to the conversation that message is in, even
@@ -145,8 +157,9 @@ class Whatsapp::IncomingMessageBaseService
 
   # A conversation the business opened with a template takes the customer's reply even when it was resolved
   # while waiting for it (by inactivity or by Cosmos): the reply reopens it instead of starting another.
+  # The newest one by creation: a note or an activity written later in an older resolved thread must not hide it.
   def conversation_awaiting_template_reply(conversations)
-    latest = conversations.last
+    latest = conversations.reorder(:id).last
     latest if latest&.awaiting_template_reply?
   end
 
